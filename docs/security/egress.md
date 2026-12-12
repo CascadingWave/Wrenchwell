@@ -170,3 +170,7 @@ Correction of R6h CR3 (decision D88):
   build ("This build needs an https server address" otherwise, R8-49). To get a push token it asks the phone's operating
   system (`getDevicePushTokenAsync`, no third-party host) unless the licensee chose the Expo relay, in which case the
   Expo push service is contacted by design. See [../install/mobile-reachability.md](../install/mobile-reachability.md).
+
+## Publication check (2026-12-12)
+
+The scan was run on the Linux CI runner for the public repository and reported 7 strings, all reviewed and added to `scripts/ops/egress-allowlist.txt`: the `uqr` package source in the embedded licence register (the QR library listed in `docs/licence-register.md`, bundled, no network call), the author copyright link in `3rdpartylicenses.txt` (licence text, not served), and three string constants inside the Microsoft.OpenApi library assembly. None of them is requested by the installed product.
