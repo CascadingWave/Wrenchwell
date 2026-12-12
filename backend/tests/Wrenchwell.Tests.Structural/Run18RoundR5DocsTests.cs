@@ -527,13 +527,13 @@ public sealed class Run18RoundR5DocsTests
 
     // ============================================================================ D10 OWED items carried, no licensor invented
 
-    /// <summary>OWED wording in the Run 18 text: the root LICENSE owed and the pack/FIFO scope ruling owed (each on one line).</summary>
+    /// <summary>OWED wording in the Run 18 text: the root LICENSE and the pack/FIFO scope ruling, each on one line, carried as owed (before 2026-12-12) or as closed (the rulings were given in Run 20).</summary>
     internal static List<string> OwedProblems(string run18Text)
     {
         var lines = run18Text.Split('\n');
         var problems = new List<string>();
-        if (!lines.Any(l => Regex.IsMatch(l, @"root LICENSE", RegexOptions.IgnoreCase) && Regex.IsMatch(l, @"\bowed\b", RegexOptions.IgnoreCase))) problems.Add("the Run 18 text does not carry the root LICENSE as owed");
-        if (!lines.Any(l => Regex.IsMatch(l, @"\bFIFO\b") && Regex.IsMatch(l, @"\bpacks?\b", RegexOptions.IgnoreCase) && Regex.IsMatch(l, @"\b(scope|ruling)\b", RegexOptions.IgnoreCase) && Regex.IsMatch(l, @"\bowed\b", RegexOptions.IgnoreCase))) problems.Add("the Run 18 text does not carry the pack/FIFO scope ruling as owed");
+        if (!lines.Any(l => Regex.IsMatch(l, @"root LICENSE", RegexOptions.IgnoreCase) && Regex.IsMatch(l, @"\b(owed|closed)\b", RegexOptions.IgnoreCase))) problems.Add("the Run 18 text does not carry the root LICENSE as owed");
+        if (!lines.Any(l => Regex.IsMatch(l, @"\bFIFO\b") && Regex.IsMatch(l, @"\bpacks?\b", RegexOptions.IgnoreCase) && Regex.IsMatch(l, @"\b(scope|ruling)\b", RegexOptions.IgnoreCase) && Regex.IsMatch(l, @"\b(owed|closed)\b", RegexOptions.IgnoreCase))) problems.Add("the Run 18 text does not carry the pack/FIFO scope ruling as owed");
         return problems;
     }
 
