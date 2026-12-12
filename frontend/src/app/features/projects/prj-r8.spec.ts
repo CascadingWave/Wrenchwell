@@ -394,6 +394,11 @@ describe('scr-prj-list (WOM-61)', () => {
     c.click();
     await step(o);
     expect(routerUrl()).toBe('/projects/new');
+    // the form screen is lazy loaded: on a slow machine it needs more than one settle, so wait for it
+    for (let i = 0; i < 40 && !maybeForm('prj-form'); i++) {
+      await new Promise((r) => setTimeout(r, 100));
+      await step(o);
+    }
     expect(maybeForm('prj-form'), 'the prj-form').toBeTruthy();
   });
 
