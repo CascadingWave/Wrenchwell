@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- ROUTE: /audit/events -->
+<!-- SCREEN: SCR-AUD-001 scr-aud-event-list | list-search | ADM VX; AUD VX -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit trail - Wrenchwell mockup scr-aud-event-list</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-aud-event-list" data-screen-no="SCR-AUD-001" data-module="aud" data-route="/audit/events" data-kind="list-search">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Audit" data-group="admin"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-aud-event-list (SCR-AUD-001)</span>
+    <span><b>Viewing as:</b> Administrator (ADM) (also AUD)</span>
+    <span><b>Route:</b> <code>/audit/events</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-aud-event-list.html">Audit</a></li><li aria-current="page">Audit trail</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Audit trail</h1><p class="ww-sub">Append-only record of who did what, when, with old and new values. Limited to site scope.</p></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="scr-aud-export-add.html">Export record audit trail</a></div>
+  </div>
+  <p class="ww-asof">Auditor (AUD): read only; no control on this screen can edit or delete an audit record.</p>
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong><a href="#s-default">default</a><a href="#s-empty">empty</a><a href="#s-noresults">no results</a><a href="#s-error">error</a><a href="#s-unavailable">unavailable</a>
+  </div>
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+      <form class="ww-filters" data-ww-noguard role="search" aria-label="Filter audit events"><div class="ww-field"><label for="q">Search <span class="ww-req">(optional)</span></label><input class="ww-input" id="q" type="search" value=""></div><div class="ww-field"><label for="rt">Record type <span class="ww-req">(optional)</span></label><select class="ww-select" id="rt"><option selected>Any</option><option>Asset</option><option>Location</option><option>Service account</option></select></div><div class="ww-field"><label for="rid">Record <span class="ww-req">(optional)</span></label><input class="ww-input" id="rid" type="text" value=""></div><div class="ww-field"><label for="act">Actor <span class="ww-req">(optional)</span></label><input class="ww-input" id="act" type="text" value=""></div><div class="ww-field"><label for="ac">Action <span class="ww-req">(optional)</span></label><select class="ww-select" id="ac"><option selected>Any</option><option>create</option><option>update</option><option>status change</option><option>export</option><option>delete attempt denied</option><option>hold placed or released</option><option>purge</option></select></div><div class="ww-field"><label for="site">Site <span class="ww-req">(optional)</span></label><select class="ww-select" id="site"><option selected>All in scope</option><option>Northgate Plant (NG1)</option><option>Riverside Depot (RD2)</option></select></div><div class="ww-field"><label for="df">Date from <span class="ww-req">(optional)</span></label><input class="ww-input" id="df" type="date" value="2026-10-01"></div><div class="ww-field"><label for="dt">Date to <span class="ww-req">(optional)</span></label><input class="ww-input" id="dt" type="date" value="2026-10-30"></div><button class="ww-btn" type="button">Apply filters</button><div class="ww-savedfilters"><div class="ww-field"><label for="sf">Saved filters</label><select class="ww-select" id="sf"><option>None</option><option>Asset changes this month</option></select></div><button class="ww-btn" type="button">Save filter</button></div></form><div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Date from: 2026-10-01<button type="button" aria-label="Remove filter Date from: 2026-10-01"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><span class="ww-fchip">Date to: 2026-10-30<button type="button" aria-label="Remove filter Date to: 2026-10-30"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Audit events</caption><thead><tr><th scope="col" aria-sort="none"><button type="button">Seq <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="descending"><button type="button">Occurred at (server) <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortdown"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Actor (kind) <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Role at the time <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Action <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Entity <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Field <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Old value <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">New value <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Site <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Source <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col"><span class="ww-sr">Actions</span></th></tr></thead><tbody><tr><td><a class="ww-rec" href="scr-aud-event-detail.html">4,812</a></td><td><time datetime="2026-10-30T08:14:07-05:00" title="2026-10-30 08:14:07 CDT (America/Chicago)">2 days ago</time></td><td>Ada Admin (user)</td><td>Administrator</td><td>update</td><td>Asset <a class="ww-rec" href="scr-aud-event-detail.html">AST-000142</a></td><td>Status</td><td>In service</td><td>Out of service</td><td>NG1</td><td>UI</td><td><div class="ww-rowact"><a class="ww-btn ww-btn-sm" href="scr-aud-event-detail.html">Open event</a></div></td></tr><tr><td><a class="ww-rec" href="scr-aud-event-detail.html">4,811</a></td><td><time datetime="2026-10-30T08:02:51-05:00" title="2026-10-30 08:02:51 CDT (America/Chicago)">2 days ago</time></td><td>Pat Planner (user)</td><td>Planner</td><td>update</td><td>Location LOC-0007</td><td>Name</td><td>Line 1</td><td>Line 1 East</td><td>NG1</td><td>UI</td><td><div class="ww-rowact"><a class="ww-btn ww-btn-sm" href="scr-aud-event-detail.html">Open event</a></div></td></tr><tr><td><a class="ww-rec" href="scr-aud-event-detail.html">4,810</a></td><td><time datetime="2026-10-30T07:40:12-05:00" title="2026-10-30 07:40:12 CDT (America/Chicago)">2 days ago</time></td><td>Import job (system job)</td><td>System</td><td>create</td><td>Asset AST-000150</td><td>(record created)</td><td>&mdash;</td><td>&mdash;</td><td>RD2</td><td>import batch</td><td><div class="ww-rowact"><a class="ww-btn ww-btn-sm" href="scr-aud-event-detail.html">Open event</a></div></td></tr><tr><td><a class="ww-rec" href="scr-aud-event-detail.html">4,809</a></td><td><time datetime="2026-10-29T16:22:30-05:00" title="2026-10-29 16:22:30 CDT (America/Chicago)">2 days ago</time></td><td>Ada Admin (user)</td><td>Administrator</td><td>update</td><td>Service account SVC-0002</td><td>API secret</td><td>[redacted]</td><td>[redacted]</td><td>&mdash;</td><td>UI</td><td><div class="ww-rowact"><a class="ww-btn ww-btn-sm" href="scr-aud-event-detail.html">Open event</a></div></td></tr></tbody></table><div class="ww-listfoot"><span aria-live="polite">Showing 4 of 4 audit events</span><span>Times shown in America/Chicago</span><span class="ww-paginator"><span>Items per page: 25</span><span>1 - 4 of 4</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div></div><p class="ww-hint">Organization: Example Manufacturing Org. Old and new business values are shown in full; secrets are always redacted. Events cannot be edited or deleted.</p>
+    </section>
+
+    <section class="ww-state" id="s-empty" aria-label="State: empty">
+      <div class="ww-state-title">State: empty</div>
+      <div class="ww-empty"><h2>No audit events yet</h2><p>Events appear here as soon as anyone changes a record. Start by changing or creating a record.</p><a class="ww-btn" href="scr-ast-asset-list.html">Go to assets</a></div>
+    </section>
+
+    <section class="ww-state" id="s-noresults" aria-label="State: no results">
+      <div class="ww-state-title">State: no results</div>
+      <div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Record: AST-000142<button type="button" aria-label="Remove filter Record: AST-000142"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div><div class="ww-empty"><h2>No audit events match these filters</h2><p>Try fewer filters or a different search.</p><a class="ww-btn" href="#s-default">Clear all filters</a></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The audit trail could not be loaded</h2><p>The request failed. Nothing was changed. Reference: ERR-A41C.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable</div>
+      <div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Audit trail is unavailable</h2><p>The audit source did not respond, so this screen cannot say whether anything happened. It is never shown as an empty trail. Nothing is shown as zero or empty because it cannot be confirmed.</p></div></div>
+    </section>
+
+  </div>
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- ROUTE: /status/{statusToken} -->
+<!-- SCREEN: scr-wrq-public-status | kind: detail | roles: PUB (status token holder) | requirements: WRQ-08, WRQ-02, WOM-57, WOM-60 | permissions: none (public; secret status token, no account list) | Run 3 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request status - Wrenchwell mockup scr-wrq-public-status</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-wrq-public-status" data-screen-no="SCR-WRQ-PUBLIC-STATUS" data-module="wrq" data-route="/status/{statusToken}" data-kind="detail">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-bare ww-phone">
+<header class="ww-top"><a class="ww-brandname" href="#main">Wrenchwell</a><span class="ww-spacer"></span></header>
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-wrq-public-status (SCR-WRQ-PUBLIC-STATUS) - Run 3</span>
+  <span><b>Viewing as:</b> Public (PUB), not signed in</span>
+  <span><b>Route:</b> <code>/status/{statusToken}</code></span>
+  <span><b>Permission:</b> <code>none (public; secret status token, no account list)</code></span>
+  <span><b>Requirements:</b> WRQ-08, WRQ-02, WOM-57, WOM-60</span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-wrq-public-form.html">Report a problem</a></li><li aria-current="page">Request status</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Request status</h1><p class="ww-sub">Only what the reporter may see. Internal comments, names and costs are never shown.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">received</a><a href="#s-approved">approved</a><a href="#s-inprogress">in progress</a><a href="#s-needinfo">we need more information</a><a href="#s-completed">completed</a><a href="#s-declined">declined with reason</a><a href="#s-invalid">unknown or expired token</a><a href="#s-ratelimit">too many tries</a><a href="#s-error">error</a><a href="#s-unavailable">unavailable</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: received"><div class="ww-state-title">State: received</div><div class="ww-card"><h2>Reference <span class="ww-mono">REQ-7K3Q-92</span></h2><p><span class="ww-chip ww-chip--info">Received</span> We have your report and will email you when it changes.</p><dl class="ww-kv"><dt>Reported</dt><dd>2026-11-01 08:42</dd><dt>Problem</dt><dd>Hand dryer grinding, east hall</dd></dl><p class="ww-hint">Updated 2026-11-02 09:15. Someone is looking at this; we do not show names.</p><form class="ww-form" data-ww-form="wrq-public-reply" aria-label="Add information" onsubmit="return false"><div class="ww-field"><label for="rp-a">Add information <span class="ww-req">(required)</span></label><textarea class="ww-input" id="rp-a" rows="3" aria-describedby="rp-a-h"></textarea><span class="ww-hint" id="rp-a-h">This is added to your report and seen by the reviewers.</span></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Send</button></div></form></div></section>
+<section class="ww-state" id="s-approved" aria-label="State: approved"><div class="ww-state-title">State: approved</div><div class="ww-card"><h2>Reference <span class="ww-mono">REQ-7K3Q-92</span></h2><p><span class="ww-chip ww-chip--success">Approved</span> It was approved and work is being arranged.</p><dl class="ww-kv"><dt>Reported</dt><dd>2026-11-01 08:42</dd><dt>Problem</dt><dd>Hand dryer grinding, east hall</dd></dl><p class="ww-hint">Updated 2026-11-02 09:15. Someone is looking at this; we do not show names.</p></div></section>
+<section class="ww-state" id="s-inprogress" aria-label="State: in progress"><div class="ww-state-title">State: in progress</div><div class="ww-card"><h2>Reference <span class="ww-mono">REQ-7K3Q-92</span></h2><p><span class="ww-chip ww-chip--info">In progress</span> Work has started.</p><dl class="ww-kv"><dt>Reported</dt><dd>2026-11-01 08:42</dd><dt>Problem</dt><dd>Hand dryer grinding, east hall</dd></dl><p class="ww-hint">Updated 2026-11-02 09:15. Someone is looking at this; we do not show names.</p></div></section>
+<section class="ww-state" id="s-needinfo" aria-label="State: we need more information"><div class="ww-state-title">State: we need more information</div><div class="ww-card"><h2>Reference <span class="ww-mono">REQ-7K3Q-92</span></h2><p><span class="ww-chip ww-chip--warning">We need more information</span> A reviewer asked: "Which door is the dryer next to?"</p><dl class="ww-kv"><dt>Reported</dt><dd>2026-11-01 08:42</dd><dt>Problem</dt><dd>Hand dryer grinding, east hall</dd></dl><p class="ww-hint">Updated 2026-11-02 09:15. Someone is looking at this; we do not show names.</p><form class="ww-form" data-ww-form="wrq-public-reply" aria-label="Add information" onsubmit="return false"><div class="ww-field"><label for="rp-b">Add information <span class="ww-req">(required)</span></label><textarea class="ww-input" id="rp-b" rows="3" aria-describedby="rp-b-h"></textarea><span class="ww-hint" id="rp-b-h">This is added to your report and seen by the reviewers.</span></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Send</button></div></form></div></section>
+<section class="ww-state" id="s-completed" aria-label="State: completed"><div class="ww-state-title">State: completed</div><div class="ww-card"><h2>Reference <span class="ww-mono">REQ-7K3Q-92</span></h2><p><span class="ww-chip ww-chip--success">Completed</span> The work is done. If the problem is back, send a new report.</p><dl class="ww-kv"><dt>Reported</dt><dd>2026-11-01 08:42</dd><dt>Problem</dt><dd>Hand dryer grinding, east hall</dd></dl><p class="ww-hint">Updated 2026-11-02 09:15. Someone is looking at this; we do not show names.</p></div></section>
+<section class="ww-state" id="s-declined" aria-label="State: declined with reason"><div class="ww-state-title">State: declined with reason</div><div class="ww-card"><h2>Reference <span class="ww-mono">REQ-7K3Q-92</span></h2><p><span class="ww-chip ww-chip--danger">Declined</span> Reason given: "Already scheduled for replacement next week under reference REQ-7K3Q-60."</p><dl class="ww-kv"><dt>Reported</dt><dd>2026-11-01 08:42</dd><dt>Problem</dt><dd>Hand dryer grinding, east hall</dd></dl><p class="ww-hint">Updated 2026-11-02 09:15. Someone is looking at this; we do not show names.</p></div></section>
+<section class="ww-state" id="s-invalid" aria-label="State: unknown or expired token"><div class="ww-state-title">State: unknown or expired token</div><div class="ww-empty"><h2>We cannot find that status page</h2><p>The link may be wrong or too old. Check the email we sent you. We do not say whether a report exists.</p></div></section>
+<section class="ww-state" id="s-ratelimit" aria-label="State: too many tries"><div class="ww-state-title">State: too many tries</div><div class="ww-banner ww-banner--hold" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9650;</span><div><h2>Please try again later</h2><p>Too many attempts from this connection.</p></div></div></section>
+<section class="ww-state" id="s-error" aria-label="State: error"><div class="ww-state-title">State: error</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Status could not be shown</h2><p>Your entries are still here. Nothing was lost. Reference: ERR-4C21.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div></section>
+<section class="ww-state" id="s-unavailable" aria-label="State: unavailable"><div class="ww-state-title">State: unavailable</div><div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Status is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly.</p></div></div></section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

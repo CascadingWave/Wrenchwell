@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- ROUTE: /(app)/settings/device -->
+<!-- SCREEN: scr-mob-device | kind: edit-detail | entries: MOB-23, MOB-20 | roles: TEC | permission: signed in | data shown: This install: name, state, app version, last sync, unsynced count, Remove data. | Run 8 | ui_reviewed: auto -->
+<!-- PHONE: this IS the phone design, drawn at 390 x 844 CSS px (React Native on the Expo web target). One column, no 2-D scroll; body 16 px, critical actions 18 px; touch targets min 48 px (glove mode 56 px); sync state always visible in text. -->
+<!-- NOTES: Synthetic data only. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This device - Wrenchwell mockup scr-mob-device</title>
+<link rel="stylesheet" href="assets/mockups.css">
+<link rel="stylesheet" href="assets/mobile.css">
+</head>
+<body data-screen="scr-mob-device" data-module="mob" data-route="/(app)/settings/device" data-kind="edit-detail">
+<a class="ww-skip" href="#main">Skip to content</a>
+<main class="mm-wrap" id="main" tabindex="-1">
+<div class="ww-meta" role="note"><span><b>Mockup:</b> scr-mob-device - Run 8</span><span><b>Viewing as:</b> TEC</span><span><b>Route:</b> <code>/(app)/settings/device</code></span><span><b>Permission:</b> <code>signed in</code></span><span><b>Requirements:</b> MOB-23, MOB-20</span><span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span><a href="index.html">Index</a></div>
+<div class="ww-pagehead"><div><h1>This device</h1><p class="ww-sub">This install: name, state, app version, last sync, unsynced count, Remove data.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s1">Default</a><a href="#s2">Entries waiting</a></div>
+<div class="mm-frames">
+<section class="mm-state" id="s1" aria-label="State: Default"><p class="mm-cap"><b>State: Default.</b> Remove data is only offered after a confirmed empty queue (D32).</p><div class="mm-phone" role="group" aria-label="Phone screen 390 by 844"><div class="mm-status"><span>7:42</span><span>LTE &#9646;&#9646;&#9646; 78%</span></div><div class="mm-head"><a class="mm-back" href="scr-mob-myday.html" aria-label="Back">&#8592; Back</a><h1>This device<small>Settings</small></h1></div><div class="mm-sync mm-sync--ok" role="status"><span>All synced, 2 min ago</span><a href="scr-mob-sync.html">Details</a></div><div class="mm-body"><div class="mm-card"><dl class="ww-kv" style="grid-template-columns:120px 1fr"><dt>Name</dt><dd>Pixel 9</dd><dt>State</dt><dd><span class="ww-chip ww-chip--success">Active</span></dd><dt>App</dt><dd>1.0.3</dd><dt>Last sync</dt><dd>2 min ago</dd><dt>Unsynced</dt><dd>0</dd></dl></div><button class="mm-btn mm-btn--danger" type="button">Remove data from this phone</button></div></div></section>
+<section class="mm-state" id="s2" aria-label="State: Entries waiting"><p class="mm-cap"><b>State: Entries waiting.</b> Remove data is disabled and says why.</p><div class="mm-phone" role="group" aria-label="Phone screen 390 by 844"><div class="mm-status"><span>7:42</span><span>LTE &#9646;&#9646;&#9646; 78%</span></div><div class="mm-head"><a class="mm-back" href="scr-mob-myday.html" aria-label="Back">&#8592; Back</a><h1>This device<small>Settings</small></h1></div><div class="mm-sync mm-sync--pend" role="status"><span>3 waiting to send</span><a href="scr-mob-sync.html">Details</a></div><div class="mm-body"><div class="mm-card"><div class="mm-row"><span>Unsynced</span><b>3</b></div></div><button class="mm-btn mm-btn--danger" type="button" disabled>Remove data from this phone</button><div class="mm-why">Send your 3 waiting entries first. Removing data would lose them.</div></div></div></section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: React Native core components with StyleSheet (mockup is plain HTML styled by assets/mockups.css and assets/mobile.css). Touch targets 48 px, glove mode 56 px (MOB-15 usability baseline; WCAG N/A). Times in the site time zone (Northgate Plant, America/Chicago). ui_reviewed: auto.</p>
+</main>
+</body>
+</html>

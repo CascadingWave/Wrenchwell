@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- ROUTE: /assets/custody/:id/check-in -->
+<!-- SCREEN: SCR-AST-021 scr-ast-custody-checkin | kind: edit-detail (single-section form) | roles: ADM E; PLN E; SUP E; TEC E (own) | Run 2 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check in an asset - Wrenchwell mockup scr-ast-custody-checkin</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-ast-custody-checkin" data-screen-no="SCR-AST-021" data-module="ast" data-route="/assets/custody/:id/check-in" data-kind="edit-detail (single-section form)">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Assets" data-group="assets"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-ast-custody-checkin (SCR-AST-021) - Run 2</span>
+  <span><b>Viewing as:</b> Technician (TEC)</span>
+  <span><b>Route:</b> <code>/assets/custody/:id/check-in</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-ast-asset-list.html">Assets</a></li><li><a href="scr-ast-custody-list.html">Custody</a></li><li aria-current="page">Check in an asset</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Check in an asset</h1><p class="ww-sub">Record its condition and any damage.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">default</a><a href="#s-damaged">damage flagged</a><a href="#s-validation">validation</a><a href="#s-late">returned late</a><a href="#s-not-out">not checked out</a><a href="#s-denied">denied</a><a href="#s-saved">saved (toast, no Undo)</a><a href="#s-error">error</a><a href="#s-unavailable">unavailable</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: default">
+<div class="ww-state-title">State: default</div>
+<form class="ww-form" data-ww-form="ast-custody-checkin" aria-label="Check in an asset" onsubmit="return false"><dl class="ww-kv"><dt>Asset</dt><dd>AST-000231 Torque wrench 3/4 in</dd><dt>Holder</dt><dd>Tess Technician</dd><dt>Checked out</dt><dd>2026-10-30, condition Good</dd><dt>Due back</dt><dd>2026-11-06</dd></dl><div class="ww-field"><label for="ac">Condition now <span class="ww-req">(required)</span></label><select class="ww-select" id="ac"><option selected>Good</option><option>Worn</option><option>Damaged</option></select></div><div class="ww-check"><input type="checkbox" id="af"><label for="af">Report damage</label></div><div class="ww-field"><label for="an">Notes <span class="ww-muted">(optional)</span></label><textarea class="ww-input" id="an" rows="5" aria-describedby="an-h"></textarea><span class="ww-hint" id="an-h">Required when damage is reported.</span></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Check in</button><a class="ww-btn" href="scr-ast-custody-list.html">Cancel</a></div></form>
+</section>
+<section class="ww-state" id="s-damaged" aria-label="State: damage flagged">
+<div class="ww-state-title">State: damage flagged</div>
+<form class="ww-form" data-ww-form="ast-custody-checkin" aria-label="Check in an asset" onsubmit="return false"><dl class="ww-kv"><dt>Asset</dt><dd>AST-000231 Torque wrench 3/4 in</dd><dt>Holder</dt><dd>Tess Technician</dd><dt>Checked out</dt><dd>2026-10-30, condition Good</dd><dt>Due back</dt><dd>2026-11-06</dd></dl><div class="ww-field"><label for="dc">Condition now <span class="ww-req">(required)</span></label><select class="ww-select" id="dc"><option>Good</option><option>Worn</option><option selected>Damaged</option></select></div><div class="ww-check"><input type="checkbox" id="df" checked><label for="df">Report damage</label></div><div class="ww-banner ww-banner--warning" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Damage reported</h2><p>You can also take the asset out of service now.</p></div></div><div class="ww-field"><label for="do">Take the asset out of service <span class="ww-muted">(optional)</span></label><select class="ww-select" id="do"><option selected>No, leave in service</option><option>Yes, reason: Damaged in use</option></select></div><div class="ww-field"><label for="dn">Notes <span class="ww-muted">(optional)</span></label><textarea class="ww-input" id="dn" rows="5" aria-describedby="dn-h"></textarea><span class="ww-hint" id="dn-h">Required when damage is reported.</span></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Check in</button><a class="ww-btn" href="scr-ast-custody-list.html">Cancel</a></div></form>
+</section>
+<section class="ww-state" id="s-validation" aria-label="State: validation">
+<div class="ww-state-title">State: validation</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Fix 1 field before saving</h2><p>Notes are required when damage is reported.</p></div></div><form class="ww-form" data-ww-form="ast-custody-checkin" aria-label="Check in an asset" onsubmit="return false"><dl class="ww-kv"><dt>Asset</dt><dd>AST-000231 Torque wrench 3/4 in</dd><dt>Holder</dt><dd>Tess Technician</dd><dt>Checked out</dt><dd>2026-10-30, condition Good</dd><dt>Due back</dt><dd>2026-11-06</dd></dl><div class="ww-field"><label for="vc">Condition now <span class="ww-req">(required)</span></label><select class="ww-select" id="vc"><option>Good</option><option>Worn</option><option selected>Damaged</option></select></div><div class="ww-check"><input type="checkbox" id="vf" checked><label for="vf">Report damage</label></div><div class="ww-banner ww-banner--warning" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Damage reported</h2><p>You can also take the asset out of service now.</p></div></div><div class="ww-field"><label for="vo">Take the asset out of service <span class="ww-muted">(optional)</span></label><select class="ww-select" id="vo"><option selected>No, leave in service</option><option>Yes, reason: Damaged in use</option></select></div><div class="ww-field is-invalid"><label for="vn">Notes <span class="ww-muted">(optional)</span></label><textarea class="ww-input" id="vn" rows="5" aria-describedby="vn-e" aria-invalid="true"></textarea><span class="ww-error" id="vn-e">Describe the damage.</span></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Check in</button><a class="ww-btn" href="scr-ast-custody-list.html">Cancel</a></div></form>
+</section>
+<section class="ww-state" id="s-late" aria-label="State: returned late">
+<div class="ww-state-title">State: returned late</div>
+<div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#8505;</span><div><h2>This is 5 days late</h2><p>Due back was 2026-10-27. The late return is recorded; nobody is notified again.</p></div></div><form class="ww-form" data-ww-form="ast-custody-checkin" aria-label="Check in an asset" onsubmit="return false"><dl class="ww-kv"><dt>Asset</dt><dd>AST-000231 Torque wrench 3/4 in</dd><dt>Holder</dt><dd>Tess Technician</dd><dt>Checked out</dt><dd>2026-10-30, condition Good</dd><dt>Due back</dt><dd>2026-11-06</dd></dl><div class="ww-field"><label for="lc">Condition now <span class="ww-req">(required)</span></label><select class="ww-select" id="lc"><option selected>Good</option><option>Worn</option><option>Damaged</option></select></div><div class="ww-check"><input type="checkbox" id="lf"><label for="lf">Report damage</label></div><div class="ww-field"><label for="ln">Notes <span class="ww-muted">(optional)</span></label><textarea class="ww-input" id="ln" rows="5" aria-describedby="ln-h"></textarea><span class="ww-hint" id="ln-h">Required when damage is reported.</span></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Check in</button><a class="ww-btn" href="scr-ast-custody-list.html">Cancel</a></div></form>
+</section>
+<section class="ww-state" id="s-not-out" aria-label="State: not checked out">
+<div class="ww-state-title">State: not checked out</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>This asset is not checked out</h2><p>It was checked in on 2026-11-01 08:10 by Sam Supervisor.</p><div class="ww-actions"><a class="ww-btn" href="scr-ast-asset-detail-custody.html">Open custody</a></div></div></div>
+</section>
+<section class="ww-state" id="s-denied" aria-label="State: denied">
+<div class="ww-state-title">State: denied</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You cannot check this in</h2><p>Only the holder or someone who manages custody can check it in.</p></div></div>
+</section>
+<section class="ww-state" id="s-saved" aria-label="State: saved (toast, no Undo)">
+<div class="ww-state-title">State: saved (toast, no Undo)</div>
+<div class="ww-toastregion is-static"><div class="ww-toast" role="status">AST-000231 checked in, condition Good.</div></div><p class="ww-hint mock-aid">A check-in is not offered Undo; it is corrected by a new check-out.</p>
+</section>
+<section class="ww-state" id="s-error" aria-label="State: error">
+<div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Check-in was not saved</h2><p>Your entries are still here. Reference: ERR-1D91.</p></div></div>
+</section>
+<section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+<div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Check-in is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly.</p></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

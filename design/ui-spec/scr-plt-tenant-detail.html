@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!-- ROUTE: /operator/tenants/:id -->
+<!-- SCREEN: SCR-PLT-010 scr-plt-tenant-detail | kind: edit-detail | roles: OPR VEM -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenant: Northgate Works (NGW) - Wrenchwell mockup scr-plt-tenant-detail</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-plt-tenant-detail" data-screen-no="SCR-PLT-010" data-module="plt" data-route="/operator/tenants/:id" data-kind="edit-detail">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app ww-operator">
+
+<div data-ww-shell data-area="operator" data-active="Tenants" data-group="console"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-plt-tenant-detail (SCR-PLT-010)</span>
+    <span><b>Viewing as:</b> Platform operator (OPR)</span>
+    <span><b>Route:</b> <code>/operator/tenants/:id</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-plt-tenant-list.html">Operator console</a></li><li><a href="scr-plt-tenant-list.html">Tenants</a></li><li aria-current="page">Northgate Works</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Tenant: Northgate Works (NGW)</h1><p class="ww-sub">Lifecycle, usage, limits and backups. Counts and status only.</p><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="#s-default">Save</a></div>
+  </div>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default</a><a href="#s-usage">Usage and storage</a><a href="#s-limits">Limits</a><a href="#s-backup">Backup and export</a><a href="#s-events">Lifecycle events</a><a href="#s-grants">Support grants (read-only)</a><a href="#s-suspended">Suspended tenant</a><a href="#s-offboard">Offboarding</a><a href="#s-restore">Restore confirm</a><a href="#s-notenant">No tenant-data access</a><a href="#s-locked">Locked</a><a href="#s-notfound">Not found</a><a href="#s-conflict">Conflict</a><a href="#s-unavailable">Unavailable</a>
+  <a href="#s-saved">Saved and unsaved guard</a></div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+<nav class="ww-tabs" aria-label="Sections"><a href="#" aria-current="page">Status and lifecycle</a><a href="#">Usage and storage</a><a href="#">Limits</a><a href="#">Backup and export</a><a href="#">Lifecycle events</a><a href="#">Support grants</a></nav><dl class="ww-kv"><dt>Name</dt><dd>Northgate Works</dd><dt>Short code</dt><dd>NGW</dd><dt>Status</dt><dd><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></dd><dt>Template and version</dt><dd>Standard manufacturing v3</dd><dt>Default time zone</dt><dd>America/Chicago</dd></dl><p class="ww-actions"><a class="ww-btn ww-btn--danger" href="#s-suspended">Suspend</a><a class="ww-btn" href="#">Reactivate</a><a class="ww-btn" href="#s-offboard">Start offboarding</a><a class="ww-btn" href="#">Record export delivery</a><a class="ww-btn" href="#">Choose keep or purge</a><a class="ww-btn" href="#">Mark offboarded</a></p><p class="ww-hint">Organizations are never deleted. A purge request never covers records inside retention or under legal hold.</p>
+    </section>
+
+    <section class="ww-state" id="s-usage" aria-label="State: usage and storage">
+      <div class="ww-state-title">State: usage and storage</div>
+<nav class="ww-tabs" aria-label="Sections"><a href="#">Status and lifecycle</a><a href="#" aria-current="page">Usage and storage</a><a href="#">Limits</a><a href="#">Backup and export</a><a href="#">Lifecycle events</a><a href="#">Support grants</a></nav><div class="ww-grid2"><div class="ww-kpi"><div class="ww-kpi-val">142</div><div class="ww-kpi-def">Users</div></div><div class="ww-kpi"><div class="ww-kpi-val">2</div><div class="ww-kpi-def">Sites</div></div><div class="ww-kpi"><div class="ww-kpi-val">12.4 GB</div><div class="ww-kpi-def">Storage used</div></div></div><p class="ww-hint">Counts, status and storage only. No records, audit rows or files are offered.</p>
+    </section>
+
+    <section class="ww-state" id="s-limits" aria-label="State: limits">
+      <div class="ww-state-title">State: limits</div>
+<nav class="ww-tabs" aria-label="Sections"><a href="#">Status and lifecycle</a><a href="#">Usage and storage</a><a href="#" aria-current="page">Limits</a><a href="#">Backup and export</a><a href="#">Lifecycle events</a><a href="#">Support grants</a></nav><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Tenant limits</caption><thead><tr><th scope="col" aria-sort="ascending"><button type="button">Limit <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Value <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Current use <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Breach <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col">Actions</th></tr></thead><tbody><tr><td>Requests</td><td>Value set by rule data (see Functional Spec)</td><td>within limit</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>None</span></td><td><a class="ww-btn ww-btn-sm" href="#">Edit limit</a></td></tr><tr><td>Storage</td><td>Value set by rule data (see Functional Spec)</td><td>12.4 GB</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>None</span></td><td><a class="ww-btn ww-btn-sm" href="#">Edit limit</a></td></tr><tr><td>Concurrent jobs</td><td>Value set by rule data (see Functional Spec)</td><td>1</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>None</span></td><td><a class="ww-btn ww-btn-sm" href="#">Edit limit</a></td></tr><tr><td>Import size</td><td>Value set by rule data (see Functional Spec)</td><td>n/a</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>None</span></td><td><a class="ww-btn ww-btn-sm" href="#">Edit limit</a></td></tr></tbody></table><div class="ww-listfoot"><span>Showing 4 of 4 rows</span><span>Times shown in America/Chicago</span></div></div><p class="ww-hint">There are no per-seat limits. A breach shows the tenant a specific refusal and the operator the breach.</p>
+    </section>
+
+    <section class="ww-state" id="s-backup" aria-label="State: backup and export">
+      <div class="ww-state-title">State: backup and export</div>
+<nav class="ww-tabs" aria-label="Sections"><a href="#">Status and lifecycle</a><a href="#">Usage and storage</a><a href="#">Limits</a><a href="#" aria-current="page">Backup and export</a><a href="#">Lifecycle events</a><a href="#">Support grants</a></nav><p class="ww-actions"><a class="ww-btn" href="#">Request tenant backup</a><a class="ww-btn" href="#s-restore">Request tenant restore</a><a class="ww-btn" href="#">Request tenant export</a><a class="ww-btn" href="#">Run restore test</a></p><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Backup and restore records</caption><thead><tr><th scope="col" aria-sort="ascending"><button type="button">Kind <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Scope <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Started <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Outcome <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Performed by <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Checksum <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th></tr></thead><tbody><tr><td>Backup</td><td>Northgate Works</td><td><time datetime="2026-10-30T01:30-05:00" title="2026-10-30 01:30 CDT (America/Chicago)">2 days ago</time></td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Passed</span></td><td>Olga Operator</td><td>sha256:9f2c...41ab</td></tr><tr><td>Restore test</td><td>Northgate Works</td><td><time datetime="2026-10-16T03:00-05:00" title="2026-10-16 03:00 CDT (America/Chicago)">2026-10-16</time></td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Passed</span></td><td>Olga Operator</td><td>sha256:77d0...c3e2</td></tr></tbody></table><div class="ww-listfoot"><span>Showing 2 of 2 rows</span><span>Times shown in America/Chicago</span></div></div>
+    </section>
+
+    <section class="ww-state" id="s-events" aria-label="State: lifecycle events">
+      <div class="ww-state-title">State: lifecycle events</div>
+<nav class="ww-tabs" aria-label="Sections"><a href="#">Status and lifecycle</a><a href="#">Usage and storage</a><a href="#">Limits</a><a href="#">Backup and export</a><a href="#" aria-current="page">Lifecycle events</a><a href="#">Support grants</a></nav><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Lifecycle events (read-only ledger)</caption><thead><tr><th scope="col" aria-sort="ascending"><button type="button">When <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Event <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Reason <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">By <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th></tr></thead><tbody><tr><td><time datetime="2026-09-14T10:00-05:00" title="2026-09-14 10:00 CDT (America/Chicago)">2026-09-14</time></td><td>Provisioned</td><td>New tenant from Standard manufacturing v3</td><td>Olga Operator</td></tr><tr><td><time datetime="2026-10-12T08:20-05:00" title="2026-10-12 08:20 CDT (America/Chicago)">2026-10-12</time></td><td>Suspended</td><td>Payment review</td><td>Olga Operator</td></tr><tr><td><time datetime="2026-10-13T09:05-05:00" title="2026-10-13 09:05 CDT (America/Chicago)">2026-10-13</time></td><td>Reactivated</td><td>Review complete</td><td>Olga Operator</td></tr></tbody></table><div class="ww-listfoot"><span>Showing 3 of 3 rows</span><span>Times shown in America/Chicago</span></div></div>
+    </section>
+
+    <section class="ww-state" id="s-grants" aria-label="State: support grants (read-only)">
+      <div class="ww-state-title">State: support grants (read-only)</div>
+<nav class="ww-tabs" aria-label="Sections"><a href="#">Status and lifecycle</a><a href="#">Usage and storage</a><a href="#">Limits</a><a href="#">Backup and export</a><a href="#">Lifecycle events</a><a href="#" aria-current="page">Support grants</a></nav><div class="ww-empty"><h2>No support grants</h2><p>Support grants are a hosted-only hook. None are active. This tab is read only.</p></div>
+    </section>
+
+    <section class="ww-state" id="s-suspended" aria-label="State: suspended tenant">
+      <div class="ww-state-title">State: suspended tenant</div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span>
+  <div><h2>Tenant is suspended</h2><p>Users cannot sign in, sessions ended, background work is paused and data is intact. Reason recorded: Payment review (2026-10-12).</p></div></div><dl class="ww-kv"><dt>Status</dt><dd><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Suspended</span></dd><dt>Lifecycle event</dt><dd>Suspended 2026-10-12 08:20 by Olga Operator</dd></dl><p><a class="ww-btn ww-btn--primary" href="#s-default">Reactivate</a></p>
+    </section>
+
+    <section class="ww-state" id="s-offboard" aria-label="State: offboarding">
+      <div class="ww-state-title">State: offboarding</div>
+<div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-modal="true" aria-label="Start offboarding for Northgate Works?"><h2>Start offboarding for Northgate Works?</h2><p>The tenant export is produced and its delivery recorded before keep or purge can be chosen.</p><div class="ww-dialog-actions"><a class="ww-btn" href="#s-default">Cancel</a><a class="ww-btn ww-btn--danger" href="#s-default">Start offboarding</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-restore" aria-label="State: restore confirm">
+      <div class="ww-state-title">State: restore confirm</div>
+<div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-modal="true" aria-label="Restore Northgate Works from backup?"><h2>Restore Northgate Works from backup?</h2><p>Other tenants are untouched. The restore is recorded and audited. A failed checksum applies nothing.</p><div class="ww-dialog-actions"><a class="ww-btn" href="#s-default">Cancel</a><a class="ww-btn ww-btn--danger" href="#s-default">Request tenant restore</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-notenant" aria-label="State: no tenant-data access">
+      <div class="ww-state-title">State: no tenant-data access</div>
+<div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#8505;</span>
+  <div><h2>This console has no access to tenant data</h2><p>The operator console shows registry, health and counts only. Records, audit rows and files of any organization are not offered here and cannot be opened from this screen.</p></div></div>
+    </section>
+
+    <section class="ww-state" id="s-locked" aria-label="State: locked">
+      <div class="ww-state-title">State: locked</div>
+<div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-s-locked">Save</button><p class="ww-why" id="why-s-locked"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only: offboarded tenants cannot be changed.</p></div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span>
+  <div><h2>Read only</h2><p>Offboarded tenants are read only. Only the lifecycle ledger remains.</p></div></div>
+    </section>
+
+    <section class="ww-state" id="s-notfound" aria-label="State: not found">
+      <div class="ww-state-title">State: not found</div>
+<div class="ww-empty"><h2>This record does not exist or was removed</h2><p>The tenant was not found. It may have been removed, or you may not have access to it.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="#s-default">Back to list</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-conflict" aria-label="State: conflict">
+      <div class="ww-state-title">State: conflict</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>This record was changed by someone else</h2><p>Olga Operator saved changes at <time datetime="2026-10-30T09:50-05:00" title="2026-10-30 09:50 CDT (America/Chicago)">2 days ago</time>. Your edits were not saved. Reload to see the current values, or overwrite after reviewing what changed.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Reload</a><a class="ww-btn ww-btn--danger" href="#s-default">Overwrite</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span>
+  <div><h2>Tenant detail is unavailable</h2><p>The source did not respond. Counts and statuses are not shown because they cannot be confirmed. Try again shortly or contact your administrator. This is not an empty result.</p></div></div>
+    </section>
+
+<section class="ww-state" id="s-saved" aria-label="State: saved and unsaved-changes guard">
+      <div class="ww-state-title">State: saved and unsaved-changes guard</div>
+<div class="mock-aid"><div class="ww-toastregion is-static" role="status"><div class="ww-toast"><span>Tenant Northgate Works saved.</span></div></div>
+<p><span class="ww-dirty"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></p>
+<div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-label="Leave this page? (sample)"><h2>Leave this page?</h2><p>Your changes will be lost.</p><div class="ww-dialog-actions"><button type="button" class="ww-btn ww-btn--primary">Keep editing</button><button type="button" class="ww-btn ww-btn--danger">Leave and discard</button></div></div></div>
+</div>
+    </section>
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

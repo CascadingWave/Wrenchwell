@@ -1,0 +1,33 @@
+# Claude Code local settings and hooks (canonical copies live in scripts/podium/)
+.claude/
+
+# Secrets and keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Build output and dependencies
+bin/
+obj/
+.vs/
+*.user
+node_modules/
+dist/
+.angular/
+coverage/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Release gate evidence (C-08): never committed
+release-evidence/
+
+# Run 17 R1 (FX17-2, F1901): E2E credentials never enter the repo (stored signed-in states, authenticator keys and their used-step files)
+**/storage_*.json
+**/totp_*.txt
+**/totp_*.txt.step

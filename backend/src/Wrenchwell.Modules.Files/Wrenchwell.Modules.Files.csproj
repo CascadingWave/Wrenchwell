@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <!-- Run 18 R2 (E1b, F1962): Azure Blob and S3-compatible providers behind IFileStore -->
+    <PackageReference Include="Azure.Storage.Blobs" />
+    <PackageReference Include="Azure.Identity" />
+    <PackageReference Include="AWSSDK.S3" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../Wrenchwell.SharedKernel/Wrenchwell.SharedKernel.csproj" />
+    <ProjectReference Include="../Wrenchwell.Data/Wrenchwell.Data.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Files.Contracts/Wrenchwell.Modules.Files.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Operations.Contracts/Wrenchwell.Modules.Operations.Contracts.csproj" />
+  </ItemGroup>
+</Project>

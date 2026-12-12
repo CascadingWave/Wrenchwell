@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- ROUTE: /notifications -->
+<!-- SCREEN: SCR-NTF-001 scr-ntf-inbox-list | kind: list-search | roles: ANY (own notifications only) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notifications - Wrenchwell mockup scr-ntf-inbox-list</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-ntf-inbox-list" data-screen-no="SCR-NTF-001" data-module="ntf" data-route="/notifications" data-kind="list-search">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="" data-group="admin"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-ntf-inbox-list (SCR-NTF-001)</span>
+    <span><b>Viewing as:</b> Planner (PLN); any signed-in user sees only their own</span>
+    <span><b>Route:</b> <code>/notifications</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-ntf-inbox-list.html">Notifications</a></li><li aria-current="page">Inbox</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Notifications</h1><p class="ww-sub">Your notifications, newest first; emergencies pinned.</p></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="#s-default">Mark all read</a></div>
+  </div>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default</a><a href="#s-loading">Loading</a><a href="#s-empty">Empty</a><a href="#s-noresults">No results</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a><a href="#s-suspended">Suspended tenant</a>
+  <a href="#s-markedread">Marked all read</a></div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+<form class="ww-filters" role="search" aria-label="Filter notifications"><div class="ww-field"><label for="fu">Unread</label><select class="ww-select" id="fu"><option>Any</option><option>Unread only</option></select></div><div class="ww-field"><label for="ft">Type</label><select class="ww-select" id="ft"><option>Any</option><option>Asset status</option><option>Transfer</option><option>Import</option><option>Audit</option></select></div><button class="ww-btn" type="button">Apply filters</button><div class="ww-savedfilters"><div class="ww-field"><label for="sf">Saved filters</label><select class="ww-select" id="sf"><option>None</option><option>Unread only</option></select></div><button class="ww-btn" type="button">Save filter</button></div></form><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Notifications</caption><thead><tr><th scope="col" aria-sort="ascending"><button type="button">Priority <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Subject <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Type <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Recipient <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Created <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">State <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Acknowledge <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col">Actions</th></tr></thead><tbody><tr><td><span class="ww-status ww-status--danger"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>&#9873; Emergency, pinned</span></td><td><a class="ww-rec" href="scr-ast-asset-detail.html">AST-000143 out of service</a></td><td>Asset status</td><td>Pat Planner (self)</td><td><time datetime="2026-10-30T08:55-05:00" title="2026-10-30 08:55 CDT (America/Chicago)">2 days ago</time></td><td><span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Unread</span></td><td>Acknowledgement required</td><td><a class="ww-btn ww-btn-sm" href="#">Acknowledge</a> <a class="ww-btn ww-btn-sm" href="scr-ast-asset-detail.html">Open subject record</a></td></tr><tr><td></td><td><a class="ww-rec" href="scr-ast-transfer-list.html">Transfer awaiting approval</a></td><td>Transfer</td><td>Pat Planner (self)</td><td><time datetime="2026-10-30T07:30-05:00" title="2026-10-30 07:30 CDT (America/Chicago)">2 days ago</time></td><td><span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Unread</span></td><td>No</td><td><a class="ww-btn ww-btn-sm" href="#">Mark read</a> <a class="ww-btn ww-btn-sm" href="scr-ast-transfer-list.html">Open subject record</a></td></tr><tr><td></td><td>Import finished</td><td>Import</td><td>Pat Planner (self)</td><td><time datetime="2026-10-29T16:10-05:00" title="2026-10-29 16:10 CDT (America/Chicago)">3 days ago</time></td><td><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-dots"/></svg>Read</span></td><td>No</td><td><a class="ww-btn ww-btn-sm" href="scr-ast-import-list.html">Open subject record</a></td></tr><tr><td></td><td>Audit chain verified</td><td>Audit</td><td>Pat Planner (self)</td><td><time datetime="2026-10-29T02:05-05:00" title="2026-10-29 02:05 CDT (America/Chicago)">3 days ago</time></td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Acknowledged <time datetime="2026-10-29T08:00-05:00" title="2026-10-29 08:00 CDT (America/Chicago)">3 days ago</time> by Pat Planner</span></td><td>Acknowledged</td><td></td></tr></tbody></table><div class="ww-listfoot"><span>Showing 4 of 4 notifications</span><span>Times shown in America/Chicago</span><span class="ww-paginator"><span>Items per page: 25</span><span>1 - 4 of 4</span><button class="ww-btn ww-btn-sm" disabled>Previous</button><button class="ww-btn ww-btn-sm" disabled>Next</button></span></div></div><p class="ww-hint">Only notifications addressed to you, and only data you may see. Emergency notifications stay pinned and are not hidden by quiet hours. Acknowledge records who and when and stops escalation.</p>
+    </section>
+
+    <section class="ww-state" id="s-loading" aria-label="State: loading">
+      <div class="ww-state-title">State: loading</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading notifications...</div></div>
+    </section>
+
+    <section class="ww-state" id="s-empty" aria-label="State: empty">
+      <div class="ww-state-title">State: empty</div>
+<div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-mar">Mark all read</button><p class="ww-why" id="why-mar"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Nothing to mark: you have no unread notifications.</p></div>
+<div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg><h2>No notifications yet</h2><p>You will see alerts, approvals and escalations here. New notifications for you appear here.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="scr-ntf-preferences.html">Notification preferences</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-noresults" aria-label="State: no results">
+      <div class="ww-state-title">State: no results</div>
+<div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Search: zzz<button type="button" aria-label="Remove filter Search: zzz"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div><div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-filter"/></svg><h2>No notifications match these filters</h2><p>Try fewer filters or a different search.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="#s-default">Clear all filters</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>The notification inbox could not be loaded</h2><p>The request failed. Nothing was changed. Reference: ERR-7F3A.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span>
+  <div><h2>Notification inbox is unavailable</h2><p>The source did not respond. Counts and statuses are not shown because they cannot be confirmed. Try again shortly or contact your administrator. This is not an empty result.</p></div></div>
+    </section>
+
+    <section class="ww-state" id="s-suspended" aria-label="State: suspended tenant">
+      <div class="ww-state-title">State: suspended tenant</div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span>
+  <div><h2>Your organization is suspended</h2><p>Northgate Works is suspended by the platform operator (reason recorded 2026-10-12). Users cannot sign in and background work is paused; data is intact. Contact your platform operator to reactivate.</p></div></div>
+    </section>
+
+    <section class="ww-state" id="s-markedread" aria-label="State: marked all read">
+      <div class="ww-state-title">State: marked all read (Undo offered; the action is reversible)</div>
+<div class="mock-aid"><div class="ww-toastregion is-static" role="status"><div class="ww-toast"><span>2 notifications marked read.</span><button type="button" class="ww-toast-undo"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-undo"/></svg>Undo</button></div></div></div>
+<div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-mar2">Mark all read</button><p class="ww-why" id="why-mar2"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Nothing to mark: you have no unread notifications.</p></div>
+    </section>
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

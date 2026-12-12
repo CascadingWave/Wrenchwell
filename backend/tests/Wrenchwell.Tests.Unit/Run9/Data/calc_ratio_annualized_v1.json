@@ -1,0 +1,85 @@
+{
+  "comment": "Run 9 R1a golden vectors for ratio_annualized v1 (PEN-06-AC1, PEN-08-AC4). rate_percent = quantity_added / charge x 365 / days(period_start, period_end) x 100, rounded by the parameter set. A released version is never changed: a changed row here is a changed calculation. Synthetic values. 'error' = a CalcInputException is expected whose message contains the text ('*' = any message).",
+  "calculation": "ratio_annualized",
+  "version": 1,
+  "cases": [
+    {
+      "id": "PEN06_AC1_leak_default_25",
+      "inputs": { "quantity_added": "6.000", "charge": "120.000", "period_start": "2027-01-01", "period_end": "2027-03-15" },
+      "parameters": { "limit": "20.00", "rounding_mode": "half_away_from_zero", "rounding_scale": "2" },
+      "results": { "rate_percent": "25.00" }
+    },
+    {
+      "id": "PEN06_AC2_charge_corrected_24",
+      "inputs": { "quantity_added": "6.000", "charge": "125.000", "period_start": "2027-01-01", "period_end": "2027-03-15" },
+      "parameters": { "limit": "20.00", "rounding_mode": "half_away_from_zero", "rounding_scale": "2" },
+      "results": { "rate_percent": "24.00" }
+    },
+    {
+      "id": "full_year_100_percent",
+      "inputs": { "quantity_added": "50.000", "charge": "50.000", "period_start": "2027-01-01", "period_end": "2028-01-01" },
+      "parameters": { "limit": "20.00", "rounding_mode": "half_even", "rounding_scale": "2" },
+      "results": { "rate_percent": "100.00" }
+    },
+    {
+      "id": "zero_added_is_zero",
+      "inputs": { "quantity_added": "0.000", "charge": "120.000", "period_start": "2027-01-01", "period_end": "2027-03-15" },
+      "parameters": { "limit": "20.00", "rounding_mode": "half_away_from_zero", "rounding_scale": "2" },
+      "results": { "rate_percent": "0.00" }
+    },
+    {
+      "id": "PEN08_AC4_half_away_scale3",
+      "inputs": { "quantity_added": "0.001", "charge": "40.000", "period_start": "2027-01-01", "period_end": "2028-01-01" },
+      "parameters": { "limit": "20.000", "rounding_mode": "half_away_from_zero", "rounding_scale": "3" },
+      "results": { "rate_percent": "0.003" }
+    },
+    {
+      "id": "PEN08_AC4_half_even_scale3",
+      "inputs": { "quantity_added": "0.001", "charge": "40.000", "period_start": "2027-01-01", "period_end": "2028-01-01" },
+      "parameters": { "limit": "20.000", "rounding_mode": "half_even", "rounding_scale": "3" },
+      "results": { "rate_percent": "0.002" }
+    },
+    {
+      "id": "PEN06_AC3_charge_one_decimal_refused",
+      "inputs": { "quantity_added": "6.000", "charge": "120.5", "period_start": "2027-01-01", "period_end": "2027-03-15" },
+      "parameters": { "limit": "20.00", "rounding_mode": "half_away_from_zero", "rounding_scale": "2" },
+      "error": "Send quantities as text with 3 decimals"
+    },
+    {
+      "id": "PEN06_AC3_charge_four_decimals_refused",
+      "inputs": { "quantity_added": "6.000", "charge": "120.5000", "period_start": "2027-01-01", "period_end": "2027-03-15" },
+      "parameters": { "limit": "20.00", "rounding_mode": "half_away_from_zero", "rounding_scale": "2" },
+      "error": "Send quantities as text with 3 decimals"
+    },
+    {
+      "id": "date_not_iso_refused",
+      "inputs": { "quantity_added": "6.000", "charge": "120.000", "period_start": "2027/01/01", "period_end": "2027-03-15" },
+      "parameters": { "limit": "20.00", "rounding_mode": "half_away_from_zero", "rounding_scale": "2" },
+      "error": "*"
+    },
+    {
+      "id": "missing_input_refused",
+      "inputs": { "quantity_added": "6.000", "period_start": "2027-01-01", "period_end": "2027-03-15" },
+      "parameters": { "limit": "20.00", "rounding_mode": "half_away_from_zero", "rounding_scale": "2" },
+      "error": "*"
+    },
+    {
+      "id": "unknown_rounding_mode_refused",
+      "inputs": { "quantity_added": "6.000", "charge": "120.000", "period_start": "2027-01-01", "period_end": "2027-03-15" },
+      "parameters": { "limit": "20.00", "rounding_mode": "half_up", "rounding_scale": "2" },
+      "error": "*"
+    },
+    {
+      "id": "zero_charge_refused_not_divide_by_zero",
+      "inputs": { "quantity_added": "6.000", "charge": "0.000", "period_start": "2027-01-01", "period_end": "2027-03-15" },
+      "parameters": { "limit": "20.00", "rounding_mode": "half_away_from_zero", "rounding_scale": "2" },
+      "error": "*"
+    },
+    {
+      "id": "empty_period_refused_not_divide_by_zero",
+      "inputs": { "quantity_added": "6.000", "charge": "120.000", "period_start": "2027-03-15", "period_end": "2027-03-15" },
+      "parameters": { "limit": "20.00", "rounding_mode": "half_away_from_zero", "rounding_scale": "2" },
+      "error": "*"
+    }
+  ]
+}

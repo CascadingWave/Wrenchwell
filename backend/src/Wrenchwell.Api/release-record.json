@@ -1,0 +1,503 @@
+{
+  "version": "0.2.0",
+  "released_on": "2026-11-29",
+  "build": "run15",
+  "change_list": [
+    {
+      "id": "REC-01",
+      "summary": "Regulated electronic records pack switch with scope notice and a settings screen",
+      "risk": "medium: only active while the pack is on; switching it changes which signing rules apply"
+    },
+    {
+      "id": "REC-02",
+      "summary": "Pack content as versioned data; every signature records the content version in force",
+      "risk": "medium: a wrong content version stamp would misdescribe the rules a signature was made under"
+    },
+    {
+      "id": "REC-03",
+      "summary": "Part 11 style signature level per record type, set by the customer",
+      "risk": "medium: the level decides how strict a signing is; default is unchanged until the customer sets it"
+    },
+    {
+      "id": "REC-04",
+      "summary": "Pack off and level change behaviour (half-signed records block switch-off)",
+      "risk": "medium: switch-off is blocked while part11 records are half signed"
+    },
+    {
+      "id": "REC-05",
+      "summary": "Signature manifestation: printed name, date and time and meaning label snapshot",
+      "risk": "low: adds stored snapshots; existing signatures keep their rows"
+    },
+    {
+      "id": "REC-06",
+      "summary": "Signatures get the same access controls as their record",
+      "risk": "medium: a visibility defect could reveal a signature to a person who cannot see its record"
+    },
+    {
+      "id": "REC-07",
+      "summary": "Signature manifestation shown in every human-readable form and print",
+      "risk": "low: display and print only"
+    },
+    {
+      "id": "REC-08",
+      "summary": "Meaning list with slot-fixed meanings, no free text, retire not delete",
+      "risk": "low: list data; existing meanings stay"
+    },
+    {
+      "id": "REC-09",
+      "summary": "Signing screen shows what is signed; one signature per record version",
+      "risk": "medium: refuses a second signature of the same version"
+    },
+    {
+      "id": "REC-10",
+      "summary": "Signature bound to a record version with hash and algorithm identifier; one verifier",
+      "risk": "high: touches regulated signatures; a defect could let a signed record change unnoticed or a signature be refused wrongly; covered by red-first integration and structural tests"
+    },
+    {
+      "id": "REC-11",
+      "summary": "Change after signing: edit freeze, dated addenda, no silent change",
+      "risk": "high: touches regulated signatures; a defect could let a signed record change unnoticed or a signature be refused wrongly; covered by red-first integration and structural tests"
+    },
+    {
+      "id": "REC-12",
+      "summary": "Bulk signature verify (nightly, manual route, Tools, restore)",
+      "risk": "medium: read-only check; a run row and audit row per run"
+    },
+    {
+      "id": "REC-13",
+      "summary": "Only the signing service writes a signature (no transfer by ordinary means)",
+      "risk": "medium: structural scans guard the writers"
+    },
+    {
+      "id": "REC-14",
+      "summary": "View a record as signed",
+      "risk": "low: read-only view"
+    },
+    {
+      "id": "REC-15",
+      "summary": "Two distinct components at a Part 11 style signing (authenticator-only second factor)",
+      "risk": "high: changes the signing ceremony; a defect could refuse valid signers or accept a weak factor"
+    },
+    {
+      "id": "REC-16",
+      "summary": "Continuous session rule for later signings",
+      "risk": "medium: later signings in one session ask for one component"
+    },
+    {
+      "id": "REC-17",
+      "summary": "Stricter option: all components at every signing, per record type",
+      "risk": "medium: strict by default; a relaxed mode needs an approved setting"
+    },
+    {
+      "id": "REC-18",
+      "summary": "Shared devices and badge sign-in refused at a Part 11 style signature",
+      "risk": "medium: badge sessions cannot sign regulated records"
+    },
+    {
+      "id": "REC-19",
+      "summary": "Signatures used only by their owner (no delegate, administrator, support or break-glass signing)",
+      "risk": "high: refusals on both signing paths; a defect could allow signing on behalf of another person"
+    },
+    {
+      "id": "REC-20",
+      "summary": "Credential reset for a signer needs two people; the new secret is set by the user",
+      "risk": "medium: adds a two-person request flow for every tenant"
+    },
+    {
+      "id": "REC-21",
+      "summary": "Only people sign: every non-person actor kind refused at the signing service",
+      "risk": "medium: service accounts and jobs are refused by name"
+    },
+    {
+      "id": "REC-22",
+      "summary": "Separation of duties between signature slots",
+      "risk": "medium: a later slot refuses an earlier signer where the rule says so"
+    },
+    {
+      "id": "REC-24",
+      "summary": "Unique, never-reused user identity",
+      "risk": "low: existing identities are unchanged"
+    },
+    {
+      "id": "REC-25",
+      "summary": "Identity verification recorded before a signing permission is granted and at signing",
+      "risk": "medium: a signer without an attestation is refused while the pack is on"
+    },
+    {
+      "id": "REC-26",
+      "summary": "Customer certification letter reference in the document register",
+      "risk": "low: a register document type"
+    },
+    {
+      "id": "REC-27",
+      "summary": "Signing permission per meaning (slot-level role templates)",
+      "risk": "medium: slot authority refuses a signer without the meaning"
+    },
+    {
+      "id": "REC-28",
+      "summary": "Authority checks on every operation with a generated per-operation test",
+      "risk": "low: test coverage and refusals already in place"
+    },
+    {
+      "id": "REC-29",
+      "summary": "Sequence checks on signature slots",
+      "risk": "medium: an out-of-order slot is refused"
+    },
+    {
+      "id": "REC-30",
+      "summary": "Device checks for Part 11 style signing (off by default)",
+      "risk": "low: off unless the customer approves ranges"
+    },
+    {
+      "id": "REC-31",
+      "summary": "Periodic check, recall or revision of credentials",
+      "risk": "medium: recalled credentials must be changed at next sign-in"
+    },
+    {
+      "id": "REC-32",
+      "summary": "Loss management and deauthorization of factors and recovery codes",
+      "risk": "medium: a deauthorized factor cannot be used again"
+    },
+    {
+      "id": "REC-33",
+      "summary": "Signing lock after repeated failures with an immediate notice",
+      "risk": "high: a lock refuses every signature of the person until cleared by a credential request"
+    },
+    {
+      "id": "REC-34",
+      "summary": "Periodic test of authenticators",
+      "risk": "medium: a lapsed check is recorded and notified"
+    },
+    {
+      "id": "REC-35",
+      "summary": "Access review as a signed pack record with a due reminder",
+      "risk": "low: a new record type and reminder"
+    },
+    {
+      "id": "REC-36",
+      "summary": "Inspection copy of one record, a set or an audit packet with verify files",
+      "risk": "medium: an export defect could omit a signature from a copy"
+    },
+    {
+      "id": "REC-37",
+      "summary": "Completeness check, manifest and verify-copy of packets",
+      "risk": "low: read-only verification"
+    },
+    {
+      "id": "REC-38",
+      "summary": "Retrieval throughout retention and signature verify at restore (Tools audit-verify --signatures)",
+      "risk": "medium: restore fails on a signature mismatch"
+    },
+    {
+      "id": "REC-39",
+      "summary": "Audit trail retention and review by related record",
+      "risk": "low: audit rows are never purged; a new filter only"
+    },
+    {
+      "id": "REC-40",
+      "summary": "Find signed records by signer, meaning, date, type and status",
+      "risk": "low: a read-only report"
+    },
+    {
+      "id": "REC-41",
+      "summary": "Time of signature from the database clock; device time kept as evidence",
+      "risk": "low: the server clock stays the time of record"
+    },
+    {
+      "id": "REC-43",
+      "summary": "Validation support package generated from release evidence and a release gate step",
+      "risk": "low: tooling only; the package is not a validation"
+    },
+    {
+      "id": "REC-44",
+      "summary": "Install and upgrade self-check: signature integrity, permission smoke, pack content integrity, credential policy",
+      "risk": "low: read-only checks inside a rolled-back savepoint"
+    },
+    {
+      "id": "REC-45",
+      "summary": "Release change records with a risk note per item; release 0.2.0",
+      "risk": "low: release metadata"
+    },
+    {
+      "id": "REC-46",
+      "summary": "Documentation controls: restricted system document types and a download audit row",
+      "risk": "medium: a failed audit write serves no bytes; restricted types are hidden from other roles"
+    },
+    {
+      "id": "REC-47",
+      "summary": "Training warning at role grant and at signing for Part 11 signers",
+      "risk": "low: warns, blocks only where a record type sets block"
+    },
+    {
+      "id": "REC-48",
+      "summary": "Policy acknowledgment and its gate on every Part 11 signing path; customer signing statement",
+      "risk": "high: a missing acknowledgment refuses signing (409) until acknowledged"
+    },
+    {
+      "id": "REC-49",
+      "summary": "AI guard: no AI path signs or writes regulated records; level changes person-only",
+      "risk": "medium: refusals with a required audit row"
+    },
+    {
+      "id": "REC-50",
+      "summary": "Addenda only on locked regulated records; signed addendum where the layout requires it",
+      "risk": "medium: locked edits refused with an audit row"
+    },
+    {
+      "id": "REC-51",
+      "summary": "Imported records flagged; import_review meaning; outside signature label",
+      "risk": "low: labels and a meaning value"
+    },
+    {
+      "id": "REC-52",
+      "summary": "Sign-only external accounts refused on Part 11 slots unless a protected setting allows it",
+      "risk": "medium: external signers lose Part 11 slots by default"
+    },
+    {
+      "id": "REC-53",
+      "summary": "Classification note settings and the system definitions notice",
+      "risk": "low: data and settings"
+    },
+    {
+      "id": "REC-57",
+      "summary": "Regulated records reports and dashboard tiles",
+      "risk": "low: read-only reports"
+    },
+    {
+      "id": "FDA-01..11",
+      "summary": "Food pack setup: content, food area, flags with reason, hygiene and lubricant shells, skip notice, protected food_grade, part warnings, broken part record",
+      "risk": "medium: food_grade edits move to a dedicated route; skipped steps notify"
+    },
+    {
+      "id": "FDA-13..18, 21, 24..28",
+      "summary": "Release gate, sanitation, calibration extension, tolerance_compare v1 (exact), out of tolerance and the return gate on five paths, person-only calibration approve",
+      "risk": "high: return to service refused without a passing calibration"
+    },
+    {
+      "id": "FDA-31..36, 39..42",
+      "summary": "Scan status, send-out, failure notices, review tasks from a signed record, corrective actions and corrections, reclassify, draft from failure after confirmation",
+      "risk": "medium: new regulated record types; closed records take addenda only"
+    },
+    {
+      "id": "FDA-46..57",
+      "summary": "Record quality (late entry reason), print identity, retention slots, instrument packet and food site-file sections, outside records import, reports, floor view, automation limits, pack-off blockers",
+      "risk": "medium: late entries need a reason; open regulated records block food pack-off"
+    },
+    {
+      "id": "F1693, F1694, F1695, F1704",
+      "summary": "Fixes found in Run 15: refusal row after savepoint rollback; retention slot class filter; qualification override after the signature lands; audit partition maintenance skips a month with default-partition rows",
+      "risk": "high: regulated refusal and audit paths"
+    }
+  ],
+  "migration_list": [
+    "20261030000001_M001_Foundations",
+    "20261030000002_M002_PlatformRegistry",
+    "20261030000003_M003_LocationsSitesFiles",
+    "20261030000004_M004_IdentityAndAccess",
+    "20261030000005_M005_Audit",
+    "20261030000006_M006_RetentionRulesConfiguration",
+    "20261030000007_M007_NotificationsJobsIdempotency",
+    "20261030000008_M008_AssetCore",
+    "20261030000009_M009_DocumentsMetersReadings",
+    "20261030000010_M010_ImportStaging",
+    "20261030000011_M011_ReportingViews",
+    "20261030000012_M012_TriggerArgsFix",
+    "20261030000013_M013_AuditOwnerGuard",
+    "20261030000018_M018_AssetsDataQualityKinds",
+    "20261030000020_M020_ImportHierarchyKind",
+    "20261030000021_M021_LabelFormatGeometry",
+    "20261030000023_M023_MeterRollover",
+    "20261030000024_M024_TeamRoleAssignment",
+    "20261030000025_M025_PersonPreference",
+    "20261030000026_M026_PasskeyFactor",
+    "20261030000027_M027_SamlFederation",
+    "20261030000028_M028_Custody",
+    "20261102000029_M029_WorkCheckWidening",
+    "20261102000030_M030_WorkOrderCore",
+    "20261102000031_M031_PermissionVerbs",
+    "20261102000032_M032_RetentionRecordTypes",
+    "20261102000033_M033_Requests",
+    "20261102000034_M034_RequestCategoriesRouting",
+    "20261102000035_M035_TriageConversion",
+    "20261102000036_M036_AssignmentApproval",
+    "20261102000037_M037_Checklists",
+    "20261102000038_M038_SignaturesSafety",
+    "20261102000039_M039_ExecutionData",
+    "20261102000040_M040_Comments",
+    "20261102000041_M041_Closeout",
+    "20261103000042_M042_Addenda",
+    "20261104000043_M043_ListsImport",
+    "20261104000044_M044_SignatureSeal",
+    "20261104000045_M045_ImportedAndCustomValueSeal",
+    "20261105000046_M046_ClocksTimeZonesPermissions",
+    "20261105000047_M047_PmCore",
+    "20261105000048_M048_PmGenerationReminders",
+    "20261105000049_M049_PmMetersEventsPartsImport",
+    "20261105000050_M050_MeterOutlierHardMaxBreach",
+    "20261105000051_M051_Inspections",
+    "20261106000052_M052_PreuseInspectionInsert",
+    "20261106000053_M053_Planning",
+    "20261106000054_M054_PlanningR6b",
+    "20261106000055_M055_Automation",
+    "20261106000056_M056_Projects",
+    "20261106000057_M057_Gate4Fixes",
+    "20261107000058_M058_ReviewFix1",
+    "20261107000059_M059_InventoryCore",
+    "20261107000060_M060_InventoryLinks",
+    "20261107000061_M061_InventoryContext",
+    "20261107000062_M062_Vendors",
+    "20261107000063_M063_Purchasing",
+    "20261108000064_M064_Counts",
+    "20261108000065_M065_Calibration",
+    "20261108000066_M066_InventoryWidenings",
+    "20261108000067_M067_InventoryGate4",
+    "20261108000068_M068_ReceiptLineExpiry",
+    "20261109000069_M069_ReportingCore",
+    "20261109000070_M070_ReportingKpiSets",
+    "20261109000071_M071_ReportingReportsDashboards",
+    "20261109000072_M072_ReportingDeliveryPlatform",
+    "20261109000073_M073_CarryOverConstraints",
+    "20261110000074_M074_Run6Gate4Hardening",
+    "20261111000075_M075_RuleSetWithdrawn",
+    "20261111000076_M076_KpiVersionGuardFinal",
+    "20261111000077_M077_RequestPurgeDefinerHardening",
+    "20261111000078_M078_OrgIdentifierHashKey",
+    "20261111000079_M079_OnboardingImportWidenings",
+    "20261111000080_M080_ReportExportRequest",
+    "20261111000081_M081_ReportExportSpecSnapshot",
+    "20261112000082_M082_FileContentCleared",
+    "20261112000083_M083_FileContentRemoved",
+    "20261112000084_M084_CalculationRegistry",
+    "20261112000085_M085_ClockEngineHooks",
+    "20261112000086_M086_ReviewTasks",
+    "20261112000087_M087_CalculatedStepsPmKeepRunning",
+    "20261113000088_M088_R1FixSeriesSiteCalculatedPending",
+    "20261113000089_M089_PackRecords",
+    "20261113000090_M090_RetentionFloorAnchors",
+    "20261113000091_M091_RecordTypeSignatureLevel",
+    "20261113000092_M092_AttributesZoneKinds",
+    "20261113000093_M093_PackTransactionTypes",
+    "20261113000094_M094_RetentionStampNeverLowerFirst",
+    "20261113000095_M095_SignaturesIdentitySignOff",
+    "20261113000096_M096_SessionFirstTwoFactorSigned",
+    "20261114000097_M097_PeopleAccessPackFlags",
+    "20261114000098_M098_CertificationOneSuccessor",
+    "20261114000099_M099_PermitsDocumentsHolds",
+    "20261114000100_M100_CouplingValidityChecklistsHooks",
+    "20261115000110_M110_PlatformExport",
+    "20261115000111_M111_SignedAtDatabaseClock",
+    "20261115000112_M112_RecordIsClosedRevokePublic",
+    "20261116000113_M113_PackRecordLinksEntries",
+    "20261116000114_M114_PackRecordLockLayouts",
+    "20261116000115_M115_RevisionSignaturesDocumentKinds",
+    "20261116000116_M116_QualificationScopeRetrainingTasks",
+    "20261116000117_M117_SafetyVerbsUmbrellaTemplates",
+    "20261116000118_M118_ProcedurePinsRetraining",
+    "20261116000119_M119_PermitFieldEntries",
+    "20261116000120_M120_PermitEngineColumns",
+    "20261116000121_M121_PermitWaitClock",
+    "20261116000122_M122_InspectionReviewSlotColumns",
+    "20261116000123_M123_InspectionAssigneeCreatorSet",
+    "20261116000124_M124_EquipmentOperatorColumns",
+    "20261116000125_M125_OutOfServiceByCheckSources",
+    "20261116000126_M126_StatusEvidenceStatementClock",
+    "20261116000127_M127_PackItemCodes",
+    "20261116000128_M128_PackStepCodes",
+    "20261116000129_M129_PpeSdsRetentionColumns",
+    "20261116000130_M130_IncidentsPrivacyFieldReport",
+    "20261201000200_M200_MobileDevicesAndTokens",
+    "20261201000201_M201_MobileSync",
+    "20261201000202_M202_OfflineDocumentMarks",
+    "20261201000203_M203_PushChannel",
+    "20261201000204_M204_OfflineSignatureMethod",
+    "20261201000205_M205_QuarantineAuthorVerified",
+    "20261201000206_M206_Run8DefinerHardening",
+    "20261201000207_M207_SyncConflictDeviceReason",
+    "20261201000208_M208_DeviceStoreDamaged",
+    "20261201000209_M209_PreuseLateEntry",
+    "20261201000210_M210_QuarantineReplayed",
+    "20261202000211_M211_FleetFoundationColumns",
+    "20261202000212_M212_AssetDisposalDecision",
+    "20261202000213_M213_PackSiteSetting",
+    "20261202000214_M214_NotificationAudience",
+    "20261202000215_M215_PackRecordOccurrence",
+    "20261202000216_M216_CertificationDvir",
+    "20261202000217_M217_RetentionAnchorStamp",
+    "20261202000218_M218_FleetMaintenanceColumns",
+    "20261202000219_M219_FleetQualificationOrderColumns",
+    "20261202000220_M220_FleetRoadsidePacketColumns",
+    "20261202000221_M221_FleetOfflineFlagColumns",
+    "20261202000222_M222_FleetOfflineFlagImmutable",
+    "20261202000223_M223_RefrigerantPermissionVerb",
+    "20261202000224_M224_RefrigerantAssetClassPackId",
+    "20261202000225_M225_RefrigerantProvisionalClock",
+    "20261202000226_M226_RefrigerantTransaction",
+    "20261202000227_M227_RefrigerantTransactionServiceColumns",
+    "20261202000228_M228_RefrigerantTransactionAddendum",
+    "20261202000229_M229_RefrigerantCylinder",
+    "20261202000230_M230_RefrigerantCylinderEvent",
+    "20261202000231_M231_RefrigerantTransactionCylinderLink",
+    "20261202000232_M232_ClockTemplateVersionR3Glue",
+    "20261202000233_M233_CalcSelftestRun",
+    "20261202000234_M234_RefrigerantRestatement",
+    "20261202000236_M236_PackRecordSourceRef",
+    "20261202000237_M237_WorkOrderClockR4Glue",
+    "20261202000238_M238_ClockTemplateVersionVariantCap",
+    "20261202000239_M239_ClockExtensionRecorded",
+    "20261202000240_M240_ClockCorrectionKinds",
+    "20261202000241_M241_WorkOrderPackItemCodes",
+    "20261202000242_M242_RestoreDateRead",
+    "20261202000243_M243_AssetDisposalDecisionRetire",
+    "20261202000244_M244_ReviewTaskSubjectIndex",
+    "20261202000245_M245_RefrigerantReleaseScheduleVerb",
+    "20261202000246_M246_QualificationStatusSuspended",
+    "20261202000247_M247_QualificationTypePersonOnly",
+    "20261202000248_M248_QualificationStatusHistory",
+    "20261202000249_M249_QualificationStatusHistoryBackfill",
+    "20261202000250_M250_QualificationRequirementAnyOfGroup",
+    "20261202000251_M251_RefrigerantDecisionVerbs",
+    "20261202000252_M252_QualificationRequirementPackProvisioned",
+    "20261202000253_M253_RestoreDateReadSearchPath",
+    "20261202000255_M255_RefrigerantImportedHistory",
+    "20261202000256_M256_CalcRecomputeImportedSource",
+    "20261202000257_M257_ClockTemplateStrictAndSettingKeys",
+    "20261202000258_M258_SignatureRepairerSet",
+    "20261202000259_M259_TimedEntryArea",
+    "20261202000260_M260_PackSettingListValue",
+    "20261202000261_M261_ChecklistStepNoteRequiredOnRange",
+    "20261202000262_M262_RequestCategoryLifeSafety",
+    "20261202000263_M263_BackgroundJobProgress",
+    "20261202000264_M264_SignatureContentVersionAndLabel",
+    "20261202000265_M265_SignatureVerificationRun",
+    "20261202000266_M266_CredentialResetRequest",
+    "20261202000267_M267_CredentialResetNonSignerApply",
+    "20261202000268_M268_SigningLock",
+    "20261202000269_M269_CredentialCheck",
+    "20261202000270_M270_PolicyAcknowledgment",
+    "20261202000271_M271_RecordSignatureAddendumSubject",
+    "20261202000272_M272_ChecklistStepNotifyOnSkip",
+    "20261202000273_M273_PartFlagCheckPackItemNotice",
+    "20261202000274_M274_FoodReclassifyVerb",
+    "20261202000275_M275_CalibrationRecordExtension",
+    "20261202000276_M276_CalibrationPointToleranceRuns",
+    "20261202000277_M277_StatusEventCalibrationSource",
+    "20261202000278_M278_PmScheduleCompletesCalibrationKind",
+    "20261202000279_M279_PackRecordLinkCalibrationStep",
+    "20261202000280_M280_ReviewSubjectCalibrationRecord",
+    "20261202000281_M281_ReviewCompleteByRecordVendorCertificate",
+    "20261202000282_M282_AuditPartitionDefaultRowsSkip",
+    "20261202000283_M283_ImportTemplateFoodOutsideRecords",
+    "20261204000284_M284_PartCostFifoColumns",
+    "20261204000285_M285_CostingCutover",
+    "20261204000286_M286_PartCostLayer",
+    "20261204000287_M287_PartCostLayerConsumption",
+    "20261204000288_M288_PartValuationView",
+    "20261204000289_M289_VendorInvoice",
+    "20261204000290_M290_VendorInvoiceLine",
+    "20261204000291_M291_CredentialRequestAndPolicyAckGuards",
+    "20261204000292_M292_PartValuationOpenQtyDivisor",
+    "20261206000293_M293_AuditPartitionCoveredMonthSkip",
+    "20261208000294_M294_IntakeLinkQrOnce",
+    "20261209000295_M295_SyncQuarantineRate"
+  ]
+}

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="MailKit" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../Wrenchwell.SharedKernel/Wrenchwell.SharedKernel.csproj" />
+    <ProjectReference Include="../Wrenchwell.Data/Wrenchwell.Data.csproj" />
+    <ProjectReference Include="../Wrenchwell.Packs.Contracts/Wrenchwell.Packs.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Notifications.Contracts/Wrenchwell.Modules.Notifications.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Operations.Contracts/Wrenchwell.Modules.Operations.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Audit.Contracts/Wrenchwell.Modules.Audit.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Access.Contracts/Wrenchwell.Modules.Access.Contracts.csproj" />
+  </ItemGroup>
+</Project>

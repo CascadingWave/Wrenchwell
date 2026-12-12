@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- ROUTE: /account (Passkeys section) -->
+<!-- SCREEN: SCR-IDN-022 scr-idn-account-passkeys | kind: edit-detail | roles: ANY (own) | Run 2 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My account: passkeys - Wrenchwell mockup scr-idn-account-passkeys</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-idn-account-passkeys" data-screen-no="SCR-IDN-022" data-module="idn" data-route="/account (Passkeys section)" data-kind="edit-detail">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="" data-group=""></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-idn-account-passkeys (SCR-IDN-022) - Run 2</span>
+  <span><b>Viewing as:</b> Any signed-in person</span>
+  <span><b>Route:</b> <code>/account (Passkeys section)</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-idn-account.html">My account</a></li><li aria-current="page">My account: passkeys</li></ol></nav>
+<div class="ww-pagehead"><div><h1>My account: passkeys</h1><p class="ww-sub">Section of the account page.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">default (2 passkeys)</a><a href="#s-loading">loading</a><a href="#s-empty">empty</a><a href="#s-confirm">remove confirm</a><a href="#s-last-factor">last-factor warning</a><a href="#s-removed">removed (no Undo)</a><a href="#s-blocked">removal refused by policy</a><a href="#s-error">error</a><a href="#s-unavailable">unavailable</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: default (2 passkeys)">
+<div class="ww-state-title">State: default (2 passkeys)</div>
+<div class="ww-card"><h2>Passkeys</h2><p class="ww-hint">A passkey is a second step after your password. It never replaces your password.</p><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">My passkeys</caption><thead><tr><th scope="col">Name</th><th scope="col">Added</th><th scope="col">Last used</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody><tr><td><b>Work laptop</b></td><td>2026-10-12</td><td>2026-11-01 07:58 CST</td><td><span class="ww-status ww-status--success">Active</span></td><td><button class="ww-btn" type="button">Remove</button></td></tr><tr><td><b>Phone</b></td><td>2026-10-20</td><td>Never used</td><td><span class="ww-status ww-status--success">Active</span></td><td><button class="ww-btn" type="button">Remove</button></td></tr></tbody></table></div><div class="ww-actions"><a class="ww-btn ww-btn--primary" href="scr-idn-passkey-enrol.html">Add a passkey</a></div></div>
+</section>
+<section class="ww-state" id="s-loading" aria-label="State: loading">
+<div class="ww-state-title">State: loading</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading passkeys...</div></div>
+</section>
+<section class="ww-state" id="s-empty" aria-label="State: empty">
+<div class="ww-state-title">State: empty</div>
+<div class="ww-card"><h2>Passkeys</h2><div class="ww-empty"><h2>No passkeys yet</h2><p>Add one to confirm sign-in with your fingerprint, face or screen lock.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn ww-btn--primary" href="scr-idn-passkey-enrol.html">Add a passkey</a></div></div></div>
+</section>
+<section class="ww-state" id="s-confirm" aria-label="State: remove confirm">
+<div class="ww-state-title">State: remove confirm</div>
+<div class="ww-card"><h2>Passkeys</h2><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">My passkeys</caption><thead><tr><th scope="col">Name</th><th scope="col">Added</th><th scope="col">Last used</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody><tr><td><b>Work laptop</b></td><td>2026-10-12</td><td>2026-11-01 07:58 CST</td><td><span class="ww-status ww-status--success">Active</span></td><td><button class="ww-btn" type="button">Remove</button></td></tr><tr><td><b>Phone</b></td><td>2026-10-20</td><td>Never used</td><td><span class="ww-status ww-status--success">Active</span></td><td><button class="ww-btn" type="button">Remove</button></td></tr></tbody></table></div></div><div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-modal="true" aria-label="Remove passkey Phone?"><h2>Remove passkey Phone?</h2><p>Phone will no longer work as a second step. This cannot be undone; you can add it again later. The removal is recorded in the audit trail.</p><div class="ww-dialog-actions"><button class="ww-btn ww-btn--primary" type="button">Keep passkey</button><button class="ww-btn ww-btn--danger" type="button">Remove passkey</button></div></div></div>
+</section>
+<section class="ww-state" id="s-last-factor" aria-label="State: last-factor warning">
+<div class="ww-state-title">State: last-factor warning</div>
+<div class="ww-card"><h2>Passkeys</h2><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">My passkeys</caption><thead><tr><th scope="col">Name</th><th scope="col">Added</th><th scope="col">Last used</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody><tr><td><b>Work laptop</b></td><td>2026-10-12</td><td>2026-11-01 07:58 CST</td><td><span class="ww-status ww-status--success">Active</span></td><td><button class="ww-btn" type="button">Remove</button></td></tr></tbody></table></div></div><div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-modal="true" aria-label="Remove your last second step?"><h2>Remove your last second step?</h2><div class="ww-banner ww-banner--warning" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>This is your only second step</h2><p>You have no authenticator app. If you remove this passkey you must set up another second step before you can sign in again. Your recovery codes still work once each.</p></div></div><div class="ww-field"><label for="cn">Type the passkey name to confirm: Work laptop <span class="ww-req">(required)</span></label><input class="ww-input" id="cn" type="text" value=""></div><div class="ww-dialog-actions"><button class="ww-btn ww-btn--primary" type="button">Keep passkey</button><button class="ww-btn ww-btn--danger" type="button">Remove anyway</button></div></div></div>
+</section>
+<section class="ww-state" id="s-removed" aria-label="State: removed (no Undo)">
+<div class="ww-state-title">State: removed (no Undo)</div>
+<div class="ww-toastregion is-static"><div class="ww-toast" role="status">Passkey Phone removed.</div></div><p class="ww-hint mock-aid">Removal cannot be reversed, so no Undo is offered (rule 9.10).</p>
+</section>
+<section class="ww-state" id="s-blocked" aria-label="State: removal refused by policy">
+<div class="ww-state-title">State: removal refused by policy</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>This passkey cannot be removed</h2><p>Your organization requires a second step and this is your only one. Add another first.</p></div></div>
+</section>
+<section class="ww-state" id="s-error" aria-label="State: error">
+<div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Passkey was not removed</h2><p>The service did not accept the request. Reference: ERR-4A09.</p></div></div>
+</section>
+<section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+<div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Passkeys is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly.</p></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

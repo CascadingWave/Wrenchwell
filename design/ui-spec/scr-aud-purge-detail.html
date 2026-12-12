@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- ROUTE: /records/purge/:id -->
+<!-- SCREEN: SCR-AUD-012 scr-aud-purge-detail | edit-detail | ADM VM (approve); AUD V -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purge policy PRG-0003 - Wrenchwell mockup scr-aud-purge-detail</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-aud-purge-detail" data-screen-no="SCR-AUD-012" data-module="aud" data-route="/records/purge/:id" data-kind="edit-detail">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Records" data-group="admin"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-aud-purge-detail (SCR-AUD-012)</span>
+    <span><b>Viewing as:</b> Administrator (ADM)</span>
+    <span><b>Route:</b> <code>/records/purge/:id</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-aud-policy-list.html">Records</a></li><li aria-current="page">PRG-0003</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Purge policy PRG-0003</h1><p class="ww-sub">Preview, approve and execute a purge; review purge records.</p></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="#">Run dry run preview</a></div>
+  </div>
+  <div class="mock-aid" role="group" aria-label="Main action variant"><b>Variant for Auditor (AUD):</b> the one main action, disabled, with the reason beside it.
+    <div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-main">Run dry run preview</button>
+      <p class="ww-why" id="why-main"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for your role. Ask an administrator to run a preview.</p></div></div>
+  <p class="ww-asof">Auditor (AUD): read only; preview, approve, suspend, withdraw and execute are disabled.</p>
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong><a href="#s-default">default</a><a href="#s-confirm">confirm execute</a><a href="#s-notfound">not found</a><a href="#s-locked">locked</a><a href="#s-conflict">conflict</a><a href="#s-unavailable">unavailable</a><a href="#s-saved">saved (toast)</a>
+  </div>
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+      <div class="ww-tabs" role="navigation" aria-label="Sections"><a href="#t-preview" aria-current="page">Preview</a><a href="#t-approval">Approval</a><a href="#t-records">Purge records</a></div><div class="ww-card"><h2>Purge policy</h2><dl class="ww-kv"><dt>Organization</dt><dd>Example Manufacturing Org</dd><dt>Purge policy</dt><dd>PRG-0003</dd><dt>Record type</dt><dd>Export manifests</dd><dt>Criteria</dt><dd>Eligible and kept, not held</dd><dt>Status</dt><dd><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-dots"/></svg>Draft</span> (draft, approved, suspended, withdrawn)</dd><dt>Approved by and at</dt><dd>(not yet approved)</dd></dl></div><div class="ww-card"><h2>Preview</h2><div id="t-preview"></div><dl class="ww-kv"><dt>Preview result (dry run)</dt><dd>31 records would be purged; 0 changed</dd><dt>Dry run reference</dt><dd>DRY-0007, 2026-10-30 08:40 CDT</dd></dl><div class="ww-banner ww-banner--hold" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>1 record excluded: legal hold</h2><p>HOLD-0003 blocks purge of its covered records regardless of expiry.</p></div></div><p><a class="ww-btn" href="#">Run dry run preview</a></p></div><div class="ww-card"><h2>Approval</h2><div id="t-approval"></div><dl class="ww-kv"><dt>Approval needs</dt><dd>A named role, a prior preview, and a person other than the creator (rule on)</dd><dt>Created by</dt><dd>Ada Admin</dd><dt>Approved by</dt><dd>(pending)</dd></dl><div class="ww-actions"><button class="ww-btn" type="button" disabled aria-disabled="true">Approve purge policy</button><span class="ww-btn-why">You created this draft; another approver is required.</span><a class="ww-btn" href="#">Suspend purge policy</a><a class="ww-btn" href="#">Withdraw purge policy</a><button class="ww-btn" type="button" disabled aria-disabled="true">Execute purge</button><span class="ww-btn-why">Execute is available after approval.</span></div></div><div class="ww-card"><h2>Purge records</h2><div id="t-records"></div><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Purge records</caption><thead><tr><th scope="col" aria-sort="none"><button type="button">Purge Policy <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Record type <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Count purged <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Rule version <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Approved by <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Executed by <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="descending"><button type="button">Executed at <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortdown"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Manifest hash <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Dry run reference <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col"><span class="ww-sr">Actions</span></th></tr></thead><tbody><tr><td>PRG-0002</td><td>Import batches</td><td>12</td><td>1</td><td>Ada Admin</td><td>Ada Admin</td><td><time datetime="2026-10-21T02:00:00-05:00" title="2026-10-21 02:00 CDT (America/Chicago)">2026-10-21</time></td><td>7ac3e0d9...b214</td><td>DRY-0005</td><td><div class="ww-rowact"><a class="ww-btn ww-btn-sm" href="#">Open purge record</a></div></td></tr></tbody></table><div class="ww-listfoot"><span aria-live="polite">Showing 1 of 1 purge records</span><span>Times shown in America/Chicago</span><span class="ww-paginator"><span>Items per page: 25</span><span>1 - 1 of 1</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div></div></div><div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9432;</span><div><h2>About backups</h2><p>Backups taken before a purge may still contain the purged records.</p></div></div>
+    </section>
+
+    <section class="ww-state" id="s-confirm" aria-label="State: confirm execute">
+      <div class="ww-state-title">State: confirm execute</div>
+      <div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-modal="true" aria-labelledby="dg"><h2 id="dg">Execute purge PRG-0002?</h2><p>This purges 14 Import batches records under rule version 1. Held and unexpired records are refused. A purge record and an audit event are written. Backups may still contain these records.</p><div class="ww-dialog-actions"><a class="ww-btn" href="#s-default">Cancel</a><a class="ww-btn ww-btn--primary" href="#s-default">Execute purge</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-notfound" aria-label="State: not found">
+      <div class="ww-state-title">State: not found</div>
+      <div class="ww-empty"><h2>This record does not exist or was removed</h2><p>It may belong to another organization or never have existed. No further detail is given.</p><a class="ww-btn" href="#s-default">Back to the list</a></div>
+    </section>
+
+    <section class="ww-state" id="s-locked" aria-label="State: locked">
+      <div class="ww-state-title">State: locked</div>
+      <div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span><div><h2>Policy withdrawn</h2><p>PRG-0000 was withdrawn by Ada Admin on 2026-08-02. It is read only; create a new policy to purge again.</p></div></div><div class="ww-card"><h2>PRG-0000</h2><dl class="ww-kv"><dt>Status</dt><dd><span class="ww-status ww-status--danger"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Withdrawn</span></dd><dt>Editable</dt><dd>No</dd></dl></div>
+    </section>
+
+    <section class="ww-state" id="s-conflict" aria-label="State: conflict">
+      <div class="ww-state-title">State: conflict</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Policy changed by someone else</h2><p>Sam Supervisor suspended PRG-0002 on 2026-10-30 at 09:20 CDT. Reload to see the current status before approving or executing.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Reload</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable</div>
+      <div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Purge policy is unavailable</h2><p>The purge source did not respond. Nothing is shown as zero or empty because it cannot be confirmed.</p></div></div>
+    </section>
+    <section class="ww-state" id="s-saved" aria-label="State: saved">
+      <div class="ww-state-title">State: saved (toast; no Undo because this action is not reversed from the toast)</div>
+      <div class="ww-toastregion is-static"><div class="ww-toast" role="status"><span>Dry run preview for PRG-0003 finished.</span></div></div>
+    </section>
+
+  </div>
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

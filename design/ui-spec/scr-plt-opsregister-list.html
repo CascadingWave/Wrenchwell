@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- ROUTE: /operator/operations -->
+<!-- SCREEN: SCR-PLT-015 scr-plt-opsregister-list | kind: list-search | roles: OPR V; ADM V (own organization's backups only) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations register - Wrenchwell mockup scr-plt-opsregister-list</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-plt-opsregister-list" data-screen-no="SCR-PLT-015" data-module="plt" data-route="/operator/operations" data-kind="list-search">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app ww-operator">
+
+<div data-ww-shell data-area="operator" data-active="Operations" data-group="console"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-plt-opsregister-list (SCR-PLT-015)</span>
+    <span><b>Viewing as:</b> Platform operator (OPR); ADM sees own backups as a state</span>
+    <span><b>Route:</b> <code>/operator/operations</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-plt-tenant-list.html">Operator console</a></li><li aria-current="page">Operations register</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Operations register</h1><p class="ww-sub">Upgrades, backups, restores and restore tests. Read only. <span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for this role</span></p></div>
+    <div class="ww-mainaction"></div>
+  </div>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default</a><a href="#s-loading">Loading</a><a href="#s-empty">Empty</a><a href="#s-noresults">No results</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a><a href="#s-adm">ADM view (own backups only)</a><a href="#s-notenant">No tenant-data access</a>
+  </div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+<form class="ww-filters" role="search" aria-label="Filter operations"><div class="ww-field"><label for="fk">Kind</label><select class="ww-select" id="fk"><option>Any</option><option>Upgrade</option><option>Backup</option><option>Restore</option><option>Restore test</option></select></div><div class="ww-field"><label for="fs">Scope</label><select class="ww-select" id="fs"><option>Any</option><option>Whole installation</option><option>One organization</option></select></div><div class="ww-field"><label for="fo">Outcome</label><select class="ww-select" id="fo"><option>Any</option><option>Succeeded</option><option>Failed</option><option>Passed</option><option>Refused</option></select></div><button class="ww-btn" type="button">Apply filters</button><div class="ww-savedfilters"><div class="ww-field"><label for="sf">Saved filters</label><select class="ww-select" id="sf"><option>None</option><option>Failed or refused</option></select></div><button class="ww-btn" type="button">Save filter</button></div></form><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Operations register</caption><thead><tr><th scope="col" aria-sort="ascending"><button type="button">Kind <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Scope <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Started <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Outcome <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Performed by <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Dependency / note <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Checksum <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col">Actions</th></tr></thead><tbody><tr><td>Upgrade</td><td>Whole installation</td><td><time datetime="2026-10-28T22:00-05:00" title="2026-10-28 22:00 CDT (America/Chicago)">4 days ago</time></td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Succeeded</span></td><td>Olga Operator</td><td>1.0.0 to 1.0.1; pre-upgrade backup BK-0412</td><td>sha256:1be4...90cd</td><td><a class="ww-btn ww-btn-sm" href="#">Open record</a></td></tr><tr><td>Backup</td><td>Whole installation</td><td><time datetime="2026-10-28T21:30-05:00" title="2026-10-28 21:30 CDT (America/Chicago)">4 days ago</time></td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Succeeded</span></td><td>Olga Operator</td><td>BK-0412</td><td>sha256:5ac1...e7f0</td><td><a class="ww-btn ww-btn-sm" href="#">Open record</a></td></tr><tr><td>Restore test</td><td>Northgate Works</td><td><time datetime="2026-10-16T03:00-05:00" title="2026-10-16 03:00 CDT (America/Chicago)">2026-10-16</time></td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Passed</span></td><td>Olga Operator</td><td>Last passed test: 2026-10-16</td><td>sha256:77d0...c3e2</td><td><a class="ww-btn ww-btn-sm" href="#">Open record</a></td></tr><tr><td>Upgrade</td><td>Whole installation</td><td><time datetime="2026-10-02T22:00-05:00" title="2026-10-02 22:00 CDT (America/Chicago)">2026-10-02</time></td><td><span class="ww-status ww-status--danger"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Refused</span></td><td>Omar Operator</td><td>No successful pre-upgrade backup</td><td>&mdash;</td><td><a class="ww-btn ww-btn-sm" href="#">Open record</a></td></tr></tbody></table><div class="ww-listfoot"><span>Showing 4 of 4 operations</span><span>Times shown in America/Chicago</span><span class="ww-paginator"><span>Items per page: 25</span><span>1 - 4 of 4</span><button class="ww-btn ww-btn-sm" disabled>Previous</button><button class="ww-btn ww-btn-sm" disabled>Next</button></span></div></div><p class="ww-asof">Last passed restore test: 2026-10-16. Backups, upgrades and restores are run by documented commands, not buttons.</p>
+    </section>
+
+    <section class="ww-state" id="s-loading" aria-label="State: loading">
+      <div class="ww-state-title">State: loading</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading operations...</div></div>
+    </section>
+
+    <section class="ww-state" id="s-empty" aria-label="State: empty">
+      <div class="ww-state-title">State: empty</div>
+<div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-pulse"/></svg><h2>No operations recorded yet</h2><p>Upgrades, backups and restores appear here once they have run. Backups, upgrades and restores are run by documented commands.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="scr-plt-tenant-list.html">Open tenants</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-noresults" aria-label="State: no results">
+      <div class="ww-state-title">State: no results</div>
+<div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Search: zzz<button type="button" aria-label="Remove filter Search: zzz"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div><div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-filter"/></svg><h2>No operations match these filters</h2><p>Try fewer filters or a different search.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="#s-default">Clear all filters</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>The operations register could not be loaded</h2><p>The request failed. Nothing was changed. Reference: ERR-7F3A.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span>
+  <div><h2>Operations register is unavailable</h2><p>The source did not respond. Counts and statuses are not shown because they cannot be confirmed. Try again shortly or contact your administrator. This is not an empty result.</p></div></div>
+    </section>
+
+    <section class="ww-state" id="s-adm" aria-label="State: adm view (own backups only)">
+      <div class="ww-state-title">State: adm view (own backups only)</div>
+<div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#8505;</span>
+  <div><h2>Showing your organization's backups only</h2><p>Inside the Admin area an organization administrator sees backups of Northgate Works only. Other scopes and tenants are not shown.</p></div></div><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Backups of Northgate Works</caption><thead><tr><th scope="col" aria-sort="ascending"><button type="button">Kind <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Scope <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Started <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Outcome <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Performed by <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Checksum <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th></tr></thead><tbody><tr><td>Backup</td><td>Northgate Works</td><td><time datetime="2026-10-30T01:30-05:00" title="2026-10-30 01:30 CDT (America/Chicago)">2 days ago</time></td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Succeeded</span></td><td>Olga Operator</td><td>sha256:9f2c...41ab</td></tr><tr><td>Restore test</td><td>Northgate Works</td><td><time datetime="2026-10-16T03:00-05:00" title="2026-10-16 03:00 CDT (America/Chicago)">2026-10-16</time></td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Passed</span></td><td>Olga Operator</td><td>sha256:77d0...c3e2</td></tr></tbody></table></div>
+    </section>
+
+    <section class="ww-state" id="s-notenant" aria-label="State: no tenant-data access">
+      <div class="ww-state-title">State: no tenant-data access</div>
+<div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#8505;</span>
+  <div><h2>This console has no access to tenant data</h2><p>The operator console shows registry, health and counts only. Records, audit rows and files of any organization are not offered here and cannot be opened from this screen.</p></div></div>
+    </section>
+
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

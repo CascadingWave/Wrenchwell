@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- ROUTE: /records/holds -->
+<!-- SCREEN: SCR-AUD-008 scr-aud-hold-list | list-search | ADM V; AUD V -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal holds - Wrenchwell mockup scr-aud-hold-list</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-aud-hold-list" data-screen-no="SCR-AUD-008" data-module="aud" data-route="/records/holds" data-kind="list-search">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Records" data-group="admin"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-aud-hold-list (SCR-AUD-008)</span>
+    <span><b>Viewing as:</b> Administrator (ADM) (also AUD)</span>
+    <span><b>Route:</b> <code>/records/holds</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-aud-policy-list.html">Records</a></li><li aria-current="page">Legal holds</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Legal holds</h1><p class="ww-sub">Holds that prevent purge of the records they cover.</p></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="scr-aud-hold-form.html">Place hold</a></div>
+  </div>
+  <div class="mock-aid" role="group" aria-label="Main action variant"><b>Variant for Auditor (AUD):</b> the one main action, disabled, with the reason beside it.
+    <div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-main">Place hold</button>
+      <p class="ww-why" id="why-main"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for your role. Ask an administrator to place a hold.</p></div></div>
+  <p class="ww-asof">Auditor (AUD): read only; Place hold is not offered.</p>
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong><a href="#s-default">default</a><a href="#s-empty">empty</a><a href="#s-noresults">no results</a><a href="#s-error">error</a><a href="#s-unavailable">unavailable</a>
+  </div>
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+      <div class="ww-banner ww-banner--hold" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>1 active legal hold</h2><p>Active holds block purge of every covered record regardless of expiry.</p></div></div><form class="ww-filters" data-ww-noguard role="search" aria-label="Filter holds"><div class="ww-field"><label for="st">Status <span class="ww-req">(optional)</span></label><select class="ww-select" id="st"><option selected>Any</option><option>Active</option><option>Released</option></select></div><div class="ww-field"><label for="sc">Scope <span class="ww-req">(optional)</span></label><select class="ww-select" id="sc"><option selected>Any</option><option>One record</option><option>An asset</option><option>Record type and date range</option><option>A user</option></select></div><button class="ww-btn" type="button">Apply filters</button><div class="ww-savedfilters"><div class="ww-field"><label for="sf">Saved filters</label><select class="ww-select" id="sf"><option>None</option><option>Active holds</option></select></div><button class="ww-btn" type="button">Save filter</button></div></form><div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-chipbar-lbl">No filters applied.</span></div><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Legal holds</caption><thead><tr><th scope="col" aria-sort="none"><button type="button">Hold <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Scope <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Scope target <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Reason <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Placed by <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="descending"><button type="button">Placed at <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortdown"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Released by <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Released at <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Release reason <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Status <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th></tr></thead><tbody><tr><td><a class="ww-rec" href="scr-aud-hold-form.html">HOLD-0003</a></td><td>One record</td><td>AST-000099</td><td>Pending equipment dispute</td><td>Ada Admin</td><td><time datetime="2026-10-12T09:30:00-05:00" title="2026-10-12 09:30 CDT (America/Chicago)">2026-10-12</time></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Active</span></td></tr><tr><td><a class="ww-rec" href="scr-aud-hold-form.html">HOLD-0002</a></td><td>A user</td><td>USR-0009 (deactivated)</td><td>Internal review</td><td>Ada Admin</td><td><time datetime="2026-08-04T14:10:00-05:00" title="2026-08-04 14:10 CDT (America/Chicago)">2026-08-04</time></td><td>Sam Supervisor</td><td><time datetime="2026-09-15T11:00:00-05:00" title="2026-09-15 11:00 CDT (America/Chicago)">2026-09-15</time></td><td>Review closed</td><td><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-dots"/></svg>Released</span></td></tr></tbody></table><div class="ww-listfoot"><span aria-live="polite">Showing 2 of 2 legal holds</span><span>Times shown in America/Chicago</span><span class="ww-paginator"><span>Items per page: 25</span><span>1 - 2 of 2</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div></div><p class="ww-hint">Organization: Example Manufacturing Org.</p>
+    </section>
+
+    <section class="ww-state" id="s-empty" aria-label="State: empty">
+      <div class="ww-state-title">State: empty</div>
+      <div class="ww-empty"><h2>No legal holds yet</h2><p>Place a hold to freeze records against purge.</p><a class="ww-btn ww-btn--primary" href="scr-aud-hold-form.html">Place hold</a></div>
+    </section>
+
+    <section class="ww-state" id="s-noresults" aria-label="State: no results">
+      <div class="ww-state-title">State: no results</div>
+      <div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Status: Released<button type="button" aria-label="Remove filter Status: Released"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div><div class="ww-empty"><h2>No holds match these filters</h2><p>Try fewer filters or a different search.</p><a class="ww-btn" href="#s-default">Clear all filters</a></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The hold list could not be loaded</h2><p>The request failed. Nothing was changed. Reference: ERR-A41C.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable</div>
+      <div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Legal holds are unavailable</h2><p>The hold source did not respond; purge protection cannot be confirmed. Nothing is shown as zero or empty because it cannot be confirmed.</p></div></div>
+    </section>
+
+  </div>
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

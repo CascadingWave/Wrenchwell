@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Wrenchwell.SharedKernel/Wrenchwell.SharedKernel.csproj" />
+    <ProjectReference Include="../Wrenchwell.Data/Wrenchwell.Data.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Inventory.Contracts/Wrenchwell.Modules.Inventory.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Imports.Contracts/Wrenchwell.Modules.Imports.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Access.Contracts/Wrenchwell.Modules.Access.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Audit.Contracts/Wrenchwell.Modules.Audit.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Config.Contracts/Wrenchwell.Modules.Config.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Labels.Contracts/Wrenchwell.Modules.Labels.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Tenancy.Contracts/Wrenchwell.Modules.Tenancy.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Scheduling.Contracts/Wrenchwell.Modules.Scheduling.Contracts.csproj" />
+    <!-- Run 15 R6 (FDA-27, FDA-28; spec Pack D R6 4.8, 4.10): the calculation runner (tolerance_compare) and the out-of-service step (contracts only) -->
+    <ProjectReference Include="../Wrenchwell.Modules.Assets.Contracts/Wrenchwell.Modules.Assets.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Calculations.Contracts/Wrenchwell.Modules.Calculations.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Notifications.Contracts/Wrenchwell.Modules.Notifications.Contracts.csproj" />
+    <!-- Run 5 R4: the corrective order of an out-of-tolerance calibration (IInspectionOrderPort, K229) and the reservation retention stamp (K239) -->
+    <ProjectReference Include="../Wrenchwell.Modules.Work.Contracts/Wrenchwell.Modules.Work.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Retention.Contracts/Wrenchwell.Modules.Retention.Contracts.csproj" />
+    <!-- Run 15 R5 (FDA-10): the part_checks manifest key handler -->
+    <ProjectReference Include="../Wrenchwell.Packs.Contracts/Wrenchwell.Packs.Contracts.csproj" />
+  </ItemGroup>
+</Project>

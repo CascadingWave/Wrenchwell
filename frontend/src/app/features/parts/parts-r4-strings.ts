@@ -1,0 +1,111 @@
+/**
+ * Run 5 R4b strings: counts (scr-cnt-list, scr-wiz-cycle-count, scr-cnt-review), calibration (scr-cal-list, scr-cal-record, the asset detail
+ * Calibration section) and the R4 additions to earlier screens (Export CSV, Reorder off, expected date of an order). Lazy: imported only by
+ * lazily loaded screens. English only. Copy rule: never "compliant" or "certified" (a result is Pass, Adjusted or Fail; a record is approved
+ * and sealed). The labels named in r4_design.md section 4 are E2E selectors: keep them exactly.
+ */
+export const p4 = {
+  common: {
+    req: '(required)', opt: '(optional)', cancel: 'Cancel', back: 'Back', next: 'Next', dash: '-', loading: 'Loading...', all: 'All', apply: 'Apply filters',
+    reason: 'Reason', reasonRequired: 'Give a reason of 3 to 500 characters.', failed: 'Nothing was changed', exportCsv: 'Export CSV', parts: 'Parts',
+    conflict: 'Someone else changed this record. Reload it to see their changes, then try again.',
+    retryLost: 'No answer came back. Nothing was posted twice: try again to send the same request.',
+  },
+  tiers: { A: 'Tier A', B: 'Tier B', C: 'Tier C', adhoc: 'Ad hoc' } as Record<string, string>,
+  countStates: {
+    planned: 'Planned', in_progress: 'In progress', submitted: 'Submitted', approved: 'Approved', rejected: 'Rejected', posted: 'Posted', cancelled: 'Cancelled',
+  } as Record<string, string>,
+  counts: {
+    title: 'Counts', pageTitle: 'Counts - Wrenchwell', intro: 'Count sheets by tier or ad hoc. Blind sheets never show the expected quantity to the counter.',
+    newSheet: 'Plan a count', countWhy: 'Counting needs the permission inventory.count.', filterForm: 'Filter counts', state: 'State', storeroom: 'Storeroom', allStorerooms: 'All storerooms',
+    caption: 'Counts', number: 'Count', tier: 'Tier', lines: 'Lines', scheduled: 'Due', counter: 'Counted', countedOf: '{done} of {total}', actions: 'Actions', blind: 'Blind', open: 'Open',
+    resume: 'Resume count', review: 'Review', cancel: 'Cancel', resumeName: 'Resume count {number}', reviewName: 'Review {number}', cancelName: 'Cancel {number}',
+    empty: 'No counts yet', emptyBody: 'A count checks the quantity in each bin against the system. Plan the first sheet by tier or ad hoc.', noMatch: 'No counts match these filters',
+    what: 'counts', planTitle: 'New count sheet', planIntro: 'A tier sheet covers the parts of that count tier in the storeroom and is always blind.',
+    tierField: 'Count tier', chooseTier: 'Choose the tier', roomField: 'Storeroom', chooseRoom: 'Choose the storeroom', due: 'Due date', note: 'Note',
+    adhocParts: 'Parts to count', adhocHint: 'Ad hoc: pick the parts; every bin holding them is on the sheet.', addPart: 'Add this part', removePart: 'Remove {part}', remove: 'Remove',
+    blindField: 'Blind (expected quantity hidden)', tierBlind: 'A tier sheet is always blind.', planSave: 'Plan count', tierRequired: 'Choose the tier.', roomRequired: 'Choose the storeroom.', dueRequired: 'Enter the due date.',
+    partsRequired: 'Add at least one part to an ad hoc sheet.', planned: 'Count {number} planned.', cancelTitle: 'Cancel count {number}', cancelSave: 'Cancel count', keep: 'Keep count',
+    cancelled: 'Count {number} cancelled.', lineCount: '{n} lines',
+  },
+  wizard: {
+    title: 'Cycle count', pageTitle: 'Cycle count - Wrenchwell', intro: 'Counts are saved as entered; you can resume later.', formLabel: 'Cycle count',
+    steps: ['Choose the count', 'Count by scan', 'Review variances', 'Submit for approval'], heading: 'Step {n} of 4: {name}',
+    current: 'Current', done: 'Done', upcoming: 'Upcoming',
+    sheet: 'Count to do', chooseSheet: 'Choose the count', newCount: 'Plan a new count', today: 'Due today', sheetOption: '{number} {tier}, {room}, {n} lines, due {due}', noSheets: 'No planned or in progress count at your sites.',
+    sheetRequired: 'Choose the count.', blindCopy: 'Blind count: the expected quantity is hidden.', openCopy: 'The expected quantity is shown on this sheet.',
+    emptyBin: 'Enter 0 if the bin is empty.', scan: 'Scan or type the bin and part code', scanHint: 'The bin code or the part number.',
+    scanNoMatch: '{code} is not on this count sheet.', find: 'Find', progress: '{done} of {total} lines counted. Saved as entered.',
+    counted: 'Counted quantity, {bin} {part}', countedCol: 'Counted', bin: 'Bin', part: 'Part', notCounted: 'Not counted', recount: 'Recount requested',
+    countBad: 'Enter 0 or more with at most 4 decimals.', saveProgress: 'Save progress', saved: 'Progress saved: {n} lines.',
+    reviewIntro: 'Your counted quantities. The system quantity is shown only to the approver.', reviewCaption: 'Counted so far',
+    uncounted: '{n} lines are not counted yet. You can submit them later only after counting them.', allCounted: 'Every line is counted.',
+    submitIntro: 'Submitting sends the sheet to an approver who did not count it. You cannot change the counts after submitting.',
+    submit: 'Submit counts', submitted: 'Count {number} submitted for approval.', openList: 'Back to counts', cancel: 'Cancel', failed: 'The count was not saved',
+    notInProgress: 'This count is {state}: it cannot be counted.',
+  },
+  review: {
+    title: 'Review count {number}', pageTitle: 'Review count - Wrenchwell', intro: 'Variance approval and post. Nothing posts before approval.',
+    facts: '{tier}, {room}, {style}', blind: 'blind', open: 'expected shown', countedBy: 'Counted by {names}', caption: 'Variances for {number}',
+    part: 'Part', bin: 'Bin', system: 'System quantity', counted: 'Counted', variance: 'Variance', recount: 'Recount', value: 'Value (USD)', round: 'round {n}', select: 'Select for recount',
+    selectName: 'Select {part} in {bin} for recount', overThreshold: 'Over threshold', recountRequested: 'Recount requested', matched: 'Matched',
+    hiddenSystem: 'System quantities are shown only to an approver who counted no line on this sheet.',
+    requestRecount: 'Request recount', approve: 'Approve variances', reject: 'Reject', post: 'Post count', cancel: 'Cancel',
+    waive: 'Waive note', waiveHint: 'Lines over the threshold need a recount, or a note saying why the variance stands.', waiveRequired: 'Give a waive note of 3 to 500 characters, or request a recount.',
+    recountNone: 'Select at least one line for the recount.', rejectTitle: 'Reject count {number}', rejectIntro: 'The counter is told and the selected lines are counted again.',
+    rejectSave: 'Reject count', cancelTitle: 'Cancel count {number}', cancelSave: 'Cancel count', keep: 'Keep count',
+    approved: 'Count {number} approved.', rejected: 'Count {number} rejected.', recounted: 'Recount requested on {number}.', posted: 'Count {number} posted: the variances are adjust rows in the ledger.',
+    cancelled: 'Count {number} cancelled.', openLedger: 'Open the ledger', failed: 'The count was not changed',
+    reasons: {
+      approver_is_counter: 'You counted lines on this sheet; another person must decide it.', recount_required: 'A line over the threshold needs a recount or a waive note.',
+      not_submitted: 'Only a submitted count can be decided.', missing_count_permission: 'Needs the permission inventory.count at this site.',
+    } as Record<string, string>,
+  },
+  calibration: {
+    title: 'Calibration', pageTitle: 'Calibration - Wrenchwell', intro: 'Measuring instruments by calibration status. Records are approved and sealed by a person who did not perform them.',
+    // Run 6 R2b CO-R6-5: the cap notice (the server cuts the list and says so in X-Truncated / X-Total-Rows)
+    // CO-R7-17: the cap is the server's (X-Row-Cap); without that header the notice names no cap
+    truncated: 'More than {cap} rows match ({total} in total); the list shows the first {shown} in the server order. Narrow the filters or export CSV.',
+    truncatedNoCap: 'More rows match than the list shows ({total} in total); the list shows the first {shown} in the server order. Narrow the filters or export CSV.',
+    filterForm: 'Filter instruments', site: 'Site', allSites: 'All sites', status: 'Status', caption: 'Instruments', instrument: 'Instrument', siteCol: 'Site',
+    last: 'Last calibrated', due: 'Next due', statusCol: 'Status', record: 'Record', lastRecord: 'Last record', newRecord: 'Record calibration',
+    newRecordName: 'Record calibration of {asset}', recordWhy: 'Recording needs the permission inventory.create.',
+    statuses: { current: 'Current', due_soon: 'Due soon', overdue: 'Overdue', never: 'Never calibrated' } as Record<string, string>,
+    overdueBanner: '{n} instruments are overdue for calibration.', overdueOne: '1 instrument is overdue for calibration.',
+    empty: 'No measuring instruments', emptyBody: 'Flag an asset as a measuring instrument on its page to track its calibration.', noMatch: 'No instruments match these filters',
+    what: 'instruments',
+  },
+  record: {
+    titleNew: 'Record calibration', title: 'Calibration record {number}', pageTitle: 'Calibration record - Wrenchwell', formLabel: 'Calibration record',
+    intro: 'As-found and as-left readings with the standard used. The result is worked out by the server from the tolerances.',
+    asset: 'Instrument', chooseAsset: 'Choose the instrument', assetRequired: 'Choose the instrument.', performedOn: 'Calibration date', provider: 'Provider',
+    providerHint: 'An outside lab, when one did the work.', standard: 'Standard used', standardRef: 'Standard certificate reference', nextDue: 'Next due', note: 'Notes',
+    nextDueHint: 'Leave empty when the calibration fails; the server decides from the points', // Run 6 R2b CO-R6-5
+    points: 'Readings', pointsCaption: 'Readings', point: 'Point {n}', nominal: 'Nominal value', unit: 'Unit', asFound: 'As found', asLeft: 'As left', tolPlus: 'Tolerance plus',
+    tolMinus: 'Tolerance minus', tolerance: 'Tolerance', pointResult: 'Result', addPoint: 'Add point', removePoint: 'Remove point {n}',
+    field: '{field}, point {n}', numberBad: 'Enter a number.', tolBad: 'Enter 0 or more.', unitRequired: 'Enter the unit.', noPoints: 'Add at least one reading.',
+    dateRequired: 'Enter the calibration date.', standardRequired: 'Enter the standard used.',
+    record: 'Record calibration', saveDraft: 'Save draft', approve: 'Approve and seal', approveWhy: 'Approving needs the permission inventory.edit, by a person who neither performed nor recorded the calibration.',
+    results: { pass: 'Pass', adjusted: 'Adjusted', fail: 'Fail' } as Record<string, string>, result: 'Result: {result}',
+    pointResults: { in: 'In tolerance', out: 'Out of tolerance', adjusted: 'Out as found, in tolerance as left' } as Record<string, string>,
+    states: { draft: 'Draft', approved: 'Approved and sealed' } as Record<string, string>,
+    sealed: 'This record is approved and sealed. It cannot be edited; record a new calibration to correct it.',
+    recorded: 'Calibration {number} recorded as a draft.', saved: 'Draft {number} saved.', approved: 'Calibration {number} approved and sealed.',
+    followUp: 'Corrective work order', followUpBody: 'The instrument was out of tolerance: a corrective work order was created.', openOrder: 'Open {number}',
+    impact: 'Work done with this instrument since its last passing calibration', impactCaption: 'Impacted work orders', impactNone: 'No closed work order lists this instrument in that period.',
+    order: 'Work order', closed: 'Closed', recordedBy: 'Recorded by', performedBy: 'Performed by', approvedBy: 'Approved by', notFound: 'Calibration record not found',
+    what: 'calibration record', failed: 'The calibration was not saved',
+    reasons: { approver_is_performer: 'You performed or recorded this calibration; another person must approve it.' } as Record<string, string>,
+  },
+  asset: {
+    section: 'Calibration', instrument: 'Measuring instrument', instrumentHint: 'A measuring instrument is listed on the Calibration page and needs calibration records.',
+    instrumentWhy: 'Changing this needs the permission assets.edit at the site.', status: 'Calibration status', noneYet: 'Not a measuring instrument.',
+    record: 'Record calibration', list: 'Open the calibration list', overdueTitle: 'Calibration overdue', overdueBody: 'This measuring instrument is past its calibration due date.',
+    saved: 'Measuring instrument setting saved.', failed: 'The setting was not changed', savingFlag: 'Saving the instrument flag…',
+  },
+  extras: {
+    exportStock: 'Export stock CSV', exportMovements: 'Export movements CSV', reorderOff: 'Reorder off', reorderOffName: 'Reorder off for {part} in {room}', reorderOffWhy: 'Needs the permission inventory.edit.',
+    reorderSaved: 'Reorder for {part} in {room} is now {state}.', on: 'on', off: 'off', expected: 'expected {date}', onOrderExpected: 'On order, expected {date}',
+    editContact: 'Edit', editContactName: 'Edit contact {name}', contactEditTitle: 'Edit contact {name}', contactSaved: 'Contact {name} saved.', saveContact: 'Save contact',
+  },
+};

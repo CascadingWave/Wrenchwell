@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrenchwell UI spec - mockup index</title><link rel="stylesheet" href="assets/mockups.css"></head>
+<body><div class="ww-bare" style="align-items:stretch"><a class="ww-skip" href="#main">Skip to content</a>
+<header class="ww-top"><span class="ww-brandname">Wrenchwell</span><span class="ww-spacer"></span><span class="ww-area-tag">UI spec index</span></header>
+<main id="main" class="ww-main" style="max-width:1100px;margin-inline:auto">
+<h1>Wrenchwell Run 1 to Run 8 - UI mockup preview (261 screens)</h1>
+<div class="ww-banner ww-banner--info" role="note"><span class="ww-banner-ico" aria-hidden="true">&#9432;</span><div><p>The mockups are being authored in parallel by several agents; a link may point to a file that is not written yet. Control library: Angular Material; mockups are plain HTML styled by <code>assets/mockups.css</code> to mirror it. All screens <code>ui_reviewed: auto</code>. Specs: <a href="ui-spec.md">ui-spec.md</a>, <a href="patterns-applied.md">patterns-applied.md</a>; template: <a href="assets/mockup-template.html">assets/mockup-template.html</a>.</p></div></div>
+
+<section class="ww-card"><h2>Shared layout</h2><p>The standard shell for every staff and operator screen (UI Standard v2, section 9: menu, quick find, bell, view options, session band, toast with Undo, unsaved-changes dialog, list table rules). Screens include it with one line; see <a href="assets/shell.js">assets/shell.js</a> and <a href="assets/mockup-template.html">assets/mockup-template.html</a>.</p><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Shared layout</caption><thead><tr><th scope="col">Screen</th><th scope="col">Id</th><th scope="col">Kind</th><th scope="col">Route</th></tr></thead><tbody>
+<tr><td><a class="ww-rec" href="scr-shell-usability.html">Shared shell (usability standard)</a></td><td><code>scr-shell-usability</code></td><td>shared-layout</td><td><code>(all staff and operator routes)</code></td></tr>
+</tbody></table></div></section>
+<section class="ww-card"><h2>Wizards and status trackers</h2>
+<div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Wizards and status trackers</caption><thead><tr><th scope="col">Screen</th><th scope="col">Id</th><th scope="col">Kind</th><th scope="col">Route</th><th scope="col">Run</th></tr></thead><tbody>
+<tr><td><a class="ww-rec" href="scr-wiz-import.html">Import wizard</a></td><td><code>SCR-WIZ-001</code></td><td>Wizard</td><td><code>/imports/new/step/:n</code></td><td>Run 1</td></tr>
+<tr><td><a class="ww-rec" href="scr-wiz-first-time-setup.html">Set up your account (first-time setup)</a></td><td><code>SCR-WIZ-002</code></td><td>Wizard (procedure flow)</td><td><code>/invitation/:token then /sign-in</code></td><td>Run 1</td></tr>
+<tr><td><a class="ww-rec" href="scr-wiz-transfer-tracker.html">Transfer TR-0007 status tracker</a></td><td><code>SCR-WIZ-003</code></td><td>Status tracker</td><td><code>/assets/transfers/:id</code></td><td>Run 1</td></tr>
+<tr><td><a class="ww-rec" href="scr-wiz-purge-tracker.html">Purge policy PRG-0003 status tracker</a></td><td><code>SCR-WIZ-004</code></td><td>Status tracker</td><td><code>/records/purge/:id</code></td><td>Run 1</td></tr>
+<tr><td><a class="ww-rec" href="scr-wiz-request-submit.html">Submit a request</a></td><td><code>SCR-WIZ-005</code></td><td>Wizard</td><td><code>/requests/new/step/:n</code></td><td>Planned, run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wiz-return-to-service.html">Return an asset to service</a></td><td><code>SCR-WIZ-016</code></td><td>Wizard</td><td><code>/assets/:id/return-to-service/step/:n</code></td><td>Planned, run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wiz-wo-closeout.html">Close out a work order</a></td><td><code>SCR-WIZ-006</code></td><td>Wizard</td><td><code>/work-orders/:id/closeout/step/:n</code></td><td>Planned, run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wiz-asset-retire.html">Retire or dispose of an asset</a></td><td><code>SCR-WIZ-015</code></td><td>Wizard</td><td><code>/assets/:id/retire/step/:n</code></td><td>Planned, run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-wiz-pm-create.html">Create a PM</a></td><td><code>SCR-WIZ-007</code></td><td>Wizard</td><td><code>/pm/new/step/:n</code></td><td>Planned, run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-wiz-cycle-count.html">Cycle count</a></td><td><code>SCR-WIZ-009</code></td><td>Wizard</td><td><code>/counts/new/step/:n</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-wiz-po-receive.html">Receive against a purchase order</a></td><td><code>SCR-WIZ-008</code></td><td>Wizard</td><td><code>/receiving/new/step/:n</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-wiz-hotwork-permit.html">Prepare a hot work permit</a></td><td><code>SCR-WIZ-013</code></td><td>Wizard</td><td><code>/permits/new/step/:n</code></td><td>Planned, run 12</td></tr>
+<tr><td><a class="ww-rec" href="scr-wiz-lockout-apply.html">Apply lockout and verify isolation</a></td><td><code>SCR-WIZ-010</code></td><td>Wizard</td><td><code>/lockouts/new/step/:n</code></td><td>Planned, run 12</td></tr>
+<tr><td><a class="ww-rec" href="scr-wiz-lockout-release.html">Release lockout</a></td><td><code>SCR-WIZ-011</code></td><td>Wizard</td><td><code>/lockouts/:id/release/step/:n</code></td><td>Planned, run 12</td></tr>
+<tr><td><a class="ww-rec" href="scr-wiz-procedure-inspection.html">Periodic procedure inspection and certification</a></td><td><code>SCR-WIZ-012</code></td><td>Wizard</td><td><code>/procedures/:id/inspections/new/step/:n</code></td><td>Planned, run 12</td></tr>
+<tr><td><a class="ww-rec" href="scr-wiz-vehicle-inspection.html">Periodic vehicle inspection report</a></td><td><code>SCR-WIZ-014</code></td><td>Wizard</td><td><code>/vehicles/:id/inspections/new/step/:n</code></td><td>Planned, run 13</td></tr>
+</tbody></table></div>
+</section>
+<section class="ww-card"><h2>Assets (18)</h2><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Assets screens</caption><thead><tr><th scope="col">Screen</th><th scope="col">Id</th><th scope="col">Kind</th><th scope="col">Route</th></tr></thead><tbody>
+<tr><td><a class="ww-rec" href="scr-ast-location-list.html">Location list</a></td><td><code>SCR-AST-001</code></td><td>list-search</td><td><code>/locations</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-ast-location-add.html">Location add</a></td><td><code>SCR-AST-002</code></td><td>add</td><td><code>/locations/new</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-ast-location-detail.html">Location detail</a></td><td><code>SCR-AST-003</code></td><td>edit-detail</td><td><code>/locations/:id</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-ast-class-list.html">Class list</a></td><td><code>SCR-AST-004</code></td><td>list-search</td><td><code>/assets/classes</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-ast-class-form.html">Class form</a></td><td><code>SCR-AST-005</code></td><td>add (single-section form)</td><td><code>/assets/classes/new and /assets/classes/:id</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-ast-asset-list.html">Asset list</a></td><td><code>SCR-AST-006</code></td><td>list-search</td><td><code>/assets</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-ast-asset-add.html">Asset add</a></td><td><code>SCR-AST-007</code></td><td>add</td><td><code>/assets/new</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-ast-asset-detail.html">Asset detail</a></td><td><code>SCR-AST-008</code></td><td>edit-detail</td><td><code>/assets/:id</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-ast-timeline.html">Timeline</a></td><td><code>SCR-AST-009</code></td><td>viewer</td><td><code>/assets/:id/timeline and /locations/:id/timeline</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-ast-transfer-list.html">Transfer list</a></td><td><code>SCR-AST-010</code></td><td>list-search</td><td><code>/assets/transfers</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-ast-transfer-add.html">Transfer add</a></td><td><code>SCR-AST-011</code></td><td>add</td><td><code>/assets/transfers/new</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-ast-transfer-detail.html">Transfer detail</a></td><td><code>SCR-AST-012</code></td><td>edit-detail</td><td><code>/assets/transfers/:id</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-ast-dq-list.html">Dq list</a></td><td><code>SCR-AST-013</code></td><td>list-search</td><td><code>/assets/data-quality</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-ast-label-print.html">Label print</a></td><td><code>SCR-AST-014</code></td><td>tool</td><td><code>/assets/labels</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-ast-scan.html">Scan</a></td><td><code>SCR-AST-015</code></td><td>tool</td><td><code>/assets/scan and /a/:code</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-ast-import-list.html">Import list</a></td><td><code>SCR-AST-016</code></td><td>list-search</td><td><code>/imports</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-ast-import-wizard.html">Import wizard</a></td><td><code>SCR-AST-017</code></td><td>wizard</td><td><code>/imports/new</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-ast-import-detail.html">Import detail</a></td><td><code>SCR-AST-018</code></td><td>edit-detail</td><td><code>/imports/:id</code></td></tr>
+</tbody></table></div></section>
+<section class="ww-card"><h2>Audit and Records (14)</h2><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Audit and Records screens</caption><thead><tr><th scope="col">Screen</th><th scope="col">Id</th><th scope="col">Kind</th><th scope="col">Route</th></tr></thead><tbody>
+<tr><td><a class="ww-rec" href="scr-aud-event-list.html">Event list</a></td><td><code>SCR-AUD-001</code></td><td>list-search</td><td><code>/audit/events</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-aud-event-detail.html">Event detail</a></td><td><code>SCR-AUD-002</code></td><td>edit-detail</td><td><code>/audit/events/:id</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-aud-security-events.html">Security events</a></td><td><code>SCR-AUD-003</code></td><td>report</td><td><code>/audit/security</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-aud-seal-list.html">Seal list</a></td><td><code>SCR-AUD-004</code></td><td>list-search</td><td><code>/audit/chain</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-aud-policy-list.html">Policy list</a></td><td><code>SCR-AUD-005</code></td><td>list-search</td><td><code>/records/retention</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-aud-policy-detail.html">Policy detail</a></td><td><code>SCR-AUD-006</code></td><td>edit-detail</td><td><code>/records/retention/:id</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-aud-stamp-list.html">Stamp list</a></td><td><code>SCR-AUD-007</code></td><td>list-search</td><td><code>/records/status</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-aud-hold-list.html">Hold list</a></td><td><code>SCR-AUD-008</code></td><td>list-search</td><td><code>/records/holds</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-aud-hold-form.html">Hold form</a></td><td><code>SCR-AUD-009</code></td><td>add (single-section form)</td><td><code>/records/holds/new and /records/holds/:id</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-aud-purge-list.html">Purge list</a></td><td><code>SCR-AUD-010</code></td><td>list-search</td><td><code>/records/purge</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-aud-purge-add.html">Purge add</a></td><td><code>SCR-AUD-011</code></td><td>add</td><td><code>/records/purge/new</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-aud-purge-detail.html">Purge detail</a></td><td><code>SCR-AUD-012</code></td><td>edit-detail</td><td><code>/records/purge/:id</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-aud-export-list.html">Export list</a></td><td><code>SCR-AUD-013</code></td><td>list-search</td><td><code>/records/exports</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-aud-export-add.html">Export add</a></td><td><code>SCR-AUD-014</code></td><td>add</td><td><code>/records/exports/new</code></td></tr>
+</tbody></table></div></section>
+<section class="ww-card"><h2>Identity and Access (17)</h2><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Identity and Access screens</caption><thead><tr><th scope="col">Screen</th><th scope="col">Id</th><th scope="col">Kind</th><th scope="col">Route</th></tr></thead><tbody>
+<tr><td><a class="ww-rec" href="scr-idn-user-list.html">User list</a></td><td><code>SCR-IDN-001</code></td><td>list-search</td><td><code>/admin/users</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-user-add.html">User add</a></td><td><code>SCR-IDN-002</code></td><td>add</td><td><code>/admin/users/new</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-user-detail.html">User detail</a></td><td><code>SCR-IDN-003</code></td><td>edit-detail</td><td><code>/admin/users/:id</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-role-list.html">Role list</a></td><td><code>SCR-IDN-004</code></td><td>list-search</td><td><code>/admin/roles</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-role-form.html">Role form</a></td><td><code>SCR-IDN-005</code></td><td>add (single-section form)</td><td><code>/admin/roles/new and /admin/roles/:id</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-team-list.html">Team list</a></td><td><code>SCR-IDN-006</code></td><td>list-search</td><td><code>/admin/teams</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-team-form.html">Team form</a></td><td><code>SCR-IDN-007</code></td><td>add (single-section form)</td><td><code>/admin/teams/new and /admin/teams/:id</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-svcacct-list.html">Svcacct list</a></td><td><code>SCR-IDN-008</code></td><td>list-search</td><td><code>/admin/service-accounts</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-svcacct-form.html">Svcacct form</a></td><td><code>SCR-IDN-009</code></td><td>add (single-section form)</td><td><code>/admin/service-accounts/new and /admin/service-accounts/:id</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-delegation-list.html">Delegation list</a></td><td><code>SCR-IDN-010</code></td><td>list-search</td><td><code>/admin/delegations</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-delegation-form.html">Delegation form</a></td><td><code>SCR-IDN-011</code></td><td>add (single-section form)</td><td><code>/admin/delegations/new and /admin/delegations/:id</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-signin.html">Signin</a></td><td><code>SCR-IDN-012</code></td><td>flow</td><td><code>/sign-in and /operator/sign-in</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-password-reset.html">Password reset</a></td><td><code>SCR-IDN-013</code></td><td>flow</td><td><code>/password/forgot and /password/reset/:token</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-invitation-accept.html">Invitation accept</a></td><td><code>SCR-IDN-014</code></td><td>flow</td><td><code>/invitation/:token</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-mfa-enrol.html">Mfa enrol</a></td><td><code>SCR-IDN-015</code></td><td>flow</td><td><code>/account/mfa/enrol</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-badge-signin.html">Badge signin</a></td><td><code>SCR-IDN-016</code></td><td>flow</td><td><code>/badge</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-account.html">Account</a></td><td><code>SCR-IDN-017</code></td><td>edit-detail</td><td><code>/account</code></td></tr>
+</tbody></table></div></section>
+<section class="ww-card"><h2>Notifications and Intake (3)</h2><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Notifications and Intake screens</caption><thead><tr><th scope="col">Screen</th><th scope="col">Id</th><th scope="col">Kind</th><th scope="col">Route</th></tr></thead><tbody>
+<tr><td><a class="ww-rec" href="scr-ntf-inbox-list.html">Inbox list</a></td><td><code>SCR-NTF-001</code></td><td>list-search</td><td><code>/notifications</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-ntf-preferences.html">Preferences</a></td><td><code>SCR-NTF-002</code></td><td>edit-detail</td><td><code>/account/notifications</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-ntf-delivery-list.html">Delivery list</a></td><td><code>SCR-NTF-003</code></td><td>list-search</td><td><code>/admin/notifications/delivery</code></td></tr>
+</tbody></table></div></section>
+<section class="ww-card"><h2>Platform and Tenancy (15)</h2><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Platform and Tenancy screens</caption><thead><tr><th scope="col">Screen</th><th scope="col">Id</th><th scope="col">Kind</th><th scope="col">Route</th></tr></thead><tbody>
+<tr><td><a class="ww-rec" href="scr-plt-site-list.html">Site list</a></td><td><code>SCR-PLT-001</code></td><td>list-search</td><td><code>/admin/sites</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-plt-site-add.html">Site add</a></td><td><code>SCR-PLT-002</code></td><td>add</td><td><code>/admin/sites/new</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-plt-site-detail.html">Site detail</a></td><td><code>SCR-PLT-003</code></td><td>edit-detail</td><td><code>/admin/sites/:id</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-plt-orgsettings-detail.html">Orgsettings detail</a></td><td><code>SCR-PLT-004</code></td><td>edit-detail</td><td><code>/admin/settings</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-plt-configchange-list.html">Configchange list</a></td><td><code>SCR-PLT-005</code></td><td>list-search</td><td><code>/admin/config-changes</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-plt-about.html">About</a></td><td><code>SCR-PLT-006</code></td><td>viewer</td><td><code>/about</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-plt-jobs-list.html">Jobs list</a></td><td><code>SCR-PLT-007</code></td><td>list-search</td><td><code>/admin/jobs</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-plt-tenant-list.html">Tenant list</a></td><td><code>SCR-PLT-008</code></td><td>list-search</td><td><code>/operator/tenants</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-plt-tenant-add.html">Tenant add</a></td><td><code>SCR-PLT-009</code></td><td>add</td><td><code>/operator/tenants/new</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-plt-tenant-detail.html">Tenant detail</a></td><td><code>SCR-PLT-010</code></td><td>edit-detail</td><td><code>/operator/tenants/:id</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-plt-operator-list.html">Operator list</a></td><td><code>SCR-PLT-011</code></td><td>list-search</td><td><code>/operator/accounts</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-plt-operator-form.html">Operator form</a></td><td><code>SCR-PLT-012</code></td><td>add (single-section form)</td><td><code>/operator/accounts/new and /operator/accounts/:id</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-plt-template-list.html">Template list</a></td><td><code>SCR-PLT-013</code></td><td>list-search</td><td><code>/operator/templates</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-plt-template-form.html">Template form</a></td><td><code>SCR-PLT-014</code></td><td>add (single-section form)</td><td><code>/operator/templates/new and /operator/templates/:id</code></td></tr>
+<tr><td><a class="ww-rec" href="scr-plt-opsregister-list.html">Opsregister list</a></td><td><code>SCR-PLT-015</code></td><td>list-search</td><td><code>/operator/operations</code></td></tr>
+</tbody></table></div></section>
+<p class="ww-foot">Generated from the five Functional Spec screen registries (section 7). 2026-10-30.</p><section class="ww-card"><h2>Run 2 additions (13 screens)</h2>
+<div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Run 2 additions</caption><thead><tr><th scope="col">Screen</th><th scope="col">Id</th><th scope="col">Kind</th><th scope="col">Route</th><th scope="col">Run</th></tr></thead><tbody>
+<tr><td><a class="ww-rec" href="scr-idn-saml-config.html">Company sign-in (SAML)</a></td><td><code>SCR-IDN-018</code></td><td>edit-detail (single-section form)</td><td><code>/admin/sign-in/saml</code></td><td>Run 2</td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-signin-saml.html">Sign in (company sign-in variant)</a></td><td><code>SCR-IDN-019</code></td><td>flow</td><td><code>/sign-in</code></td><td>Run 2</td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-passkey-enrol.html">Add a passkey</a></td><td><code>SCR-IDN-020</code></td><td>flow</td><td><code>/account/passkeys/new</code></td><td>Run 2</td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-mfa-passkey.html">Second step</a></td><td><code>SCR-IDN-021</code></td><td>flow</td><td><code>/sign-in/second-step</code></td><td>Run 2</td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-account-passkeys.html">My account: passkeys</a></td><td><code>SCR-IDN-022</code></td><td>edit-detail</td><td><code>/account (Passkeys section)</code></td><td>Run 2</td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-qualification-evidence.html">Qualification: evidence</a></td><td><code>SCR-IDN-023</code></td><td>add (single-section form)</td><td><code>/admin/users/:id/qualifications/:qid</code></td><td>Run 2</td></tr>
+<tr><td><a class="ww-rec" href="scr-plt-limit-notice.html">Limit and restore notices</a></td><td><code>SCR-PLT-016</code></td><td>viewer (shared notice)</td><td><code>(banner on any route)</code></td><td>Run 2</td></tr>
+<tr><td><a class="ww-rec" href="scr-idn-invitation-link.html">Invitation and reset link</a></td><td><code>SCR-IDN-024</code></td><td>flow</td><td><code>/invitation#token and /password/reset#token</code></td><td>Run 2</td></tr>
+<tr><td><a class="ww-rec" href="scr-ast-custody-list.html">Custody: who has what</a></td><td><code>SCR-AST-019</code></td><td>list-search</td><td><code>/assets/custody</code></td><td>Run 2</td></tr>
+<tr><td><a class="ww-rec" href="scr-ast-custody-checkout.html">Check out an asset</a></td><td><code>SCR-AST-020</code></td><td>add</td><td><code>/assets/custody/check-out</code></td><td>Run 2</td></tr>
+<tr><td><a class="ww-rec" href="scr-ast-custody-checkin.html">Check in an asset</a></td><td><code>SCR-AST-021</code></td><td>edit-detail (single-section form)</td><td><code>/assets/custody/:id/check-in</code></td><td>Run 2</td></tr>
+<tr><td><a class="ww-rec" href="scr-ast-asset-detail-custody.html">Asset AST-000231: custody</a></td><td><code>SCR-AST-022</code></td><td>edit-detail</td><td><code>/assets/:id (Custody tab)</code></td><td>Run 2</td></tr>
+</tbody></table></div></section>
+<section class="ww-card"><h2>Run 3 additions (31 screens: requests, work orders, checklists, comments, signatures)</h2>
+<div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Run 3 additions</caption><thead><tr><th scope="col">Screen</th><th scope="col">Id</th><th scope="col">Kind</th><th scope="col">Route</th><th scope="col">Run</th></tr></thead><tbody>
+<tr><td><a class="ww-rec" href="scr-wrq-intake-admin.html">Public request link</a></td><td><code>scr-wrq-intake-admin</code></td><td>add / form</td><td><code>/settings/requests/intake</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wrq-public-form.html">Report a problem</a></td><td><code>scr-wrq-public-form</code></td><td>flow</td><td><code>/r/{linkToken}</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wrq-public-confirm.html">Report received</a></td><td><code>scr-wrq-public-confirm</code></td><td>flow</td><td><code>/r/{linkToken}/sent and /confirm/{token}</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wrq-public-status.html">Request status</a></td><td><code>scr-wrq-public-status</code></td><td>flow</td><td><code>/status/{statusToken}</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wrq-queue.html">Requests to triage</a></td><td><code>scr-wrq-queue</code></td><td>list-search</td><td><code>/requests</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wrq-detail.html">Request REQ-000412</a></td><td><code>scr-wrq-detail</code></td><td>edit-detail</td><td><code>/requests/{id}</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wrq-convert.html">Convert to work order</a></td><td><code>scr-wrq-convert</code></td><td>add / form</td><td><code>/requests/{id}/convert (page or dialog)</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wrq-category-list.html">Request categories</a></td><td><code>scr-wrq-category-list</code></td><td>list-search</td><td><code>/settings/requests/categories</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wrq-category-form.html">Request category</a></td><td><code>scr-wrq-category-form</code></td><td>add / form</td><td><code>/settings/requests/categories/{id}</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wrq-staff-add.html">Add a request</a></td><td><code>scr-wrq-staff-add</code></td><td>add / form</td><td><code>/requests/new</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-chk-template-list.html">Checklist templates</a></td><td><code>scr-chk-template-list</code></td><td>list-search</td><td><code>/checklists/templates</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-chk-template-editor.html">Checklist template</a></td><td><code>scr-chk-template-editor</code></td><td>add / form</td><td><code>/checklists/templates/{id}</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-chk-inspection-record.html">Inspection record</a></td><td><code>scr-chk-inspection-record</code></td><td>add / form</td><td><code>/work-orders/{id}/inspection/{recordId}</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-cmt-thread.html">Comments</a></td><td><code>scr-cmt-thread</code></td><td>shared panel/dialog</td><td><code>panel inside /requests/{id} and /work-orders/{id}</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-sig-dialog.html">Signature dialog</a></td><td><code>scr-sig-dialog</code></td><td>flow</td><td><code>dialog in closeout, verify, checklist signature step</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wom-list.html">Work orders</a></td><td><code>scr-wom-list</code></td><td>list-search</td><td><code>/work-orders</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wom-add.html">Add work order</a></td><td><code>scr-wom-add</code></td><td>add / form</td><td><code>/work-orders/new</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wom-detail.html">Work order detail</a></td><td><code>scr-wom-detail</code></td><td>edit-detail</td><td><code>/work-orders/:id</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wom-my-work.html">My work (phone first)</a></td><td><code>scr-wom-my-work</code></td><td>list-search</td><td><code>/my-work</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wom-execute.html">Do the work (phone first)</a></td><td><code>scr-wom-execute</code></td><td>add / form</td><td><code>/my-work/:id</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wom-closeout.html">Complete work order</a></td><td><code>scr-wom-closeout</code></td><td>add / form</td><td><code>/work-orders/:id/closeout</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wom-verify.html">Verify work order</a></td><td><code>scr-wom-verify</code></td><td>add / form</td><td><code>/work-orders/:id/verify</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wom-time-add.html">Add time</a></td><td><code>scr-wom-time-add</code></td><td>add / form</td><td><code>/work-orders/:id/time/new</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wom-assign.html">Assign work order</a></td><td><code>scr-wom-assign</code></td><td>shared panel/dialog</td><td><code>/work-orders/:id/assign</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wom-approval.html">Approvals</a></td><td><code>scr-wom-approval</code></td><td>add / form</td><td><code>/work-orders/approvals</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wom-print.html">Print work order</a></td><td><code>scr-wom-print</code></td><td>flow</td><td><code>/work-orders/:id/print</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wom-bulk.html">Bulk actions</a></td><td><code>scr-wom-bulk</code></td><td>add / form</td><td><code>/work-orders/bulk</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wom-import-wizard.html">Import work order history</a></td><td><code>scr-wom-import-wizard</code></td><td>wizard</td><td><code>/work-orders/import</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wom-type-list.html">Work order types</a></td><td><code>scr-wom-type-list</code></td><td>list-search</td><td><code>/admin/work-order-types</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wom-priority-list.html">Priorities</a></td><td><code>scr-wom-priority-list</code></td><td>list-search</td><td><code>/admin/work-order-priorities</code></td><td>Run 3</td></tr>
+<tr><td><a class="ww-rec" href="scr-wom-status-reasons.html">Hold, cancel and decline reasons</a></td><td><code>scr-wom-status-reasons</code></td><td>add / form</td><td><code>/admin/work-order-reasons</code></td><td>Run 3</td></tr>
+</tbody></table></div></section>
+<section class="ww-card"><h2>Run 4 additions (31 screens: PM schedules, clocks, inspections, planning, automation, projects)</h2>
+<div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Run 4 additions</caption><thead><tr><th scope="col">Screen</th><th scope="col">Id</th><th scope="col">Kind</th><th scope="col">Route</th><th scope="col">Run</th></tr></thead><tbody>
+<tr><td><a class="ww-rec" href="scr-aut-rule-form.html">Automation rule</a></td><td><code>scr-aut-rule-form</code></td><td>add / form</td><td><code>/admin/automation/rules/:ruleId</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-aut-rule-list.html">Automation rules</a></td><td><code>scr-aut-rule-list</code></td><td>list-search</td><td><code>/admin/automation/rules</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-aut-rule-test.html">Test rule (dry run)</a></td><td><code>scr-aut-rule-test</code></td><td>flow</td><td><code>/admin/automation/rules/:ruleId/test</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-aut-run-log.html">Automation run log</a></td><td><code>scr-aut-run-log</code></td><td>list-search</td><td><code>/admin/automation/runs</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-clk-template-form.html">Clock template (with Try it calculator)</a></td><td><code>scr-clk-template-form</code></td><td>add / form</td><td><code>/clocks/templates/new and /clocks/templates/:id</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-clk-template-list.html">Clock templates</a></td><td><code>scr-clk-template-list</code></td><td>list-search</td><td><code>/clocks/templates</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-clk-wo-panel.html">Work order clock panel</a></td><td><code>scr-clk-wo-panel</code></td><td>shared panel/dialog</td><td><code>/work-orders/:id (panel)</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-ins-tracker-detail.html">Inspection record</a></td><td><code>scr-ins-tracker-detail</code></td><td>edit-detail</td><td><code>/scheduling/inspections/:id</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-ins-tracker-list.html">Inspection tracker</a></td><td><code>scr-ins-tracker-list</code></td><td>list-search</td><td><code>/scheduling/inspections</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-pln-availability.html">Availability</a></td><td><code>scr-pln-availability</code></td><td>add / form</td><td><code>/planning/availability</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-pln-backlog.html">Backlog</a></td><td><code>scr-pln-backlog</code></td><td>list-search</td><td><code>/planning/backlog</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-pln-board.html">Schedule board</a></td><td><code>scr-pln-board</code></td><td>list-board</td><td><code>/planning/board</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-pln-calendar-exclusions.html">Site calendar exceptions</a></td><td><code>scr-pln-calendar-exclusions</code></td><td>add / form</td><td><code>/planning/calendar-exclusions</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-pln-freeze.html">Frozen weeks and break-ins</a></td><td><code>scr-pln-freeze</code></td><td>add / form</td><td><code>/planning/freeze</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-pln-myday.html">My day (phone first)</a></td><td><code>scr-pln-myday</code></td><td>list-phone</td><td><code>/my-day</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-pln-print.html">Print schedule</a></td><td><code>scr-pln-print</code></td><td>flow</td><td><code>/planning/print</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-pln-readiness.html">Readiness</a></td><td><code>scr-pln-readiness</code></td><td>shared panel/dialog</td><td><code>/planning/readiness/:workOrderId</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-pln-schedule-dialog.html">Schedule to</a></td><td><code>scr-pln-schedule-dialog</code></td><td>shared panel/dialog</td><td><code>/planning/schedule/:workOrderId</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-pln-site-timezone.html">Site time zone</a></td><td><code>scr-pln-site-timezone</code></td><td>add / form</td><td><code>/sites/:siteId/time-zone</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-pm-change-review.html">Review PM change</a></td><td><code>scr-pm-change-review</code></td><td>add / form</td><td><code>/scheduling/pm/:id/changes/:proposalId</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-pm-compliance.html">PM compliance (cycle facts)</a></td><td><code>scr-pm-compliance</code></td><td>report</td><td><code>/scheduling/compliance</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-pm-detail.html">PM schedule detail (with meter forecast panel)</a></td><td><code>scr-pm-detail</code></td><td>edit-detail</td><td><code>/scheduling/pm/:id</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-pm-form.html">PM schedule</a></td><td><code>scr-pm-form</code></td><td>add / form</td><td><code>/scheduling/pm/new and /scheduling/pm/:id/edit</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-pm-import.html">Import PM schedules (CSV)</a></td><td><code>scr-pm-import</code></td><td>wizard</td><td><code>/scheduling/pm/import</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-pm-list.html">PM schedules</a></td><td><code>scr-pm-list</code></td><td>list-search</td><td><code>/scheduling/pm</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-pm-lookahead.html">PM look-ahead and parts forecast</a></td><td><code>scr-pm-lookahead</code></td><td>list-search</td><td><code>/scheduling/lookahead</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-pm-route-form.html">Inspection route</a></td><td><code>scr-pm-route-form</code></td><td>add / form</td><td><code>/scheduling/routes/new and /scheduling/routes/:id</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-pm-suspend.html">Suspend, resume or retire a PM</a></td><td><code>scr-pm-suspend</code></td><td>shared panel/dialog</td><td><code>/scheduling/pm/:id (dialog)</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-prj-detail.html">Project detail (roll-ups)</a></td><td><code>scr-prj-detail</code></td><td>edit-detail</td><td><code>/projects/:projectId</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-prj-form.html">Project</a></td><td><code>scr-prj-form</code></td><td>add / form</td><td><code>/projects/:projectId/edit</code></td><td>Run 4</td></tr>
+<tr><td><a class="ww-rec" href="scr-prj-list.html">Projects</a></td><td><code>scr-prj-list</code></td><td>list-search</td><td><code>/projects</code></td><td>Run 4</td></tr>
+</tbody></table></div><p class="ww-foot">The meter forecast (registry id <code>scr-pm-meter-forecast</code>) is a panel inside <a href="scr-pm-detail.html#meter-forecast">scr-pm-detail</a>. Menu: Scheduling group, Automation and Clocks under Admin, Projects under Work orders.</p></section>
+<section class="ww-card"><h2>Run 5 additions (29 new screens and 2 updated wizards: parts, stock, counts, calibration, vendors, purchasing)</h2>
+<div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Run 5 additions</caption><thead><tr><th scope="col">Screen</th><th scope="col">Id</th><th scope="col">Kind</th><th scope="col">Route</th><th scope="col">Run</th></tr></thead><tbody>
+<tr><td><a class="ww-rec" href="scr-cal-list.html">Calibration</a></td><td><code>scr-cal-list</code></td><td>list-search</td><td><code>/parts/calibration</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-cal-record.html">Calibration record CAL-000012</a></td><td><code>scr-cal-record</code></td><td>add / form</td><td><code>/assets/:id/calibration and /calibration/:id</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-cnt-list.html">Counts</a></td><td><code>scr-cnt-list</code></td><td>list-search</td><td><code>/counts</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-cnt-review.html">Review count CNT-0004</a></td><td><code>scr-cnt-review</code></td><td>add / form</td><td><code>/counts/:id/review</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-imp-parts-vendors-stock.html">Imports: parts, vendors, stock levels</a></td><td><code>scr-imp-parts-vendors-stock</code></td><td>wizard</td><td><code>/admin/imports/new (existing wizard, templates Parts, Vendors, Stock levels)</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-po-detail.html">Purchase order PO-000012</a></td><td><code>scr-po-detail</code></td><td>edit-detail</td><td><code>/parts/purchase-orders/:id</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-po-form.html">Purchase order</a></td><td><code>scr-po-form</code></td><td>add / form</td><td><code>/parts/purchase-orders/new and /parts/purchase-orders/:id/edit</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-po-list.html">Purchase orders</a></td><td><code>scr-po-list</code></td><td>list-search</td><td><code>/parts/purchase-orders</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-po-print.html">Print view: PO-000012</a></td><td><code>scr-po-print</code></td><td>flow</td><td><code>/parts/purchase-orders/:id/print</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-prt-detail.html">HYD-46 Hydraulic oil AW46</a></td><td><code>scr-prt-detail</code></td><td>edit-detail</td><td><code>/parts/:id</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-prt-form.html">Part</a></td><td><code>scr-prt-form</code></td><td>add / form</td><td><code>/parts/new and /parts/:id/edit</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-prt-label.html">Part and bin labels</a></td><td><code>scr-prt-label</code></td><td>flow</td><td><code>/parts/labels</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-prt-list.html">Parts</a></td><td><code>scr-prt-list</code></td><td>list-search</td><td><code>/parts</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-prt-review.html">Parts to review</a></td><td><code>scr-prt-review</code></td><td>list-search</td><td><code>/parts/review</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-rcv-list.html">Receiving</a></td><td><code>scr-rcv-list</code></td><td>list-search</td><td><code>/parts/receiving</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-req-approve.html">Approve requisition REQ-000031</a></td><td><code>scr-req-approve</code></td><td>add / form</td><td><code>/parts/requisitions/:id/approve</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-req-form.html">Requisition</a></td><td><code>scr-req-form</code></td><td>add / form</td><td><code>/parts/requisitions/new and /parts/requisitions/:id/edit</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-req-list.html">Requisitions</a></td><td><code>scr-req-list</code></td><td>list-search</td><td><code>/parts/requisitions</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-stk-adjust.html">Receive, adjust, scrap or reverse</a></td><td><code>scr-stk-adjust</code></td><td>shared panel/dialog</td><td><code>/stock/adjust (dialog over part or ledger)</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-stk-availability.html">Parts availability</a></td><td><code>scr-stk-availability</code></td><td>shared panel/dialog</td><td><code>/work-orders/:id (panel); /scheduling/pm look-ahead; /planning/board</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-stk-ledger.html">Stock ledger</a></td><td><code>scr-stk-ledger</code></td><td>list-search</td><td><code>/stock/ledger</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-stk-reorder.html">Reorder suggestions</a></td><td><code>scr-stk-reorder</code></td><td>list-search</td><td><code>/stock/reorder</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-stk-rooms.html">Storerooms</a></td><td><code>scr-stk-rooms</code></td><td>list-search</td><td><code>/storerooms</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-stk-transfer-form.html">Transfer TRF-0009</a></td><td><code>scr-stk-transfer-form</code></td><td>add / form</td><td><code>/stock/transfers/new and /stock/transfers/:id</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-stk-transfer-list.html">Transfers</a></td><td><code>scr-stk-transfer-list</code></td><td>list-search</td><td><code>/stock/transfers</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-ven-detail.html">Delta Bearing &amp; Seal Supply</a></td><td><code>scr-ven-detail</code></td><td>edit-detail</td><td><code>/parts/vendors/:id</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-ven-form.html">Vendor</a></td><td><code>scr-ven-form</code></td><td>add / form</td><td><code>/parts/vendors/new and /parts/vendors/:id/edit</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-ven-list.html">Vendors</a></td><td><code>scr-ven-list</code></td><td>list-search</td><td><code>/parts/vendors</code></td><td>Run 5</td></tr>
+<tr><td><a class="ww-rec" href="scr-wo-parts-panel.html">Work order parts</a></td><td><code>scr-wo-parts-panel</code></td><td>shared panel/dialog</td><td><code>/work-orders/:id/execute (parts panel)</code></td><td>Run 5</td></tr>
+</tbody></table></div><p class="ww-foot">The two wizards <a href="scr-wiz-cycle-count.html">scr-wiz-cycle-count</a> (SCR-WIZ-009) and <a href="scr-wiz-po-receive.html">scr-wiz-po-receive</a> (SCR-WIZ-008) are listed under Shared layout and were updated in Run 5 (blind counts and variance; held lines and tolerances). Existing screens with edits (no new file): <a href="scr-wo-parts-panel.html">work order parts panel</a>, <a href="scr-imp-parts-vendors-stock.html">import wizard with three new templates</a>. The Parts menu group is live (Parts, Storerooms, Stock, Counts, Calibration, Vendors, Requisitions, Purchase orders, Receiving, Parts to review).</p></section>
+<section class="ww-card"><h2>Run 6 additions (27 screens: reports, KPIs, dashboards, schedules, API, webhooks, sandbox, onboarding, imports and exports)</h2>
+<div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Run 6 additions</caption><thead><tr><th scope="col">Screen</th><th scope="col">Id</th><th scope="col">Kind</th><th scope="col">Route (proposal)</th><th scope="col">Run</th></tr></thead><tbody>
+<tr><td><a class="ww-rec" href="scr-rpt-home.html">Home dashboard</a></td><td><code>scr-rpt-home</code></td><td>dashboard</td><td><code>/ (Home when reports.view; also /reports/dashboard)</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-rpt-dash-edit.html">Edit dashboard</a></td><td><code>scr-rpt-dash-edit</code></td><td>add / form</td><td><code>/reports/dashboards/:id/edit</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-rpt-dash-list.html">Dashboards</a></td><td><code>scr-rpt-dash-list</code></td><td>list-search</td><td><code>/reports/dashboards</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-rpt-ops-leader.html">Operations leader page</a></td><td><code>scr-rpt-ops-leader</code></td><td>dashboard</td><td><code>/reports/operations</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-rpt-catalog.html">Report catalog</a></td><td><code>scr-rpt-catalog</code></td><td>list-search</td><td><code>/reports/catalog</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-rpt-viewer.html">Report</a></td><td><code>scr-rpt-viewer</code></td><td>report viewer</td><td><code>/reports/catalog/:code</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-rpt-builder.html">Report builder</a></td><td><code>scr-rpt-builder</code></td><td>add / form</td><td><code>/reports/builder</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-rpt-saved.html">Saved reports</a></td><td><code>scr-rpt-saved</code></td><td>list-search</td><td><code>/reports/saved</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-kpi-library.html">KPI library</a></td><td><code>scr-kpi-library</code></td><td>list-search</td><td><code>/reports/kpis</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-kpi-version.html">KPI version</a></td><td><code>scr-kpi-version</code></td><td>edit-detail</td><td><code>/reports/kpis/:code/versions/:n</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-kpi-settings.html">Report settings</a></td><td><code>scr-kpi-settings</code></td><td>add / form</td><td><code>/reports/settings</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-kpi-targets.html">KPI targets</a></td><td><code>scr-kpi-targets</code></td><td>list-search</td><td><code>/reports/targets</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-kpi-trend.html">KPI trend</a></td><td><code>scr-kpi-trend</code></td><td>report viewer</td><td><code>/reports/kpis/:code/trend</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-kpi-alerts.html">KPI alerts</a></td><td><code>scr-kpi-alerts</code></td><td>list-search</td><td><code>/reports/alerts</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-rpt-budgets.html">Budgets</a></td><td><code>scr-rpt-budgets</code></td><td>list-search</td><td><code>/reports/budgets</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-rpt-schedules.html">Report schedules</a></td><td><code>scr-rpt-schedules</code></td><td>list-search</td><td><code>/reports/schedules</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-rpt-schedule-form.html">New report schedule</a></td><td><code>scr-rpt-schedule-form</code></td><td>add / form</td><td><code>/reports/schedules/new and /reports/schedules/:id</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-rpt-deliveries.html">Delivery log</a></td><td><code>scr-rpt-deliveries</code></td><td>list-search</td><td><code>/reports/schedules/deliveries</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-rpt-dq.html">Data quality dashboard</a></td><td><code>scr-rpt-dq</code></td><td>dashboard</td><td><code>/reports/data-quality</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-rpt-compliance.html">Compliance reports</a></td><td><code>scr-rpt-compliance</code></td><td>report viewer</td><td><code>/reports/compliance</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-rpt-packet.html">Audit packets</a></td><td><code>scr-rpt-packet</code></td><td>flow</td><td><code>/reports/packets</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-rpt-exec-summary.html">Monthly executive summary</a></td><td><code>scr-rpt-exec-summary</code></td><td>flow</td><td><code>/reports/executive-summary/:month/print</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-api-docs.html">API</a></td><td><code>scr-api-docs</code></td><td>edit-detail</td><td><code>/reports/api</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-wh-subscriptions.html">Webhooks and events</a></td><td><code>scr-wh-subscriptions</code></td><td>list-search</td><td><code>/reports/webhooks</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-sbx-operator.html">Sandboxes (operator console)</a></td><td><code>scr-sbx-operator</code></td><td>list-search</td><td><code>/operator/sandboxes</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-wiz-onboarding.html">Set up your starting data</a></td><td><code>scr-wiz-onboarding</code></td><td>wizard</td><td><code>/admin/onboarding/step/:n</code></td><td>Run 6</td></tr>
+<tr><td><a class="ww-rec" href="scr-imp-catalog.html">Imports and exports</a></td><td><code>scr-imp-catalog</code></td><td>list-search</td><td><code>/reports/imports-exports</code></td><td>Run 6</td></tr>
+</tbody></table></div><section class="ww-card"><h2>Run 8 - Native mobile app (41 screens, phone frames 390 x 844)</h2><p>Shown on the Expo web target; React Native core components re-express the same tokens (assets/mobile.css). Touch targets 48 px, glove mode 56 px (MOB-15 usability baseline; WCAG N/A). All <code>ui_reviewed: auto</code>. Ids follow the Run 8 functional specs; scr-mob-lock (lock screen) is an addition.</p><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Run 8 - Native mobile app (41 screens, phone frames 390 x 844)</caption><thead><tr><th scope="col">Screen</th><th scope="col">Id</th><th scope="col">Kind</th><th scope="col">Route</th><th scope="col">Run</th></tr></thead><tbody>
+<tr><td><a class="ww-rec" href="scr-mob-signin.html">Sign in</a></td><td><code>scr-mob-signin</code></td><td>public-flow</td><td><code>/sign-in</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-unlock.html">Unlock</a></td><td><code>scr-mob-unlock</code></td><td>public-flow</td><td><code>/unlock</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-lock.html">Locked</a></td><td><code>scr-mob-lock</code></td><td>public-flow</td><td><code>/locked</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-myday.html">My day</a></td><td><code>scr-mob-myday</code></td><td>list-search</td><td><code>/(app)/my-day</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-wo-detail.html">Work order detail</a></td><td><code>scr-mob-wo-detail</code></td><td>edit-detail</td><td><code>/(app)/work/[id]</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-wo-status.html">Change status</a></td><td><code>scr-mob-wo-status</code></td><td>edit-detail</td><td><code>/(app)/work/[id]/status</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-time.html">Time</a></td><td><code>scr-mob-time</code></td><td>edit-detail</td><td><code>/(app)/work/[id]/time</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-checklist.html">Checklist</a></td><td><code>scr-mob-checklist</code></td><td>edit-detail</td><td><code>/(app)/work/[id]/checklist</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-readings.html">Readings</a></td><td><code>scr-mob-readings</code></td><td>edit-detail</td><td><code>/(app)/work/[id]/readings</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-parts.html">Parts</a></td><td><code>scr-mob-parts</code></td><td>edit-detail</td><td><code>/(app)/work/[id]/parts</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-scan.html">Scan</a></td><td><code>scr-mob-scan</code></td><td>edit-detail</td><td><code>/scan</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-notes.html">Notes</a></td><td><code>scr-mob-notes</code></td><td>edit-detail</td><td><code>/(app)/work/[id]/notes</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-camera.html">Photos</a></td><td><code>scr-mob-camera</code></td><td>edit-detail</td><td><code>/(app)/work/[id]/photo</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-markup.html">Mark up photo</a></td><td><code>scr-mob-markup</code></td><td>edit-detail</td><td><code>/(app)/photo/[localId]/markup</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-request-new.html">New request</a></td><td><code>scr-mob-request-new</code></td><td>edit-detail</td><td><code>/(app)/request/new</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-closeout.html">Close out</a></td><td><code>scr-mob-closeout</code></td><td>edit-detail</td><td><code>/(app)/work/[id]/closeout</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-signature.html">Sign</a></td><td><code>scr-mob-signature</code></td><td>edit-detail</td><td><code>/(app)/work/[id]/sign</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-sync.html">Sync</a></td><td><code>scr-mob-sync</code></td><td>dashboard</td><td><code>/sync</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-settings.html">Settings</a></td><td><code>scr-mob-settings</code></td><td>edit-detail</td><td><code>/settings</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-update-required.html">Update required</a></td><td><code>scr-mob-update-required</code></td><td>public-flow</td><td><code>/update-required</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-wipe.html">Device removed</a></td><td><code>scr-mob-wipe</code></td><td>public-flow</td><td><code>/wipe</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-workstation.html">Switch user</a></td><td><code>scr-mob-workstation</code></td><td>edit-detail</td><td><code>/(app)/workstation</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-mfa.html">Second step</a></td><td><code>scr-mob-mfa</code></td><td>public-flow</td><td><code>/sign-in/mfa</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-pin-setup.html">Set your PIN</a></td><td><code>scr-mob-pin-setup</code></td><td>edit-detail</td><td><code>/security/pin</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-grant-expired.html">Sign in again</a></td><td><code>scr-mob-grant-expired</code></td><td>public-flow</td><td><code>/unlock/expired</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-wo-list.html">Work</a></td><td><code>scr-mob-wo-list</code></td><td>list-search</td><td><code>/(app)/work</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-asset.html">Asset</a></td><td><code>scr-mob-asset</code></td><td>edit-detail</td><td><code>/(app)/asset/[id]</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-docs.html">Documents</a></td><td><code>scr-mob-docs</code></td><td>list-search</td><td><code>/(app)/asset/[id]/documents</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-step.html">Checklist step</a></td><td><code>scr-mob-step</code></td><td>edit-detail</td><td><code>/(app)/work/[id]/checklist/[stepId]</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-part-issue.html">Issue part</a></td><td><code>scr-mob-part-issue</code></td><td>edit-detail</td><td><code>/(app)/work/[id]/parts/issue</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-countsheet.html">Count sheet</a></td><td><code>scr-mob-countsheet</code></td><td>list-search</td><td><code>/(app)/inventory/count/[id]</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-wo-new.html">New work order</a></td><td><code>scr-mob-wo-new</code></td><td>wizard</td><td><code>/(app)/work/new</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-privacy.html">Privacy</a></td><td><code>scr-mob-privacy</code></td><td>edit-detail</td><td><code>/(app)/settings/privacy</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-notfound.html">Not found</a></td><td><code>scr-mob-notfound</code></td><td>public-flow</td><td><code>/+not-found</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-conflict.html">Conflict</a></td><td><code>scr-mob-conflict</code></td><td>edit-detail</td><td><code>/(app)/sync/conflict/[opId]</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-rejected.html">Rejected entry</a></td><td><code>scr-mob-rejected</code></td><td>edit-detail</td><td><code>/(app)/sync/rejected/[opId]</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-download.html">Download more</a></td><td><code>scr-mob-download</code></td><td>edit-detail</td><td><code>/(app)/settings/download</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-device.html">This device</a></td><td><code>scr-mob-device</code></td><td>edit-detail</td><td><code>/(app)/settings/device</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-sync-ledger.html">Sent entries</a></td><td><code>scr-mob-sync-ledger</code></td><td>list-search</td><td><code>/(app)/sync/ledger</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-notifications.html">Notifications</a></td><td><code>scr-mob-notifications</code></td><td>list-search</td><td><code>/(app)/notifications</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-mob-push-prefs.html">Notification settings</a></td><td><code>scr-mob-push-prefs</code></td><td>edit-detail</td><td><code>/(app)/settings/notifications</code></td><td>Run 8</td></tr>
+</tbody></table></div></section>
+<section class="ww-card"><h2>Run 8 - Device administration (6 screens, admin web)</h2><p>Standard admin layout; Admin menu gains Devices, Mobile settings and Held entries. All <code>ui_reviewed: auto</code>.</p><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Run 8 - Device administration (6 screens, admin web)</caption><thead><tr><th scope="col">Screen</th><th scope="col">Id</th><th scope="col">Kind</th><th scope="col">Route</th><th scope="col">Run</th></tr></thead><tbody>
+<tr><td><a class="ww-rec" href="scr-dev-list.html">Devices</a></td><td><code>scr-dev-list</code></td><td>list-search</td><td><code>/admin/devices</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-dev-detail.html">Stores tablet 2</a></td><td><code>scr-dev-detail</code></td><td>edit-detail</td><td><code>/admin/devices/:id</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-dev-settings.html">Mobile settings</a></td><td><code>scr-dev-settings</code></td><td>edit-detail</td><td><code>/admin/devices/settings</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-dev-quarantine.html">Held entries</a></td><td><code>scr-dev-quarantine</code></td><td>list-search</td><td><code>/admin/devices/quarantine</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-dev-push-settings.html">Push settings</a></td><td><code>scr-dev-push-settings</code></td><td>edit-detail</td><td><code>/admin/devices/push-settings</code></td><td>Run 8</td></tr>
+<tr><td><a class="ww-rec" href="scr-dev-conflicts.html">Sync conflicts</a></td><td><code>scr-dev-conflicts</code></td><td>list-search</td><td><code>/devices/conflicts</code></td><td>Run 8</td></tr>
+</tbody></table></div></section>
+<p class="ww-foot">Routes are proposals: the built product uses ONE lazy parent route <code>reports</code> (Addendum D23). The Reports menu group is live (Dashboards, Report catalog, Report builder, Saved reports, KPI library, Targets, Schedules, Data quality, Compliance, Audit packets, API and webhooks, Imports and exports); Sandboxes joins the operator console menu. Existing screens with edits (no new file): the navigation shell and Home (role dashboard when the person holds reports.view, the card page stays as Home (links)), the PM compliance screen (computed percentage), the calibration list and form (CO-R6-5).</p></section>
+</main></div></body></html>

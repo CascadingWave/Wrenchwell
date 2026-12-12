@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- ROUTE: /planning/calendar-exclusions -->
+<!-- SCREEN: scr-pln-calendar-exclusions | kind: list-form | requirements: PLN-08 | roles: ADM VCEX; SUP V; PLN V | permission: scheduling.administer (view: scheduling.view) | Run 4 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site calendar exceptions - Wrenchwell mockup scr-pln-calendar-exclusions</title>
+<link rel="stylesheet" href="assets/mockups.css">
+<style>
+.pln-tz{font-size:12px;color:var(--ww-mid);border:1px solid var(--ww-border);border-radius:4px;padding:0 4px;margin-left:2px}
+.pln-board{display:grid;grid-template-columns:170px repeat(7,minmax(128px,1fr));border:1px solid var(--ww-border);border-radius:var(--ww-r2);overflow-x:auto;background:var(--ww-surface)}
+.pln-board>div{border-right:1px solid var(--ww-border);border-bottom:1px solid var(--ww-border);padding:6px;min-height:44px;font-size:14px}
+.pln-board .pln-h{background:var(--ww-surface-alt,#f3f2fb);font-weight:700;position:sticky;top:0}
+.pln-board .pln-off{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(120,120,160,.12) 6px 12px)}
+.pln-board .pln-who{font-weight:700}
+.pln-card{border:1px solid var(--ww-border);border-left:4px solid var(--ww-brand-strong,#4a47a3);border-radius:6px;padding:4px 6px;margin:4px 0;background:var(--ww-surface)}
+.pln-card .ww-btn{min-height:28px;padding:2px 8px;font-size:13px;margin-top:4px}
+.pln-cap{display:block;font-size:12px;color:var(--ww-mid)}
+.pln-daylist{display:none}
+.pln-frozen{background:rgba(120,120,160,.08)}
+@media (max-width:759px){.pln-board{display:none}.pln-daylist{display:block}}
+</style></head>
+<body data-screen="scr-pln-calendar-exclusions" data-module="pln" data-route="/planning/calendar-exclusions" data-kind="list-form">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Calendar" data-group="scheduling"></div><script src="assets/shell.js"></script>
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-pln-calendar-exclusions - Run 4</span>
+  <span><b>Viewing as:</b> Supervisor (SUP)</span>
+  <span><b>Route:</b> <code>/planning/calendar-exclusions</code></span>
+  <span><b>Permission:</b> <code>scheduling.administer (view: scheduling.view)</code></span>
+  <span><b>Requirements:</b> PLN-08</span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-pln-board.html">Planned work</a></li><li aria-current="page">Calendar exceptions</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Site calendar exceptions</h1><p class="ww-sub">Days when a site does not schedule work. Dates are local dates at the site.</p></div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="submit">Add exception</button></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default</a><a href="#s-duplicate">Validation error</a><a href="#s-empty">Empty</a><a href="#s-loading">Loading</a><a href="#s-denied">Denied</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: Default"><div class="ww-state-title">State: Default</div><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Calendar exceptions</caption><thead><tr><th scope="col">Date</th><th scope="col">Name</th><th scope="col">Effect</th><th scope="col">Site</th><th scope="col">Actions</th></tr></thead><tbody><tr><td><time datetime="2026-11-26">2026-11-26</time> <span class="pln-tz" title="Site time zone America/Chicago">CT</span></td><td>Thanksgiving</td><td>No work scheduled</td><td>Northgate Plant</td><td><button class="ww-btn ww-btn-sm" type="button">Remove</button></td></tr><tr><td><time datetime="2026-12-24">2026-12-24</time> <span class="pln-tz" title="Site time zone America/Chicago">CT</span></td><td>Christmas Eve</td><td>Reduced hours (07:00 to 11:00)</td><td>Northgate Plant</td><td><button class="ww-btn ww-btn-sm" type="button">Remove</button></td></tr><tr><td><time datetime="2026-12-25">2026-12-25</time> <span class="pln-tz" title="Site time zone America/Chicago">CT</span></td><td>Christmas Day</td><td>No work scheduled</td><td>Northgate Plant</td><td><button class="ww-btn ww-btn-sm" type="button">Remove</button></td></tr></tbody></table><div class="ww-listfoot"><span>Showing 3 exceptions</span><span>Dates shown in the site time zone, America/Chicago (CT)</span><span class="ww-paginator"><span>Items per page: 25</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div></div><h2>Add exception</h2><form class="ww-form" data-ww-form="pln-calendar-exception" aria-label="Add calendar exception" onsubmit="return false"><div class="ww-field"><label for="ce-date">Date <span class="ww-req">(required)</span></label><input class="ww-input" id="ce-date" type="date" value="2027-01-01" aria-describedby="ce-date-h"><span class="ww-hint" id="ce-date-h">Site time zone: America/Chicago (CT)</span></div><div class="ww-field"><label for="ce-name">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="ce-name" type="text" value="New Year Day"></div><div class="ww-field"><label for="ce-eff">Effect <span class="ww-req">(required)</span></label><select class="ww-select" id="ce-eff"><option selected>No work scheduled</option><option>Reduced hours</option></select></div><div class="ww-formfoot"><button class="ww-btn" type="button">Cancel</button><button class="ww-btn ww-btn--primary" type="submit">Add exception</button></div></form></section>
+<section class="ww-state" id="s-duplicate" aria-label="State: Validation error"><div class="ww-state-title">State: Validation error</div><form class="ww-form" data-ww-form="pln-calendar-exception" aria-label="Add calendar exception" onsubmit="return false"><div class="ww-field is-invalid"><label for="ce-date2">Date <span class="ww-req">(required)</span></label><input class="ww-input" id="ce-date2" type="date" value="2026-11-26" aria-describedby="ce-date2-e" aria-invalid="true"><span class="ww-error" id="ce-date2-e">An exception already exists for 2026-11-26 CT.</span></div><div class="ww-field"><label for="ce-name2">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="ce-name2" type="text" value="Thanksgiving"></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Add exception</button></div></form></section>
+<section class="ww-state" id="s-empty" aria-label="State: Empty"><div class="ww-state-title">State: Empty</div><div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg><h2>No exceptions yet</h2><p>Add holidays and shutdown days so generated work lands on working days.</p><div class="ww-actions" style="justify-content:center"><button class="ww-btn ww-btn--primary" type="submit">Add exception</button></div></div></section>
+<section class="ww-state" id="s-loading" aria-label="State: Loading"><div class="ww-state-title">State: Loading</div><div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading the site calendar...</div></div></section>
+<section class="ww-state" id="s-denied" aria-label="State: Denied"><div class="ww-state-title">State: Denied</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You do not have access to the site calendar</h2><p>This needs the permission <code>scheduling.view</code>. Ask an administrator to grant it. Nothing was changed.</p></div></div></section>
+<section class="ww-state" id="s-error" aria-label="State: Error"><div class="ww-state-title">State: Error</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The site calendar could not be loaded</h2><p>Your entries are still here. Nothing was lost. Reference: ERR-4C21.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div></section>
+<section class="ww-state" id="s-unavailable" aria-label="State: Unavailable"><div class="ww-state-title">State: Unavailable</div><div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>The site calendar is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly.</p></div></div></section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Dates in the site time zone (Northgate Plant, America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

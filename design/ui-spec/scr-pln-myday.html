@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- ROUTE: /my-day -->
+<!-- SCREEN: scr-pln-myday | kind: list-phone | requirements: PLN-07 MOB | roles: TEC V (own) | permission: scheduling.view (own orders only) | Run 4 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My day - Wrenchwell mockup scr-pln-myday</title>
+<link rel="stylesheet" href="assets/mockups.css">
+<style>
+.pln-tz{font-size:12px;color:var(--ww-mid);border:1px solid var(--ww-border);border-radius:4px;padding:0 4px;margin-left:2px}
+.pln-board{display:grid;grid-template-columns:170px repeat(7,minmax(128px,1fr));border:1px solid var(--ww-border);border-radius:var(--ww-r2);overflow-x:auto;background:var(--ww-surface)}
+.pln-board>div{border-right:1px solid var(--ww-border);border-bottom:1px solid var(--ww-border);padding:6px;min-height:44px;font-size:14px}
+.pln-board .pln-h{background:var(--ww-surface-alt,#f3f2fb);font-weight:700;position:sticky;top:0}
+.pln-board .pln-off{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(120,120,160,.12) 6px 12px)}
+.pln-board .pln-who{font-weight:700}
+.pln-card{border:1px solid var(--ww-border);border-left:4px solid var(--ww-brand-strong,#4a47a3);border-radius:6px;padding:4px 6px;margin:4px 0;background:var(--ww-surface)}
+.pln-card .ww-btn{min-height:28px;padding:2px 8px;font-size:13px;margin-top:4px}
+.pln-cap{display:block;font-size:12px;color:var(--ww-mid)}
+.pln-daylist{display:none}
+.pln-frozen{background:rgba(120,120,160,.08)}
+@media (max-width:759px){.pln-board{display:none}.pln-daylist{display:block}}
+</style></head>
+<body data-screen="scr-pln-myday" data-module="pln" data-route="/my-day" data-kind="list-phone">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-bare ww-phone">
+<header class="ww-top"><a class="ww-brandname" href="scr-pln-myday.html">Wrenchwell</a><span class="ww-spacer"></span><span class="ww-user">Tess Technician</span></header>
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-pln-myday - Run 4</span>
+  <span><b>Viewing as:</b> Technician (TEC)</span>
+  <span><b>Route:</b> <code>/my-day</code></span>
+  <span><b>Permission:</b> <code>scheduling.view (own orders only)</code></span>
+  <span><b>Requirements:</b> PLN-07 MOB</span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<div class="ww-pagehead"><div><h1>My day</h1><p class="ww-sub">Your scheduled work for one day, in time order. Dates use the site time zone.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default (320 px)</a><a href="#s-empty">Empty</a><a href="#s-leave">On leave</a><a href="#s-denied">Denied</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: Default (320 px)"><div class="ww-state-title">State: Default (320 px)</div><form class="ww-form" data-ww-form="pln-myday-nav" aria-label="Choose day" onsubmit="return false"><div class="ww-seg" role="group" aria-label="Day"><label><input type="radio" name="md-d">Yesterday</label><label><input type="radio" name="md-d" checked>Today</label><label><input type="radio" name="md-d">Tomorrow</label></div></form><p class="ww-muted">Wed 2026-11-04 <span class="pln-tz">CT</span> - Northgate Plant - planned 6.5 / 8.0 h</p><div class="ww-card"><p><b>07:00 CT</b> <span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>In progress</span></p><p><a class="ww-rec" href="scr-wom-execute.html">WO-2026-000412</a> Replace seal on transfer pump 2</p><p class="ww-muted">Northgate / Line 1 - 4.0 h</p><div class="ww-actions"><a class="ww-btn ww-btn--primary" href="scr-wom-execute.html">Continue</a></div></div><div class="ww-card"><p><b>11:30 CT</b> <span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg>Scheduled</span></p><p><a class="ww-rec" href="scr-wom-execute.html">WO-2026-000409</a> Monthly lubrication, press 4</p><p class="ww-muted">Northgate / Line 2 - 2.5 h</p><div class="ww-actions"><a class="ww-btn ww-btn--primary" href="scr-wom-execute.html">Start</a></div></div></section>
+<section class="ww-state" id="s-empty" aria-label="State: Empty"><div class="ww-state-title">State: Empty</div><p class="ww-muted">Wed 2026-11-04 <span class="pln-tz">CT</span></p><div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg><h2>Nothing scheduled today</h2><p>Your supervisor schedules work to you. Check tomorrow or open My work.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="scr-wom-my-work.html">Open My work</a></div></div></section>
+<section class="ww-state" id="s-leave" aria-label="State: On leave"><div class="ww-state-title">State: On leave</div><div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9432;</span><div><h2>You are on leave today</h2><p>Leave 2026-11-10 CT to 2026-11-13 CT. No work is scheduled.</p></div></div></section>
+<section class="ww-state" id="s-denied" aria-label="State: Denied"><div class="ww-state-title">State: Denied</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You do not have access to your day</h2><p>This needs the permission <code>scheduling.view</code>. Ask an administrator to grant it. Nothing was changed.</p></div></div></section>
+<section class="ww-state" id="s-error" aria-label="State: Error"><div class="ww-state-title">State: Error</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Your day could not be loaded</h2><p>Your entries are still here. Nothing was lost. Reference: ERR-4C21.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div></section>
+<section class="ww-state" id="s-unavailable" aria-label="State: Unavailable"><div class="ww-state-title">State: Unavailable</div><div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Your day is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly.</p></div></div></section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Dates in the site time zone (Northgate Plant, America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

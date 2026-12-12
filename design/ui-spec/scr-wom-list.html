@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- ROUTE: /work-orders -->
+<!-- SCREEN: scr-wom-list | kind: list-search | requirements: WOM-02 WOM-04 WOM-06 WOM-08 WOM-37 WOM-38 WOM-42 | roles: ADM VCEX; PLN VCEX; SUP VCE; TEC V (own and site); AUD VX | permission: work_orders.view (export: work_orders.export; bulk: see scr-wom-bulk) | Run 3 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work orders - Wrenchwell mockup scr-wom-list</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-wom-list" data-module="wom" data-route="/work-orders" data-kind="list-search">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Work orders" data-group="workorders"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-wom-list - Run 3</span>
+  <span><b>Viewing as:</b> Planner (PLN)</span>
+  <span><b>Route:</b> <code>/work-orders</code></span>
+  <span><b>Permission:</b> <code>work_orders.view</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-wom-list.html">Work orders</a></li><li aria-current="page">All work orders</li></ol></nav>
+<div class="ww-pagehead">
+  <div><h1>Work orders</h1><p class="ww-sub">Search, filter and act on work orders for your sites. Closed work orders are read only.</p></div>
+  <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="scr-wom-add.html">Add work order</a></div>
+</div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default</a><a href="#s-loading">Loading</a><a href="#s-empty">Empty</a><a href="#s-noresults">No results</a><a href="#s-readonly">Read only role</a><a href="#s-denied">Denied</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a></div>
+
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: default">
+<div class="ww-state-title">State: default (populated; overdue, safety flag, on hold, blocked and closed rows all appear)</div>
+<form class="ww-filters" role="search" aria-label="Filter work orders" data-ww-form="wom-list-filter" onsubmit="return false">
+  <div class="ww-field ww-search"><label for="wq">Search <span class="ww-req">(optional)</span></label><input class="ww-input" id="wq" type="search" value="pump"></div>
+  <div class="ww-field"><label for="wst">Filter: status <span class="ww-req">(optional)</span></label><select class="ww-select" id="wst"><option selected>Any open status</option><option>Draft</option><option>Pending approval</option><option>Approved</option><option>Planned</option><option>Scheduled</option><option>In progress</option><option>On hold</option><option>Completed</option><option>Closed</option><option>Cancelled</option></select></div>
+  <div class="ww-field"><label for="wty">Filter: type <span class="ww-req">(optional)</span></label><select class="ww-select" id="wty"><option selected>Any</option><option>Corrective</option><option>Planned maintenance</option><option>Inspection</option><option>Project</option></select></div>
+  <div class="ww-field"><label for="wpr">Filter: priority <span class="ww-req">(optional)</span></label><select class="ww-select" id="wpr"><option selected>Any</option><option>Emergency</option><option>Urgent</option><option>Normal</option><option>Low</option></select></div>
+  <div class="ww-field"><label for="wsf">Filter: safety flag <span class="ww-req">(optional)</span></label><select class="ww-select" id="wsf"><option selected>Any</option><option>Safety flagged</option></select></div>
+  <div class="ww-field"><label for="wass">Filter: assigned to <span class="ww-req">(optional)</span></label><select class="ww-select" id="wass"><option selected>Anyone</option><option>Unassigned</option><option>Tess Technician</option></select></div>
+  <button class="ww-btn" type="button">Apply filters</button>
+  <div class="ww-savedfilters"><div class="ww-field"><label for="wsv">Saved views</label><select class="ww-select" id="wsv"><option>None</option><option>My site - overdue</option></select></div><button class="ww-btn" type="button">Save view</button></div>
+</form>
+<div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Search: pump<button type="button" aria-label="Remove filter Search: pump"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div>
+<div class="ww-actions" style="margin-bottom:12px"><a class="ww-btn" href="scr-wom-bulk.html">Bulk actions (2 selected)</a><button class="ww-btn" type="button">Export CSV</button><a class="ww-btn" href="scr-wom-import-wizard.html">Import history</a><span class="ww-hint">Export needs <code>work_orders.export</code> and is audited.</span></div>
+<div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Work orders</caption>
+<thead><tr><th scope="col"><span class="ww-sr">Select</span></th>
+<th scope="col" aria-sort="descending"><button type="button">Number <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortdown"/></svg></button></th>
+<th scope="col" aria-sort="none"><button type="button">Title <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th>
+<th scope="col" aria-sort="none"><button type="button">Type <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th>
+<th scope="col" aria-sort="none"><button type="button">Priority <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th>
+<th scope="col" aria-sort="none"><button type="button">Status <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th>
+<th scope="col">Asset</th><th scope="col">Assigned</th>
+<th scope="col" aria-sort="none"><button type="button">Due <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col">Flags</th><th scope="col"><span class="ww-sr">Actions</span></th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" aria-label="Select WO-2026-000412" checked></td><td><a class="ww-rec" href="scr-wom-detail.html">WO-2026-000412</a></td><td>Replace seal on transfer pump 2</td><td>Corrective</td><td>Urgent</td><td><span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>In progress</span></td><td>AST-000142</td><td>Tess Technician</td><td><time datetime="2026-11-02">2026-11-02</time> <span class="ww-chip ww-chip--danger">Overdue 1 day</span></td><td><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Safety</span></td><td><a class="ww-btn ww-btn-sm" href="scr-wom-detail.html">View</a></td></tr>
+<tr><td><input type="checkbox" aria-label="Select WO-2026-000411" checked></td><td><a class="ww-rec" href="scr-wom-detail.html">WO-2026-000411</a></td><td>Quarterly lubrication, Line 1 conveyors</td><td>Planned maintenance</td><td>Normal</td><td><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg>Scheduled</span></td><td>AST-000150 +3</td><td>Unassigned</td><td><time datetime="2026-11-09">2026-11-09</time></td><td>-</td><td><a class="ww-btn ww-btn-sm" href="scr-wom-assign.html">Assign</a></td></tr>
+<tr><td><input type="checkbox" aria-label="Select WO-2026-000408"></td><td><a class="ww-rec" href="scr-wom-detail.html">WO-2026-000408</a></td><td>Coolant pump A vibration check</td><td>Inspection</td><td>Normal</td><td><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>On hold</span></td><td>AST-000150</td><td>Sam Supervisor</td><td><time datetime="2026-11-06">2026-11-06</time></td><td>-</td><td><a class="ww-btn ww-btn-sm" href="scr-wom-detail.html">View</a></td></tr>
+<tr><td><input type="checkbox" aria-label="Select WO-2026-000405"></td><td><a class="ww-rec" href="scr-wom-detail.html">WO-2026-000405</a></td><td>Pressure relief valve test, boiler 1</td><td>Inspection</td><td>Emergency</td><td><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Pending approval</span></td><td>AST-000201</td><td>Unassigned</td><td><time datetime="2026-11-03">2026-11-03</time></td><td><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Safety</span></td><td><a class="ww-btn ww-btn-sm" href="scr-wom-approval.html">Review</a></td></tr>
+<tr><td><input type="checkbox" aria-label="Select WO-2026-000377"></td><td><a class="ww-rec" href="scr-wom-detail.html">WO-2026-000377</a></td><td>Replace belt, press 4</td><td>Corrective</td><td>Normal</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Closed</span></td><td>AST-000099</td><td>Tess Technician</td><td><time datetime="2026-10-21">2026-10-21</time></td><td>-</td><td><a class="ww-btn ww-btn-sm" href="scr-wom-detail.html">View</a></td></tr>
+</tbody></table>
+<div class="ww-listfoot"><span>Showing 5 of 5 work orders (filtered)</span><span>Times shown in America/Chicago</span><span class="ww-paginator"><span>Items per page: 25</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div></div>
+</section>
+
+<section class="ww-state" id="s-loading" aria-label="State: loading">
+<div class="ww-state-title">State: loading (the shell stays; only this pane loads)</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading work orders...</div></div>
+</section>
+
+<section class="ww-state" id="s-empty" aria-label="State: empty">
+<div class="ww-state-title">State: empty (no work orders exist yet)</div>
+<div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><h2>No work orders yet</h2><p>Add the first work order, convert an approved request, or import history from a file.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn ww-btn--primary" href="scr-wom-add.html">Add work order</a><a class="ww-btn" href="scr-wom-import-wizard.html">Import history</a></div></div>
+</section>
+
+<section class="ww-state" id="s-noresults" aria-label="State: no results">
+<div class="ww-state-title">State: no results (filters stay visible and clearable)</div>
+<div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Status: On hold<button type="button" aria-label="Remove filter Status: On hold"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><span class="ww-fchip">Priority: Emergency<button type="button" aria-label="Remove filter Priority: Emergency"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div>
+<div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-filter"/></svg><h2>No work orders match these filters</h2><p>Try fewer filters or a different search.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="#s-default">Clear all filters</a></div></div>
+</section>
+
+<section class="ww-state" id="s-readonly" aria-label="State: read only role">
+<div class="ww-state-title">State: read only role (Technician: own and site work orders; no add, no bulk, no export)</div>
+<p><span class="ww-chip ww-chip--info">Read only for this role</span> Technician sees assigned and unassigned work orders at their sites. Add work order, Bulk actions and Export are disabled with the reason.</p>
+<div class="ww-pagehead"><div><p class="ww-sub">Main action stays top right, disabled, with the reason beside it.</p></div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="wadd-why">Add work order</button><p class="ww-why" id="wadd-why"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Needs <code>work_orders.create</code>. Ask a planner or supervisor, or raise a request.</p></div></div>
+<div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Work orders (read only)</caption><thead><tr><th scope="col">Number</th><th scope="col">Title</th><th scope="col">Status</th><th scope="col">Due</th></tr></thead><tbody><tr><td><a class="ww-rec" href="scr-wom-detail.html">WO-2026-000412</a></td><td>Replace seal on transfer pump 2</td><td><span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>In progress</span></td><td><time datetime="2026-11-02">2026-11-02</time></td></tr></tbody></table></div>
+</section>
+
+<section class="ww-state" id="s-denied" aria-label="State: denied">
+<div class="ww-state-title">State: permission denied (no view permission)</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You cannot view work orders</h2><p>Your role does not include <code>work_orders.view</code> for this site. Ask an administrator to change your role.</p></div></div>
+</section>
+
+<section class="ww-state" id="s-error" aria-label="State: error">
+<div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The work order list could not be loaded</h2><p>The request failed. Nothing was changed. Reference: ERR-4C21.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+</section>
+
+<section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+<div class="ww-state-title">State: unavailable (never shown as zero or empty)</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Work order data is unavailable</h2><p>The service did not respond. Counts and statuses are not shown because they cannot be confirmed. Try again shortly.</p></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

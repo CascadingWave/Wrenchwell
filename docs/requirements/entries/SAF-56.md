@@ -1,0 +1,32 @@
+---
+id: SAF-56
+title: "Circuit tagging record for construction customers (deferred: Could, release 1.1)"
+module: "Pack A Safety (SAF, Module F1)"
+priority: Could
+pack_tag: "Later"
+phase: run12
+slice: "F1"
+round: "none"
+status: Deferred
+reason: "Not built in Run 12: the F1 plan ranks this row Could (Later); Run 12 builds the 59 Must and Should rows only (Run 12 decision register DR-1, Architecture Addendum S29, change set 'Deferred'). It stays in release 1.1. No construction rule is claimed as covered."
+source: "Business_Requirements/cmms-business-requirements-F1-safety-pack.md row SAF-56; Run 12 Addendum S29; run12-decision-register.md DR-1"
+decisions: ["Run 12 Addendum S29", "Run 12 DR-1", "Run 12 F547"]
+screens: []
+components: []
+---
+
+# SAF-56 - Circuit tagging record for construction customers (deferred)
+
+## Requirement
+
+See the F1 source row SAF-56 (cmms-business-requirements-F1-safety-pack.md). Priority in the F1 plan: Could (Later).
+
+## Reason deferred
+
+Not built in Run 12: the F1 plan ranks this row Could (Later); Run 12 builds the 59 Must and Should rows only (DR-1, Addendum S29, change set). It stays in release 1.1. No construction rule is claimed as covered.
+
+Nothing is stubbed for this row and no screen, table or pack content refers to it. The Run 12 foundation (pack manifest keys, pack record types with entries and links, lock on signing) is the place a later run adds it as data.
+
+## Acceptance
+
+None in Run 12 (deferred). Written by the Run 12 Developer (fork F547, Run 8 MOB-13 precedent, obligation O5).

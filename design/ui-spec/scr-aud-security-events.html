@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- ROUTE: /audit/security -->
+<!-- SCREEN: SCR-AUD-003 scr-aud-security-events | report | ADM V; AUD VX -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security events - Wrenchwell mockup scr-aud-security-events</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-aud-security-events" data-screen-no="SCR-AUD-003" data-module="aud" data-route="/audit/security" data-kind="report">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Audit" data-group="admin"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-aud-security-events (SCR-AUD-003)</span>
+    <span><b>Viewing as:</b> Auditor (AUD)</span>
+    <span><b>Route:</b> <code>/audit/security</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-aud-event-list.html">Audit</a></li><li aria-current="page">Security events</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Security events</h1><p class="ww-sub">Failed sign-ins, permission-denied events, lockouts and administrator changes.</p></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="#">Export CSV</a></div>
+  </div>
+  <div class="mock-aid" role="group" aria-label="Main action variant"><b>Variant for Administrator (ADM):</b> the one main action, disabled, with the reason beside it.
+    <div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-main">Export CSV</button>
+      <p class="ww-why" id="why-main"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>View only for your role. Ask an auditor to export security events.</p></div></div>
+  <p class="ww-asof">Administrator (ADM): view only, no Export CSV. Auditor (AUD): view and export. An export is itself audited.</p>
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong><a href="#s-default">default</a><a href="#s-empty">empty</a><a href="#s-noresults">no results</a><a href="#s-stale">stale</a><a href="#s-error">error</a><a href="#s-unavailable">unavailable</a>
+  </div>
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+      <form class="ww-filters" data-ww-noguard role="search" aria-label="Filter security events"><div class="ww-field"><label for="k">Kind <span class="ww-req">(optional)</span></label><select class="ww-select" id="k"><option selected>Any</option><option>Failed sign-in</option><option>Permission denied</option><option>Lockout</option><option>Administrator change</option></select></div><div class="ww-field"><label for="p">Period <span class="ww-req">(optional)</span></label><select class="ww-select" id="p"><option selected>Last 7 days</option><option>Last 30 days</option><option>Custom</option></select></div><div class="ww-field"><label for="u">User <span class="ww-req">(optional)</span></label><input class="ww-input" id="u" type="text" value=""></div><button class="ww-btn" type="button">Apply filters</button><div class="ww-savedfilters"><div class="ww-field"><label for="sf">Saved filters</label><select class="ww-select" id="sf"><option>None</option><option>Lockouts this week</option></select></div><button class="ww-btn" type="button">Save filter</button></div></form><div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-chipbar-lbl">No filters applied.</span></div><p class="ww-asof">As of 2026-10-30 08:20 CDT</p><div class="ww-grid2"><div class="ww-card"><h2>Failed sign-in</h2><p class="ww-num" style="font-size:28px;margin:0">14</p><p><span class="ww-status ww-status--danger"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Last 7 days</span></p></div><div class="ww-card"><h2>Permission denied</h2><p class="ww-num" style="font-size:28px;margin:0">5</p><p><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Last 7 days</span></p></div><div class="ww-card"><h2>Lockout</h2><p class="ww-num" style="font-size:28px;margin:0">2</p><p><span class="ww-status ww-status--danger"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Last 7 days</span></p></div><div class="ww-card"><h2>Administrator change</h2><p class="ww-num" style="font-size:28px;margin:0">9</p><p><span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Last 7 days</span></p></div></div><h2>Counts by kind and day</h2><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Counts by kind and day</caption><thead><tr><th scope="col" aria-sort="descending"><button type="button">Day <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortdown"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Failed sign-in <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Permission denied <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Lockout <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Administrator change <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th></tr></thead><tbody><tr><td>2026-10-30</td><td>3</td><td>1</td><td>0</td><td>2</td></tr><tr><td>2026-10-29</td><td>5</td><td>2</td><td>1</td><td>3</td></tr><tr><td>2026-10-28</td><td>6</td><td>2</td><td>1</td><td>4</td></tr></tbody></table><div class="ww-listfoot"><span aria-live="polite">Showing 3 of 3 counts by kind and day</span><span>Times shown in America/Chicago</span><span class="ww-paginator"><span>Items per page: 25</span><span>1 - 3 of 3</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div></div><h2>Events</h2><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Security events</caption><thead><tr><th scope="col" aria-sort="none"><button type="button">Kind <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="descending"><button type="button">Time (server) <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortdown"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">User or source address <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Detail <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col"><span class="ww-sr">Actions</span></th></tr></thead><tbody><tr><td>Failed sign-in</td><td><time datetime="2026-10-30T07:55:00-05:00" title="2026-10-30 07:55 CDT (America/Chicago)">2 days ago</time></td><td>tess.technician@example.test</td><td>Wrong password</td><td><div class="ww-rowact"><a class="ww-btn ww-btn-sm" href="scr-aud-event-detail.html">Open event</a></div></td></tr><tr><td>Permission denied</td><td><time datetime="2026-10-30T07:12:00-05:00" title="2026-10-30 07:12 CDT (America/Chicago)">2 days ago</time></td><td>Avery Auditor</td><td>Edit attempt on purge policy</td><td><div class="ww-rowact"><a class="ww-btn ww-btn-sm" href="scr-aud-event-detail.html">Open event</a></div></td></tr><tr><td>Lockout</td><td><time datetime="2026-10-29T17:40:00-05:00" title="2026-10-29 17:40 CDT (America/Chicago)">2 days ago</time></td><td>198.51.100.9</td><td>5 failed attempts</td><td><div class="ww-rowact"><a class="ww-btn ww-btn-sm" href="scr-aud-event-detail.html">Open event</a></div></td></tr><tr><td>Administrator change</td><td><time datetime="2026-10-29T10:02:00-05:00" title="2026-10-29 10:02 CDT (America/Chicago)">2 days ago</time></td><td>Ada Admin</td><td>Role changed</td><td><div class="ww-rowact"><a class="ww-btn ww-btn-sm" href="scr-aud-event-detail.html">Open event</a></div></td></tr></tbody></table><div class="ww-listfoot"><span aria-live="polite">Showing 4 of 4 security events</span><span>Times shown in America/Chicago</span><span class="ww-paginator"><span>Items per page: 25</span><span>1 - 4 of 4</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div></div>
+    </section>
+
+    <section class="ww-state" id="s-empty" aria-label="State: empty">
+      <div class="ww-state-title">State: empty</div>
+      <div class="ww-empty"><h2>None recorded</h2><p>No security events were recorded for 2026-10-24 to 2026-10-30. Choose a longer period to look further back.</p><a class="ww-btn" href="#s-default">Change the period</a></div>
+    </section>
+
+    <section class="ww-state" id="s-noresults" aria-label="State: no results">
+      <div class="ww-state-title">State: no results</div>
+      <div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Kind: Lockout<button type="button" aria-label="Remove filter Kind: Lockout"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div><div class="ww-empty"><h2>No security events match these filters</h2><p>Try fewer filters or a different search.</p><a class="ww-btn" href="#s-default">Clear all filters</a></div>
+    </section>
+
+    <section class="ww-state" id="s-stale" aria-label="State: stale">
+      <div class="ww-state-title">State: stale</div>
+      <div class="ww-banner ww-banner--stale" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9201;</span><div><h2>Showing cached figures</h2><p>Counts are as of 2026-10-30 06:00 CDT; newer events are not included yet.</p><span class="ww-asof">As of 2026-10-30 06:00 CDT</span></div></div><div class="ww-grid2"><div class="ww-card"><h2>Failed sign-in</h2><p class="ww-num" style="font-size:28px;margin:0">14</p><p><span class="ww-status ww-status--danger"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Last 7 days</span></p></div><div class="ww-card"><h2>Permission denied</h2><p class="ww-num" style="font-size:28px;margin:0">5</p><p><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Last 7 days</span></p></div><div class="ww-card"><h2>Lockout</h2><p class="ww-num" style="font-size:28px;margin:0">2</p><p><span class="ww-status ww-status--danger"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Last 7 days</span></p></div><div class="ww-card"><h2>Administrator change</h2><p class="ww-num" style="font-size:28px;margin:0">9</p><p><span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Last 7 days</span></p></div></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The security report could not be loaded</h2><p>The request failed. Nothing was changed. Reference: ERR-A41C.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable</div>
+      <div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Security events are unavailable</h2><p>The security-event source did not respond. Nothing is shown as zero or empty because it cannot be confirmed.</p></div></div>
+    </section>
+
+  </div>
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

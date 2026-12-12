@@ -1,0 +1,19 @@
+{
+  "comment": "Run 9 R1b (QA, red first) PEN-04 pause arithmetic. days rows: ClockInstantMath.ShiftDays(dueAtPause, pauseLocalDate, resumeLocalDate, cap, pauseExtendsCap) = resume + (dueAtPause - pauseLocalDate), never past an unshifted cap (pauseExtendsCap false); with pauseExtendsCap true the cap moves by the paused span, so the shifted due stands. instant rows: ClockInstantMath.ShiftInstant(dueAt, pausedAt, resumedAt) = dueAt + (resumedAt - pausedAt), absolute. Synthetic.",
+  "days": [
+    { "id": "P1", "source": "PEN-04-AC1 (20 days left, paused 10 days)", "dueAtPause": "2027-03-31", "pause": "2027-03-11", "resume": "2027-03-21", "cap": null, "pauseExtendsCap": false, "expected": "2027-04-10" },
+    { "id": "P2", "source": "PEN-04-AC5 (the unshifted cap wins)", "dueAtPause": "2027-06-20", "pause": "2027-06-01", "resume": "2027-06-21", "cap": "2027-07-03", "pauseExtendsCap": false, "expected": "2027-07-03" },
+    { "id": "P3", "source": "PEN-04-AC5 control (pause_extends_cap true: the cap moves too)", "dueAtPause": "2027-06-20", "pause": "2027-06-01", "resume": "2027-06-21", "cap": "2027-07-03", "pauseExtendsCap": true, "expected": "2027-07-10" },
+    { "id": "P4", "source": "the cap does not bind when the shifted due is earlier", "dueAtPause": "2027-05-01", "pause": "2027-04-20", "resume": "2027-04-25", "cap": "2027-07-03", "pauseExtendsCap": false, "expected": "2027-05-06" },
+    { "id": "P5", "source": "paused and resumed the same day: no shift", "dueAtPause": "2027-03-31", "pause": "2027-03-11", "resume": "2027-03-11", "cap": null, "pauseExtendsCap": false, "expected": "2027-03-31" },
+    { "id": "P6", "source": "PEN-04-AC4 (resumed after the original due date passed)", "dueAtPause": "2027-03-31", "pause": "2027-03-20", "resume": "2027-04-02", "cap": null, "pauseExtendsCap": false, "expected": "2027-04-13" },
+    { "id": "P7", "source": "across the year end", "dueAtPause": "2027-12-31", "pause": "2027-12-20", "resume": "2028-01-05", "cap": null, "pauseExtendsCap": false, "expected": "2028-01-16" },
+    { "id": "P8", "source": "across the spring clock change (local dates are unaffected)", "dueAtPause": "2027-03-20", "pause": "2027-03-10", "resume": "2027-03-15", "cap": null, "pauseExtendsCap": false, "expected": "2027-03-25" }
+  ],
+  "instant": [
+    { "id": "I1", "source": "PEN-04-AC2 (6 hours left, resumed 02:00Z)", "dueAt": "2027-06-02T00:00:00Z", "pausedAt": "2027-06-01T18:00:00Z", "resumedAt": "2027-06-02T02:00:00Z", "expected": "2027-06-02T08:00:00Z" },
+    { "id": "I2", "source": "a pause over the autumn change shifts 4 real hours", "dueAt": "2027-11-07T14:00:00Z", "pausedAt": "2027-11-07T05:00:00Z", "resumedAt": "2027-11-07T09:00:00Z", "expected": "2027-11-07T18:00:00Z" },
+    { "id": "I3", "source": "zero span: no shift", "dueAt": "2027-06-02T00:00:00Z", "pausedAt": "2027-06-01T18:00:00Z", "resumedAt": "2027-06-01T18:00:00Z", "expected": "2027-06-02T00:00:00Z" },
+    { "id": "I4", "source": "a pause of 90 minutes keeps the minutes", "dueAt": "2027-03-14T15:00:00Z", "pausedAt": "2027-03-14T07:00:00Z", "resumedAt": "2027-03-14T08:30:00Z", "expected": "2027-03-14T16:30:00Z" }
+  ]
+}

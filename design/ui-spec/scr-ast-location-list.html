@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- ROUTE: /locations -->
+<!-- SCREEN: SCR-AST-001 scr-ast-location-list | kind: list-search | roles: ADM VCE; PLN VCE; SUP V; TEC V; AUD VX; SVC V; limited to site scope -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locations - Wrenchwell mockup scr-ast-location-list</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-ast-location-list" data-screen-no="SCR-AST-001" data-module="ast" data-route="/locations" data-kind="list-search">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Locations" data-group="assets"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-ast-location-list (SCR-AST-001)</span>
+    <span><b>Viewing as:</b> Planner (PLN)</span>
+    <span><b>Route:</b> <code>/locations</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-ast-asset-list.html">Assets</a></li><li aria-current="page">Locations</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Locations</h1><p class="ww-sub">The place hierarchy at your sites.</p></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="scr-ast-location-add.html">Add location</a></div>
+  </div>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default</a><a href="#s-loading">Loading</a><a href="#s-empty">Empty</a><a href="#s-noresults">No results</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a><a href="#s-scope">Narrow site scope</a><a href="#s-readonly">Read only role</a>
+  </div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+      <form class="ww-filters" role="search" aria-label="Filter locations"><div class="ww-field ww-search"><label for="lq">Search <span class="ww-req">(optional)</span></label><input class="ww-input" id="lq" type="search" value="pump"></div><div class="ww-field"><label for="lnt">Filter: node type <span class="ww-req">(optional)</span></label><select class="ww-select" id="lnt"><option selected>Any</option><option>Site</option><option>Building</option><option>Area</option><option>Room</option></select></div><div class="ww-check"><input type="checkbox" id="lclosed"><label for="lclosed">Show closed</label></div><button class="ww-btn" type="button">Apply filters</button><div class="ww-savedfilters"><div class="ww-field"><label for="sf6">Saved filters</label><select class="ww-select" id="sf6"><option>None</option><option>Saved view</option></select></div><button class="ww-btn" type="button">Save filter</button></div></form><div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Search: pump<button type="button" aria-label="Remove filter Search: pump"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div><div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9432;</span><div><h2>Depth notice</h2><p>A soft warning appears above about eight levels. This tree is 4 levels deep.</p></div></div><div class="ww-card"><h2>Location tree</h2><ul class="ww-tree" aria-label="Location tree"><li><div class="ww-node"><button class="ww-twisty" type="button" aria-label="Collapse Northgate Plant (NG1)">&#9662;</button><a class="ww-rec" href="scr-ast-location-detail.html">Northgate Plant (NG1)</a> <span class="ww-muted">Site</span> <span class="ww-mono">NG1</span> <span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Open</span></div><ul><li><div class="ww-node"><button class="ww-twisty" type="button" aria-label="Collapse Building A">&#9662;</button><a class="ww-rec" href="scr-ast-location-detail.html">Building A</a> <span class="ww-muted">Building</span> <span class="ww-mono">BLDA</span> <span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Open</span></div><ul><li><div class="ww-node"><button class="ww-twisty" type="button" aria-label="Collapse Line 1">&#9662;</button><a class="ww-rec" href="scr-ast-location-detail.html">Line 1</a> <span class="ww-muted">Area</span> <span class="ww-mono">L1</span> <span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Open</span></div><ul><li><div class="ww-node" aria-current="true"><span class="ww-twisty" aria-hidden="true">&middot;</span><a class="ww-rec" href="scr-ast-location-detail.html">Pump room</a> <span class="ww-muted">Room</span> <span class="ww-mono">PR</span> <span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Open</span></div></li></ul></li><li><div class="ww-node"><span class="ww-twisty" aria-hidden="true">&middot;</span><a class="ww-rec" href="scr-ast-location-detail.html">Line 2</a> <span class="ww-muted">Area</span> <span class="ww-mono">L2</span> <span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Open</span></div></li></ul></li><li><div class="ww-node"><span class="ww-twisty" aria-hidden="true">&middot;</span><a class="ww-rec" href="scr-ast-location-detail.html">Old warehouse</a> <span class="ww-muted">Building</span> <span class="ww-mono">OWH</span> <span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-archive"/></svg>Closed</span></div></li></ul></li><li><div class="ww-node"><span class="ww-twisty" aria-hidden="true">&middot;</span><a class="ww-rec" href="scr-ast-location-detail.html">Riverside Depot (RD2)</a> <span class="ww-muted">Site</span> <span class="ww-mono">RD2</span> <span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Open</span></div></li></ul><p class="ww-hint">Sites are the first level, then the organization's own node types to any depth. Use the arrow buttons to expand or collapse a node.</p></div><div class="ww-card"><h2>Search results (full path shown)</h2><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Search results</caption><thead><tr><th scope="col" aria-sort="ascending"><button type="button">Location <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Full path <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Type <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Status <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col"><span class="ww-sr">Actions</span></th></tr></thead><tbody><tr><td><a class="ww-rec" href="scr-ast-location-detail.html">Pump room</a></td><td>Northgate Plant / Building A / Line 1 / Pump room</td><td>Room</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Open</span></td><td><div class="ww-rowact"><a class="ww-btn ww-btn-sm" href="scr-ast-location-detail.html">Open location</a></div></td></tr></tbody></table><div class="ww-listfoot"><span>Showing 1 of 1 search results</span><span>Times shown in America/Chicago</span><span class="ww-paginator"><span>Items per page: 25</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-loading" aria-label="State: loading">
+      <div class="ww-state-title">State: loading (the shell stays; only this pane loads)</div>
+      <div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading locations...</div></div>
+    </section>
+
+    <section class="ww-state" id="s-empty" aria-label="State: empty">
+      <div class="ww-state-title">State: empty (no records exist yet)</div>
+      <div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><h2>No locations yet</h2><p>Add the first location under a site, or import locations.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn ww-btn--primary" href="scr-ast-location-add.html">Add location</a><a class="ww-btn" href="scr-ast-import-wizard.html">Import locations</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-noresults" aria-label="State: no results">
+      <div class="ww-state-title">State: no results (filters match nothing; filters stay visible and clearable)</div>
+      <div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Search: zzz<button type="button" aria-label="Remove filter Search: zzz"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div><div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-filter"/></svg><h2>No locations match these filters</h2><p>Try fewer filters or a different search.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="#s-default">Clear all filters</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The locations list could not be loaded</h2><p>The request failed. Nothing was changed. Reference: ERR-7F3A.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable (a data source is down; never shown as zero or empty)</div>
+      <div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Locations data is unavailable</h2><p>The service did not respond. Counts and statuses are not shown because they cannot be confirmed. Try again shortly or contact your administrator.</p></div></div>
+    </section>
+
+    <section class="ww-state" id="s-scope" aria-label="State: narrow site scope">
+      <div class="ww-state-title">State: narrow site scope</div>
+      <div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9432;</span><div><h2>Limited to site scope</h2><p>Your role assignment covers Riverside Depot (RD2) only. Only that site and the nodes below it are visible.</p></div></div><div class="ww-card"><h2>Location tree</h2><ul class="ww-tree"><li><div class="ww-node"><button class="ww-twisty" type="button" aria-label="Collapse Riverside Depot (RD2)">&#9662;</button><a class="ww-rec" href="scr-ast-location-detail.html">Riverside Depot (RD2)</a> <span class="ww-muted">Site</span> <span class="ww-mono">RD2</span> <span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Open</span></div><ul><li><div class="ww-node"><span class="ww-twisty" aria-hidden="true">&middot;</span><a class="ww-rec" href="scr-ast-location-detail.html">Garage</a> <span class="ww-muted">Building</span> <span class="ww-mono">GAR</span> <span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Open</span></div></li></ul></li></ul></div>
+    </section>
+
+    <section class="ww-state" id="s-readonly" aria-label="State: read only role">
+      <div class="ww-state-title">State: read only role (main action disabled with the reason)</div>
+      <div class="ww-pagehead"><div><p class="ww-sub">Variant for a role that cannot add location: the main action stays top right, disabled, with the reason beside it.</p></div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="add-why">Add location</button><p class="ww-why" id="add-why"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for your role. Ask an administrator or planner to add locations.</p></div></div>
+    </section>
+
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- ROUTE: /work-orders/import -->
+<!-- SCREEN: scr-wom-import-wizard | kind: wizard | requirements: WOM-44 WOM-49 | roles: ADM CE; PLN CE | permission: work_orders.import | Run 3 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import work order history - Wrenchwell mockup scr-wom-import-wizard</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-wom-import-wizard" data-module="wom" data-route="/work-orders/import" data-kind="wizard">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Work orders" data-group="workorders"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-wom-import-wizard - Run 3</span>
+  <span><b>Viewing as:</b> Administrator (ADM)</span>
+  <span><b>Route:</b> <code>/work-orders/import</code></span>
+  <span><b>Permission:</b> <code>work_orders.import</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-wom-list.html">Work orders</a></li><li aria-current="page">Import history</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Import work order history</h1><p class="ww-sub">Load past work orders from a CSV file. Imported records arrive as Closed history and are marked as imported.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">1 Upload</a><a href="#s-map">2 Map columns</a><a href="#s-validate">3 Check (errors)</a><a href="#s-clean">3 Check (clean)</a><a href="#s-confirm">4 Confirm</a><a href="#s-done">Done</a><a href="#s-badfile">Bad file</a><a href="#s-denied">Denied</a><a href="#s-error">Error</a></div>
+
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: upload">
+<div class="ww-state-title">State: step 1 - upload</div>
+<ol class="ww-stepper" aria-label="Import steps"><li aria-current="step">Upload</li><li>Map columns</li><li>Check</li><li>Confirm</li></ol>
+<form class="ww-form" data-ww-form="wom-import" aria-label="Upload file" onsubmit="return false">
+<div class="ww-field"><label for="i-file">CSV file <span class="ww-req">(required)</span></label><input class="ww-input" id="i-file" type="file" accept=".csv" aria-describedby="i-file-h"><span class="ww-hint" id="i-file-h">Up to 5,000 rows and 10 MB. First row must be column names. <a href="#s-default">Download the template</a>.</span></div>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Upload and continue</button><a class="ww-btn" href="scr-wom-list.html">Cancel</a></div></form>
+</section>
+
+<section class="ww-state" id="s-map" aria-label="State: map columns">
+<div class="ww-state-title">State: step 2 - map columns</div>
+<ol class="ww-stepper" aria-label="Import steps"><li class="is-done">Upload</li><li aria-current="step">Map columns</li><li>Check</li><li>Confirm</li></ol>
+<form class="ww-form" data-ww-form="wom-import" aria-label="Map columns" onsubmit="return false">
+<p>history_2024.csv - 412 rows found.</p>
+<div class="ww-field"><label for="m1">Number <span class="ww-req">(required)</span></label><select class="ww-select" id="m1"><option selected>wo_number</option></select></div>
+<div class="ww-field"><label for="m2">Title <span class="ww-req">(required)</span></label><select class="ww-select" id="m2"><option selected>summary</option></select></div>
+<div class="ww-field"><label for="m3">Asset tag <span class="ww-req">(required)</span></label><select class="ww-select" id="m3"><option selected>equipment_id</option></select></div>
+<div class="ww-field"><label for="m4">Type <span class="ww-req">(required)</span></label><select class="ww-select" id="m4"><option selected>kind</option></select></div>
+<div class="ww-field"><label for="m5">Closed date <span class="ww-req">(required)</span></label><select class="ww-select" id="m5"><option selected>date_closed</option></select></div>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Check file</button><a class="ww-btn" href="#s-default">Back</a></div></form>
+</section>
+
+<section class="ww-state" id="s-validate" aria-label="State: check with errors">
+<div class="ww-state-title">State: step 3 - check (errors; error report available)</div>
+<ol class="ww-stepper" aria-label="Import steps"><li class="is-done">Upload</li><li class="is-done">Map columns</li><li aria-current="step">Check</li><li>Confirm</li></ol>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>397 rows are ready, 15 rows have errors</h2><p>Fix the file and upload again, or continue and skip the 15 rows. Nothing is imported until you confirm.</p><div class="ww-actions"><button class="ww-btn" type="button">Download error report (CSV)</button></div></div></div>
+<div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">First errors</caption><thead><tr><th scope="col" class="ww-r">Row</th><th scope="col">Column</th><th scope="col">Problem</th></tr></thead><tbody><tr><td class="ww-r">17</td><td>equipment_id</td><td>Asset tag AST-009999 was not found</td></tr><tr><td class="ww-r">44</td><td>date_closed</td><td>Date must be YYYY-MM-DD</td></tr><tr><td class="ww-r">101</td><td>wo_number</td><td>Duplicate of row 99</td></tr></tbody></table></div>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="button">Continue and skip 15 rows</button><a class="ww-btn" href="#s-default">Upload a fixed file</a></div>
+</section>
+
+<section class="ww-state" id="s-clean" aria-label="State: check clean">
+<div class="ww-state-title">State: step 3 - check (clean)</div>
+<div class="ww-banner ww-banner--success" role="status"><span class="ww-banner-ico" aria-hidden="true">&#10003;</span><div><h2>All 412 rows are ready</h2><p>No errors found.</p></div></div>
+</section>
+
+<section class="ww-state" id="s-confirm" aria-label="State: confirm">
+<div class="ww-state-title">State: step 4 - confirm</div>
+<ol class="ww-stepper" aria-label="Import steps"><li class="is-done">Upload</li><li class="is-done">Map columns</li><li class="is-done">Check</li><li aria-current="step">Confirm</li></ol>
+<form class="ww-form" data-ww-form="wom-import" aria-label="Confirm import" onsubmit="return false">
+<div class="ww-card"><p>Import 397 work orders as Closed history. They cannot be edited afterwards; corrections are addenda. The import is audited (workorders.import.completed).</p></div>
+<div class="ww-check"><input type="checkbox" id="c-ok" checked><label for="c-ok">I have checked the counts above</label></div>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Import 397 work orders</button><a class="ww-btn" href="#s-validate">Back</a></div></form>
+</section>
+
+<section class="ww-state" id="s-done" aria-label="State: done">
+<div class="ww-state-title">State: done</div>
+<div class="ww-banner ww-banner--success" role="status"><span class="ww-banner-ico" aria-hidden="true">&#10003;</span><div><h2>397 work orders imported</h2><p>15 rows were skipped. The error report is kept for 30 days.</p><div class="ww-actions"><a class="ww-btn" href="scr-wom-list.html">Open work orders</a></div></div></div>
+</section>
+
+<section class="ww-state" id="s-badfile" aria-label="State: bad file">
+<div class="ww-state-title">State: bad file</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>This file cannot be read</h2><p>It is not a CSV file, or it has more than 5,000 rows. Nothing was uploaded.</p></div></div>
+</section>
+
+<section class="ww-state" id="s-denied" aria-label="State: denied">
+<div class="ww-state-title">State: permission denied</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You cannot import work orders</h2><p>Needs <code>work_orders.import</code>.</p></div></div>
+</section>
+
+<section class="ww-state" id="s-error" aria-label="State: error">
+<div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The import did not finish</h2><p>No work orders were added. Reference: ERR-0C57.</p></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

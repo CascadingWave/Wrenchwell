@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- ROUTE: /admin/work-order-types -->
+<!-- SCREEN: scr-wom-type-list | kind: admin list with dialog | requirements: WOM-03 WOM-28 WOM-29 WOM-34 WOM-40 | roles: ADM CEX; PLN V; SUP V | permission: work_orders.administer | Run 3 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work order types - Wrenchwell mockup scr-wom-type-list</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-wom-type-list" data-module="wom" data-route="/admin/work-order-types" data-kind="admin-list">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Work orders" data-group="workorders"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-wom-type-list - Run 3</span>
+  <span><b>Viewing as:</b> Administrator (ADM)</span>
+  <span><b>Route:</b> <code>/admin/work-order-types</code></span>
+  <span><b>Permission:</b> <code>work_orders.administer</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-wom-list.html">Work orders</a></li><li aria-current="page">Work order types</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Work order types</h1><p class="ww-sub">Types set the closeout level, whether approval and a different verifier are needed, and the custom fields shown.</p></div><div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="#s-dialog">Add type</a></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default</a><a href="#s-empty">Empty</a><a href="#s-dialog">Add or edit dialog</a><a href="#s-validation">Validation</a><a href="#s-inuse">In use (cannot delete)</a><a href="#s-readonly">Read only role</a><a href="#s-denied">Denied</a><a href="#s-error">Error</a></div>
+
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: default">
+<div class="ww-state-title">State: default (starting set plus one custom type)</div>
+<div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Work order types</caption><thead><tr><th scope="col" aria-sort="ascending"><button type="button">Name <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col">Closeout level</th><th scope="col">Approval</th><th scope="col">Different verifier</th><th scope="col">Status</th><th scope="col" class="ww-r">In use</th><th scope="col"><span class="ww-sr">Actions</span></th></tr></thead><tbody>
+<tr><td>Corrective</td><td>Standard</td><td>Above 2,500.00 USD</td><td>No</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></td><td class="ww-r">212</td><td><a class="ww-btn ww-btn-sm" href="#s-dialog">Edit</a></td></tr>
+<tr><td>Inspection</td><td>Standard</td><td>No</td><td>No</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></td><td class="ww-r">98</td><td><a class="ww-btn ww-btn-sm" href="#s-dialog">Edit</a></td></tr>
+<tr><td>Planned maintenance</td><td>Quick (3 taps)</td><td>No</td><td>No</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></td><td class="ww-r">640</td><td><a class="ww-btn ww-btn-sm" href="#s-dialog">Edit</a></td></tr>
+<tr><td>Pressure equipment</td><td>Signed (Part 11 level)</td><td>Always</td><td><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Required (safety-critical)</span></td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></td><td class="ww-r">14</td><td><a class="ww-btn ww-btn-sm" href="#s-dialog">Edit</a></td></tr>
+<tr><td>Project</td><td>Standard</td><td>Always</td><td>No</td><td><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-archive"/></svg>Inactive</span></td><td class="ww-r">0</td><td><a class="ww-btn ww-btn-sm" href="#s-dialog">Edit</a></td></tr>
+</tbody></table><div class="ww-listfoot"><span>Showing 5 of 5 types</span><span>Times shown in America/Chicago</span></div></div>
+</section>
+
+<section class="ww-state" id="s-empty" aria-label="State: empty">
+<div class="ww-state-title">State: empty</div>
+<div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-tag"/></svg><h2>No work order types yet</h2><p>Add a type, or load the starting set (corrective, planned maintenance, inspection, project).</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn ww-btn--primary" href="#s-dialog">Add type</a><button class="ww-btn" type="button">Load starting set</button></div></div>
+</section>
+
+<section class="ww-state" id="s-dialog" aria-label="State: dialog">
+<div class="ww-state-title">State: add or edit dialog</div>
+<div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-modal="true" aria-label="Edit type"><h2>Edit type: Pressure equipment</h2>
+<form class="ww-form" data-ww-form="wom-type" aria-label="Work order type" onsubmit="return false">
+<div class="ww-field"><label for="t-n">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="t-n" type="text" value="Pressure equipment"></div>
+<div class="ww-field"><label for="t-l">Closeout level <span class="ww-req">(required)</span></label><select class="ww-select" id="t-l"><option>Quick (3 taps)</option><option>Standard</option><option selected>Signed (Part 11 level)</option></select></div>
+<div class="ww-field"><label for="t-a">Approval before work <span class="ww-req">(required)</span></label><select class="ww-select" id="t-a"><option>No</option><option>Above a cost</option><option selected>Always</option></select></div>
+<div class="ww-check"><input type="checkbox" id="t-v" checked><label for="t-v">Safety-critical: verifier must differ from the completer</label></div>
+<div class="ww-check"><input type="checkbox" id="t-act" checked><label for="t-act">Active</label></div></form>
+<div class="ww-dialog-actions"><button class="ww-btn" type="button">Cancel</button><button class="ww-btn ww-btn--primary" type="button">Save</button></div></div></div>
+</section>
+
+<section class="ww-state" id="s-validation" aria-label="State: validation">
+<div class="ww-state-title">State: validation</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Fix 1 field before saving</h2><p>A type named Corrective already exists.</p></div></div>
+<form class="ww-form" data-ww-form="wom-type" aria-label="Work order type" onsubmit="return false"><div class="ww-field is-invalid"><label for="v-n">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="v-n" type="text" value="Corrective" aria-invalid="true" aria-describedby="v-n-e"><span class="ww-error" id="v-n-e">Names must be unique.</span></div></form>
+</section>
+
+<section class="ww-state" id="s-inuse" aria-label="State: in use">
+<div class="ww-state-title">State: in use (set Inactive instead of deleting; history keeps the type)</div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span><div><h2>Corrective is used by 212 work orders</h2><p>It cannot be deleted. Set it Inactive to stop new use. Existing work orders keep it.</p></div></div>
+</section>
+
+<section class="ww-state" id="s-readonly" aria-label="State: read only role">
+<div class="ww-state-title">State: read only role</div>
+<div class="ww-pagehead"><div><p><span class="ww-chip ww-chip--info">Read only for this role</span></p></div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="ro-why">Add type</button><p class="ww-why" id="ro-why"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Needs <code>work_orders.administer</code>.</p></div></div>
+</section>
+
+<section class="ww-state" id="s-denied" aria-label="State: denied">
+<div class="ww-state-title">State: permission denied</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You cannot manage work order types</h2><p>Needs <code>work_orders.administer</code>. Changes are audited as configuration changes.</p></div></div>
+</section>
+
+<section class="ww-state" id="s-error" aria-label="State: error">
+<div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The type was not saved</h2><p>Your entries are still here. Reference: ERR-8A12.</p></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

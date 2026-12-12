@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- ROUTE: /work-orders/:id/print -->
+<!-- SCREEN: scr-wom-print | kind: print view | requirements: WOM-38 WOM-39 WOM-30 | roles: ADM V; PLN V; SUP V; TEC V (assigned); AUD VX | permission: work_orders.view (list export: work_orders.export) | Run 3 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print work order - Wrenchwell mockup scr-wom-print</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-wom-print" data-module="wom" data-route="/work-orders/:id/print" data-kind="print">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Work orders" data-group="workorders"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-wom-print - Run 3</span>
+  <span><b>Viewing as:</b> Planner (PLN)</span>
+  <span><b>Route:</b> <code>/work-orders/WO-2026-000412/print</code></span>
+  <span><b>Permission:</b> <code>work_orders.view</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-wom-list.html">Work orders</a></li><li><a href="scr-wom-detail.html">WO-2026-000412</a></li><li aria-current="page">Print</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Print work order</h1><p class="ww-sub">A black and white safe sheet with a QR code that opens the work order on a phone. The controls do not print.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default (sheet)</a><a href="#s-closed">Closed (sealed copy)</a><a href="#s-options">Options</a><a href="#s-listexport">List export</a><a href="#s-denied">Denied</a><a href="#s-error">Error</a></div>
+
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: default">
+<div class="ww-state-title">State: default</div>
+<div class="ww-actions ww-noprint" style="margin-bottom:12px"><button class="ww-btn ww-btn--primary" type="button">Print</button><button class="ww-btn" type="button">Save as a file</button><a class="ww-btn" href="scr-wom-detail.html">Back</a></div>
+<div class="ww-card">
+<div style="display:grid;grid-template-columns:1fr 96px;gap:16px;align-items:start"><div><h2>WO-2026-000412 Replace seal on transfer pump 2</h2><p>Corrective - Urgent - Safety flagged - Due 2026-11-02</p></div><div class="ww-qr" role="img" aria-label="QR code for WO-2026-000412"></div></div>
+<dl class="ww-kv"><dt>Assets</dt><dd>AST-000142 Transfer pump 2; AST-000143 Transfer pump 3</dd><dt>Location</dt><dd>Northgate / Line 1</dd><dt>Assigned</dt><dd>Tess Technician</dd><dt>Problem</dt><dd>Seal leaking at drive end.</dd></dl>
+<h3>Safety</h3><p>Hazards: stored pressure, hot surface. PPE: gloves, face shield, boots. Lockout: LOTO-PMP-02. Permit: HW-0098.</p>
+<h3>Steps</h3><table class="ww-table"><caption class="ww-sr">Steps</caption><thead><tr><th scope="col">#</th><th scope="col">Step</th><th scope="col">Result</th><th scope="col">Initials</th></tr></thead><tbody><tr><td>1</td><td>Isolate and lock out pump 2</td><td>[ ]</td><td></td></tr><tr><td>2</td><td>Shaft runout (limit 0.05 mm)</td><td>_____ mm</td><td></td></tr><tr><td>3</td><td>Fit new seal; photo</td><td>[ ]</td><td></td></tr><tr><td>4</td><td>Leak test at pressure</td><td>Pass [ ] Fail [ ]</td><td></td></tr></tbody></table>
+<h3>Sign-off</h3><p>Completed by ____________________ Date ________ Verified by ____________________ Date ________</p>
+<p class="ww-asof">Printed 2026-11-02 09:30 America/Chicago by Pat Planner.</p></div>
+</section>
+
+<section class="ww-state" id="s-closed" aria-label="State: closed copy">
+<div class="ww-state-title">State: Closed (sealed copy includes addenda and sign-off record)</div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span><div><h2>Closed work order - sealed copy</h2><p>The sheet shows the closed record, each addendum with its date and reason, and the signature record (signer, time, meaning). Printing is audited (workorders.workorder.printed).</p></div></div>
+</section>
+
+<section class="ww-state" id="s-options" aria-label="State: options">
+<div class="ww-state-title">State: options</div>
+<form class="ww-form" data-ww-form="wom-print" aria-label="Print options" onsubmit="return false">
+<div class="ww-check"><input type="checkbox" id="po1" checked><label for="po1">Include steps</label></div>
+<div class="ww-check"><input type="checkbox" id="po2" checked><label for="po2">Include safety panel</label></div>
+<div class="ww-check"><input type="checkbox" id="po3"><label for="po3">Include time and cost</label></div>
+<div class="ww-check"><input type="checkbox" id="po4" checked><label for="po4">Include history and addenda</label></div>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Show sheet</button></div></form>
+</section>
+
+<section class="ww-state" id="s-listexport" aria-label="State: list export">
+<div class="ww-state-title">State: list export (from scr-wom-list; needs work_orders.export)</div>
+<form class="ww-form" data-ww-form="wom-export" aria-label="Export work order list" onsubmit="return false">
+<p>The current filters (status: any open, search: pump) give 5 work orders.</p>
+<div class="ww-field"><label for="ex-f">Format <span class="ww-req">(required)</span></label><select class="ww-select" id="ex-f"><option selected>CSV</option></select></div>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Download CSV</button></div>
+<p class="ww-hint">Exports are audited (workorders.list.exported) and limited to sites in your scope.</p></form>
+</section>
+
+<section class="ww-state" id="s-denied" aria-label="State: denied">
+<div class="ww-state-title">State: permission denied</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You cannot export the list</h2><p>Needs <code>work_orders.export</code>. You can still print a single work order you can view.</p></div></div>
+</section>
+
+<section class="ww-state" id="s-error" aria-label="State: error">
+<div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The print sheet could not be prepared</h2><p>Nothing was changed. Reference: ERR-4E0B.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

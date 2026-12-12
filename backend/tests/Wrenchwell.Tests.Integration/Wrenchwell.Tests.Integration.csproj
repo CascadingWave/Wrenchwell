@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- run through VSTest (xunit.runner.visualstudio) so that `dotnet test on the solution` works on the .NET 10 SDK -->
+    <UseMicrosoftTestingPlatformRunner>false</UseMicrosoftTestingPlatformRunner>
+    <IsTestingPlatformApplication>false</IsTestingPlatformApplication>
+    <!-- xUnit1051 (pass TestContext cancellation token) is a responsiveness hint, not a correctness rule -->
+    <NoWarn>$(NoWarn);xUnit1051</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <ProjectReference Include="../../src/Wrenchwell.SharedKernel/Wrenchwell.SharedKernel.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Data/Wrenchwell.Data.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Packs.Contracts/Wrenchwell.Packs.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Audit/Wrenchwell.Modules.Audit.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Audit.Contracts/Wrenchwell.Modules.Audit.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Access/Wrenchwell.Modules.Access.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Access.Contracts/Wrenchwell.Modules.Access.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Identity/Wrenchwell.Modules.Identity.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Identity.Contracts/Wrenchwell.Modules.Identity.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Tenancy/Wrenchwell.Modules.Tenancy.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Tenancy.Contracts/Wrenchwell.Modules.Tenancy.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Api/Wrenchwell.Api.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Hosting/Wrenchwell.Hosting.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Run 12 R1b (SAF-12 to SAF-15): QA fixture pack files (placeholders __PACK__ and __RT__ filled per test); never shipped content -->
+    <Content Include="Run12/Fixtures/*.pack.json" CopyToOutputDirectory="PreserveNewest" />
+      <ProjectReference Include="../../src/Wrenchwell.Modules.Retention/Wrenchwell.Modules.Retention.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Retention.Contracts/Wrenchwell.Modules.Retention.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Rules/Wrenchwell.Modules.Rules.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Rules.Contracts/Wrenchwell.Modules.Rules.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Exports/Wrenchwell.Modules.Exports.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Exports.Contracts/Wrenchwell.Modules.Exports.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Files/Wrenchwell.Modules.Files.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Files.Contracts/Wrenchwell.Modules.Files.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Config/Wrenchwell.Modules.Config.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Config.Contracts/Wrenchwell.Modules.Config.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Platform/Wrenchwell.Modules.Platform.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Platform.Contracts/Wrenchwell.Modules.Platform.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Notifications/Wrenchwell.Modules.Notifications.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Notifications.Contracts/Wrenchwell.Modules.Notifications.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Operations/Wrenchwell.Modules.Operations.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Operations.Contracts/Wrenchwell.Modules.Operations.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Assets/Wrenchwell.Modules.Assets.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Assets.Contracts/Wrenchwell.Modules.Assets.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Labels/Wrenchwell.Modules.Labels.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Labels.Contracts/Wrenchwell.Modules.Labels.Contracts.csproj" />
+  </ItemGroup>
+</Project>

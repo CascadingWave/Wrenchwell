@@ -1,0 +1,393 @@
+{
+  "comment": "Organization configuration baseline seeded at provisioning (PLT-36; PDM D-10). Display names and neutral starter values only: no regulatory value, no retention period, no threshold. Organizations add, relabel and deactivate values afterwards. Idempotent: a list or value that exists is left as it is.",
+  "lists": [
+    {
+      "name": "Asset status", "kind": "status", "area": "assets", "systemLocked": true,
+      "comment": "PDM D-10: asset status is a CHECK-constrained text with fixed members (AST-15); this list holds the display labels only.",
+      "values": [
+        { "code": "in_service", "label": "In service", "system": true },
+        { "code": "out_of_service", "label": "Out of service", "system": true },
+        { "code": "standby", "label": "Standby", "system": true },
+        { "code": "mothballed", "label": "Mothballed", "system": true },
+        { "code": "retired", "label": "Retired", "system": true },
+        { "code": "disposed", "label": "Disposed", "system": true, "meaning": { "terminal": true } }
+      ]
+    },
+    {
+      "name": "Out-of-service reason", "kind": "reason", "area": "assets",
+      "values": [
+        { "code": "breakdown", "label": "Breakdown" },
+        { "code": "planned_maintenance", "label": "Planned maintenance" },
+        { "code": "awaiting_parts", "label": "Awaiting parts" },
+        { "code": "other", "label": "Other" }
+      ]
+    },
+    {
+      "name": "Retirement reason", "kind": "reason", "area": "assets",
+      "values": [
+        { "code": "end_of_life", "label": "End of life" },
+        { "code": "replaced", "label": "Replaced" },
+        { "code": "sold", "label": "Sold" },
+        { "code": "scrapped", "label": "Scrapped" },
+        { "code": "other", "label": "Other" }
+      ]
+    },
+    {
+      "name": "Transfer reason", "kind": "reason", "area": "transfers",
+      "values": [
+        { "code": "relocation", "label": "Relocation" },
+        { "code": "reorganization", "label": "Reorganization" },
+        { "code": "loan", "label": "Loan" },
+        { "code": "other", "label": "Other" }
+      ]
+    },
+    {
+      "name": "Custody condition", "kind": "reason", "area": "custody",
+      "comment": "Run 2 AST-30 / INV-29 (Functional Spec Custody v1 section 5, fork F17): condition of a portable asset at check-out and check-in. app.custody_record stores the code (condition_out, condition_in). 'damaged' offers taking the asset out of service at check-in.",
+      "values": [
+        { "code": "good", "label": "Good" },
+        { "code": "fair", "label": "Fair" },
+        { "code": "worn", "label": "Worn" },
+        { "code": "damaged", "label": "Damaged" }
+      ]
+    },
+    {
+      "name": "Document category", "kind": "category", "area": "documents",
+      "values": [
+        { "code": "manual", "label": "Manual" },
+        { "code": "drawing", "label": "Drawing" },
+        { "code": "certificate", "label": "Certificate" },
+        { "code": "photo", "label": "Photo" },
+        { "code": "other", "label": "Other" }
+      ]
+    },
+    {
+      "name": "Meter unit", "kind": "unit_of_measure", "area": "meters",
+      "values": [
+        { "code": "hours", "label": "Hours" },
+        { "code": "miles", "label": "Miles" },
+        { "code": "kilometres", "label": "Kilometres" },
+        { "code": "cycles", "label": "Cycles" },
+        { "code": "count", "label": "Count" }
+      ]
+    },
+    {
+      "name": "Work order type", "kind": "type", "area": "work_orders",
+      "comment": "Run 3 R1a (Functional Spec Work Orders v1 section 5; WOM-03). Each value has a row in app.work_order_type_setting (closeout level and flags, from workOrderSettings.types below). Type and closeout level are separate ideas.",
+      "values": [
+        { "code": "routine_pm", "label": "Routine PM" },
+        { "code": "corrective", "label": "Corrective" },
+        { "code": "inspection", "label": "Inspection" },
+        { "code": "project", "label": "Project" },
+        { "code": "safety_critical", "label": "Safety-critical" }
+      ]
+    },
+    {
+      "name": "Work order priority", "kind": "priority", "area": "work_orders",
+      "comment": "Run 3 R1a (spec 5). Each value has a row in app.work_order_priority_setting (rank, emergency, response target; from workOrderSettings.priorities below).",
+      "values": [
+        { "code": "emergency", "label": "Emergency" },
+        { "code": "urgent", "label": "Urgent" },
+        { "code": "routine", "label": "Routine" },
+        { "code": "low", "label": "Low" }
+      ]
+    },
+    {
+      "name": "Hold reason", "kind": "reason", "area": "work_orders",
+      "comment": "Run 3 R1a (spec 5; WOM-05). 'other' takes capped free text (200 characters) and is system-defined (cannot be retired). Retiring a value keeps history.",
+      "values": [
+        { "code": "parts", "label": "Parts" },
+        { "code": "access", "label": "Access" },
+        { "code": "approval", "label": "Approval" },
+        { "code": "vendor", "label": "Vendor" },
+        { "code": "shutdown_window", "label": "Shutdown window" },
+        { "code": "other", "label": "Other", "system": true }
+      ]
+    },
+    {
+      "name": "Cancel reason", "kind": "reason", "area": "work_orders",
+      "comment": "Run 3 R1a (spec 5; WOM-05).",
+      "values": [
+        { "code": "duplicate", "label": "Duplicate" },
+        { "code": "no_longer_needed", "label": "No longer needed" },
+        { "code": "entered_in_error", "label": "Entered in error" },
+        { "code": "replaced", "label": "Replaced by another work order" },
+        { "code": "other", "label": "Other", "system": true }
+      ]
+    },
+    {
+      "name": "Decline reason", "kind": "reason", "area": "work_orders",
+      "comment": "Run 3 R1a (spec 5; WOM-05): declines of Pending approval work orders (request decline reasons are in the request spec).",
+      "values": [
+        { "code": "over_budget", "label": "Over budget" },
+        { "code": "out_of_scope", "label": "Out of scope" },
+        { "code": "not_safe", "label": "Not safe to do" },
+        { "code": "duplicate", "label": "Duplicate" },
+        { "code": "other", "label": "Other", "system": true }
+      ]
+    },
+    {
+      "name": "Request decline reason", "kind": "reason", "area": "requests",
+      "comment": "Run 3 R3a (Functional Spec Requests v1 section 4.4 T10 to T12; contract API additions): reasons a request is declined, kept apart from the work order Decline reason list. Only the reason (and optional text) reaches the requester. 'other' is system-defined (cannot be retired). Seeded for new organizations at provisioning and for existing ones by the release upgrade (ConfigBaseline.EnsureAsync).",
+      "values": [
+        { "code": "duplicate", "label": "Duplicate" },
+        { "code": "not_maintenance", "label": "Not a maintenance issue" },
+        { "code": "out_of_scope", "label": "Out of scope" },
+        { "code": "already_fixed", "label": "Already fixed" },
+        { "code": "other", "label": "Other", "system": true }
+      ]
+    },
+    {
+      "name": "PPE item", "kind": "category", "area": "checklists",
+      "comment": "Run 3 R4a (Functional Spec Checklists v1 section 4.1; M037): personal protective equipment a checklist template safety item of kind ppe names (app.checklist_template_safety_item.ppe_value_id, copied to app.work_order_safety_item). Neutral starter values; no regulatory requirement is implied. Seeded for new organizations at provisioning and for existing ones by the release upgrade (ConfigBaseline.EnsureAsync).",
+      "values": [
+        { "code": "safety_glasses", "label": "Safety glasses" },
+        { "code": "gloves", "label": "Gloves" },
+        { "code": "hearing_protection", "label": "Hearing protection" },
+        { "code": "hard_hat", "label": "Hard hat" },
+        { "code": "safety_footwear", "label": "Safety footwear" },
+        { "code": "high_visibility_vest", "label": "High-visibility vest" },
+        { "code": "face_shield", "label": "Face shield" },
+        { "code": "respirator", "label": "Respirator" }
+      ]
+    },
+    {
+      "name": "Signature meaning", "kind": "category", "area": "checklists",
+      "comment": "Run 3 R4a (Functional Spec Checklists v1 sections 4.1 and 10; M037): the meaning a signature step or a signature carries (app.checklist_template_step.meaning_id, copied to app.work_order_step; the R4b signature component). System-defined: the codes are read by the signing rules, so they cannot be retired; organizations may relabel them. Seeded for new organizations at provisioning and for existing ones by the release upgrade (ConfigBaseline.EnsureAsync).",
+      "values": [
+        { "code": "completed", "label": "Completed", "system": true },
+        { "code": "inspected", "label": "Inspected", "system": true },
+        { "code": "verified", "label": "Verified", "system": true },
+        { "code": "approved", "label": "Approved", "system": true },
+        { "code": "acknowledged", "label": "Acknowledged", "system": true },
+        { "code": "returned_to_service", "label": "Returned to service", "system": true }
+      ]
+    },
+    {
+      "name": "Identity verification method", "kind": "category", "area": "users",
+      "comment": "Run 9 R3 (PEN-23; Functional Spec Pack enablement R3 section 2.3): how an administrator verified a person's identity (app.user_identity_attestation.method_code). Core seeds 'other' only (system-defined); packs add their methods at switch-on. Seeded for new organizations at provisioning and for existing ones by the release upgrade (ConfigBaseline.EnsureAsync).",
+      "values": [
+        { "code": "other", "label": "Other", "system": true }
+      ]
+    },
+    {
+      "name": "Controlled document type", "kind": "category", "area": "documents",
+      "comment": "Run 9 R5 (PEN-36, D16): the kind of a controlled (non-asset) document in the register (app.controlled_document.document_type_value_id), for example a plan or a policy. Core seeds 'other' only; administrators add values. Seeded for new organizations at provisioning and for existing ones by the release upgrade (ConfigBaseline.EnsureAsync).",
+      "values": [
+        { "code": "other", "label": "Other", "system": true }
+      ]
+    },
+    {
+      "name": "Certification type", "kind": "category", "area": "pack_records",
+      "comment": "Run 9 R3 (PEN-28; Functional Spec Pack enablement R3 section 2.3): the kinds of certification a person signs (app.certification.certification_type_id). Empty in core; packs add their types at switch-on (no pack content ships, D30).",
+      "values": []
+    },
+    {
+      "name": "Other cost category", "kind": "category", "area": "work_orders",
+      "comment": "Run 3 R5a (Functional Spec Work Orders v1 sections 4.2 and 5; M039 app.work_order_other_cost.category_id): the category of a cost line that is neither labor nor parts. 'other' is system-defined (cannot be retired). Seeded for new organizations at provisioning and for existing ones by the release upgrade (ConfigBaseline.EnsureAsync).",
+      "values": [
+        { "code": "contractor", "label": "Contractor" },
+        { "code": "rental", "label": "Rental" },
+        { "code": "consumable_not_in_parts", "label": "Consumable not in parts" },
+        { "code": "travel", "label": "Travel" },
+        { "code": "other", "label": "Other", "system": true }
+      ]
+    },
+    {
+      "name": "Remote verification method", "kind": "category", "area": "work_orders",
+      "comment": "Run 3 R6a (fork F95; Functional Spec Closeout v1 sections 4 and 7, V3; M041 app.work_order_closeout.remote_method_id): how a supervisor verified a closeout remotely (union of the entry WOM-28 and spec section 7). Seeded for new organizations at provisioning and for existing ones by the release upgrade (ConfigBaseline.EnsureAsync).",
+      "values": [
+        { "code": "phone", "label": "Phone" },
+        { "code": "video", "label": "Video" },
+        { "code": "message", "label": "Message" },
+        { "code": "in_person", "label": "In person" }
+      ]
+    },
+    {
+      "name": "Reschedule reason", "kind": "reason", "area": "scheduling",
+      "comment": "Run 4 R6a (Functional Spec Planning v1 sections 4.1 and 5, fork K100; M053 app.schedule_change.reason_code holds the code): why a scheduled work order is moved later than its original scheduled date (SC7) or a hard maximum warning or frozen week is overridden. 'other' takes capped free text (200 characters) and is system-defined (cannot be retired). Seeded for new organizations at provisioning and for existing ones by the release upgrade (ConfigBaseline.EnsureAsync).",
+      "values": [
+        { "code": "parts_delay", "label": "Parts delay" },
+        { "code": "access", "label": "Access" },
+        { "code": "crew_unavailable", "label": "Crew unavailable" },
+        { "code": "higher_priority", "label": "Higher priority" },
+        { "code": "weather", "label": "Weather" },
+        { "code": "customer_or_production_request", "label": "Customer or production request" },
+        { "code": "other", "label": "Other", "system": true }
+      ]
+    },
+    {
+      "name": "Leave type", "kind": "category", "area": "scheduling",
+      "comment": "Run 4 R6a (Functional Spec Planning v1 sections 4.3 and 5, fork K100; M053 app.person_availability.leave_type holds the code): the type of a leave or absence entry (entered by a planner or supervisor; no approval in 1a, D16). 'other' is system-defined (cannot be retired). Seeded for new organizations at provisioning and for existing ones by the release upgrade (ConfigBaseline.EnsureAsync).",
+      "values": [
+        { "code": "vacation", "label": "Vacation" },
+        { "code": "sick", "label": "Sick" },
+        { "code": "training", "label": "Training" },
+        { "code": "other", "label": "Other", "system": true }
+      ]
+    },
+    {
+      "name": "Stock adjust reason", "kind": "reason", "area": "inventory",
+      "comment": "Run 5 R1 (Functional Spec Inventory v1 sections 7.3 and 19; Gate 3 F-21; orchestrator default, to confirm): why stock was received without a purchase order, adjusted, scrapped or reversed (app.stock_transaction.reason_code_id). 'other' takes free text and is system-defined. Seeded for new organizations at provisioning and for existing ones by the release upgrade (ConfigBaseline.EnsureAsync).",
+      "values": [
+        { "code": "receive_without_po", "label": "Receive without PO" },
+        { "code": "found", "label": "Found" },
+        { "code": "damaged", "label": "Damaged" },
+        { "code": "lost", "label": "Lost" },
+        { "code": "expired", "label": "Expired" },
+        { "code": "wrong_entry", "label": "Wrong entry" },
+        { "code": "count_variance", "label": "Count variance" },
+        { "code": "import", "label": "Import" },
+        { "code": "transfer_shortfall", "label": "Transfer shortfall" },
+        { "code": "other", "label": "Other", "system": true }
+      ]
+    },
+    {
+      "name": "Part category", "kind": "category", "area": "inventory",
+      "comment": "Run 5 R1 (Functional Spec Inventory v1 sections 5.1 and 19; orchestrator default, to confirm): the category of a part in the catalogue (app.part.category_id; none = Uncategorized). Seeded for new organizations at provisioning and for existing ones by the release upgrade.",
+      "values": [
+        { "code": "bearings", "label": "Bearings" },
+        { "code": "belts_and_chains", "label": "Belts and chains" },
+        { "code": "filters", "label": "Filters" },
+        { "code": "electrical", "label": "Electrical" },
+        { "code": "fasteners", "label": "Fasteners" },
+        { "code": "lubricants", "label": "Lubricants" },
+        { "code": "seals_and_gaskets", "label": "Seals and gaskets" },
+        { "code": "other", "label": "Other", "system": true }
+      ]
+    }
+  ],
+  "failureCodes": {
+    "comment": "Run 3 R6a (fork F97; Functional Spec Closeout v1 section 8.3; M041 app.failure_code): the starter generic failure lists (asset_class_id null), about eight values per kind plus 'other' (system: never retired, used with the capped free text). Working defaults to be reviewed with a practitioner. Seeded by ConfigBaseline.EnsureFailureCodesAsync for new organizations at provisioning and for existing ones by the release upgrade; idempotent: a kind and code the organization already has (relabelled or retired) is left as it is.",
+    "kinds": {
+      "observed_failure": [
+        { "code": "leak", "label": "Leak" },
+        { "code": "noise_or_vibration", "label": "Noise or vibration" },
+        { "code": "overheating", "label": "Overheating" },
+        { "code": "no_power", "label": "No power" },
+        { "code": "will_not_start", "label": "Will not start" },
+        { "code": "low_output", "label": "Low or abnormal output" },
+        { "code": "erratic_operation", "label": "Erratic operation" },
+        { "code": "broken_or_damaged", "label": "Broken or damaged" },
+        { "code": "other", "label": "Other", "system": true }
+      ],
+      "cause": [
+        { "code": "wear", "label": "Normal wear" },
+        { "code": "lubrication", "label": "Lubrication problem" },
+        { "code": "misalignment", "label": "Misalignment" },
+        { "code": "contamination", "label": "Contamination" },
+        { "code": "overload", "label": "Overload" },
+        { "code": "operating_error", "label": "Operating error" },
+        { "code": "design_or_material", "label": "Design or material defect" },
+        { "code": "power_supply", "label": "Power supply problem" },
+        { "code": "other", "label": "Other", "system": true }
+      ],
+      "mechanism": [
+        { "code": "fatigue", "label": "Fatigue" },
+        { "code": "corrosion", "label": "Corrosion" },
+        { "code": "erosion", "label": "Erosion" },
+        { "code": "mechanical_wear", "label": "Mechanical wear" },
+        { "code": "deformation", "label": "Deformation" },
+        { "code": "fracture", "label": "Fracture" },
+        { "code": "short_circuit", "label": "Short circuit" },
+        { "code": "open_circuit", "label": "Open circuit" },
+        { "code": "other", "label": "Other", "system": true }
+      ],
+      "failed_component": [
+        { "code": "bearing", "label": "Bearing" },
+        { "code": "seal_or_gasket", "label": "Seal or gasket" },
+        { "code": "motor", "label": "Motor" },
+        { "code": "belt_or_coupling", "label": "Belt or coupling" },
+        { "code": "valve", "label": "Valve" },
+        { "code": "sensor_or_switch", "label": "Sensor or switch" },
+        { "code": "wiring_or_connector", "label": "Wiring or connector" },
+        { "code": "control_board", "label": "Control board" },
+        { "code": "other", "label": "Other", "system": true }
+      ],
+      "how_detected": [
+        { "code": "operator_report", "label": "Operator report" },
+        { "code": "inspection", "label": "Inspection" },
+        { "code": "pm_task", "label": "Preventive maintenance task" },
+        { "code": "alarm", "label": "Alarm" },
+        { "code": "condition_monitoring", "label": "Condition monitoring" },
+        { "code": "functional_test", "label": "Functional test" },
+        { "code": "during_repair", "label": "Found during other repair" },
+        { "code": "breakdown", "label": "Breakdown (equipment stopped)" },
+        { "code": "other", "label": "Other", "system": true }
+      ],
+      "remedy": [
+        { "code": "replace", "label": "Replace" },
+        { "code": "repair", "label": "Repair" },
+        { "code": "adjust", "label": "Adjust" },
+        { "code": "clean", "label": "Clean" },
+        { "code": "lubricate", "label": "Lubricate" },
+        { "code": "tighten", "label": "Tighten" },
+        { "code": "reset", "label": "Reset" },
+        { "code": "modify", "label": "Modify" },
+        { "code": "other", "label": "Other", "system": true }
+      ]
+    }
+  },
+  "numbering": [
+    { "appliesTo": "asset_short_code", "name": "Asset short code", "prefix": "AST-", "digits": 6, "restartRule": "never" },
+    { "appliesTo": "import_batch", "name": "Import batch number", "prefix": "IMP-", "digits": 6, "restartRule": "never" },
+    { "appliesTo": "work_order", "name": "Work order number", "prefix": "WO-", "digits": 6, "restartRule": "never" },
+    { "appliesTo": "pm_schedule", "name": "PM schedule number", "prefix": "PM-", "digits": 6, "restartRule": "never" },
+    { "appliesTo": "inspection_instance", "name": "Inspection number", "prefix": "INS-", "digits": 6, "restartRule": "never" },
+    { "appliesTo": "automation_rule", "name": "Automation rule code", "prefix": "R-", "digits": 4, "restartRule": "never" },
+    { "appliesTo": "project", "name": "Project code", "prefix": "PRJ-", "digits": 4, "restartRule": "never" },
+    { "appliesTo": "part_code", "name": "Part label code", "prefix": "P-", "digits": 6, "restartRule": "never" },
+    { "appliesTo": "bin_code", "name": "Bin label code", "prefix": "B-", "digits": 6, "restartRule": "never" },
+    { "appliesTo": "transfer", "name": "Stock transfer number", "prefix": "TRF-", "digits": 6, "restartRule": "never" },
+    { "appliesTo": "count_sheet", "name": "Count sheet number", "prefix": "CNT-", "digits": 6, "restartRule": "never" },
+    { "appliesTo": "requisition", "name": "Requisition number", "prefix": "REQ-", "digits": 6, "restartRule": "never" },
+    { "appliesTo": "purchase_order", "name": "Purchase order number", "prefix": "PO-", "digits": 6, "restartRule": "never" },
+    { "appliesTo": "receipt", "name": "Receipt number", "prefix": "RCV-", "digits": 6, "restartRule": "never" },
+    { "appliesTo": "calibration_record", "name": "Calibration record number", "prefix": "CAL-", "digits": 6, "restartRule": "never" }
+  ],
+  "workOrderSettings": {
+    "comment": "Run 3 R1a (Functional Spec Work Orders v1 section 5; WOM-03, WOM-04): the per-organization settings rows of the work order lists above, seeded by ConfigBaseline.EnsureWorkOrderSettingsAsync for new and existing organizations (idempotent: a value that already has a setting is left as the organization has it). Type defaults: routine_pm to routine, corrective to breakdown, inspection to regulated_inspection, project to routine, safety_critical to safety_critical; approval not required; verification only for safety_critical and inspection. Priority response targets are working defaults to be set with a practitioner (spec 5: Emergency 60 minutes, Urgent 240, Routine 2880, Low none).",
+    "types": [
+      { "code": "routine_pm", "closeoutLevel": "routine", "verificationRequired": false, "approvalRequired": false, "plannedDefault": true, "regulated": false },
+      { "code": "corrective", "closeoutLevel": "breakdown", "verificationRequired": false, "approvalRequired": false, "plannedDefault": false, "regulated": false },
+      { "code": "inspection", "closeoutLevel": "regulated_inspection", "verificationRequired": true, "approvalRequired": false, "plannedDefault": true, "regulated": false },
+      { "code": "project", "closeoutLevel": "routine", "verificationRequired": false, "approvalRequired": false, "plannedDefault": true, "regulated": false },
+      { "code": "safety_critical", "closeoutLevel": "safety_critical", "verificationRequired": true, "approvalRequired": false, "plannedDefault": false, "regulated": false }
+    ],
+    "priorities": [
+      { "code": "emergency", "rank": 1, "emergency": true, "responseTargetMinutes": 60, "clockBasis": "wall", "breachAction": "notify_supervisor" },
+      { "code": "urgent", "rank": 2, "emergency": false, "responseTargetMinutes": 240, "clockBasis": "wall", "breachAction": "notify_supervisor" },
+      { "code": "routine", "rank": 3, "emergency": false, "responseTargetMinutes": 2880, "clockBasis": "wall", "breachAction": "notify_supervisor" },
+      { "code": "low", "rank": 4, "emergency": false, "responseTargetMinutes": null, "clockBasis": "wall", "breachAction": "notify_supervisor" }
+    ],
+    "statuses": [
+      { "status": "draft", "label": "Draft" },
+      { "status": "pending_approval", "label": "Pending approval" },
+      { "status": "approved", "label": "Approved" },
+      { "status": "planned", "label": "Planned" },
+      { "status": "scheduled", "label": "Scheduled" },
+      { "status": "in_progress", "label": "In progress" },
+      { "status": "on_hold", "label": "On hold" },
+      { "status": "completed", "label": "Completed" },
+      { "status": "closed", "label": "Closed" },
+      { "status": "cancelled", "label": "Cancelled" },
+      { "status": "declined", "label": "Declined" }
+    ]
+  },
+  "requestCategories": {
+    "comment": "Run 3 R2b (F33; Functional Spec Requests v1 section 14): the organization's starter request categories, each with form version 1 (no fields). systemCode other marks the locked category that cannot be retired. Seeded once: an organization that already has categories only gets a missing locked category back (a renamed or retired starter is not re-added).",
+    "categories": [
+      { "name": "Electrical", "sortOrder": 10 },
+      { "name": "Plumbing or leak", "sortOrder": 20 },
+      { "name": "Heating and cooling", "sortOrder": 30 },
+      { "name": "Equipment fault", "sortOrder": 40 },
+      { "name": "Building or structure", "sortOrder": 50 },
+      { "name": "Other", "sortOrder": 60, "systemCode": "other" }
+    ]
+  },
+  "reservedCustomFieldLabels": [
+    "status", "asset status", "serial number", "asset tag", "short code", "criticality", "location", "site", "class", "asset class",
+    "manufacturer", "model", "parent asset", "retirement reason", "pack flag", "process-critical", "life-safety", "food-contact",
+    "lockout required", "permit required", "authorized-repair only", "retention period", "legal hold"
+  ]
+}

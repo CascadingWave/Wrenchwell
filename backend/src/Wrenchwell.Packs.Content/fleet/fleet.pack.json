@@ -1,0 +1,3731 @@
+{
+  "pack": {
+    "code": "fleet",
+    "name": "Fleet (motor carrier vehicles)",
+    "version": "1.0.7"
+  },
+  "content": {
+    "version": "1.0.7",
+    "citation": "Wrenchwell starter structure; each item names its own reference or none stated",
+    "effectiveFrom": "2026-11-21",
+    "releasedOn": "2026-11-23",
+    "summary": "Structure only: the vehicle class, attributes, flags, lists, starter items, empty templates, role templates, the DVIR, periodic, bus exit, state program, inspector evidence, out-of-service order and roadside records, the PMs, the retention readings, the vehicle file, the fleet board and the Fleet notices. No standards text ships.",
+    "contentStatus": "unverified",
+    "unverifiedReason": "release gates open: the 2026 amendment reads, the appendix read and the 390.32 read are owed human checks",
+    "strictCitations": true,
+    "starterLabel": "starter, review by your fleet manager",
+    "notices": [
+      {
+        "code": "fleet_applicability",
+        "family_pack_code": "fleet",
+        "version": 1,
+        "effective_from": "2026-11-21",
+        "citation": "49 CFR 396.1(c), (d); 396.3(b); 396.11(a); 396.15(a); counsel to confirm",
+        "text_status": "placeholder",
+        "body": "Notice text supplied by the licensee or counsel.",
+        "statements": [
+          {
+            "code": "excl_farm_pipeline",
+            "text": "Covered farm vehicles and pipeline welding trucks are outside these rules.",
+            "counsel_to_confirm": true
+          },
+          {
+            "code": "records_exception_passenger",
+            "text": "The records duty has an exception for a private motor carrier of passengers (nonbusiness).",
+            "counsel_to_confirm": true
+          },
+          {
+            "code": "report_exceptions",
+            "text": "The report duty has exceptions for a private motor carrier of passengers (nonbusiness), a driveaway-towaway operation, and a carrier operating only one commercial motor vehicle.",
+            "counsel_to_confirm": true
+          },
+          {
+            "code": "driveaway_own_rule",
+            "text": "Driveaway-towaway operations have their own rule.",
+            "counsel_to_confirm": true
+          },
+          {
+            "code": "records_not_decides",
+            "text": "Wrenchwell records information and does not decide applicability.",
+            "counsel_to_confirm": true
+          }
+        ]
+      }
+    ],
+    "flag_definitions": [
+      {
+        "code": "fleet_bus",
+        "label": "Bus",
+        "applies_to": "asset",
+        "protected": true,
+        "family": "fleet",
+        "citation": "none stated"
+      },
+      {
+        "code": "fleet_public_road",
+        "label": "Operates on public roads",
+        "applies_to": "asset",
+        "protected": true,
+        "family": "fleet",
+        "citation": "none stated"
+      }
+    ],
+    "attribute_definitions": [
+      {
+        "code": "fleet_year",
+        "label": "Year",
+        "subject_kind": "asset",
+        "value_type": "integer",
+        "effective_dated": false,
+        "protected": false,
+        "citation": "none stated"
+      },
+      {
+        "code": "fleet_marked",
+        "label": "Marked with a company number",
+        "subject_kind": "asset",
+        "value_type": "bool",
+        "protected": false,
+        "citation": "none stated"
+      },
+      {
+        "code": "fleet_company_number",
+        "label": "Company number",
+        "subject_kind": "asset",
+        "value_type": "text",
+        "protected": false,
+        "citation": "none stated"
+      },
+      {
+        "code": "fleet_ownership",
+        "label": "Ownership",
+        "subject_kind": "asset",
+        "value_type": "choice",
+        "choices": [
+          "carrier_owned",
+          "leased",
+          "rented",
+          "driver_owned",
+          "other"
+        ],
+        "protected": true,
+        "citation": "none stated"
+      },
+      {
+        "code": "fleet_owner_name",
+        "label": "Owner or person furnishing the vehicle",
+        "subject_kind": "asset",
+        "value_type": "text",
+        "protected": true,
+        "citation": "none stated"
+      }
+    ],
+    "config_lists": [
+      {
+        "code": "fleet_disposal_reasons",
+        "name": "Fleet disposal reason",
+        "kind": "reason",
+        "owning_area": "assets",
+        "citation": "none stated",
+        "values": [
+          {
+            "code": "sold",
+            "label": "Sold"
+          },
+          {
+            "code": "lease_returned",
+            "label": "Lease returned"
+          },
+          {
+            "code": "scrapped",
+            "label": "Scrapped"
+          },
+          {
+            "code": "totaled",
+            "label": "Totaled"
+          },
+          {
+            "code": "transferred_out",
+            "label": "Transferred out of the fleet"
+          },
+          {
+            "code": "other",
+            "label": "Other"
+          }
+        ]
+      },
+      {
+        "code": "fleet_coupling_kinds",
+        "name": "Fleet coupling kind",
+        "kind": "type",
+        "owning_area": "assets",
+        "citation": "none stated",
+        "values": [
+          {
+            "code": "tractor_semitrailer",
+            "label": "Tractor and semitrailer"
+          },
+          {
+            "code": "semitrailer_dolly",
+            "label": "Semitrailer and converter dolly"
+          },
+          {
+            "code": "truck_trailer",
+            "label": "Truck and full trailer"
+          }
+        ]
+      },
+      {
+        "code": "fleet_out_of_service_reasons",
+        "name": "Out-of-service reason",
+        "extends_list_name": "Out-of-service reason",
+        "kind": "reason",
+        "owning_area": "assets",
+        "citation": "none stated",
+        "values": [
+          {
+            "code": "official_order",
+            "label": "Official order"
+          }
+        ]
+      }
+    ],
+    "asset_classes": [
+      {
+        "code": "vehicle",
+        "name": "Vehicle",
+        "portable": false,
+        "citation": "none stated",
+        "pack_config": {
+          "record_noun": "fleet vehicle",
+          "asset_record_types": [
+            "periodic_inspection_report"
+          ],
+          "required_fields": [
+            {
+              "field": "manufacturer",
+              "label": "Make",
+              "message": "Make is required for class Vehicle."
+            },
+            {
+              "field": "serial_number",
+              "label": "Serial number",
+              "message": "Serial number is required for class Vehicle."
+            },
+            {
+              "field": "attribute:fleet_year",
+              "label": "Year",
+              "error_key": "year",
+              "min": 1900,
+              "max_offset_years": 1,
+              "message": "Year is required for class Vehicle."
+            },
+            {
+              "field": "attribute:fleet_company_number",
+              "label": "Company number",
+              "error_key": "companyNumber",
+              "message": "Company number is required when the vehicle is marked.",
+              "when": {
+                "field": "attribute:fleet_marked",
+                "op": "equals",
+                "value": "true"
+              }
+            },
+            {
+              "field": "attribute:fleet_owner_name",
+              "label": "Owner or person furnishing the vehicle",
+              "error_key": "ownerName",
+              "message": "Owner or person furnishing the vehicle is required when ownership is not carrier-owned.",
+              "when": {
+                "field": "attribute:fleet_ownership",
+                "op": "in",
+                "value": [
+                  "leased",
+                  "rented",
+                  "driver_owned",
+                  "other"
+                ]
+              }
+            }
+          ],
+          "protected_fields": [
+            "class",
+            "safety_critical",
+            "flag:fleet_bus",
+            "flag:fleet_public_road",
+            "attribute:fleet_ownership",
+            "attribute:fleet_owner_name",
+            "disposal"
+          ],
+          "identification_fields": [
+            "manufacturer",
+            "model",
+            "serial_number",
+            "attribute:fleet_year",
+            "attribute:fleet_marked",
+            "attribute:fleet_company_number"
+          ],
+          "ownership_fields": [
+            "attribute:fleet_ownership",
+            "attribute:fleet_owner_name"
+          ],
+          "action_verbs": {
+            "edit_identification": "fleet.edit",
+            "dispose": "fleet.approve"
+          },
+          "disposal_reason_list": "fleet_disposal_reasons",
+          "disposal_guards": [
+            "open_hold",
+            "open_out_of_service",
+            "open_regulated_clock",
+            "open_official_order"
+          ],
+          "meters": [
+            {
+              "code": "odometer",
+              "name": "Odometer",
+              "unit": "miles",
+              "plausible_min": 0,
+              "plausible_max": 2000000,
+              "auto_create": true
+            },
+            {
+              "code": "engine_hours",
+              "name": "Engine hours",
+              "unit": "hours",
+              "plausible_min": 0,
+              "plausible_max": 200000,
+              "auto_create": false
+            }
+          ],
+          "return_with_overdue": {
+            "block_flags": [
+              "fleet_public_road"
+            ],
+            "notice": "fleet_return_with_overdue",
+            "reason_min": 10,
+            "reason_max": 1000
+          },
+          "return_blocking_record_types": [
+            "out_of_service_order"
+          ],
+          "vehicle_file": {
+            "sections": [
+              "vehicle",
+              "periodic_inspections",
+              "inspector_evidence",
+              "dvirs",
+              "holds",
+              "work_orders",
+              "out_of_service_orders",
+              "roadside_inspections",
+              "bus_tests",
+              "files_in_retention",
+              "audit_trail"
+            ],
+            "dvir_record_type": "dvir",
+            "periodic_record_type": "periodic_inspection_report",
+            "bus_record_type": "bus_exit_test",
+            "evidence_record_types": [
+              "periodic_inspector_evidence",
+              "brake_inspector_evidence"
+            ],
+            "order_record_type": "out_of_service_order",
+            "roadside_record_type": "roadside_inspection",
+            "bus_flag": "fleet_bus",
+            "footer": "It is a list of facts. It is not a statement that any requirement is met."
+          }
+        }
+      }
+    ],
+    "checklist_templates": [
+      {
+        "code": "fleet_dvir_starter",
+        "name": "DVIR starter list",
+        "kind": "inspection",
+        "asset_class": "vehicle",
+        "starter": true,
+        "starter_label": "starter, review by your fleet manager",
+        "citation": "49 CFR 396.11(a)(1); counsel to confirm",
+        "steps": [
+          {
+            "code": "service_brakes",
+            "label": "Service brakes including trailer brake connections",
+            "step_type": "check",
+            "required": true
+          },
+          {
+            "code": "parking_brake",
+            "label": "Parking (hand) brake",
+            "step_type": "check",
+            "required": true
+          },
+          {
+            "code": "steering",
+            "label": "Steering mechanism",
+            "step_type": "check",
+            "required": true
+          },
+          {
+            "code": "lighting",
+            "label": "Lighting devices and reflectors",
+            "step_type": "check",
+            "required": true
+          },
+          {
+            "code": "tires",
+            "label": "Tires",
+            "step_type": "check",
+            "required": true
+          },
+          {
+            "code": "horn",
+            "label": "Horn",
+            "step_type": "check",
+            "required": true
+          },
+          {
+            "code": "wipers",
+            "label": "Windshield wipers",
+            "step_type": "check",
+            "required": true
+          },
+          {
+            "code": "mirrors",
+            "label": "Rear-vision mirrors",
+            "step_type": "check",
+            "required": true
+          },
+          {
+            "code": "coupling",
+            "label": "Coupling devices",
+            "step_type": "check",
+            "required": true
+          },
+          {
+            "code": "wheels_rims",
+            "label": "Wheels and rims",
+            "step_type": "check",
+            "required": true
+          },
+          {
+            "code": "emergency_equipment",
+            "label": "Emergency equipment",
+            "step_type": "check",
+            "required": true
+          },
+          {
+            "code": "other",
+            "label": "Other",
+            "step_type": "check",
+            "required": false
+          }
+        ]
+      },
+      {
+        "code": "fleet_periodic_inspection",
+        "name": "Periodic inspection components",
+        "kind": "inspection",
+        "asset_class": "vehicle",
+        "starter": true,
+        "starter_label": "starter, review by your fleet manager",
+        "empty_allowed": true,
+        "citation": "49 CFR 396.17(a); counsel to confirm",
+        "steps": []
+      },
+      {
+        "code": "fleet_brake_inspection",
+        "name": "Brake inspection components",
+        "kind": "inspection",
+        "asset_class": "vehicle",
+        "starter": true,
+        "starter_label": "starter, review by your fleet manager",
+        "empty_allowed": true,
+        "citation": "none stated",
+        "steps": []
+      },
+      {
+        "code": "fleet_component_repair",
+        "name": "Failed component repair",
+        "kind": "checklist",
+        "asset_class": "vehicle",
+        "starter": true,
+        "starter_label": "starter, review by your fleet manager",
+        "citation": "none stated",
+        "steps": [
+          {
+            "code": "component_repair",
+            "label": "Repair the failed component",
+            "step_type": "text",
+            "required": true
+          }
+        ]
+      }
+    ],
+    "role_templates": [
+      {
+        "code": "fleet_vehicle_editor",
+        "label": "Fleet vehicle editor",
+        "family": "fleet",
+        "per_site": true,
+        "site_pack_required": true,
+        "citation": "none stated",
+        "grants": [
+          {
+            "area": "fleet",
+            "verb": "view"
+          },
+          {
+            "area": "fleet",
+            "verb": "edit"
+          },
+          {
+            "area": "assets",
+            "verb": "view"
+          },
+          {
+            "area": "assets",
+            "verb": "edit"
+          }
+        ]
+      },
+      {
+        "code": "fleet_disposer",
+        "label": "Fleet disposer",
+        "family": "fleet",
+        "per_site": true,
+        "site_pack_required": true,
+        "citation": "none stated",
+        "grants": [
+          {
+            "area": "fleet",
+            "verb": "view"
+          },
+          {
+            "area": "fleet",
+            "verb": "approve"
+          },
+          {
+            "area": "assets",
+            "verb": "view"
+          },
+          {
+            "area": "assets",
+            "verb": "edit"
+          }
+        ]
+      },
+      {
+        "code": "fleet_manager",
+        "label": "Fleet manager",
+        "family": "fleet",
+        "per_site": true,
+        "site_pack_required": true,
+        "citation": "none stated",
+        "grants": [
+          {
+            "area": "fleet",
+            "verb": "view"
+          },
+          {
+            "area": "fleet",
+            "verb": "edit"
+          },
+          {
+            "area": "fleet",
+            "verb": "administer"
+          },
+          {
+            "area": "assets",
+            "verb": "view"
+          },
+          {
+            "area": "pack_records",
+            "verb": "view"
+          },
+          {
+            "area": "reports",
+            "verb": "view"
+          },
+          {
+            "area": "reports",
+            "verb": "export"
+          }
+        ],
+        "default_page": "fleet_board"
+      },
+      {
+        "code": "shop_lead",
+        "label": "Shop lead",
+        "family": "fleet",
+        "per_site": true,
+        "site_pack_required": true,
+        "citation": "none stated",
+        "grants": [
+          {
+            "area": "fleet",
+            "verb": "view"
+          },
+          {
+            "area": "assets",
+            "verb": "view"
+          },
+          {
+            "area": "pack_records",
+            "verb": "view"
+          },
+          {
+            "area": "work_orders",
+            "verb": "view"
+          }
+        ]
+      },
+      {
+        "code": "fleet_dvir_certifier",
+        "label": "DVIR certifier",
+        "family": "fleet",
+        "per_site": true,
+        "site_pack_required": true,
+        "citation": "none stated",
+        "grants": [
+          {
+            "area": "fleet",
+            "verb": "view"
+          },
+          {
+            "area": "pack_records",
+            "verb": "view"
+          },
+          {
+            "area": "pack_records",
+            "verb": "sign"
+          }
+        ]
+      },
+      {
+        "code": "fleet_periodic_inspector",
+        "label": "Periodic inspector",
+        "family": "fleet",
+        "per_site": true,
+        "site_pack_required": true,
+        "citation": "none stated",
+        "grants": [
+          {
+            "area": "pack_records",
+            "verb": "view"
+          },
+          {
+            "area": "pack_records",
+            "verb": "create"
+          },
+          {
+            "area": "pack_records",
+            "verb": "edit"
+          },
+          {
+            "area": "pack_records",
+            "verb": "sign"
+          }
+        ]
+      },
+      {
+        "code": "fleet_oos_recorder",
+        "label": "Out-of-service recorder",
+        "family": "fleet",
+        "per_site": true,
+        "site_pack_required": true,
+        "citation": "none stated",
+        "grants": [
+          {
+            "area": "fleet",
+            "verb": "view"
+          },
+          {
+            "area": "fleet",
+            "verb": "create"
+          },
+          {
+            "area": "fleet",
+            "verb": "approve"
+          },
+          {
+            "area": "pack_records",
+            "verb": "view"
+          },
+          {
+            "area": "pack_records",
+            "verb": "create"
+          }
+        ]
+      }
+    ],
+    "signature_meanings": [
+      {
+        "code": "driver_report",
+        "label": "Driver report",
+        "citation": "none stated"
+      },
+      {
+        "code": "driver_review",
+        "label": "Driver review",
+        "citation": "none stated"
+      },
+      {
+        "code": "certified",
+        "label": "Certified",
+        "citation": "none stated"
+      },
+      {
+        "code": "recorded",
+        "label": "Recorded",
+        "citation": "none stated"
+      },
+      {
+        "code": "performed",
+        "label": "Performed",
+        "citation": "none stated"
+      },
+      {
+        "code": "order_cleared",
+        "label": "Order cleared",
+        "citation": "none stated"
+      }
+    ],
+    "record_types": [
+      {
+        "code": "dvir",
+        "name": "Driver vehicle inspection report",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "fleet",
+        "signature_level": "simple",
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "signed",
+            "label": "Signed",
+            "closing": true
+          },
+          {
+            "code": "reported",
+            "label": "Reported",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "period_value": 3,
+          "period_unit": "month",
+          "basis": "regulation",
+          "citation": "49 CFR 396.11(a)(4); counsel to confirm",
+          "floor_value": 3,
+          "floor_unit": "month",
+          "anchor_kind": "own_event",
+          "anchor_event": "pack_record.field:occurred_at",
+          "floor_holder_rule": true
+        },
+        "citation": "49 CFR 396.11; counsel to confirm"
+      },
+      {
+        "code": "periodic_inspection_report",
+        "name": "Periodic inspection report",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "fleet",
+        "signature_level": "simple",
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "certified",
+            "label": "Certified",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "period_value": 14,
+          "period_unit": "month",
+          "basis": "regulation",
+          "citation": "49 CFR 396.21(b)(1); counsel to confirm",
+          "floor_value": 14,
+          "floor_unit": "month",
+          "anchor_kind": "own_event",
+          "anchor_event": "pack_record.field:inspection_date",
+          "floor_holder_rule": true
+        },
+        "citation": "49 CFR 396.17 and 396.21; counsel to confirm"
+      },
+      {
+        "code": "bus_exit_test",
+        "name": "Bus emergency exit and window test",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "fleet",
+        "signature_level": "simple",
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "performed",
+            "label": "Performed",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "period_value": 12,
+          "period_unit": "month",
+          "basis": "regulation",
+          "citation": "49 CFR 396.3(b)(4) and 396.3(c); counsel to confirm",
+          "anchor_kind": "own_event",
+          "anchor_event": "pack_record.field:occurred_at"
+        },
+        "citation": "49 CFR 396.3(a)(2); counsel to confirm"
+      },
+      {
+        "code": "state_program_inspection",
+        "name": "State or equivalent program inspection",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": false,
+        "pack_code": "fleet",
+        "signature_level": "simple",
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "recorded",
+            "label": "Recorded",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "keep": true,
+          "anchor_event": "pack_record.closed",
+          "citation": "none stated; kept until the organization sets a period"
+        },
+        "citation": "49 CFR 396.23; counsel to confirm"
+      },
+      {
+        "code": "periodic_inspector_evidence",
+        "name": "Periodic inspector evidence",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "fleet",
+        "signature_level": "simple",
+        "status_list": [
+          {
+            "code": "draft",
+            "label": "Draft",
+            "closing": false
+          },
+          {
+            "code": "recorded",
+            "label": "Recorded",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "period_value": 12,
+          "period_unit": "month",
+          "basis": "regulation",
+          "citation": "49 CFR 396.19(b); counsel to confirm",
+          "floor_value": 12,
+          "floor_unit": "month",
+          "anchor_kind": "own_event",
+          "anchor_event": "qualification.ended",
+          "floor_holder_rule": true
+        },
+        "citation": "49 CFR 396.19(b); counsel to confirm"
+      },
+      {
+        "code": "brake_inspector_evidence",
+        "name": "Brake inspector evidence",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "fleet",
+        "signature_level": "simple",
+        "status_list": [
+          {
+            "code": "draft",
+            "label": "Draft",
+            "closing": false
+          },
+          {
+            "code": "recorded",
+            "label": "Recorded",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "period_value": 12,
+          "period_unit": "month",
+          "basis": "regulation",
+          "citation": "49 CFR 396.25(e); counsel to confirm",
+          "floor_value": 12,
+          "floor_unit": "month",
+          "anchor_kind": "own_event",
+          "anchor_event": "qualification.ended",
+          "floor_holder_rule": true
+        },
+        "citation": "49 CFR 396.25(e); counsel to confirm"
+      },
+      {
+        "code": "out_of_service_order",
+        "name": "Out-of-service order",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "fleet",
+        "signature_level": "simple",
+        "status_list": [
+          {
+            "code": "ordered",
+            "label": "Ordered",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "keep": true,
+          "anchor_event": "pack_record.closed",
+          "citation": "none stated; kept until the organization sets a period"
+        },
+        "citation": "49 CFR 396.9(c); counsel to confirm"
+      },
+      {
+        "code": "roadside_inspection",
+        "name": "Roadside inspection report",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "fleet",
+        "signature_level": "simple",
+        "status_list": [
+          {
+            "code": "noted",
+            "label": "Noted",
+            "closing": false
+          },
+          {
+            "code": "copy_on_file",
+            "label": "Copy on file",
+            "closing": false
+          },
+          {
+            "code": "certified",
+            "label": "Certified",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "period_value": 12,
+          "period_unit": "month",
+          "basis": "regulation",
+          "citation": "49 CFR 396.9(d)(3); counsel to confirm",
+          "floor_value": 12,
+          "floor_unit": "month",
+          "anchor_kind": "own_event",
+          "anchor_event": "pack_record.field:inspected_at",
+          "floor_holder_rule": true
+        },
+        "citation": "49 CFR 396.9(d); counsel to confirm"
+      }
+    ],
+    "record_layouts": [
+      {
+        "record_type_code": "dvir",
+        "layout_version": 1,
+        "citation": "49 CFR 396.11(a); counsel to confirm",
+        "title_default": "Driver vehicle inspection report",
+        "fields": [
+          {
+            "code": "vehicle",
+            "label": "Vehicle",
+            "kind": "asset_ref",
+            "immutable": true
+          },
+          {
+            "code": "driver",
+            "label": "Driver",
+            "kind": "user_ref",
+            "immutable": true
+          },
+          {
+            "code": "occurred_at",
+            "label": "Inspected at",
+            "kind": "datetime",
+            "immutable": true
+          },
+          {
+            "code": "late_reason",
+            "label": "Why the report is entered late",
+            "kind": "text",
+            "max_length": 500
+          },
+          {
+            "code": "meter_reading",
+            "label": "Odometer",
+            "kind": "decimal",
+            "scale": 0,
+            "meter_code": "odometer"
+          },
+          {
+            "code": "coupled_units",
+            "label": "Units coupled",
+            "kind": "text",
+            "max_length": 400
+          },
+          {
+            "code": "check_kind",
+            "label": "Result",
+            "kind": "choice",
+            "choices": [
+              "defects_found",
+              "no_defect"
+            ]
+          },
+          {
+            "code": "source",
+            "label": "Reported by",
+            "kind": "choice",
+            "choices": [
+              "driver",
+              "reported_by"
+            ]
+          },
+          {
+            "code": "reported_by",
+            "label": "Reported by person",
+            "kind": "user_ref"
+          },
+          {
+            "code": "unit_tag",
+            "label": "Unit number",
+            "kind": "text",
+            "prefill_from": "asset.tag"
+          },
+          {
+            "code": "company_number",
+            "label": "Company number",
+            "kind": "text",
+            "prefill_from": "attribute:fleet_company_number"
+          },
+          {
+            "code": "serial_number",
+            "label": "Serial number",
+            "kind": "text",
+            "prefill_from": "asset.serial_number"
+          },
+          {
+            "code": "owner_name",
+            "label": "Owner or person furnishing the vehicle",
+            "kind": "text",
+            "prefill_from": "attribute:fleet_owner_name"
+          },
+          {
+            "code": "used_before_report",
+            "label": "Vehicle ran before the report",
+            "kind": "bool"
+          }
+        ],
+        "entry_kinds": [
+          {
+            "code": "group_result",
+            "label": "Group checked",
+            "dedicated_route": true,
+            "append_only": true,
+            "post_lock": false,
+            "fields": [
+              {
+                "code": "group_code",
+                "label": "Group",
+                "kind": "text",
+                "max_length": 60
+              },
+              {
+                "code": "result",
+                "label": "Result",
+                "kind": "choice",
+                "choices": [
+                  "ok",
+                  "defect"
+                ]
+              }
+            ],
+            "statuses": [
+              {
+                "code": "recorded",
+                "closing": true,
+                "transitions": []
+              }
+            ]
+          },
+          {
+            "code": "defect",
+            "label": "Defect",
+            "dedicated_route": true,
+            "post_lock": true,
+            "fields": [
+              {
+                "code": "group_code",
+                "label": "Group",
+                "kind": "text",
+                "max_length": 60
+              },
+              {
+                "code": "item",
+                "label": "Item",
+                "kind": "text",
+                "max_length": 200
+              },
+              {
+                "code": "description",
+                "label": "Description",
+                "kind": "text",
+                "max_length": 1000
+              },
+              {
+                "code": "unit_asset_id",
+                "label": "Unit",
+                "kind": "text",
+                "max_length": 60
+              },
+              {
+                "code": "photo_file_id",
+                "label": "Photo",
+                "kind": "text",
+                "max_length": 60
+              },
+              {
+                "code": "review_first",
+                "label": "Review first",
+                "kind": "bool"
+              },
+              {
+                "code": "work_order_ref",
+                "label": "Work order",
+                "kind": "text",
+                "max_length": 120
+              }
+            ],
+            "statuses": [
+              {
+                "code": "open",
+                "closing": false,
+                "transitions": [
+                  "repaired",
+                  "repair_unnecessary"
+                ]
+              },
+              {
+                "code": "repaired",
+                "closing": true,
+                "transitions": []
+              },
+              {
+                "code": "repair_unnecessary",
+                "closing": true,
+                "transitions": []
+              }
+            ]
+          },
+          {
+            "code": "driver_review",
+            "label": "Driver review",
+            "dedicated_route": true,
+            "append_only": true,
+            "post_lock": true,
+            "fields": [
+              {
+                "code": "defect_entry_ids",
+                "label": "Defects",
+                "kind": "text",
+                "max_length": 2000
+              }
+            ],
+            "statuses": [
+              {
+                "code": "acknowledged",
+                "closing": true,
+                "transitions": []
+              },
+              {
+                "code": "unit_not_in_combination",
+                "closing": true,
+                "transitions": []
+              }
+            ]
+          }
+        ],
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "signed",
+            "label": "Signed",
+            "closing": true,
+            "requires_verb": null
+          },
+          {
+            "code": "reported",
+            "label": "Reported",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "lock_on_signing": true,
+        "locked_status": "signed",
+        "occurrence": {
+          "field": "occurred_at",
+          "late_margin_minutes": 60,
+          "future_tolerance_minutes": 2,
+          "reason_field": "late_reason",
+          "margin_setting": "fleet.dvir.late_margin_minutes",
+          "late_reason_code": "fleet_dvir_late_reason_required",
+          "future_code": "fleet_dvir_future_time"
+        },
+        "refuse_when_hold": true,
+        "defect_groups": {
+          "checklist_template": "fleet_dvir_starter",
+          "other_group": "other",
+          "review_first": [
+            "service_brakes",
+            "parking_brake",
+            "steering",
+            "tires",
+            "coupling",
+            "wheels_rims"
+          ]
+        },
+        "defect_hold": {
+          "reason_code": "dvir_defect",
+          "source": "defect_report"
+        },
+        "defect_work_order": {
+          "type_code": "corrective",
+          "priority_code": "routine",
+          "mode_setting": "fleet.dvir.work_order_mode"
+        },
+        "no_defect_setting": "fleet.dvir.no_defect_check"
+      },
+      {
+        "record_type_code": "dvir",
+        "layout_version": 2,
+        "citation": "49 CFR 396.11(a); counsel to confirm",
+        "title_default": "Driver vehicle inspection report",
+        "fields": [
+          {
+            "code": "vehicle",
+            "label": "Vehicle",
+            "kind": "asset_ref",
+            "immutable": true
+          },
+          {
+            "code": "driver",
+            "label": "Driver",
+            "kind": "user_ref",
+            "immutable": true
+          },
+          {
+            "code": "occurred_at",
+            "label": "Inspected at",
+            "kind": "datetime",
+            "immutable": true
+          },
+          {
+            "code": "late_reason",
+            "label": "Why the report is entered late",
+            "kind": "text",
+            "max_length": 500
+          },
+          {
+            "code": "meter_reading",
+            "label": "Odometer",
+            "kind": "decimal",
+            "scale": 0,
+            "meter_code": "odometer"
+          },
+          {
+            "code": "coupled_units",
+            "label": "Units coupled",
+            "kind": "text",
+            "max_length": 400
+          },
+          {
+            "code": "check_kind",
+            "label": "Result",
+            "kind": "choice",
+            "choices": [
+              "defects_found",
+              "no_defect"
+            ],
+            "no_addendum": true
+          },
+          {
+            "code": "source",
+            "label": "Reported by",
+            "kind": "choice",
+            "choices": [
+              "driver",
+              "reported_by"
+            ]
+          },
+          {
+            "code": "reported_by",
+            "label": "Reported by person",
+            "kind": "user_ref"
+          },
+          {
+            "code": "unit_tag",
+            "label": "Unit number",
+            "kind": "text",
+            "prefill_from": "asset.tag"
+          },
+          {
+            "code": "company_number",
+            "label": "Company number",
+            "kind": "text",
+            "prefill_from": "attribute:fleet_company_number"
+          },
+          {
+            "code": "serial_number",
+            "label": "Serial number",
+            "kind": "text",
+            "prefill_from": "asset.serial_number"
+          },
+          {
+            "code": "owner_name",
+            "label": "Owner or person furnishing the vehicle",
+            "kind": "text",
+            "prefill_from": "attribute:fleet_owner_name"
+          },
+          {
+            "code": "used_before_report",
+            "label": "Vehicle ran before the report",
+            "kind": "bool"
+          }
+        ],
+        "entry_kinds": [
+          {
+            "code": "group_result",
+            "label": "Group checked",
+            "dedicated_route": true,
+            "append_only": true,
+            "post_lock": false,
+            "fields": [
+              {
+                "code": "group_code",
+                "label": "Group",
+                "kind": "text",
+                "max_length": 60
+              },
+              {
+                "code": "result",
+                "label": "Result",
+                "kind": "choice",
+                "choices": [
+                  "ok",
+                  "defect"
+                ]
+              }
+            ],
+            "statuses": [
+              {
+                "code": "recorded",
+                "closing": true,
+                "transitions": []
+              }
+            ]
+          },
+          {
+            "code": "defect",
+            "label": "Defect",
+            "dedicated_route": true,
+            "post_lock": true,
+            "fields": [
+              {
+                "code": "group_code",
+                "label": "Group",
+                "kind": "text",
+                "max_length": 60
+              },
+              {
+                "code": "item",
+                "label": "Item",
+                "kind": "text",
+                "max_length": 200
+              },
+              {
+                "code": "description",
+                "label": "Description",
+                "kind": "text",
+                "max_length": 1000
+              },
+              {
+                "code": "unit_asset_id",
+                "label": "Unit",
+                "kind": "text",
+                "max_length": 60
+              },
+              {
+                "code": "photo_file_id",
+                "label": "Photo",
+                "kind": "text",
+                "max_length": 60
+              },
+              {
+                "code": "review_first",
+                "label": "Review first",
+                "kind": "bool"
+              },
+              {
+                "code": "work_order_ref",
+                "label": "Work order",
+                "kind": "text",
+                "max_length": 120
+              }
+            ],
+            "statuses": [
+              {
+                "code": "open",
+                "closing": false,
+                "transitions": [
+                  "repaired",
+                  "repair_unnecessary"
+                ]
+              },
+              {
+                "code": "repaired",
+                "closing": true,
+                "transitions": []
+              },
+              {
+                "code": "repair_unnecessary",
+                "closing": true,
+                "transitions": []
+              }
+            ]
+          },
+          {
+            "code": "driver_review",
+            "label": "Driver review",
+            "dedicated_route": true,
+            "append_only": true,
+            "post_lock": true,
+            "fields": [
+              {
+                "code": "defect_entry_ids",
+                "label": "Defects",
+                "kind": "text",
+                "max_length": 2000
+              }
+            ],
+            "statuses": [
+              {
+                "code": "acknowledged",
+                "closing": true,
+                "transitions": []
+              },
+              {
+                "code": "unit_not_in_combination",
+                "closing": true,
+                "transitions": []
+              }
+            ]
+          }
+        ],
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "signed",
+            "label": "Signed",
+            "closing": true,
+            "requires_verb": null
+          },
+          {
+            "code": "reported",
+            "label": "Reported",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "lock_on_signing": true,
+        "locked_status": "signed",
+        "occurrence": {
+          "field": "occurred_at",
+          "late_margin_minutes": 60,
+          "future_tolerance_minutes": 2,
+          "reason_field": "late_reason",
+          "margin_setting": "fleet.dvir.late_margin_minutes",
+          "late_reason_code": "fleet_dvir_late_reason_required",
+          "future_code": "fleet_dvir_future_time"
+        },
+        "refuse_when_hold": true,
+        "defect_groups": {
+          "checklist_template": "fleet_dvir_starter",
+          "other_group": "other",
+          "review_first": [
+            "service_brakes",
+            "parking_brake",
+            "steering",
+            "tires",
+            "coupling",
+            "wheels_rims"
+          ]
+        },
+        "defect_hold": {
+          "reason_code": "dvir_defect",
+          "source": "defect_report"
+        },
+        "defect_work_order": {
+          "type_code": "corrective",
+          "priority_code": "routine",
+          "mode_setting": "fleet.dvir.work_order_mode"
+        },
+        "no_defect_setting": "fleet.dvir.no_defect_check",
+        "pending_certification_notice": "fleet_certification_pending",
+        "offline_unverified_notice": "fleet_offline_unverified"
+      },
+      {
+        "record_type_code": "periodic_inspection_report",
+        "layout_version": 1,
+        "citation": "49 CFR 396.17 and 396.21(a); counsel to confirm",
+        "title_default": "Periodic inspection report",
+        "fields": [
+          {
+            "code": "inspection_date",
+            "label": "Inspection date",
+            "kind": "date",
+            "required_at": "certify"
+          },
+          {
+            "code": "inspector_user",
+            "label": "Inspector",
+            "kind": "user_ref",
+            "required_when": {
+              "field_key": "performed_by_kind",
+              "in": [
+                "own"
+              ]
+            }
+          },
+          {
+            "code": "inspector_name_printed",
+            "label": "Inspector name as signed",
+            "kind": "text",
+            "max_length": 200,
+            "derived": true
+          },
+          {
+            "code": "carrier_name",
+            "label": "Motor carrier or other person",
+            "kind": "text",
+            "max_length": 200,
+            "required_at": "certify"
+          },
+          {
+            "code": "vehicle",
+            "label": "Vehicle",
+            "kind": "asset_ref",
+            "required_at": "certify"
+          },
+          {
+            "code": "unit_tag",
+            "label": "Unit number",
+            "kind": "text",
+            "prefill_from": "asset.tag"
+          },
+          {
+            "code": "company_number",
+            "label": "Company number",
+            "kind": "text",
+            "prefill_from": "attribute:fleet_company_number"
+          },
+          {
+            "code": "serial_number",
+            "label": "Serial number",
+            "kind": "text",
+            "prefill_from": "asset.serial_number"
+          },
+          {
+            "code": "make",
+            "label": "Make",
+            "kind": "text",
+            "prefill_from": "asset.manufacturer"
+          },
+          {
+            "code": "performed_by_kind",
+            "label": "Performed by",
+            "kind": "choice",
+            "choices": [
+              "own",
+              "outside"
+            ]
+          },
+          {
+            "code": "report_kind",
+            "label": "Report",
+            "kind": "choice",
+            "choices": [
+              "full",
+              "follow_up"
+            ]
+          },
+          {
+            "code": "entity_name",
+            "label": "Inspecting entity",
+            "kind": "text",
+            "max_length": 200,
+            "required_when": {
+              "field_key": "performed_by_kind",
+              "in": [
+                "outside"
+              ]
+            }
+          },
+          {
+            "code": "entity_address",
+            "label": "Address of the inspecting entity",
+            "kind": "text",
+            "max_length": 500,
+            "required_when": {
+              "field_key": "performed_by_kind",
+              "in": [
+                "outside"
+              ]
+            }
+          },
+          {
+            "code": "inspector_name",
+            "label": "Outside inspector name",
+            "kind": "text",
+            "max_length": 200,
+            "required_when": {
+              "field_key": "performed_by_kind",
+              "in": [
+                "outside"
+              ]
+            }
+          },
+          {
+            "code": "report_kept_by",
+            "label": "Original report kept by",
+            "kind": "text",
+            "max_length": 200
+          },
+          {
+            "code": "copy_on_file",
+            "label": "Copy of the outside report on file",
+            "kind": "bool"
+          },
+          {
+            "code": "scan",
+            "label": "Scan of the outside report",
+            "kind": "document_ref",
+            "required_when": {
+              "field_key": "copy_on_file",
+              "in": [
+                "true"
+              ]
+            }
+          },
+          {
+            "code": "recorded_by",
+            "label": "Recorded by",
+            "kind": "user_ref",
+            "required_when": {
+              "field_key": "performed_by_kind",
+              "in": [
+                "outside"
+              ]
+            }
+          },
+          {
+            "code": "certification_statement_ack",
+            "label": "Certification statement confirmed",
+            "kind": "bool",
+            "required_when": {
+              "field_key": "performed_by_kind",
+              "in": [
+                "own"
+              ]
+            }
+          },
+          {
+            "code": "note",
+            "label": "Note",
+            "kind": "text",
+            "max_length": 1000
+          }
+        ],
+        "entry_kinds": [
+          {
+            "code": "component",
+            "label": "Component",
+            "min_at_certify": 1,
+            "empty_allowed": true,
+            "template_items": [],
+            "fields": [
+              {
+                "code": "component_key",
+                "label": "Component",
+                "kind": "text",
+                "max_length": 120
+              },
+              {
+                "code": "component_label",
+                "label": "Component name",
+                "kind": "text",
+                "max_length": 200
+              },
+              {
+                "code": "result",
+                "label": "Result",
+                "kind": "choice",
+                "choices": [
+                  "pass",
+                  "fail"
+                ]
+              },
+              {
+                "code": "note",
+                "label": "Note",
+                "kind": "text",
+                "max_length": 1000
+              }
+            ],
+            "statuses": [
+              {
+                "code": "recorded",
+                "closing": true,
+                "transitions": []
+              }
+            ]
+          }
+        ],
+        "empty_allowed": true,
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "certified",
+            "label": "Certified",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "lock_on_signing": true,
+        "locked_status": "certified",
+        "slot_signers": {
+          "1": "inspector_user",
+          "2": "recorded_by"
+        },
+        "slots_when": {
+          "1": {
+            "field_key": "performed_by_kind",
+            "in": [
+              "own"
+            ]
+          },
+          "2": {
+            "field_key": "performed_by_kind",
+            "in": [
+              "outside"
+            ]
+          }
+        },
+        "slot_signer_check": {
+          "after_certify": true,
+          "status": 409
+        },
+        "signer_name_fields": {
+          "1": "inspector_name_printed"
+        },
+        "signed_event": true,
+        "signing_events": {
+          "1": "certified",
+          "2": "outside_recorded"
+        },
+        "component_set": {
+          "entry_kind": "component",
+          "key_field": "component_key",
+          "label_field": "component_label",
+          "result_field": "result",
+          "pass": "pass",
+          "date_field": "inspection_date",
+          "follow_up_role": "follow_up_of",
+          "kind_field": "report_kind",
+          "follow_up_kind": "follow_up"
+        },
+        "failure_work_order": {
+          "type_code": "corrective",
+          "priority_code": "routine",
+          "checklist_template": "fleet_component_repair",
+          "step_code": "component_repair",
+          "mode": "per_report"
+        },
+        "print_template": {
+          "statement": "Each component listed on this report was inspected and passed on the dates shown.",
+          "note": "The physical sticker or decal is applied to the vehicle outside the product.",
+          "entity_field": "entity_name",
+          "kept_by_field": "report_kept_by",
+          "address_field": "entity_address",
+          "company_number_field": "company_number",
+          "serial_number_field": "serial_number"
+        },
+        "outside_copy": {
+          "kind_field": "performed_by_kind",
+          "kind_value": "outside",
+          "copy_field": "copy_on_file",
+          "entity_field": "entity_name",
+          "date_field": "inspection_date"
+        }
+      },
+      {
+        "record_type_code": "bus_exit_test",
+        "layout_version": 1,
+        "citation": "49 CFR 396.3(a)(2); counsel to confirm",
+        "title_default": "Bus emergency exit and window test",
+        "fields": [
+          {
+            "code": "occurred_at",
+            "label": "Tested at",
+            "kind": "datetime",
+            "required_at": "certify"
+          },
+          {
+            "code": "tester",
+            "label": "Tester",
+            "kind": "user_ref",
+            "required_at": "certify"
+          },
+          {
+            "code": "result_pushout_windows",
+            "label": "Pushout windows",
+            "kind": "choice",
+            "choices": [
+              "pass",
+              "fail",
+              "not_fitted"
+            ],
+            "required_at": "certify"
+          },
+          {
+            "code": "result_emergency_doors",
+            "label": "Emergency doors",
+            "kind": "choice",
+            "choices": [
+              "pass",
+              "fail",
+              "not_fitted"
+            ],
+            "required_at": "certify"
+          },
+          {
+            "code": "result_door_marking_lights",
+            "label": "Emergency door marking lights",
+            "kind": "choice",
+            "choices": [
+              "pass",
+              "fail",
+              "not_fitted"
+            ],
+            "required_at": "certify"
+          },
+          {
+            "code": "note",
+            "label": "Note",
+            "kind": "text",
+            "max_length": 1000
+          },
+          {
+            "code": "unit_tag",
+            "label": "Unit number",
+            "kind": "text",
+            "prefill_from": "asset.tag"
+          },
+          {
+            "code": "company_number",
+            "label": "Company number",
+            "kind": "text",
+            "prefill_from": "attribute:fleet_company_number"
+          },
+          {
+            "code": "serial_number",
+            "label": "Serial number",
+            "kind": "text",
+            "prefill_from": "asset.serial_number"
+          },
+          {
+            "code": "make",
+            "label": "Make",
+            "kind": "text",
+            "prefill_from": "asset.manufacturer"
+          }
+        ],
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "performed",
+            "label": "Performed",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "lock_on_signing": true,
+        "locked_status": "performed",
+        "slot_signers": {
+          "1": "tester"
+        },
+        "slot_signer_check": {
+          "after_certify": true,
+          "status": 409
+        },
+        "signed_event": true
+      },
+      {
+        "record_type_code": "bus_exit_test",
+        "layout_version": 2,
+        "citation": "49 CFR 396.3(a)(2); counsel to confirm",
+        "title_default": "Bus emergency exit and window test",
+        "fields": [
+          {
+            "code": "vehicle",
+            "label": "Vehicle",
+            "kind": "asset_ref",
+            "immutable": true
+          },
+          {
+            "code": "occurred_at",
+            "label": "Tested at",
+            "kind": "datetime",
+            "required_at": "certify"
+          },
+          {
+            "code": "tester",
+            "label": "Tester",
+            "kind": "user_ref",
+            "required_at": "certify"
+          },
+          {
+            "code": "result_pushout_windows",
+            "label": "Pushout windows",
+            "kind": "choice",
+            "choices": [
+              "pass",
+              "fail",
+              "not_fitted"
+            ],
+            "required_at": "certify"
+          },
+          {
+            "code": "result_emergency_doors",
+            "label": "Emergency doors",
+            "kind": "choice",
+            "choices": [
+              "pass",
+              "fail",
+              "not_fitted"
+            ],
+            "required_at": "certify"
+          },
+          {
+            "code": "result_door_marking_lights",
+            "label": "Emergency door marking lights",
+            "kind": "choice",
+            "choices": [
+              "pass",
+              "fail",
+              "not_fitted"
+            ],
+            "required_at": "certify"
+          },
+          {
+            "code": "note",
+            "label": "Note",
+            "kind": "text",
+            "max_length": 1000
+          },
+          {
+            "code": "unit_tag",
+            "label": "Unit number",
+            "kind": "text",
+            "prefill_from": "asset.tag"
+          },
+          {
+            "code": "company_number",
+            "label": "Company number",
+            "kind": "text",
+            "prefill_from": "attribute:fleet_company_number"
+          },
+          {
+            "code": "serial_number",
+            "label": "Serial number",
+            "kind": "text",
+            "prefill_from": "asset.serial_number"
+          },
+          {
+            "code": "make",
+            "label": "Make",
+            "kind": "text",
+            "prefill_from": "asset.manufacturer"
+          }
+        ],
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "performed",
+            "label": "Performed",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "lock_on_signing": true,
+        "locked_status": "performed",
+        "slot_signers": {
+          "1": "tester"
+        },
+        "slot_signer_check": {
+          "after_certify": true,
+          "status": 409
+        },
+        "signed_event": true
+      },
+      {
+        "record_type_code": "state_program_inspection",
+        "layout_version": 1,
+        "citation": "49 CFR 396.23; counsel to confirm",
+        "title_default": "State program inspection",
+        "fields": [
+          {
+            "code": "performed_on",
+            "label": "Performed on",
+            "kind": "date",
+            "required_at": "close"
+          },
+          {
+            "code": "program_name",
+            "label": "Program",
+            "kind": "text",
+            "max_length": 200,
+            "required_at": "close"
+          },
+          {
+            "code": "scan",
+            "label": "Scan of the program report",
+            "kind": "document_ref",
+            "required_at": "close"
+          },
+          {
+            "code": "note",
+            "label": "Note",
+            "kind": "text",
+            "max_length": 1000
+          }
+        ],
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "recorded",
+            "label": "Recorded",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "validity_label_field": "program_name"
+      },
+      {
+        "record_type_code": "periodic_inspector_evidence",
+        "layout_version": 1,
+        "citation": "49 CFR 396.19; counsel to confirm",
+        "title_default": "Inspector evidence",
+        "fields": [
+          {
+            "code": "person_kind",
+            "label": "Inspector is",
+            "kind": "choice",
+            "choices": [
+              "employee",
+              "outside"
+            ],
+            "required_at": "certify"
+          },
+          {
+            "code": "employee",
+            "label": "Employee",
+            "kind": "user_ref",
+            "required_when": {
+              "field_key": "person_kind",
+              "in": [
+                "employee"
+              ]
+            }
+          },
+          {
+            "code": "outside_name",
+            "label": "Outside inspector name",
+            "kind": "text",
+            "max_length": 200,
+            "required_when": {
+              "field_key": "person_kind",
+              "in": [
+                "outside"
+              ]
+            }
+          },
+          {
+            "code": "outside_entity",
+            "label": "Outside inspector's business",
+            "kind": "text",
+            "max_length": 200,
+            "required_when": {
+              "field_key": "person_kind",
+              "in": [
+                "outside"
+              ]
+            }
+          },
+          {
+            "code": "basis",
+            "label": "Basis",
+            "kind": "choice",
+            "choices": [
+              "training_or_experience",
+              "program_or_certificate",
+              "state_or_federal_program"
+            ],
+            "required_at": "certify"
+          },
+          {
+            "code": "experience_kind",
+            "label": "Kind of experience",
+            "kind": "choice",
+            "choices": [
+              "carrier_or_provider_maintenance",
+              "commercial_garage",
+              "other_experience"
+            ]
+          },
+          {
+            "code": "experience_summary",
+            "label": "Experience summary",
+            "kind": "text",
+            "max_length": 2000
+          },
+          {
+            "code": "attest_understands",
+            "label": "Understands the task",
+            "kind": "bool",
+            "must_be_true": true
+          },
+          {
+            "code": "attest_mastered",
+            "label": "Has mastered the methods, procedures, tools and equipment",
+            "kind": "bool",
+            "must_be_true": true
+          },
+          {
+            "code": "assessor_name",
+            "label": "Who assessed",
+            "kind": "text",
+            "max_length": 200,
+            "required_at": "certify"
+          },
+          {
+            "code": "assessed_on",
+            "label": "Assessed on",
+            "kind": "date",
+            "required_at": "certify"
+          },
+          {
+            "code": "evidence_document",
+            "label": "Evidence document",
+            "kind": "document_ref",
+            "required_at": "certify"
+          },
+          {
+            "code": "ended_on",
+            "label": "No longer inspects for us from",
+            "kind": "date"
+          },
+          {
+            "code": "note",
+            "label": "Note",
+            "kind": "text",
+            "max_length": 1000
+          }
+        ],
+        "statuses": [
+          {
+            "code": "draft",
+            "label": "Draft",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "recorded",
+            "label": "Recorded",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "lock_on_signing": true,
+        "locked_status": "recorded",
+        "signed_event": true,
+        "anchor_fields": {
+          "qualification.ended": "ended_on"
+        },
+        "packet_section": "inspector_evidence",
+        "label_status": "unverified"
+      },
+      {
+        "record_type_code": "brake_inspector_evidence",
+        "layout_version": 1,
+        "citation": "49 CFR 396.25; counsel to confirm",
+        "title_default": "Inspector evidence",
+        "fields": [
+          {
+            "code": "person_kind",
+            "label": "Inspector is",
+            "kind": "choice",
+            "choices": [
+              "employee",
+              "outside"
+            ],
+            "required_at": "certify"
+          },
+          {
+            "code": "employee",
+            "label": "Employee",
+            "kind": "user_ref",
+            "required_when": {
+              "field_key": "person_kind",
+              "in": [
+                "employee"
+              ]
+            }
+          },
+          {
+            "code": "outside_name",
+            "label": "Outside inspector name",
+            "kind": "text",
+            "max_length": 200,
+            "required_when": {
+              "field_key": "person_kind",
+              "in": [
+                "outside"
+              ]
+            }
+          },
+          {
+            "code": "outside_entity",
+            "label": "Outside inspector's business",
+            "kind": "text",
+            "max_length": 200,
+            "required_when": {
+              "field_key": "person_kind",
+              "in": [
+                "outside"
+              ]
+            }
+          },
+          {
+            "code": "basis",
+            "label": "Basis",
+            "kind": "choice",
+            "choices": [
+              "cdl_air_brake_tests_passed",
+              "training_or_experience",
+              "program_or_certificate",
+              "state_or_federal_program"
+            ],
+            "required_at": "certify"
+          },
+          {
+            "code": "experience_kind",
+            "label": "Kind of experience",
+            "kind": "choice",
+            "choices": [
+              "carrier_or_provider_maintenance",
+              "commercial_garage",
+              "other_experience"
+            ]
+          },
+          {
+            "code": "experience_summary",
+            "label": "Experience summary",
+            "kind": "text",
+            "max_length": 2000
+          },
+          {
+            "code": "attest_understands",
+            "label": "Understands the task",
+            "kind": "bool",
+            "must_be_true": true
+          },
+          {
+            "code": "attest_mastered",
+            "label": "Has mastered the methods, procedures, tools and equipment",
+            "kind": "bool",
+            "must_be_true": true
+          },
+          {
+            "code": "assessor_name",
+            "label": "Who assessed",
+            "kind": "text",
+            "max_length": 200,
+            "required_at": "certify"
+          },
+          {
+            "code": "assessed_on",
+            "label": "Assessed on",
+            "kind": "date",
+            "required_at": "certify"
+          },
+          {
+            "code": "evidence_document",
+            "label": "Evidence document",
+            "kind": "document_ref",
+            "required_at": "certify"
+          },
+          {
+            "code": "ended_on",
+            "label": "No longer inspects for us from",
+            "kind": "date"
+          },
+          {
+            "code": "note",
+            "label": "Note",
+            "kind": "text",
+            "max_length": 1000
+          }
+        ],
+        "statuses": [
+          {
+            "code": "draft",
+            "label": "Draft",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "recorded",
+            "label": "Recorded",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "lock_on_signing": true,
+        "locked_status": "recorded",
+        "signed_event": true,
+        "anchor_fields": {
+          "qualification.ended": "ended_on"
+        },
+        "packet_section": "inspector_evidence",
+        "label_status": "unverified"
+      },
+      {
+        "record_type_code": "out_of_service_order",
+        "layout_version": 1,
+        "citation": "49 CFR 396.9(c); counsel to confirm",
+        "title_default": "Out-of-service order",
+        "fields": [
+          {
+            "code": "ordered_at",
+            "label": "Ordered at",
+            "kind": "datetime",
+            "required_at": "create"
+          },
+          {
+            "code": "issuing_agency",
+            "label": "Issuing agency",
+            "kind": "text",
+            "max_length": 200
+          },
+          {
+            "code": "issuing_person",
+            "label": "Issuing officer",
+            "kind": "text",
+            "max_length": 200
+          },
+          {
+            "code": "inspection_report_ref",
+            "label": "Inspection report number",
+            "kind": "text",
+            "max_length": 120
+          },
+          {
+            "code": "vehicle",
+            "label": "Vehicle",
+            "kind": "asset_ref",
+            "required_at": "create"
+          },
+          {
+            "code": "sticker_applied",
+            "label": "Out-of-service sticker applied",
+            "kind": "bool"
+          },
+          {
+            "code": "note",
+            "label": "Note",
+            "kind": "text",
+            "max_length": 1000
+          }
+        ],
+        "one_of_required": [
+          {
+            "fields": [
+              "issuing_agency",
+              "issuing_person"
+            ],
+            "message": "Name the issuing agency or the issuing officer."
+          }
+        ],
+        "entry_kinds": [
+          {
+            "code": "required_repair",
+            "label": "Required repair",
+            "post_lock": false,
+            "fields": [
+              {
+                "code": "description",
+                "label": "Repair",
+                "kind": "text",
+                "max_length": 1000
+              }
+            ],
+            "statuses": [
+              {
+                "code": "open",
+                "closing": false,
+                "transitions": [
+                  "completed"
+                ]
+              },
+              {
+                "code": "completed",
+                "closing": true,
+                "transitions": []
+              }
+            ],
+            "completion": {
+              "status": "completed",
+              "note_field": "completion_note",
+              "note_min": 3,
+              "note_max": 1000,
+              "work_order_link": true
+            }
+          },
+          {
+            "code": "sticker_event",
+            "label": "Sticker",
+            "post_lock": false,
+            "append_only": true,
+            "fields": [
+              {
+                "code": "kind",
+                "label": "Sticker",
+                "kind": "choice",
+                "choices": [
+                  "applied",
+                  "removed"
+                ]
+              }
+            ],
+            "statuses": [
+              {
+                "code": "recorded",
+                "closing": true,
+                "transitions": []
+              }
+            ],
+            "flag_open_entries": {
+              "field": "before_repairs_complete",
+              "entry_kind": "required_repair"
+            }
+          }
+        ],
+        "statuses": [
+          {
+            "code": "ordered",
+            "label": "Ordered",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "lock_on_signing": true,
+        "locked_status": "closed",
+        "signed_event": true,
+        "addenda_while_open": true,
+        "entry_clearance": [
+          {
+            "entry_kind": "required_repair",
+            "closed_statuses": [
+              "completed"
+            ],
+            "label_field": "description"
+          }
+        ],
+        "sets_out_of_service": {
+          "source": "official_order",
+          "reason_list_value": "official_order",
+          "reason_text": "official order",
+          "asset_field": "vehicle",
+          "requires": {
+            "area": "assets",
+            "verb": "edit"
+          }
+        },
+        "info_note": {
+          "text": "An out-of-service order is lifted only after the repairs it names are done and recorded. Check the order itself for any other condition.",
+          "status": "unverified",
+          "citation": "49 CFR 396.9(c)(2); counsel to confirm"
+        },
+        "packet_section": "out_of_service_orders"
+      },
+      {
+        "record_type_code": "roadside_inspection",
+        "layout_version": 1,
+        "citation": "49 CFR 396.9(d); counsel to confirm",
+        "title_default": "Roadside inspection report",
+        "fields": [
+          {
+            "code": "inspected_at",
+            "label": "Inspected at",
+            "kind": "datetime",
+            "required_at": "create"
+          },
+          {
+            "code": "driver",
+            "label": "Driver",
+            "kind": "user_ref"
+          },
+          {
+            "code": "vehicle",
+            "label": "Vehicle",
+            "kind": "asset_ref",
+            "required_at": "create"
+          },
+          {
+            "code": "report_number",
+            "label": "Report number",
+            "kind": "text",
+            "max_length": 120
+          },
+          {
+            "code": "arrival_within_24h",
+            "label": "Report arrived within the delivery time",
+            "kind": "bool"
+          },
+          {
+            "code": "copy_received_on",
+            "label": "Copy received at",
+            "kind": "datetime",
+            "required_for_status": [
+              "copy_on_file"
+            ]
+          },
+          {
+            "code": "certified_by_name",
+            "label": "Certified by",
+            "kind": "text",
+            "max_length": 200,
+            "required_at": "certify"
+          },
+          {
+            "code": "certified_title",
+            "label": "Title",
+            "kind": "text",
+            "max_length": 200,
+            "required_at": "certify"
+          },
+          {
+            "code": "certified_on",
+            "label": "Certified on",
+            "kind": "date",
+            "required_at": "certify"
+          },
+          {
+            "code": "report_document",
+            "label": "Report document",
+            "kind": "document_ref"
+          },
+          {
+            "code": "note",
+            "label": "Note",
+            "kind": "text",
+            "max_length": 1000
+          }
+        ],
+        "occurrence": {
+          "field": "inspected_at",
+          "future_tolerance_minutes": 2,
+          "future_code": "fleet_roadside_future_time",
+          "late_reason_code": "fleet_roadside_late_reason_required"
+        },
+        "entry_kinds": [
+          {
+            "code": "violation",
+            "label": "Violation",
+            "post_lock": false,
+            "fields": [
+              {
+                "code": "description",
+                "label": "Violation",
+                "kind": "text",
+                "max_length": 1000
+              }
+            ],
+            "statuses": [
+              {
+                "code": "open",
+                "closing": false,
+                "transitions": [
+                  "corrected"
+                ]
+              },
+              {
+                "code": "corrected",
+                "closing": true,
+                "transitions": []
+              }
+            ]
+          }
+        ],
+        "statuses": [
+          {
+            "code": "noted",
+            "label": "Noted",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "copy_on_file",
+            "label": "Copy on file",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "certified",
+            "label": "Certified",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "lock_on_signing": true,
+        "locked_status": "certified",
+        "signed_event": true,
+        "entry_clearance": [
+          {
+            "entry_kind": "violation",
+            "closed_statuses": [
+              "corrected"
+            ],
+            "label_field": "description"
+          }
+        ],
+        "record_review_tasks": [
+          {
+            "template": "fleet.roadside_copy_delivery",
+            "complete_on_status": "copy_on_file",
+            "late_event": true
+          },
+          {
+            "template": "fleet.roadside_certification",
+            "complete_on_sign": true,
+            "late_event": true
+          }
+        ],
+        "packet_section": "roadside_inspections"
+      }
+    ],
+    "certification_types": [
+      {
+        "code": "dvir_repair",
+        "label": "DVIR repair certification",
+        "citation": "49 CFR 396.11(a)(3); counsel to confirm",
+        "certifier_role_templates": [
+          "fleet_dvir_certifier"
+        ],
+        "subject": "hold",
+        "irreversible": true,
+        "clear_on_certification": true,
+        "reason_required_outcomes": [
+          "repair_unnecessary"
+        ],
+        "completed_work_order_outcomes": [
+          "certified"
+        ],
+        "entry_status_by_outcome": {
+          "certified": "repaired",
+          "repair_unnecessary": "repair_unnecessary"
+        },
+        "separation": {
+          "reporter_never": true,
+          "repairer_safety_critical_verb": "assets.approve",
+          "repairer_override_min": 10
+        },
+        "second_certifier": {
+          "outcomes": [
+            "repair_unnecessary"
+          ],
+          "review_first_only": true,
+          "setting": "fleet.dvir.second_certifier_review_first"
+        },
+        "small_fleet": {
+          "setting": "fleet.dvir.small_fleet_exception",
+          "override_min": 10,
+          "notice": "fleet_dvir_small_fleet_exception"
+        }
+      }
+    ],
+    "signature_slot_rules": [
+      {
+        "record_type": "dvir",
+        "slot_no": 1,
+        "label": "Driver",
+        "meaning": "driver_report",
+        "signer_role": "completer",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": [],
+        "allow_pin": true,
+        "citation": "none stated"
+      },
+      {
+        "record_type": "dvir",
+        "slot_no": 2,
+        "label": "Next driver review",
+        "meaning": "driver_review",
+        "signer_role": "verifier",
+        "required": false,
+        "signer_mode": "single",
+        "excluded_sets": [],
+        "allow_pin": true,
+        "allow_after_lock": true,
+        "citation": "none stated"
+      },
+      {
+        "record_type": "periodic_inspection_report",
+        "slot_no": 1,
+        "label": "Certified by",
+        "meaning": "certified",
+        "signer_role": "inspector",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": [],
+        "citation": "49 CFR 396.21(a)(6); counsel to confirm"
+      },
+      {
+        "record_type": "periodic_inspection_report",
+        "slot_no": 2,
+        "label": "Recorded by",
+        "meaning": "recorded",
+        "signer_role": "completer",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": [],
+        "citation": "none stated"
+      },
+      {
+        "record_type": "bus_exit_test",
+        "slot_no": 1,
+        "label": "Performed by",
+        "meaning": "performed",
+        "signer_role": "completer",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": [],
+        "citation": "none stated"
+      },
+      {
+        "record_type": "periodic_inspector_evidence",
+        "slot_no": 1,
+        "label": "Recorded by",
+        "meaning": "recorded",
+        "signer_role": "completer",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": [],
+        "citation": "none stated"
+      },
+      {
+        "record_type": "brake_inspector_evidence",
+        "slot_no": 1,
+        "label": "Recorded by",
+        "meaning": "recorded",
+        "signer_role": "completer",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": [],
+        "citation": "none stated"
+      },
+      {
+        "record_type": "out_of_service_order",
+        "slot_no": 1,
+        "label": "Order cleared by",
+        "meaning": "order_cleared",
+        "signer_role": "completer",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": [],
+        "citation": "none stated"
+      },
+      {
+        "record_type": "roadside_inspection",
+        "slot_no": 1,
+        "label": "Certified by",
+        "meaning": "certified",
+        "signer_role": "completer",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": [],
+        "citation": "49 CFR 396.9(d)(3); counsel to confirm"
+      }
+    ],
+    "status_clearance_rules": [
+      {
+        "record_type": "hold",
+        "status_code": "cleared",
+        "certification_type": "dvir_repair",
+        "template_code": "dvir_defect",
+        "template_label": "DVIR defect awaiting certification",
+        "allow_override": false,
+        "clear_on_certification": true,
+        "contact_setting_key": "fleet.dvir.hold_contact_text",
+        "banner": "Held: defect awaiting certification",
+        "citation": "none stated"
+      }
+    ],
+    "pack_settings": [
+      {
+        "key": "fleet.dvir.no_defect_check",
+        "label": "Drivers may report a check with no defect",
+        "type": "bool",
+        "default": true,
+        "verb": "fleet.administer",
+        "protected": true,
+        "citation": "none stated"
+      },
+      {
+        "key": "fleet.dvir.late_margin_minutes",
+        "label": "Minutes after the check before a report is late",
+        "type": "int",
+        "default": 60,
+        "min": 0,
+        "max": 1440,
+        "verb": "fleet.administer",
+        "protected": true,
+        "citation": "none stated"
+      },
+      {
+        "key": "fleet.dvir.work_order_mode",
+        "label": "Work orders from a report",
+        "type": "choice",
+        "default": "per_report",
+        "choices": [
+          "per_report",
+          "per_defect"
+        ],
+        "verb": "fleet.administer",
+        "protected": true,
+        "citation": "none stated"
+      },
+      {
+        "key": "fleet.dvir.second_certifier_review_first",
+        "label": "A second person confirms repair unnecessary on a review-first group",
+        "type": "bool",
+        "default": true,
+        "verb": "fleet.administer",
+        "protected": true,
+        "citation": "none stated"
+      },
+      {
+        "key": "fleet.dvir.small_fleet_exception",
+        "label": "One certifier may clear alone (small fleet)",
+        "type": "bool",
+        "default": false,
+        "verb": "fleet.administer",
+        "protected": true,
+        "citation": "none stated"
+      },
+      {
+        "key": "fleet.dvir.hold_contact_text",
+        "label": "Who to call about a held vehicle",
+        "type": "text",
+        "default": "",
+        "max_length": 200,
+        "verb": "fleet.administer",
+        "protected": true,
+        "citation": "none stated"
+      },
+      {
+        "key": "fleet.dvir.request_auto_convert",
+        "label": "A staff defect request becomes a report at once",
+        "type": "bool",
+        "default": true,
+        "verb": "fleet.administer",
+        "protected": true,
+        "citation": "none stated"
+      }
+    ],
+    "notification_types": [
+      {
+        "code": "fleet_dvir_defect",
+        "label": "A driver reported a defect",
+        "audience_role": "shop_lead,fleet_manager",
+        "template_key": "fleet_dvir_defect",
+        "citation": "none stated"
+      },
+      {
+        "code": "fleet_dvir_late_after_use",
+        "label": "A late report shows the vehicle ran before it",
+        "audience_role": "shop_lead,fleet_manager",
+        "template_key": "fleet_dvir_late_after_use",
+        "citation": "none stated"
+      },
+      {
+        "code": "fleet_dvir_small_fleet_exception",
+        "label": "One certifier cleared a hold under the small-fleet exception",
+        "audience_role": "fleet_manager",
+        "template_key": "fleet_dvir_small_fleet_exception",
+        "citation": "none stated"
+      },
+      {
+        "code": "fleet_return_with_overdue",
+        "label": "A vehicle returned to service with overdue regulated items",
+        "audience_role": "fleet_manager",
+        "template_key": "fleet_return_with_overdue",
+        "citation": "none stated"
+      },
+      {
+        "code": "fleet_qualification_signing_override",
+        "label": "A report was signed without the inspector qualification",
+        "audience_role": "Supervisor/Approver",
+        "template_key": "fleet_qualification_signing_override",
+        "citation": "none stated"
+      },
+      {
+        "code": "fleet_roadside_clock_due",
+        "label": "A roadside report step is due",
+        "audience_role": "fleet_manager",
+        "template_key": "fleet_roadside_clock_due",
+        "citation": "none stated"
+      },
+      {
+        "code": "fleet_certification_pending",
+        "label": "A DVIR defect awaits a certification",
+        "audience_role": "fleet_dvir_certifier",
+        "template_key": "fleet_certification_pending",
+        "citation": "none stated"
+      },
+      {
+        "code": "fleet_inspection_due",
+        "label": "A periodic inspection is due (valid through date ahead)",
+        "audience_role": "fleet_manager",
+        "template_key": "fleet_inspection_due",
+        "citation": "none stated"
+      },
+      {
+        "code": "fleet_bus_test_due",
+        "label": "A bus emergency exit test is due",
+        "audience_role": "fleet_manager",
+        "template_key": "fleet_bus_test_due",
+        "citation": "none stated"
+      },
+      {
+        "code": "fleet_offline_unverified",
+        "label": "A DVIR made offline used a hold status that may be out of date",
+        "audience_role": "shop_lead",
+        "template_key": "fleet_offline_unverified",
+        "citation": "none stated"
+      }
+    ],
+    "request_intake_targets": [
+      {
+        "code": "dvir",
+        "record_type": "dvir",
+        "layout": 1,
+        "applies_to_class": "vehicle",
+        "source": "reported_by",
+        "status": "reported",
+        "status_label": "Reported",
+        "auto_convert_setting": "fleet.dvir.request_auto_convert",
+        "citation": "none stated"
+      }
+    ],
+    "report_definitions": [
+      {
+        "code": "fleet_repair_unnecessary_by_certifier",
+        "name": "Repair unnecessary by certifier and group",
+        "source": "pack_certifications",
+        "family": "fleet",
+        "citation": "none stated"
+      },
+      {
+        "code": "fleet.pm_coverage",
+        "name": "Schedule completeness",
+        "source": "pack_pm_coverage",
+        "family": "fleet",
+        "citation": "49 CFR 396.3(b)(3); counsel to confirm"
+      },
+      {
+        "code": "fleet.outside_copy_missing",
+        "name": "Outside inspection copy missing",
+        "source": "pack_outside_copies",
+        "family": "fleet",
+        "citation": "none stated"
+      },
+      {
+        "code": "fleet_board",
+        "name": "Fleet board",
+        "source": "pack_fleet_board",
+        "family": "fleet",
+        "asset_class": "vehicle",
+        "board_columns": [
+          {
+            "code": "periodic_valid_through",
+            "label": "Valid through",
+            "kind": "validity_through",
+            "record_types": [
+              "periodic_inspection_report",
+              "state_program_inspection"
+            ]
+          },
+          {
+            "code": "periodic_status",
+            "label": "Periodic inspection",
+            "kind": "validity_status",
+            "record_types": [
+              "periodic_inspection_report",
+              "state_program_inspection"
+            ]
+          },
+          {
+            "code": "holds_awaiting_certification",
+            "label": "Holds awaiting certification",
+            "kind": "open_hold_count"
+          },
+          {
+            "code": "bus_test_due_on",
+            "label": "Bus test due",
+            "kind": "flag_validity_through",
+            "record_type": "bus_exit_test",
+            "flag": "fleet_bus"
+          },
+          {
+            "code": "bus_test_status",
+            "label": "Bus test",
+            "kind": "flag_validity_status",
+            "record_type": "bus_exit_test",
+            "flag": "fleet_bus"
+          },
+          {
+            "code": "open_out_of_service_orders",
+            "label": "Open out-of-service orders",
+            "kind": "open_record_count",
+            "record_type": "out_of_service_order"
+          },
+          {
+            "code": "roadside_certification_due_on",
+            "label": "Roadside certification due",
+            "kind": "open_review_due",
+            "record_type": "roadside_inspection"
+          },
+          {
+            "code": "outside_copy_missing",
+            "label": "Outside copy missing",
+            "kind": "outside_copy_missing",
+            "record_type": "periodic_inspection_report"
+          },
+          {
+            "code": "no_scheduled_operation",
+            "label": "No scheduled operation",
+            "kind": "no_scheduled_operation"
+          },
+          {
+            "code": "late_dvir_count_month",
+            "label": "Late-entry DVIRs this month",
+            "kind": "late_entry_count_month",
+            "record_type": "dvir"
+          }
+        ],
+        "citation": "none stated"
+      },
+      {
+        "code": "fleet_files_in_retention",
+        "name": "Fleet files in retention",
+        "source": "pack_files_in_retention",
+        "family": "fleet",
+        "asset_class": "vehicle",
+        "record_types": [
+          "dvir",
+          "periodic_inspection_report",
+          "bus_exit_test",
+          "state_program_inspection",
+          "out_of_service_order",
+          "roadside_inspection"
+        ],
+        "citation": "none stated"
+      }
+    ],
+    "pm_definitions": [
+      {
+        "code": "fleet.periodic_inspection",
+        "name": "Periodic inspection (starter)",
+        "kind": "inspection_periodic",
+        "asset_class": "vehicle",
+        "active": true,
+        "regulated": true,
+        "regulatory": true,
+        "certificate_required": false,
+        "interval_value": 12,
+        "interval_unit": "months",
+        "hard_max_value": 12,
+        "hard_max_unit": "months",
+        "hard_max_action": "block",
+        "lead_time_days": 30,
+        "early_completion_rule": "from_previous_due",
+        "completion_sources": [
+          {
+            "record_type": "periodic_inspection_report",
+            "performed_field": "inspection_date",
+            "guard": "all_components_pass"
+          }
+        ],
+        "starter": true,
+        "starter_label": "starter, review by your fleet manager",
+        "citation": "49 CFR 396.17(c); counsel to confirm",
+        "due_notice": "fleet_inspection_due"
+      },
+      {
+        "code": "fleet.bus_exit_test",
+        "name": "Bus emergency exit and window test (starter)",
+        "kind": "inspection_periodic",
+        "asset_class": "vehicle",
+        "target_flag": "fleet_bus",
+        "active": true,
+        "regulated": true,
+        "regulatory": true,
+        "certificate_required": false,
+        "interval_value": 90,
+        "interval_unit": "days",
+        "hard_max_value": 90,
+        "hard_max_unit": "days",
+        "hard_max_action": "block",
+        "lead_time_days": 14,
+        "early_completion_rule": "from_previous_due",
+        "completion_sources": [
+          {
+            "record_type": "bus_exit_test",
+            "performed_field": "occurred_at"
+          }
+        ],
+        "starter": true,
+        "starter_label": "starter, review by your fleet manager",
+        "citation": "49 CFR 396.3(a)(2); counsel to confirm",
+        "due_notice": "fleet_bus_test_due"
+      }
+    ],
+    "custom_fields": [
+      {
+        "code": "nature",
+        "applies_to": "work_order",
+        "label": "Nature",
+        "data_kind": "choice",
+        "choices": [
+          "inspection",
+          "repair",
+          "maintenance"
+        ],
+        "required_at": "closeout",
+        "asset_class": "vehicle",
+        "type_requirements": [
+          {
+            "type_code": "corrective",
+            "default_value": "repair"
+          },
+          {
+            "type_code": "routine_pm",
+            "default_value": "maintenance"
+          },
+          {
+            "type_code": "inspection",
+            "default_value": "inspection"
+          },
+          {
+            "type_code": "project"
+          },
+          {
+            "type_code": "safety_critical"
+          }
+        ],
+        "citation": "49 CFR 396.3(b)(3); counsel to confirm"
+      },
+      {
+        "code": "responsible_brake_inspector",
+        "applies_to": "work_order",
+        "label": "Responsible brake inspector",
+        "data_kind": "text",
+        "value_kind": "user_ref",
+        "asset_class": "vehicle",
+        "checklist_template": "fleet_brake_inspection",
+        "qualification_type": "brake_inspector",
+        "type_requirements": [],
+        "required_at": "create",
+        "citation": "49 CFR 396.25(b); counsel to confirm"
+      }
+    ],
+    "retention_policies": [
+      {
+        "record_type": "work_order",
+        "clock_slot": 1,
+        "applies_to_class_code": "vehicle",
+        "period_value": 12,
+        "period_unit": "month",
+        "basis": "regulation",
+        "floor_value": 12,
+        "floor_unit": "month",
+        "citation": "49 CFR 396.3(c); counsel to confirm",
+        "anchor_kind": "own_event",
+        "anchor_event": "closed"
+      },
+      {
+        "record_type": "work_order",
+        "clock_slot": 2,
+        "applies_to_class_code": "vehicle",
+        "period_value": 6,
+        "period_unit": "month",
+        "basis": "regulation",
+        "floor_value": 6,
+        "floor_unit": "month",
+        "citation": "49 CFR 396.3(c); counsel to confirm",
+        "anchor_kind": "linked_record_event",
+        "anchor_event": "asset.disposed",
+        "anchor_link_relation": "work_order.asset"
+      },
+      {
+        "record_type": "inspection_record",
+        "clock_slot": 1,
+        "applies_to_class_code": "vehicle",
+        "period_value": 12,
+        "period_unit": "month",
+        "basis": "regulation",
+        "floor_value": 12,
+        "floor_unit": "month",
+        "citation": "49 CFR 396.3(c); counsel to confirm",
+        "anchor_kind": "own_event",
+        "anchor_event": "created"
+      },
+      {
+        "record_type": "inspection_record",
+        "clock_slot": 2,
+        "applies_to_class_code": "vehicle",
+        "period_value": 6,
+        "period_unit": "month",
+        "basis": "regulation",
+        "floor_value": 6,
+        "floor_unit": "month",
+        "citation": "49 CFR 396.3(c); counsel to confirm",
+        "anchor_kind": "linked_record_event",
+        "anchor_event": "asset.disposed",
+        "anchor_link_relation": "inspection_record.asset"
+      },
+      {
+        "record_type": "inspection_instance",
+        "clock_slot": 1,
+        "applies_to_class_code": "vehicle",
+        "period_value": 12,
+        "period_unit": "month",
+        "basis": "regulation",
+        "floor_value": 12,
+        "floor_unit": "month",
+        "citation": "49 CFR 396.3(c); counsel to confirm",
+        "anchor_kind": "own_event",
+        "anchor_event": "closed"
+      },
+      {
+        "record_type": "inspection_instance",
+        "clock_slot": 2,
+        "applies_to_class_code": "vehicle",
+        "period_value": 6,
+        "period_unit": "month",
+        "basis": "regulation",
+        "floor_value": 6,
+        "floor_unit": "month",
+        "citation": "49 CFR 396.3(c); counsel to confirm",
+        "anchor_kind": "linked_record_event",
+        "anchor_event": "asset.disposed",
+        "anchor_link_relation": "inspection_instance.asset"
+      },
+      {
+        "record_type": "bus_exit_test",
+        "clock_slot": 2,
+        "period_value": 6,
+        "period_unit": "month",
+        "basis": "regulation",
+        "floor_value": 6,
+        "floor_unit": "month",
+        "citation": "49 CFR 396.3(c); counsel to confirm",
+        "anchor_kind": "linked_record_event",
+        "anchor_event": "asset.disposed",
+        "anchor_link_relation": "pack_record.asset"
+      }
+    ],
+    "ruleSets": [
+      {
+        "name": "assets.validity.periodic_inspection_report",
+        "version": 1,
+        "citation": "49 CFR 396.17(c); counsel to confirm",
+        "effectiveFrom": "2026-11-21",
+        "values": [
+          {
+            "key": "derivation",
+            "kind": "text",
+            "value": "earliest_component_plus_months",
+            "citation": "none stated"
+          },
+          {
+            "key": "months",
+            "kind": "number",
+            "value": 12,
+            "citation": "49 CFR 396.17(c); counsel to confirm"
+          },
+          {
+            "key": "lead_days",
+            "kind": "json",
+            "value": [
+              30
+            ],
+            "citation": "none stated"
+          }
+        ]
+      },
+      {
+        "name": "assets.validity.state_program_inspection",
+        "version": 1,
+        "citation": "49 CFR 396.23; counsel to confirm",
+        "effectiveFrom": "2026-11-21",
+        "values": [
+          {
+            "key": "derivation",
+            "kind": "text",
+            "value": "end_of_month_plus_months",
+            "citation": "none stated"
+          },
+          {
+            "key": "months",
+            "kind": "number",
+            "value": 12,
+            "citation": "49 CFR 396.23; counsel to confirm"
+          },
+          {
+            "key": "lead_days",
+            "kind": "json",
+            "value": [
+              30
+            ],
+            "citation": "none stated"
+          }
+        ]
+      }
+    ],
+    "qualification_requirements": [
+      {
+        "code": "fleet_periodic_report_signing",
+        "qualification_type": {
+          "code": "periodic_vehicle_inspector",
+          "name": "Periodic vehicle inspector",
+          "requires_evidence": true,
+          "requires_expiry": false,
+          "ends_on_deactivation": true,
+          "basis_schema": {
+            "basis_field": "basis",
+            "basis_choices": [
+              "training_or_experience",
+              "program_or_certificate",
+              "state_or_federal_program"
+            ],
+            "experience_kinds": [
+              "carrier_or_provider_maintenance",
+              "commercial_garage",
+              "other_experience"
+            ],
+            "attestations": [
+              {
+                "code": "understands_criteria",
+                "text": "Understands the inspection criteria and can identify defective components"
+              },
+              {
+                "code": "mastered_methods",
+                "text": "Has mastered the methods, procedures, tools and equipment"
+              }
+            ],
+            "assessor_required": true,
+            "evidence_required": true,
+            "status": "unverified",
+            "citation": "counsel to confirm the basis list"
+          },
+          "basis_status": "unverified"
+        },
+        "subject_kind": "record_type",
+        "subject_ref": "periodic_inspection_report",
+        "slot_no": 1,
+        "mode": "warn",
+        "check_at": [
+          "signing"
+        ],
+        "notify_on_override": {
+          "type": "fleet_qualification_signing_override",
+          "record_fields": [
+            "company_number"
+          ]
+        },
+        "citation": "49 CFR 396.19(a); counsel to confirm"
+      },
+      {
+        "code": "fleet_periodic_inspection_assignment",
+        "qualification_type": {
+          "code": "periodic_vehicle_inspector",
+          "name": "Periodic vehicle inspector",
+          "requires_evidence": true,
+          "requires_expiry": false,
+          "ends_on_deactivation": true,
+          "basis_schema": {
+            "basis_field": "basis",
+            "basis_choices": [
+              "training_or_experience",
+              "program_or_certificate",
+              "state_or_federal_program"
+            ],
+            "experience_kinds": [
+              "carrier_or_provider_maintenance",
+              "commercial_garage",
+              "other_experience"
+            ],
+            "attestations": [
+              {
+                "code": "understands_criteria",
+                "text": "Understands the inspection criteria and can identify defective components"
+              },
+              {
+                "code": "mastered_methods",
+                "text": "Has mastered the methods, procedures, tools and equipment"
+              }
+            ],
+            "assessor_required": true,
+            "evidence_required": true,
+            "status": "unverified",
+            "citation": "counsel to confirm the basis list"
+          },
+          "basis_status": "unverified"
+        },
+        "subject_kind": "checklist_template",
+        "subject_ref": "fleet_periodic_inspection",
+        "mode": "warn",
+        "check_at": [
+          "assignment"
+        ],
+        "citation": "49 CFR 396.19(a); counsel to confirm"
+      },
+      {
+        "code": "fleet_brake_inspection_assignment",
+        "qualification_type": {
+          "code": "brake_inspector",
+          "name": "Brake inspector",
+          "requires_evidence": true,
+          "requires_expiry": false,
+          "ends_on_deactivation": true,
+          "basis_schema": {
+            "basis_field": "basis",
+            "basis_choices": [
+              "cdl_air_brake_tests_passed",
+              "training_or_experience",
+              "program_or_certificate",
+              "state_or_federal_program"
+            ],
+            "experience_kinds": [
+              "carrier_or_provider_maintenance",
+              "commercial_garage",
+              "other_experience"
+            ],
+            "attestations": [
+              {
+                "code": "understands_task",
+                "text": "Understands the brake inspection task and can perform it"
+              },
+              {
+                "code": "mastered_methods",
+                "text": "Has mastered the methods, procedures, tools and equipment"
+              }
+            ],
+            "assessor_required": true,
+            "evidence_required": true,
+            "status": "unverified",
+            "citation": "counsel to confirm the basis list"
+          },
+          "basis_status": "unverified"
+        },
+        "subject_kind": "checklist_template",
+        "subject_ref": "fleet_brake_inspection",
+        "mode": "warn",
+        "check_at": [
+          "assignment"
+        ],
+        "responsible_field": "responsible_brake_inspector",
+        "citation": "49 CFR 396.25(a); counsel to confirm"
+      }
+    ],
+    "clock_templates": [
+      {
+        "code": "fleet.roadside_copy_delivery",
+        "name": "Roadside report copy delivery",
+        "regulated": true,
+        "unit": "hours",
+        "value": 24,
+        "hard_max_months": 1,
+        "hard_max_action": "warn",
+        "extension_max_count": 0,
+        "schedule": "fixed",
+        "start_day_counts": false,
+        "end_inclusive": true,
+        "roll": "none",
+        "counting_status": "unverified",
+        "citation": "49 CFR 396.9(d)(1); counsel to confirm",
+        "effective_from": "2026-11-21"
+      },
+      {
+        "code": "fleet.roadside_certification",
+        "name": "Roadside report certification",
+        "regulated": true,
+        "unit": "days",
+        "value": 15,
+        "hard_max_months": 1,
+        "hard_max_action": "warn",
+        "extension_max_count": 0,
+        "warn_lead_days": [
+          5,
+          2
+        ],
+        "schedule": "fixed",
+        "start_day_counts": false,
+        "end_inclusive": true,
+        "roll": "none",
+        "counting_status": "unverified",
+        "citation": "49 CFR 396.9(d)(3); counsel to confirm",
+        "effective_from": "2026-11-21"
+      }
+    ],
+    "review_task_templates": [
+      {
+        "code": "fleet.roadside_copy_delivery",
+        "name": "Roadside report copy to the carrier",
+        "clock_template_code": "fleet.roadside_copy_delivery",
+        "subject_kinds": [
+          "pack_record"
+        ],
+        "create_on_event_code": "pack_record_created",
+        "renews_on_complete": false,
+        "assignee_role_template": "fleet_manager",
+        "citation": "none stated"
+      },
+      {
+        "code": "fleet.roadside_certification",
+        "name": "Certify the roadside report",
+        "clock_template_code": "fleet.roadside_certification",
+        "subject_kinds": [
+          "pack_record"
+        ],
+        "create_on_event_code": "pack_record_created",
+        "renews_on_complete": false,
+        "assignee_role_template": "fleet_manager",
+        "citation": "none stated"
+      }
+    ],
+    "packet_required_items": [
+      {
+        "record_type": "vehicle",
+        "item_code": "periodic_inspection",
+        "label": "Periodic inspection",
+        "item_kind": "latest_passing",
+        "needs_valid_through": true,
+        "sort_order": 1,
+        "source_ref": {
+          "record_type": "periodic_inspection_report"
+        },
+        "citation": "49 CFR 396.17; counsel to confirm"
+      },
+      {
+        "record_type": "vehicle",
+        "item_code": "outside_copy",
+        "label": "Outside inspection copy on file",
+        "item_kind": "flag",
+        "sort_order": 2,
+        "source_ref": {
+          "flag": "outside_copy_on_file",
+          "record_type": "periodic_inspection_report"
+        },
+        "citation": "none stated"
+      },
+      {
+        "record_type": "vehicle",
+        "item_code": "bus_test",
+        "label": "Bus emergency exit test",
+        "item_kind": "latest_passing",
+        "needs_valid_through": true,
+        "sort_order": 3,
+        "source_ref": {
+          "record_type": "bus_exit_test",
+          "only_with_flag": "fleet_bus"
+        },
+        "citation": "49 CFR 396.3(a)(2); counsel to confirm"
+      },
+      {
+        "record_type": "vehicle",
+        "item_code": "late_dvirs",
+        "label": "Late-entry DVIRs",
+        "item_kind": "count",
+        "sort_order": 4,
+        "source_ref": {
+          "count": "late_entries",
+          "record_type": "dvir"
+        },
+        "citation": "none stated"
+      },
+      {
+        "record_type": "vehicle",
+        "item_code": "files_on_hold",
+        "label": "Files on legal hold",
+        "item_kind": "count",
+        "sort_order": 5,
+        "source_ref": {
+          "count": "files_on_hold"
+        },
+        "citation": "none stated"
+      }
+    ],
+    "dashboard_tiles": [
+      {
+        "code": "fleet.late_dvirs_month",
+        "label": "Late-entry DVIRs this month",
+        "source": "pack_fleet_board",
+        "family": "fleet",
+        "page": {
+          "code": "fleet_board",
+          "order": 1
+        },
+        "measure": {
+          "kind": "dataset_flag_count",
+          "report": "fleet_board",
+          "key": "late_dvir_count_month"
+        },
+        "link": "/fleet/board",
+        "citation": "none stated"
+      },
+      {
+        "code": "fleet.open_orders",
+        "label": "Open out-of-service orders",
+        "source": "pack_fleet_board",
+        "family": "fleet",
+        "page": {
+          "code": "fleet_board",
+          "order": 2
+        },
+        "measure": {
+          "kind": "dataset_flag_count",
+          "report": "fleet_board",
+          "key": "open_out_of_service_orders"
+        },
+        "link": "/fleet/board",
+        "citation": "none stated"
+      },
+      {
+        "code": "fleet.holds_awaiting",
+        "label": "Holds awaiting certification",
+        "source": "pack_fleet_board",
+        "family": "fleet",
+        "page": {
+          "code": "fleet_board",
+          "order": 3
+        },
+        "measure": {
+          "kind": "dataset_flag_count",
+          "report": "fleet_board",
+          "key": "holds_awaiting_certification"
+        },
+        "link": "/fleet/board",
+        "citation": "none stated"
+      }
+    ]
+  }
+}

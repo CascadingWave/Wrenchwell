@@ -1,0 +1,13 @@
+[
+  { "name": "Work orders list", "kind": "http", "path": "/api/v1/work-orders?page=1&pageSize=25", "targetMs": 500 },
+  { "name": "Work orders list filtered", "kind": "http", "path": "/api/v1/work-orders?page=1&pageSize=25&q=pump", "targetMs": 500 },
+  { "name": "Parts list", "kind": "http", "path": "/api/v1/parts?page=1&pageSize=25", "targetMs": 500 },
+  { "name": "Parts list searched", "kind": "http", "path": "/api/v1/parts?page=1&pageSize=25&q=seal", "targetMs": 500 },
+  { "name": "Stock valuation report (RW-PT-01)", "kind": "http", "path": "/api/v1/reports/catalog/RW-PT-01/run?page=1&pageSize=50", "targetMs": 1000 },
+  { "name": "Stock value KPI (live)", "kind": "http", "path": "/api/v1/reports/kpis/inv.stock_value/live", "targetMs": 1000 },
+  { "name": "Stock transactions (ledger)", "kind": "http", "path": "/api/v1/inventory/transactions?page=1&pageSize=25", "targetMs": 500 },
+  { "name": "Work order report (RW-WO-01)", "kind": "http", "path": "/api/v1/reports/catalog/RW-WO-01/run?page=1&pageSize=50", "targetMs": 1000 },
+  { "name": "Report catalog", "kind": "http", "path": "/api/v1/reports/catalog", "targetMs": 500 },
+  { "name": "Home dashboard", "kind": "http", "path": "/api/v1/reports/dashboards/home", "targetMs": 500 },
+  { "name": "Assets list", "kind": "http", "path": "/api/v1/assets?page=1&pageSize=25", "targetMs": 500 }
+]

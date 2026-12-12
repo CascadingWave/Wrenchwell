@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- ROUTE: /work-orders/bulk -->
+<!-- SCREEN: scr-wom-bulk | kind: dialog/page | requirements: WOM-09 WOM-37 WOM-05 WOM-06 | roles: PLN CE; SUP CE; ADM CE | permission: work_orders.edit plus work_orders.assign for assign | Run 3 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulk actions - Wrenchwell mockup scr-wom-bulk</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-wom-bulk" data-module="wom" data-route="/work-orders/bulk" data-kind="bulk">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Work orders" data-group="workorders"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-wom-bulk - Run 3</span>
+  <span><b>Viewing as:</b> Planner (PLN)</span>
+  <span><b>Route:</b> <code>/work-orders/bulk</code></span>
+  <span><b>Permission:</b> <code>work_orders.edit</code>, <code>work_orders.assign</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-wom-list.html">Work orders</a></li><li aria-current="page">Bulk actions</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Bulk actions</h1><p class="ww-sub">Apply one change to the work orders you selected. Closed and Cancelled work orders are skipped.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default (assign)</a><a href="#s-priority">Change priority</a><a href="#s-hold">Hold (reason)</a><a href="#s-partial">Partly applied</a><a href="#s-none">Nothing selected</a><a href="#s-denied">Denied</a><a href="#s-done">Done (toast)</a><a href="#s-error">Error</a></div>
+
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: default">
+<div class="ww-state-title">State: default (2 selected from the list)</div>
+<div class="ww-card"><h2>2 work orders selected</h2><ul><li>WO-2026-000412 Replace seal on transfer pump 2 (In progress)</li><li>WO-2026-000411 Quarterly lubrication, Line 1 conveyors (Scheduled)</li></ul></div>
+<form class="ww-form" data-ww-form="wom-bulk" aria-label="Bulk action" onsubmit="return false">
+<div class="ww-field"><label for="b-act">Action <span class="ww-req">(required)</span></label><select class="ww-select" id="b-act"><option selected>Assign</option><option>Change priority</option><option>Change due date</option><option>Put on hold</option><option>Cancel</option></select></div>
+<div class="ww-field"><label for="b-who">Assign to <span class="ww-req">(required)</span></label><select class="ww-select" id="b-who"><option selected>Tess Technician</option><option>Alex Boiler Tech</option><option>Mechanical day shift (team)</option></select></div>
+<p class="ww-hint">Qualification is checked for each work order. Warnings are listed before you confirm.</p>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Apply to 2 work orders</button><a class="ww-btn" href="scr-wom-list.html">Cancel</a></div></form>
+</section>
+
+<section class="ww-state" id="s-priority" aria-label="State: change priority">
+<div class="ww-state-title">State: change priority</div>
+<form class="ww-form" data-ww-form="wom-bulk" aria-label="Bulk action" onsubmit="return false"><div class="ww-field"><label for="p-p">New priority <span class="ww-req">(required)</span></label><select class="ww-select" id="p-p"><option>Emergency</option><option selected>Urgent</option><option>Normal</option><option>Low</option></select></div><p class="ww-hint">Response targets are recalculated from the time of change; the old priority stays in each history.</p><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Apply to 2 work orders</button></div></form>
+</section>
+
+<section class="ww-state" id="s-hold" aria-label="State: hold">
+<div class="ww-state-title">State: hold or cancel (reason from the admin list required)</div>
+<form class="ww-form" data-ww-form="wom-bulk" aria-label="Bulk action" onsubmit="return false"><div class="ww-field is-invalid"><label for="h-r">Hold reason <span class="ww-req">(required)</span></label><select class="ww-select" id="h-r" aria-invalid="true" aria-describedby="h-r-e"><option selected>Choose a reason</option><option>Waiting for parts</option><option>Waiting for access</option><option>Waiting for approval</option></select><span class="ww-error" id="h-r-e">Choose a reason.</span></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Put 2 on hold</button></div></form>
+</section>
+
+<section class="ww-state" id="s-partial" aria-label="State: partly applied">
+<div class="ww-state-title">State: partly applied (per-item results)</div>
+<div class="ww-banner ww-banner--hold" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9650;</span><div><h2>Applied to 3 of 5 work orders</h2><p>2 were skipped. Nothing else was changed.</p></div></div>
+<div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Bulk results</caption><thead><tr><th scope="col">Number</th><th scope="col">Result</th><th scope="col">Why</th></tr></thead><tbody><tr><td>WO-2026-000412</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Changed</span></td><td>-</td></tr><tr><td>WO-2026-000377</td><td><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Skipped</span></td><td>Closed work orders cannot be changed</td></tr><tr><td>WO-2026-000405</td><td><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Warning</span></td><td>Alex Boiler Tech qualification expires within 30 days (assigned)</td></tr></tbody></table></div>
+</section>
+
+<section class="ww-state" id="s-none" aria-label="State: nothing selected">
+<div class="ww-state-title">State: nothing selected</div>
+<div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-filter"/></svg><h2>No work orders selected</h2><p>Go back to the list and tick the work orders to change.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="scr-wom-list.html">Back to the list</a></div></div>
+</section>
+
+<section class="ww-state" id="s-denied" aria-label="State: denied">
+<div class="ww-state-title">State: permission denied</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You cannot run bulk actions</h2><p>Needs <code>work_orders.edit</code>; Assign also needs <code>work_orders.assign</code>.</p></div></div>
+</section>
+
+<section class="ww-state" id="s-done" aria-label="State: done">
+<div class="ww-state-title">State: done (toast)</div>
+<div class="ww-toastregion is-static"><div class="ww-toast" role="status">2 work orders assigned to Tess Technician. <a href="#s-default">Undo</a></div></div>
+</section>
+
+<section class="ww-state" id="s-error" aria-label="State: error">
+<div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The bulk action was not saved</h2><p>No work order was changed. Reference: ERR-6D31.</p></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

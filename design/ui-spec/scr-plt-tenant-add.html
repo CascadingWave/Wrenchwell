@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- ROUTE: /operator/tenants/new -->
+<!-- SCREEN: SCR-PLT-009 scr-plt-tenant-add | kind: add | roles: OPR C -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provision tenant - Wrenchwell mockup scr-plt-tenant-add</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-plt-tenant-add" data-screen-no="SCR-PLT-009" data-module="plt" data-route="/operator/tenants/new" data-kind="add">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app ww-operator">
+
+<div data-ww-shell data-area="operator" data-active="Tenants" data-group="console"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-plt-tenant-add (SCR-PLT-009)</span>
+    <span><b>Viewing as:</b> Platform operator (OPR)</span>
+    <span><b>Route:</b> <code>/operator/tenants/new</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-plt-tenant-list.html">Operator console</a></li><li><a href="scr-plt-tenant-list.html">Tenants</a></li><li aria-current="page">Provision tenant</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Provision tenant</h1><p class="ww-sub">Creates an organization from a template and invites its first administrator.</p><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="#s-saved">Provision tenant</a></div>
+  </div>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default</a><a href="#s-validation">Validation</a><a href="#s-saving">Saving</a><a href="#s-conflict">Conflict</a><a href="#s-denied">Permission denied</a><a href="#s-error">Error</a>
+  <a href="#s-saved">Saved and unsaved guard</a></div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+<form class="ww-form ww-form--wide"><div class="ww-grid2"><div class="ww-field"><label for="tt">Choose template <span class="ww-req">(required)</span></label><select class="ww-select" id="tt"><option selected>Standard manufacturing v3</option><option>Facilities v2</option></select></div><div class="ww-field"><label for="tn">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="tn" type="text" value="Maple Plastics"></div><div class="ww-field"><label for="tc">Short code <span class="ww-req">(required)</span></label><input class="ww-input" id="tc" type="text" value="MPL"><span class="ww-hint">Unique across the installation</span></div><div class="ww-field"><label for="tz">Default time zone <span class="ww-req">(required)</span></label><select class="ww-select" id="tz"><option selected>America/Chicago</option><option>America/New_York</option></select></div><div class="ww-field"><label for="fa">First administrator email <span class="ww-req">(required)</span></label><input class="ww-input" id="fa" type="email" value="first.admin@example.test"><span class="ww-hint">An invitation is sent to this address</span></div></div><p class="ww-hint">No data from another organization is copied. The tenant starts Active with the template defaults and pack switches.</p></form><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="button">Provision tenant</button><a class="ww-btn" href="#s-default">Cancel</a></div>
+    </section>
+
+    <section class="ww-state" id="s-validation" aria-label="State: validation">
+      <div class="ww-state-title">State: validation</div>
+<form class="ww-form ww-form--wide"><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>Fix 2 fields before saving</h2><p>Name (required): enter the organization name<br>First administrator email (required): enter a valid email</p></div></div><div class="ww-grid2"><div class="ww-field"><label for="tt">Choose template <span class="ww-req">(required)</span></label><select class="ww-select" id="tt"><option selected>Standard manufacturing v3</option><option>Facilities v2</option></select></div><div class="ww-field is-invalid"><label for="tn">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="tn" type="text" value="" aria-invalid="true"><span class="ww-error" id="tn-e">Enter the organization name</span></div><div class="ww-field"><label for="tc">Short code <span class="ww-req">(required)</span></label><input class="ww-input" id="tc" type="text" value="MPL"><span class="ww-hint">Unique across the installation</span></div><div class="ww-field"><label for="tz">Default time zone <span class="ww-req">(required)</span></label><select class="ww-select" id="tz"><option selected>America/Chicago</option><option>America/New_York</option></select></div><div class="ww-field is-invalid"><label for="fa">First administrator email <span class="ww-req">(required)</span></label><input class="ww-input" id="fa" type="email" value="" aria-invalid="true"><span class="ww-hint">An invitation is sent to this address</span><span class="ww-error" id="fa-e">Enter a valid email address</span></div></div><p class="ww-hint">No data from another organization is copied. The tenant starts Active with the template defaults and pack switches.</p></form><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="button">Provision tenant</button><a class="ww-btn" href="#s-default">Cancel</a></div>
+    </section>
+
+    <section class="ww-state" id="s-saving" aria-label="State: saving">
+      <div class="ww-state-title">State: saving</div>
+<form class="ww-form ww-form--wide"><div class="ww-grid2"><div class="ww-field"><label for="tt">Choose template <span class="ww-req">(required)</span></label><select class="ww-select" id="tt"><option selected>Standard manufacturing v3</option><option>Facilities v2</option></select></div><div class="ww-field"><label for="tn">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="tn" type="text" value="Maple Plastics"></div><div class="ww-field"><label for="tc">Short code <span class="ww-req">(required)</span></label><input class="ww-input" id="tc" type="text" value="MPL"><span class="ww-hint">Unique across the installation</span></div><div class="ww-field"><label for="tz">Default time zone <span class="ww-req">(required)</span></label><select class="ww-select" id="tz"><option selected>America/Chicago</option><option>America/New_York</option></select></div><div class="ww-field"><label for="fa">First administrator email <span class="ww-req">(required)</span></label><input class="ww-input" id="fa" type="email" value="first.admin@example.test"><span class="ww-hint">An invitation is sent to this address</span></div></div><p class="ww-hint">No data from another organization is copied. The tenant starts Active with the template defaults and pack switches.</p></form><div role="status" class="ww-card"><div class="ww-progress"><i></i></div><div class="ww-loading">Provisioning tenant...</div></div>
+    </section>
+
+    <section class="ww-state" id="s-conflict" aria-label="State: conflict">
+      <div class="ww-state-title">State: conflict</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>That name or short code is already in use</h2><p>Northgate Works (NGW) is used on this installation. Names and short codes must be unique across the installation.</p></div></div><form class="ww-form ww-form--wide"><div class="ww-grid2"><div class="ww-field"><label for="tt">Choose template <span class="ww-req">(required)</span></label><select class="ww-select" id="tt"><option selected>Standard manufacturing v3</option><option>Facilities v2</option></select></div><div class="ww-field"><label for="tn">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="tn" type="text" value="Maple Plastics"></div><div class="ww-field"><label for="tc">Short code <span class="ww-req">(required)</span></label><input class="ww-input" id="tc" type="text" value="MPL"><span class="ww-hint">Unique across the installation</span></div><div class="ww-field"><label for="tz">Default time zone <span class="ww-req">(required)</span></label><select class="ww-select" id="tz"><option selected>America/Chicago</option><option>America/New_York</option></select></div><div class="ww-field"><label for="fa">First administrator email <span class="ww-req">(required)</span></label><input class="ww-input" id="fa" type="email" value="first.admin@example.test"><span class="ww-hint">An invitation is sent to this address</span></div></div><p class="ww-hint">No data from another organization is copied. The tenant starts Active with the template defaults and pack switches.</p></form>
+    </section>
+
+    <section class="ww-state" id="s-denied" aria-label="State: permission denied">
+      <div class="ww-state-title">State: permission denied</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>You do not have permission to provision a tenant</h2><p>requires Platform operator (OPR C)</p></div></div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" disabled aria-describedby="why1" aria-describedby="why1">Provision a tenant</button><p class="ww-why" id="why1"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Disabled: requires Platform operator (OPR C)</p></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>The tenant could not be provisioned</h2><p>Nothing was changed. Reference: ERR-8B20.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+<section class="ww-state" id="s-saved" aria-label="State: saved and unsaved-changes guard">
+      <div class="ww-state-title">State: saved and unsaved-changes guard</div>
+<div class="mock-aid"><div class="ww-toastregion is-static" role="status"><div class="ww-toast"><span>Tenant Maple Plastics provisioned. Invitation sent to first.admin@example.test.</span></div></div>
+<p><span class="ww-dirty"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></p>
+<div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-label="Leave this page? (sample)"><h2>Leave this page?</h2><p>Your changes will be lost.</p><div class="ww-dialog-actions"><button type="button" class="ww-btn ww-btn--primary">Keep editing</button><button type="button" class="ww-btn ww-btn--danger">Leave and discard</button></div></div></div>
+</div>
+    </section>
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

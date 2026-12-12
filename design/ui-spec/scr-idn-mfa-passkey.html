@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- ROUTE: /sign-in/second-step -->
+<!-- SCREEN: SCR-IDN-021 scr-idn-mfa-passkey | kind: flow | roles: PUB (password accepted) | Run 2 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second step - Wrenchwell mockup scr-idn-mfa-passkey</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-idn-mfa-passkey" data-screen-no="SCR-IDN-021" data-module="idn" data-route="/sign-in/second-step" data-kind="flow">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-bare">
+<header class="ww-top"><a class="ww-brandname" href="#main">Wrenchwell</a><span class="ww-spacer"></span></header>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-idn-mfa-passkey (SCR-IDN-021) - Run 2</span>
+  <span><b>Viewing as:</b> Public (PUB), password step done</span>
+  <span><b>Route:</b> <code>/sign-in/second-step</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-idn-signin.html">Sign in</a></li><li aria-current="page">Second step</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Second step</h1><p class="ww-sub">Confirm it is you with an authenticator code or a passkey.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-app">authenticator code chosen</a><a href="#s-passkey">passkey chosen</a><a href="#s-prompt">waiting for device</a><a href="#s-failed">passkey not accepted</a><a href="#s-cancelled">cancelled at prompt</a><a href="#s-only-passkey">passkey only</a><a href="#s-not-supported">browser cannot use passkeys</a><a href="#s-recovery">recovery code</a><a href="#s-lockedout">locked out</a><a href="#s-timedout">challenge expired</a><a href="#s-unavailable">unavailable</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-app" aria-label="State: authenticator code chosen">
+<div class="ww-state-title">State: authenticator code chosen</div>
+<div class="ww-card"><h2>Second step</h2><form class="ww-form" data-ww-form="idn-mfa-challenge" aria-label="Second step" onsubmit="return false"><fieldset class="ww-field"><legend>Choose how to confirm it is you</legend><div class="ww-check"><input type="radio" name="how" id="h-app" checked><label for="h-app">Authenticator code</label></div><div class="ww-check"><input type="radio" name="how" id="h-pk"><label for="h-pk">Passkey</label></div></fieldset><div class="ww-field"><label for="ac">Authenticator code <span class="ww-req">(required)</span></label><input class="ww-input" id="ac" type="text" value="" aria-describedby="ac-h"><span class="ww-hint" id="ac-h">6-digit code from your authenticator app.</span></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button><a class="ww-btn" href="#s-recovery">Use a recovery code</a></div></form></div>
+</section>
+<section class="ww-state" id="s-passkey" aria-label="State: passkey chosen">
+<div class="ww-state-title">State: passkey chosen</div>
+<div class="ww-card"><h2>Second step</h2><form class="ww-form" data-ww-form="idn-mfa-challenge" aria-label="Second step" onsubmit="return false"><fieldset class="ww-field"><legend>Choose how to confirm it is you</legend><div class="ww-check"><input type="radio" name="how" id="h-app"><label for="h-app">Authenticator code</label></div><div class="ww-check"><input type="radio" name="how" id="h-pk" checked><label for="h-pk">Passkey</label></div></fieldset><p>Your device will ask for your passkey (Work laptop, Phone).</p><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Use passkey</button><a class="ww-btn" href="#s-recovery">Use a recovery code</a></div></form></div>
+</section>
+<section class="ww-state" id="s-prompt" aria-label="State: waiting for device">
+<div class="ww-state-title">State: waiting for device</div>
+<div class="ww-card"><h2>Use your passkey</h2><div role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Waiting for your device...</div></div><a class="ww-btn" href="#s-app">Choose another way</a></div>
+</section>
+<section class="ww-state" id="s-failed" aria-label="State: passkey not accepted">
+<div class="ww-state-title">State: passkey not accepted</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>That passkey was not accepted</h2><p>Try again, use another passkey, or choose an authenticator code. Reference: ERR-3E78.</p></div></div><div class="ww-card"><h2>Second step</h2><form class="ww-form" data-ww-form="idn-mfa-challenge" aria-label="Second step" onsubmit="return false"><fieldset class="ww-field"><legend>Choose how to confirm it is you</legend><div class="ww-check"><input type="radio" name="how" id="h-app"><label for="h-app">Authenticator code</label></div><div class="ww-check"><input type="radio" name="how" id="h-pk" checked><label for="h-pk">Passkey</label></div></fieldset><p>Your device will ask for your passkey (Work laptop, Phone).</p><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Use passkey</button><a class="ww-btn" href="#s-recovery">Use a recovery code</a></div></form></div>
+</section>
+<section class="ww-state" id="s-cancelled" aria-label="State: cancelled at prompt">
+<div class="ww-state-title">State: cancelled at prompt</div>
+<div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#8505;</span><div><h2>The prompt was closed</h2><p>Nothing was checked. Choose how to continue.</p></div></div><div class="ww-card"><h2>Second step</h2><form class="ww-form" data-ww-form="idn-mfa-challenge" aria-label="Second step" onsubmit="return false"><fieldset class="ww-field"><legend>Choose how to confirm it is you</legend><div class="ww-check"><input type="radio" name="how" id="h-app"><label for="h-app">Authenticator code</label></div><div class="ww-check"><input type="radio" name="how" id="h-pk" checked><label for="h-pk">Passkey</label></div></fieldset><p>Your device will ask for your passkey (Work laptop, Phone).</p><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Use passkey</button><a class="ww-btn" href="#s-recovery">Use a recovery code</a></div></form></div>
+</section>
+<section class="ww-state" id="s-only-passkey" aria-label="State: passkey only">
+<div class="ww-state-title">State: passkey only</div>
+<div class="ww-card"><h2>Second step</h2><form class="ww-form" data-ww-form="idn-mfa-challenge" aria-label="Second step" onsubmit="return false"><p>This account has a passkey and no authenticator app.</p><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Use passkey</button><a class="ww-btn" href="#s-recovery">Use a recovery code</a></div></form></div>
+</section>
+<section class="ww-state" id="s-not-supported" aria-label="State: browser cannot use passkeys">
+<div class="ww-state-title">State: browser cannot use passkeys</div>
+<div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#8505;</span><div><h2>This browser cannot use passkeys</h2><p>Choose an authenticator code or a recovery code.</p></div></div><div class="ww-card"><h2>Second step</h2><form class="ww-form" data-ww-form="idn-mfa-challenge" aria-label="Second step" onsubmit="return false"><fieldset class="ww-field"><legend>Choose how to confirm it is you</legend><div class="ww-check"><input type="radio" name="how" id="h-app" checked><label for="h-app">Authenticator code</label></div><div class="ww-check"><input type="radio" name="how" id="h-pk"><label for="h-pk">Passkey</label></div></fieldset><div class="ww-field"><label for="ac">Authenticator code <span class="ww-req">(required)</span></label><input class="ww-input" id="ac" type="text" value="" aria-describedby="ac-h"><span class="ww-hint" id="ac-h">6-digit code from your authenticator app.</span></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button><a class="ww-btn" href="#s-recovery">Use a recovery code</a></div></form></div>
+</section>
+<section class="ww-state" id="s-recovery" aria-label="State: recovery code">
+<div class="ww-state-title">State: recovery code</div>
+<div class="ww-card"><h2>Use a recovery code</h2><form class="ww-form" data-ww-form="idn-mfa-recovery" aria-label="Recovery code" onsubmit="return false"><div class="ww-field"><label for="rc">Recovery code <span class="ww-req">(required)</span></label><input class="ww-input" id="rc" type="text" value="" aria-describedby="rc-h"><span class="ww-hint" id="rc-h">Each recovery code works once and its use is logged.</span></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button><a class="ww-btn" href="#s-app">Back</a></div></form></div>
+</section>
+<section class="ww-state" id="s-lockedout" aria-label="State: locked out">
+<div class="ww-state-title">State: locked out</div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span><div><h2>Second step is temporarily locked</h2><p>Too many failed attempts. Try again after 2026-11-01 09:45 CST. The correct code is still refused during the lock.</p></div></div>
+</section>
+<section class="ww-state" id="s-timedout" aria-label="State: challenge expired">
+<div class="ww-state-title">State: challenge expired</div>
+<div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#8505;</span><div><h2>This sign-in took too long</h2><p>Start again from the sign-in page.</p><div class="ww-actions"><a class="ww-btn" href="scr-idn-signin.html">Back to sign in</a></div></div></div>
+</section>
+<section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+<div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>The second step is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly.</p></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

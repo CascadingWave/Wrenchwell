@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!-- ROUTE: /work-orders/new -->
+<!-- SCREEN: scr-wom-add | kind: add | requirements: WOM-01 WOM-02 WOM-03 WOM-06 WOM-07 WOM-08 WOM-12 WOM-40 | roles: ADM C; PLN C; SUP C; TEC no (raises a request instead) | permission: work_orders.create | Run 3 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add work order - Wrenchwell mockup scr-wom-add</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-wom-add" data-module="wom" data-route="/work-orders/new" data-kind="add">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Work orders" data-group="workorders"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-wom-add - Run 3</span>
+  <span><b>Viewing as:</b> Planner (PLN)</span>
+  <span><b>Route:</b> <code>/work-orders/new</code></span>
+  <span><b>Permission:</b> <code>work_orders.create</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-wom-list.html">Work orders</a></li><li aria-current="page">Add work order</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Add work order</h1><p class="ww-sub">One form. The number is assigned when you save. Save as Draft, or submit for approval when your type or cost needs it.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default (from scratch)</a><a href="#s-request">From an approved request</a><a href="#s-validation">Validation</a><a href="#s-safety">Safety flagged</a><a href="#s-denied">Denied</a><a href="#s-saved">Saved (toast)</a><a href="#s-error">Error</a></div>
+
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: default">
+<div class="ww-state-title">State: default</div>
+<form class="ww-form" data-ww-form="wom-add" aria-label="Add work order" onsubmit="return false">
+<div class="ww-field"><label for="a-src">Create from <span class="ww-req">(required)</span></label><select class="ww-select" id="a-src"><option selected>Scratch</option><option>Approved request</option><option>Template</option><option>Failed inspection</option></select></div>
+<div class="ww-field"><label for="a-title">Title <span class="ww-req">(required)</span></label><input class="ww-input" id="a-title" type="text" value="Replace seal on transfer pump 2"></div>
+<div class="ww-field"><label for="a-desc">Description <span class="ww-req">(optional)</span></label><textarea class="ww-input" id="a-desc" rows="4">Seal leaking at drive end. Replace and test.</textarea></div>
+<div class="ww-field"><label for="a-type">Type <span class="ww-req">(required)</span></label><select class="ww-select" id="a-type" aria-describedby="a-type-h"><option>Choose a type</option><option selected>Corrective</option><option>Planned maintenance</option><option>Inspection</option><option>Project</option></select><span class="ww-hint" id="a-type-h">From the type list your administrator maintains. The type sets the closeout level and whether approval is needed.</span></div>
+<div class="ww-field"><label for="a-pri">Priority <span class="ww-req">(required)</span></label><select class="ww-select" id="a-pri" aria-describedby="a-pri-h"><option>Emergency</option><option selected>Urgent</option><option>Normal</option><option>Low</option></select><span class="ww-hint" id="a-pri-h">Response target for Urgent: 4 hours.</span></div>
+<fieldset class="ww-field"><legend>Assets <span class="ww-req">(required, one or more)</span></legend>
+<div class="ww-chip-set"><span class="ww-fchip">AST-000142 Transfer pump 2<button type="button" aria-label="Remove AST-000142"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span></div>
+<div class="ww-actions"><a class="ww-btn" href="scr-ast-asset-list.html">Browse assets</a><a class="ww-btn" href="scr-ast-scan.html">Scan a label</a></div></fieldset>
+<div class="ww-field"><label for="a-loc">Location <span class="ww-req">(required)</span></label><input class="ww-input" id="a-loc" type="text" value="Northgate / Line 1" readonly aria-describedby="a-loc-h"><span class="ww-hint" id="a-loc-h">Filled from the first asset; change it if the work is elsewhere.</span></div>
+<fieldset class="ww-field"><legend>Planned or unplanned <span class="ww-req">(required)</span></legend>
+<div class="ww-radio"><input type="radio" name="a-plan" id="a-plan1"><label for="a-plan1">Planned work</label></div>
+<div class="ww-radio"><input type="radio" name="a-plan" id="a-plan2" checked><label for="a-plan2">Unplanned work</label></div>
+<div class="ww-check"><input type="checkbox" id="a-brk"><label for="a-brk">It broke into the schedule</label></div></fieldset>
+<div class="ww-check"><input type="checkbox" id="a-safety"><label for="a-safety">Safety flag (independent of priority)</label></div>
+<div class="ww-field"><label for="a-due">Due date <span class="ww-req">(optional)</span></label><input class="ww-input" id="a-due" type="date" value="2026-11-02"></div>
+<fieldset class="ww-fieldset"><legend>Custom fields (set by your administrator)</legend>
+<div class="ww-field"><label for="a-cf1">Cost centre <span class="ww-req">(optional)</span></label><select class="ww-select" id="a-cf1"><option selected>CC-210 Maintenance</option><option>CC-300 Production</option></select></div>
+<div class="ww-field"><label for="a-cf2">Contractor required <span class="ww-req">(optional)</span></label><div class="ww-check"><input type="checkbox" id="a-cf2"><label for="a-cf2">Yes</label></div></div></fieldset>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Save as Draft</button><button class="ww-btn" type="button">Save and submit for approval</button><a class="ww-btn" href="scr-wom-list.html">Cancel</a></div>
+</form>
+</section>
+
+<section class="ww-state" id="s-request" aria-label="State: from an approved request">
+<div class="ww-state-title">State: from an approved request (data, photos and requester link carried over)</div>
+<div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9432;</span><div><h2>Created from request WR-2026-000088</h2><p>Description, 2 photos and the requester link were carried over. Review and complete the remaining fields.</p></div></div>
+<form class="ww-form" data-ww-form="wom-add" aria-label="Add work order" onsubmit="return false">
+<div class="ww-field"><label for="r-title">Title <span class="ww-req">(required)</span></label><input class="ww-input" id="r-title" type="text" value="Leaking seal, transfer pump 2"></div>
+<div class="ww-field"><label for="r-type">Type <span class="ww-req">(required)</span></label><select class="ww-select" id="r-type"><option selected>Corrective</option><option>Inspection</option></select></div>
+<div class="ww-field"><label for="r-req">Requester</label><input class="ww-input" id="r-req" type="text" value="Riley Operator (linked, will be notified of status)" readonly></div>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Save as Draft</button><a class="ww-btn" href="scr-wom-list.html">Cancel</a></div>
+</form>
+</section>
+
+<section class="ww-state" id="s-validation" aria-label="State: validation">
+<div class="ww-state-title">State: validation</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Fix 3 fields before saving</h2><p>Title is required. Choose a type. Add at least one asset.</p></div></div>
+<form class="ww-form" data-ww-form="wom-add" aria-label="Add work order" onsubmit="return false">
+<div class="ww-field is-invalid"><label for="v-title">Title <span class="ww-req">(required)</span></label><input class="ww-input" id="v-title" type="text" value="" aria-invalid="true" aria-describedby="v-title-e"><span class="ww-error" id="v-title-e">Enter a title.</span></div>
+<div class="ww-field is-invalid"><label for="v-type">Type <span class="ww-req">(required)</span></label><select class="ww-select" id="v-type" aria-invalid="true" aria-describedby="v-type-e"><option selected>Choose a type</option><option>Corrective</option></select><span class="ww-error" id="v-type-e">Choose a type.</span></div>
+<div class="ww-field is-invalid"><label for="v-ast">Assets <span class="ww-req">(required)</span></label><input class="ww-input" id="v-ast" type="text" value="" aria-invalid="true" aria-describedby="v-ast-e"><span class="ww-error" id="v-ast-e">Add at least one asset.</span></div>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Save as Draft</button><a class="ww-btn" href="scr-wom-list.html">Cancel</a></div>
+</form>
+</section>
+
+<section class="ww-state" id="s-safety" aria-label="State: safety flagged">
+<div class="ww-state-title">State: safety flagged (routing and closeout rules change)</div>
+<div class="ww-banner ww-banner--hold" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9650;</span><div><h2>Safety flag on</h2><p>Designated safety reviewers are notified when you save. Closeout will need a verifier other than the person who completes the work, and a signature.</p></div></div>
+<form class="ww-form" data-ww-form="wom-add" aria-label="Add work order" onsubmit="return false">
+<div class="ww-check"><input type="checkbox" id="s-safety-cb" checked><label for="s-safety-cb">Safety flag (independent of priority)</label></div>
+<div class="ww-field"><label for="s-why">Why is this a safety matter? <span class="ww-req">(required when flagged)</span></label><textarea class="ww-input" id="s-why" rows="3">Guard missing on drive coupling.</textarea></div>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Save as Draft</button><a class="ww-btn" href="scr-wom-list.html">Cancel</a></div>
+</form>
+</section>
+
+<section class="ww-state" id="s-denied" aria-label="State: denied">
+<div class="ww-state-title">State: permission denied</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You cannot add work orders</h2><p>Needs <code>work_orders.create</code>. You can raise a request instead and a planner will review it.</p><div class="ww-actions"><a class="ww-btn" href="scr-wrq-queue.html">Go to requests</a></div></div></div>
+</section>
+
+<section class="ww-state" id="s-saved" aria-label="State: saved (toast)">
+<div class="ww-state-title">State: saved (toast)</div>
+<div class="ww-toastregion is-static"><div class="ww-toast" role="status">WO-2026-000413 saved as Draft. <a href="scr-wom-detail.html">Open</a> <a href="#s-default">Undo</a></div></div>
+</section>
+
+<section class="ww-state" id="s-error" aria-label="State: error">
+<div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The work order was not saved</h2><p>Your entries are still here. Reference: ERR-8B07.</p></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# C-15 (decision D7): encrypt the Data Protection key ring at rest with a licensee certificate.
+# Use together with compose.yaml:  docker compose -f compose.yaml -f compose.key-protection.yaml up -d
+# Needs WW_SECRETS_DIR/dp_keys.pfx (RSA 2048 bits or more, with its private key) and WW_SECRETS_DIR/dp_keys.pw (its
+# password, one line). scripts/ops/preflight.sh checks both. Existing plaintext keys: run
+#   docker compose -f compose.yaml -f compose.key-protection.yaml run --rm tools dp-keys-rotate --backup-dir /backups/dp-keys-before-rotate
+# then move that folder off the host (it holds the old keys in plaintext). See docs/runbooks/key-rotation.md.
+# The secret lists repeat compose.yaml's so the merge never drops a password secret.
+services:
+  api:
+    environment:
+      WW_DataProtection__CertificateFile: /run/secrets/dp_keys_certificate
+      WW_DataProtection__CertificatePasswordFile: /run/secrets/dp_keys_certificate_password
+    secrets: [ww_app_password, ww_operator_password, dp_keys_certificate, dp_keys_certificate_password]
+  worker:
+    environment:
+      WW_DataProtection__CertificateFile: /run/secrets/dp_keys_certificate
+      WW_DataProtection__CertificatePasswordFile: /run/secrets/dp_keys_certificate_password
+    secrets: [ww_app_password, dp_keys_certificate, dp_keys_certificate_password]
+  tools:
+    environment:
+      WW_DataProtection__CertificateFile: /run/secrets/dp_keys_certificate
+      WW_DataProtection__CertificatePasswordFile: /run/secrets/dp_keys_certificate_password
+    secrets: [ww_owner_password, ww_app_password, ww_operator_password, pg_superuser_password, dp_keys_certificate, dp_keys_certificate_password]
+
+secrets:
+  dp_keys_certificate:
+    file: ${WW_SECRETS_DIR:?WW_SECRETS_DIR is required}/dp_keys.pfx
+  dp_keys_certificate_password:
+    file: ${WW_SECRETS_DIR:?WW_SECRETS_DIR is required}/dp_keys.pw

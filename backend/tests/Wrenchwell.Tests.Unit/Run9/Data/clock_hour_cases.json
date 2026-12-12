@@ -1,0 +1,21 @@
+{
+  "comment": "Run 9 R1b (QA, red first) PEN-02 hour clocks: ClockInstantMath.ComputeDueInstant(rule, startAt, siteTzId). Absolute time: dueAt = startAt + length real hours; dueLocalDate = the site-local date of dueAt in the zone; explanation = substrings (ordinal) that must appear in the joined explanation lines (start and due in the site zone with the zone abbreviation). Template data only: a changed row changes the result with no code change. America/Chicago 2027: spring forward 2027-03-14 02:00 CST to 03:00 CDT (08:00Z), fall back 2027-11-07 02:00 CDT to 01:00 CST (07:00Z). Synthetic.",
+  "cases": [
+    { "id": "H1", "source": "PEN-02-AC1", "zone": "America/Chicago", "length": 10, "startAt": "2027-11-07T04:00:00Z",
+      "expected": { "dueAt": "2027-11-07T14:00:00Z", "dueLocalDate": "2027-11-07", "explanation": ["2027-11-06 23:00 CDT", "10 hours", "2027-11-07 08:00 CST"] } },
+    { "id": "H2", "source": "PEN-02-AC2", "zone": "America/Chicago", "length": 10, "startAt": "2027-03-14T05:00:00Z",
+      "expected": { "dueAt": "2027-03-14T15:00:00Z", "dueLocalDate": "2027-03-14", "explanation": ["2027-03-13 23:00 CST", "10 hours", "2027-03-14 10:00 CDT"] } },
+    { "id": "H3", "source": "PEN-02-AC3", "zone": "America/Chicago", "length": 10, "startAt": "2027-06-01T14:00:00Z",
+      "expected": { "dueAt": "2027-06-02T00:00:00Z", "dueLocalDate": "2027-06-01", "explanation": ["2027-06-01 09:00 CDT", "2027-06-01 19:00 CDT"] } },
+    { "id": "H4", "source": "spring gap: one real hour from 01:30 CST reads 03:30 CDT", "zone": "America/Chicago", "length": 1, "startAt": "2027-03-14T07:30:00Z",
+      "expected": { "dueAt": "2027-03-14T08:30:00Z", "dueLocalDate": "2027-03-14", "explanation": ["2027-03-14 01:30 CST", "2027-03-14 03:30 CDT"] } },
+    { "id": "H5", "source": "autumn overlap: one real hour from the first 01:30 (CDT) is the second 01:30 (CST)", "zone": "America/Chicago", "length": 1, "startAt": "2027-11-07T06:30:00Z",
+      "expected": { "dueAt": "2027-11-07T07:30:00Z", "dueLocalDate": "2027-11-07", "explanation": ["2027-11-07 01:30 CDT", "2027-11-07 01:30 CST"] } },
+    { "id": "H6", "source": "the due crosses local midnight: the local date is the date of the due itself", "zone": "America/Chicago", "length": 8, "startAt": "2027-06-01T22:00:00Z",
+      "expected": { "dueAt": "2027-06-02T06:00:00Z", "dueLocalDate": "2027-06-02", "explanation": ["2027-06-02 01:00 CDT"] } },
+    { "id": "H7", "source": "maximum length (max_length_hours 8760 = 365 days of real time in 2027)", "zone": "Etc/UTC", "length": 8760, "startAt": "2027-01-01T20:00:00Z",
+      "expected": { "dueAt": "2028-01-01T20:00:00Z", "dueLocalDate": "2028-01-01", "explanation": ["8760 hours"] } },
+    { "id": "H8", "source": "the UTC date differs from the site date (19:00 CDT is 00:00Z of the next day)", "zone": "America/Chicago", "length": 24, "startAt": "2027-06-01T00:00:00Z",
+      "expected": { "dueAt": "2027-06-02T00:00:00Z", "dueLocalDate": "2027-06-01", "explanation": ["2027-05-31 19:00 CDT", "24 hours"] } }
+  ]
+}

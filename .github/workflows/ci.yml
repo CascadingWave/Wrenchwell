@@ -1,0 +1,59 @@
+# Wrenchwell CI (C-10, PLT-10 AC5, decision D11). MANUAL DISPATCH ONLY in Run 2: no push, pull request or schedule
+# trigger, so nothing runs (and nothing is spent) until the Orchestrator enables it after checking the free minutes.
+# The job runs the ONE shared step list scripts/ci/steps.txt through scripts/ci/run-steps.sh, exactly as
+# scripts/dev/ci-local does on a developer machine. E2E is not run here (manual, against a live stack).
+# Actions are pinned by full commit SHA (tag in the comment, read 2026-11-02). No secrets are used: the database
+# passwords below are throwaway values for the disposable service container of this job only.
+name: ci
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: ci-throwaway-superuser-password-0001
+        ports:
+          - "5435:5432" # the test suite accepts only port 5435 (TestEnvironment)
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      WW_Db__Host: 127.0.0.1
+      WW_Db__Port: "5435"
+      WW_Db__Name: wrenchwell_ci
+      WW_Db__SuperPasswordFile: ${{ github.workspace }}/../ci-secrets/pg_superuser.pw
+      WW_Db__OwnerPasswordFile: ${{ github.workspace }}/../ci-secrets/ww_owner.pw
+      WW_Db__AppPasswordFile: ${{ github.workspace }}/../ci-secrets/ww_app.pw
+      WW_Db__OperatorPasswordFile: ${{ github.workspace }}/../ci-secrets/ww_operator.pw
+      WW_Files__Root: ${{ github.workspace }}/../dev_scratch/files
+      WW_DataProtection__KeyPath: ${{ github.workspace }}/../ci-keys
+      CI_OUT: ${{ github.workspace }}/../ci-out
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: backend/global.json
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - name: Throwaway database role password files (generated per run, never stored)
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/../ci-secrets" "$GITHUB_WORKSPACE/../dev_scratch/files" "$GITHUB_WORKSPACE/../ci-keys" "$CI_OUT"
+          printf '%s' ci-throwaway-superuser-password-0001 > "$WW_Db__SuperPasswordFile"
+          for f in ww_owner ww_app ww_operator; do head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 24 > "$GITHUB_WORKSPACE/../ci-secrets/$f.pw"; done
+      - name: The shared step list
+        run: bash scripts/ci/run-steps.sh scripts/ci/steps.txt --results "$CI_OUT/ci-result.json"
+      - name: Isolation result (PLT-10 AC5 artifact)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: isolation-result
+          path: |
+            ${{ github.workspace }}/../ci-out/isolation.trx
+            ${{ github.workspace }}/../ci-out/ci-result.json
+          if-no-files-found: warn

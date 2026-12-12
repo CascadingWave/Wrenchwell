@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Wrenchwell.SharedKernel/Wrenchwell.SharedKernel.csproj" />
+    <ProjectReference Include="../Wrenchwell.Data/Wrenchwell.Data.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Refrigerant.Contracts/Wrenchwell.Modules.Refrigerant.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Access.Contracts/Wrenchwell.Modules.Access.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Assets.Contracts/Wrenchwell.Modules.Assets.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Audit.Contracts/Wrenchwell.Modules.Audit.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Config.Contracts/Wrenchwell.Modules.Config.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Tenancy.Contracts/Wrenchwell.Modules.Tenancy.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Work.Contracts/Wrenchwell.Modules.Work.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Reporting.Contracts/Wrenchwell.Modules.Reporting.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Notifications.Contracts/Wrenchwell.Modules.Notifications.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Calculations.Contracts/Wrenchwell.Modules.Calculations.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Retention.Contracts/Wrenchwell.Modules.Retention.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Identity.Contracts/Wrenchwell.Modules.Identity.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Imports.Contracts/Wrenchwell.Modules.Imports.Contracts.csproj" />
+  </ItemGroup>
+</Project>

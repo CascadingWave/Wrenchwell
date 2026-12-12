@@ -1,0 +1,89 @@
+{
+  "pack": { "code": "qa_valid_family", "name": "QA valid family (unit fixture)", "version": "1.0.0", "umbrella": "safety" },
+  "content": {
+    "version": "1",
+    "citation": "starter structure",
+    "effectiveFrom": "2027-01-01",
+    "releasedOn": "2027-01-01",
+    "summary": "QA unit fixture: structure only, no procedure text",
+    "notices": [
+      {
+        "code": "qa_applicability",
+        "family_pack_code": "qa_valid_family",
+        "version": 1,
+        "effective_from": "2027-01-01",
+        "citation": "29 CFR 1910.147(a)(1)(ii)(A) to (E), (a)(2)(ii); counsel to confirm",
+        "text_status": "placeholder",
+        "body": "Notice text supplied by the licensee or counsel.",
+        "statements": [
+          { "code": "excl_construction_agriculture", "text": "Construction and agriculture", "counsel_to_confirm": true },
+          { "code": "records_not_certify", "text": "Wrenchwell records information and does not certify compliance or decide applicability", "counsel_to_confirm": true }
+        ]
+      }
+    ],
+    "flag_definitions": [
+      { "code": "safety.qa_lockout_required", "label": "Lockout required (QA)", "applies_to": "asset", "protected": true, "family": "qa_valid_family", "citation": "none stated" }
+    ],
+    "record_types": [
+      {
+        "code": "qa_valid_exception", "name": "Exception claim (QA unit fixture)", "module": "records", "table": "app.pack_record", "event": "closed",
+        "purge": false, "regulated": true, "signature_level": "simple",
+        "status_list": [ { "code": "open", "label": "Open", "closing": false }, { "code": "closed", "label": "Closed", "closing": true } ],
+        "retention": { "period_value": 36, "period_unit": "month", "basis": "regulation", "citation": "none stated", "floor_value": 36, "floor_unit": "month", "anchor_kind": "own_event" }
+      },
+      {
+        "code": "qa_valid_procedure", "name": "Procedure header (QA unit fixture)", "module": "records", "table": "app.pack_record", "event": "closed",
+        "purge": false, "regulated": true, "signature_level": "simple",
+        "status_list": [ { "code": "draft", "label": "Draft", "closing": false }, { "code": "approved", "label": "Approved", "closing": true } ],
+        "retention": "none stated"
+      }
+    ],
+    "record_layouts": [
+      {
+        "record_type_code": "qa_valid_exception",
+        "layout_version": 1,
+        "citation": "none stated",
+        "fields": [
+          { "code": "summary", "label": "Summary", "kind": "text", "required": true, "max_length": 200 },
+          { "code": "approver", "label": "Approver", "kind": "user_ref" },
+          { "code": "c1", "label": "Condition 1 (wording supplied by the licensee or counsel)", "kind": "bool" },
+          { "code": "claim_kind", "label": "Claim kind", "kind": "choice", "choices": [ "single_source", "other" ] },
+          { "code": "claimed_on", "label": "Claimed on", "kind": "date", "required_at": "certify" }
+        ],
+        "entry_kinds": [
+          {
+            "code": "isolation_point", "label": "Isolation point",
+            "fields": [ { "code": "code", "label": "Point code", "kind": "text", "required": true, "max_length": 40 } ],
+            "statuses": [ { "code": "active", "closing": false, "transitions": [ "withdrawn" ] }, { "code": "withdrawn", "closing": true, "transitions": [] } ],
+            "unique_field": "code",
+            "post_lock": false
+          }
+        ],
+        "statuses": [ { "code": "open", "label": "Open", "closing": false, "requires_verb": null }, { "code": "closed", "label": "Closed", "closing": true, "requires_verb": "approve" } ],
+        "lock_on_signing": true,
+        "slot_signers": { "1": "approver" },
+        "starter": true,
+        "starter_label": "starter, review by your safety person"
+      }
+    ],
+    "document_kinds": [
+      {
+        "code": "qa_valid_procedure_doc", "label": "Procedure (QA unit fixture)", "controlled": true, "approval_required": true, "regulated": true,
+        "signature_meaning": "approved", "header_record_type": "qa_valid_procedure", "retraining": { "task_title": "Review the new revision", "due_days": 30 },
+        "citation": "none stated"
+      }
+    ],
+    "qualification_requirements": [
+      {
+        "code": "qa_authorized", "qualification_type": { "code": "qa_authorized_employee", "name": "Authorized employee (QA)", "role_codes": [] },
+        "subject_kind": "document", "subject_ref": "qa_valid_procedure_doc", "mode": "warn", "check_at": [ "assignment", "start" ], "citation": "none stated"
+      }
+    ],
+    "notification_types": [
+      { "code": "qa_procedure_newer_revision", "label": "A newer procedure revision is approved (QA)", "audience_role": "Supervisor", "template_key": "qa_procedure_newer_revision", "citation": "none stated" }
+    ],
+    "role_templates": [
+      { "code": "qa_safety_coordinator", "label": "Safety coordinator (QA)", "family": "qa_valid_family", "grants": [ { "area": "pack_records", "verb": "approve" } ], "per_site": true, "citation": "none stated" }
+    ]
+  }
+}

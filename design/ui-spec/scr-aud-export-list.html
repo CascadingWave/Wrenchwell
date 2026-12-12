@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- ROUTE: /records/exports -->
+<!-- SCREEN: SCR-AUD-013 scr-aud-export-list | list-search | ADM VX; AUD VX -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exports - Wrenchwell mockup scr-aud-export-list</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-aud-export-list" data-screen-no="SCR-AUD-013" data-module="aud" data-route="/records/exports" data-kind="list-search">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Records" data-group="admin"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-aud-export-list (SCR-AUD-013)</span>
+    <span><b>Viewing as:</b> Administrator (ADM) (also AUD)</span>
+    <span><b>Route:</b> <code>/records/exports</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-aud-policy-list.html">Records</a></li><li aria-current="page">Exports</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Exports</h1><p class="ww-sub">Export manifests: who, when, scope and how verified.</p></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="scr-aud-export-add.html">Request export</a></div>
+  </div>
+  <p class="ww-asof">Auditor (AUD): view and export, same as Administrator.</p>
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong><a href="#s-default">default</a><a href="#s-verified">hash check passed</a><a href="#s-mismatch">hash mismatch</a><a href="#s-empty">empty</a><a href="#s-noresults">no results</a><a href="#s-error">error</a><a href="#s-unavailable">unavailable</a>
+  </div>
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+      <form class="ww-filters" data-ww-noguard role="search" aria-label="Filter exports"><div class="ww-field"><label for="k">Kind <span class="ww-req">(optional)</span></label><select class="ww-select" id="k"><option selected>Any</option><option>Single record with audit trail</option><option>Audit packet</option><option>Complete tenant export</option><option>Diagnostic bundle</option></select></div><div class="ww-field"><label for="d1">Date from <span class="ww-req">(optional)</span></label><input class="ww-input" id="d1" type="date" value="2026-09-01"></div><div class="ww-field"><label for="d2">Date to <span class="ww-req">(optional)</span></label><input class="ww-input" id="d2" type="date" value="2026-10-30"></div><button class="ww-btn" type="button">Apply filters</button><div class="ww-savedfilters"><div class="ww-field"><label for="sf">Saved filters</label><select class="ww-select" id="sf"><option>None</option><option>My audit packets</option></select></div><button class="ww-btn" type="button">Save filter</button></div></form><div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Date from: 2026-09-01<button type="button" aria-label="Remove filter Date from: 2026-09-01"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><span class="ww-fchip">Date to: 2026-10-30<button type="button" aria-label="Remove filter Date to: 2026-10-30"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Exports</caption><thead><tr><th scope="col" aria-sort="none"><button type="button">Manifest <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Kind <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Scope <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Requested by <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="descending"><button type="button">Requested at <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortdown"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Completed at <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Schema version <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Rows <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Files <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Formats <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Chain result quoted <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Retention status <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Delivered to <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col"><span class="ww-sr">Actions</span></th></tr></thead><tbody><tr><td><a class="ww-rec" href="scr-aud-export-add.html">EXP-0003</a></td><td>Complete tenant export</td><td>Whole organization</td><td>Avery Auditor</td><td><time datetime="2026-10-28T13:00:00-05:00" title="2026-10-28 13:00 CDT (America/Chicago)">3 days ago</time></td><td><time datetime="2026-10-28T13:42:00-05:00" title="2026-10-28 13:42 CDT (America/Chicago)">3 days ago</time></td><td>1.0</td><td>48,210</td><td>1,204</td><td>Readable and electronic</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Intact</span></td><td>Included</td><td>avery.auditor@example.test</td><td><div class="ww-rowact"><a class="ww-btn" href="#">Download export</a><a class="ww-btn" href="#s-verified">Verify hashes</a></div></td></tr><tr><td><a class="ww-rec" href="scr-aud-export-add.html">EXP-0002</a></td><td>Single record with audit trail</td><td>Asset AST-000142</td><td>Ada Admin</td><td><time datetime="2026-10-20T09:05:00-05:00" title="2026-10-20 09:05 CDT (America/Chicago)">2026-10-20</time></td><td><time datetime="2026-10-20T09:06:00-05:00" title="2026-10-20 09:06 CDT (America/Chicago)">2026-10-20</time></td><td>1.0</td><td>37</td><td>3</td><td>Readable and electronic</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Intact</span></td><td>Included</td><td>Ada Admin</td><td><div class="ww-rowact"><a class="ww-btn" href="#">Download export</a><a class="ww-btn" href="#s-verified">Verify hashes</a></div></td></tr><tr><td><a class="ww-rec" href="scr-aud-export-add.html">EXP-0001</a></td><td>Audit packet</td><td>2026-09-01 to 2026-09-30</td><td>Avery Auditor</td><td><time datetime="2026-10-02T08:00:00-05:00" title="2026-10-02 08:00 CDT (America/Chicago)">2026-10-02</time></td><td><time datetime="2026-10-02T08:03:00-05:00" title="2026-10-02 08:03 CDT (America/Chicago)">2026-10-02</time></td><td>1.0</td><td>5,880</td><td>2</td><td>Readable and electronic</td><td><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Not verified at export</span></td><td>Included</td><td>Avery Auditor</td><td><div class="ww-rowact"><a class="ww-btn" href="#">Download export</a><a class="ww-btn" href="#s-verified">Verify hashes</a></div></td></tr></tbody></table><div class="ww-listfoot"><span aria-live="polite">Showing 3 of 3 exports</span><span>Times shown in America/Chicago</span><span class="ww-paginator"><span>Items per page: 25</span><span>1 - 3 of 3</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div></div><p class="ww-hint">Organization: Example Manufacturing Org. File hashes are stored in each manifest.</p>
+    </section>
+
+    <section class="ww-state" id="s-verified" aria-label="State: hash check passed">
+      <div class="ww-state-title">State: hash check passed</div>
+      <div class="ww-banner ww-banner--success" role="status"><span class="ww-banner-ico" aria-hidden="true">&#10003;</span><div><h2>Hashes verified: all match</h2><p>EXP-0003: 1,204 file hashes re-checked on 2026-10-30 at 08:50 CDT; all match the manifest.</p></div></div>
+    </section>
+
+    <section class="ww-state" id="s-mismatch" aria-label="State: hash mismatch">
+      <div class="ww-state-title">State: hash mismatch</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Hash mismatch found</h2><p>EXP-0002: 1 of 3 files does not match its manifest hash (file 2). Do not rely on this export; request it again.</p><div class="ww-actions"><a class="ww-btn" href="scr-aud-export-add.html">Request export</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-empty" aria-label="State: empty">
+      <div class="ww-state-title">State: empty</div>
+      <div class="ww-empty"><h2>No exports yet</h2><p>Request an export of a record with its audit trail, an audit packet or the complete tenant export.</p><a class="ww-btn ww-btn--primary" href="scr-aud-export-add.html">Request export</a></div>
+    </section>
+
+    <section class="ww-state" id="s-noresults" aria-label="State: no results">
+      <div class="ww-state-title">State: no results</div>
+      <div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Kind: Audit packet<button type="button" aria-label="Remove filter Kind: Audit packet"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div><div class="ww-empty"><h2>No exports match these filters</h2><p>Try fewer filters or a different search.</p><a class="ww-btn" href="#s-default">Clear all filters</a></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The export list could not be loaded</h2><p>The request failed. Nothing was changed. Reference: ERR-A41C.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable</div>
+      <div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Exports are unavailable</h2><p>The export source did not respond. Nothing is shown as zero or empty because it cannot be confirmed.</p></div></div>
+    </section>
+
+  </div>
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

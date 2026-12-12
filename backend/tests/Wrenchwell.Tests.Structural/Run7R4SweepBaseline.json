@@ -1,0 +1,910 @@
+{
+ "files": {
+  "backend/src/Wrenchwell.Api/Endpoints/AfterSealEndpoints.cs": {
+   "requires": 13,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/ApiSurfaceEndpoints.cs": {
+   "requires": 5
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/AssetEndpoints.cs": {
+   "requires": 32
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/AssetRecordEndpoints.cs": {
+   "requires": 14
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/AutomationEndpoints.cs": {
+   "requires": 1,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/ChecklistEndpoints.cs": {
+   "requires": 27,
+   "tenant": 13
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/ClockEndpoints.cs": {
+   "requires": 14,
+   "tenant": 5
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/CloseoutEndpoints.cs": {
+   "requires": 13,
+   "tenant": 3
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/CommentEndpoints.cs": {
+   "requires": 12
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/ConfigEndpoints.cs": {
+   "public": 5,
+   "requires": 39
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/CustodyEndpoints.cs": {
+   "requires": 8
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/ExecutionEndpoints.cs": {
+   "requires": 28
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/IdentityAccessEndpoints.cs": {
+   "public": 5,
+   "requires": 31
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/IdentityEndpoints.cs": {
+   "public": 17,
+   "requires": 21
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/ImportEndpoints.cs": {
+   "requires": 14,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/InspectionEndpoints.cs": {
+   "requires": 12
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/InventoryCatalogEndpoints.cs": {
+   "requires": 16,
+   "tenant": 7
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/InventoryEndpoints.cs": {
+   "requires": 42,
+   "tenant": 12
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/InventoryImportExportEndpoints.cs": {
+   "requires": 8
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/InventoryR4Endpoints.cs": {
+   "requires": 21,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/LabelEndpoints.cs": {
+   "public": 2,
+   "requires": 14
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/LocationEndpoints.cs": {
+   "requires": 34
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/MeterEndpoints.cs": {
+   "requires": 13
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/NotificationEndpoints.cs": {
+   "requires": 21
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/PlanningEndpoints.cs": {
+   "requires": 23
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/PlatformR4Endpoints.cs": {
+   "requires": 17
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/PmEndpoints.cs": {
+   "requires": 32
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/ProjectEndpoints.cs": {
+   "requires": 9
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/PublicIntakeEndpoints.cs": {
+   "public": 10
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/PurchasingEndpoints.cs": {
+   "requires": 49,
+   "tenant": 12
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/QualificationEvidenceEndpoints.cs": {
+   "requires": 5
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/RecordsEndpoints.cs": {
+   "requires": 40,
+   "tenant": 24
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/ReportingEndpoints.cs": {
+   "requires": 14
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/ReportingEndpointsR2.cs": {
+   "requires": 8
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/ReportingEndpointsR3Catalog.cs": {
+   "requires": 13
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/ReportingEndpointsR3Dash.cs": {
+   "requires": 19
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/ReportingEndpointsR4Delivery.cs": {
+   "requires": 11
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/ReportingEndpointsR7Exports.cs": {
+   "requires": 5
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/RequestEndpoints.cs": {
+   "requires": 34,
+   "tenant": 22
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/SchedulingSiteEndpoints.cs": {
+   "requires": 6
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/SignatureEndpoints.cs": {
+   "requires": 9
+  },
+  "backend/src/Wrenchwell.Api/Endpoints/WorkOrderEndpoints.cs": {
+   "requires": 38,
+   "tenant": 11
+  },
+  "backend/src/Wrenchwell.Api/Infrastructure/Pipeline.cs": {
+   "audit": 1,
+   "tenant": 3
+  },
+  "backend/src/Wrenchwell.Api/Program.cs": {
+   "public": 1
+  },
+  "backend/src/Wrenchwell.Data/AppDbContext.cs": {
+   "tenant": 11
+  },
+  "backend/src/Wrenchwell.Data/BusinessDate.cs": {
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Data/ExportPlan.cs": {
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Data/Interceptors.cs": {
+   "tenant": 4
+  },
+  "backend/src/Wrenchwell.Data/OrgEnvironment.cs": {
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Data/RuleLookup.cs": {
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Hosting/BreakGlass.cs": {
+   "audit": 2
+  },
+  "backend/src/Wrenchwell.Hosting/KpiSnapshotJob.cs": {
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Hosting/PlatformRegistration.cs": {
+   "audit": 7
+  },
+  "backend/src/Wrenchwell.Hosting/WrenchwellServices.cs": {
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Assets/AssetExport.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Assets/AssetService.Import.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Assets/AssetService.Status.cs": {
+   "audit": 4
+  },
+  "backend/src/Wrenchwell.Modules.Assets/AssetService.WorkOrderDowntime.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Assets/AssetService.cs": {
+   "audit": 6,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Assets/BillOfMaterials.cs": {
+   "audit": 2,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Assets/ClassFields.cs": {
+   "audit": 1,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Assets/Custody.cs": {
+   "audit": 3
+  },
+  "backend/src/Wrenchwell.Modules.Assets/CustodyOverdue.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Assets/DataQuality.cs": {
+   "audit": 1,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Assets/Documents.cs": {
+   "audit": 3,
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Assets/EquipmentTree.cs": {
+   "tenant": 3
+  },
+  "backend/src/Wrenchwell.Modules.Assets/Restrictions.cs": {
+   "audit": 3,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Assets/Timeline.cs": {
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Assets/TransferService.cs": {
+   "audit": 5
+  },
+  "backend/src/Wrenchwell.Modules.Assets/Warranties.cs": {
+   "audit": 2,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Audit/AuditServices.cs": {
+   "tenant": 3
+  },
+  "backend/src/Wrenchwell.Modules.Audit/AuditWriter.cs": {
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Automation/AutomationActionExecutor.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Automation/AutomationEngine.cs": {
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Automation/AutomationRunLog.cs": {
+   "audit": 4,
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Automation/AutomationService.cs": {
+   "audit": 5,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Catalog/AssetClassExport.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Catalog/AssetClassService.cs": {
+   "audit": 3
+  },
+  "backend/src/Wrenchwell.Modules.Catalog/ClassLibraryService.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Catalog/CriticalityService.cs": {
+   "audit": 5
+  },
+  "backend/src/Wrenchwell.Modules.Catalog/DowntimeRateService.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Config/ConfigBaseline.cs": {
+   "audit": 1,
+   "tenant": 5
+  },
+  "backend/src/Wrenchwell.Modules.Config/ConfigChangeLog.cs": {
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Config/ConfigListService.cs": {
+   "audit": 3
+  },
+  "backend/src/Wrenchwell.Modules.Config/CustomFieldService.cs": {
+   "audit": 3
+  },
+  "backend/src/Wrenchwell.Modules.Config/NumberingService.cs": {
+   "audit": 1,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Config/PackSwitchService.cs": {
+   "audit": 1,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Config/SettingsService.cs": {
+   "audit": 2,
+   "tenant": 3
+  },
+  "backend/src/Wrenchwell.Modules.Exports/ExportService.cs": {
+   "audit": 5,
+   "tenant": 3
+  },
+  "backend/src/Wrenchwell.Modules.Files/FileService.cs": {
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Identity/BadgeService.cs": {
+   "audit": 12,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Identity/Delegations.cs": {
+   "audit": 2,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Identity/Federation.cs": {
+   "audit": 7,
+   "tenant": 3
+  },
+  "backend/src/Wrenchwell.Modules.Identity/MfaAndSessions.cs": {
+   "audit": 4,
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Identity/Passkeys.cs": {
+   "audit": 4,
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Identity/PasswordReset.cs": {
+   "audit": 4,
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Identity/PersonPreferences.cs": {
+   "audit": 2,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Identity/Qualifications.cs": {
+   "audit": 11,
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Identity/Saml.cs": {
+   "audit": 2,
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Identity/ServiceAccounts.cs": {
+   "audit": 7,
+   "tenant": 3
+  },
+  "backend/src/Wrenchwell.Modules.Identity/SignInService.cs": {
+   "audit": 11,
+   "tenant": 3
+  },
+  "backend/src/Wrenchwell.Modules.Identity/TeamsAndIpAllow.cs": {
+   "audit": 10,
+   "tenant": 5
+  },
+  "backend/src/Wrenchwell.Modules.Identity/UserAndRoleServices.cs": {
+   "audit": 13,
+   "tenant": 5
+  },
+  "backend/src/Wrenchwell.Modules.Imports/ImportService.cs": {
+   "audit": 5,
+   "tenant": 3
+  },
+  "backend/src/Wrenchwell.Modules.Imports/OnboardingService.cs": {
+   "audit": 3,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Inventory/CalibrationService.cs": {
+   "audit": 5,
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Inventory/CatalogueService.cs": {
+   "audit": 7,
+   "tenant": 3
+  },
+  "backend/src/Wrenchwell.Modules.Inventory/CountService.cs": {
+   "audit": 11,
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Inventory/InventoryAdmin.cs": {
+   "audit": 5,
+   "tenant": 6
+  },
+  "backend/src/Wrenchwell.Modules.Inventory/InventoryBaseline.cs": {
+   "audit": 1,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Inventory/InventoryExports.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Inventory/InventoryR4Jobs.cs": {
+   "audit": 1,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Inventory/InventoryR4Support.cs": {
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Inventory/LocationService.cs": {
+   "audit": 4,
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Inventory/PartImport.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Inventory/PartReviewService.cs": {
+   "audit": 2
+  },
+  "backend/src/Wrenchwell.Modules.Inventory/PartService.Import.cs": {
+   "audit": 3,
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Inventory/PartService.cs": {
+   "audit": 11,
+   "tenant": 4
+  },
+  "backend/src/Wrenchwell.Modules.Inventory/ReorderService.cs": {
+   "audit": 1,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Inventory/ReservationService.cs": {
+   "audit": 3,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Inventory/StockLedger.cs": {
+   "audit": 2,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Inventory/StockLevelImport.cs": {
+   "audit": 1,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Inventory/StockService.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Inventory/TransferService.cs": {
+   "audit": 4,
+   "tenant": 4
+  },
+  "backend/src/Wrenchwell.Modules.Labels/LabelService.cs": {
+   "audit": 1,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Labels/LabelsBaseline.cs": {
+   "audit": 1,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Labels/LocationLabelService.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Locations/LocationExport.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Locations/LocationImportTemplate.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Locations/LocationService.cs": {
+   "audit": 4,
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Locations/LocationTypeService.cs": {
+   "audit": 4
+  },
+  "backend/src/Wrenchwell.Modules.Meters/MeterHistoryService.cs": {
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Meters/MeterReadingService.cs": {
+   "audit": 3,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Meters/MeterService.cs": {
+   "audit": 4,
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Notifications/ContactMailer.cs": {
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Notifications/DeliveryLogService.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Notifications/InboxService.cs": {
+   "audit": 2,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Notifications/MailSettingsService.cs": {
+   "audit": 2,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Notifications/Notifier.cs": {
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Notifications/OutboxDelivery.cs": {
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Notifications/Policies.cs": {
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Notifications/TemplateAndEscalationServices.cs": {
+   "audit": 4,
+   "tenant": 5
+  },
+  "backend/src/Wrenchwell.Modules.Operations/AboutAndDiagnostics.cs": {
+   "audit": 2,
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Operations/JobMonitor.cs": {
+   "audit": 3
+  },
+  "backend/src/Wrenchwell.Modules.Operations/TenantLimits.cs": {
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Platform/OpsRegisterService.cs": {
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Platform/SandboxService.cs": {
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Platform/TenantRegistryService.cs": {
+   "tenant": 12
+  },
+  "backend/src/Wrenchwell.Modules.Purchasing/InsuranceReminders.cs": {
+   "audit": 1,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Purchasing/PriceHistory.cs": {
+   "audit": 1,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Purchasing/PurchaseOrderDocuments.cs": {
+   "audit": 2
+  },
+  "backend/src/Wrenchwell.Modules.Purchasing/PurchaseOrderService.cs": {
+   "audit": 11
+  },
+  "backend/src/Wrenchwell.Modules.Purchasing/PurchasingExports.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Purchasing/ReceivingService.cs": {
+   "audit": 4,
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Purchasing/RequisitionApprovals.cs": {
+   "audit": 3
+  },
+  "backend/src/Wrenchwell.Modules.Purchasing/RequisitionDrafts.cs": {
+   "audit": 1,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Purchasing/RequisitionService.cs": {
+   "audit": 5,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Purchasing/VendorImport.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Purchasing/VendorService.Import.cs": {
+   "audit": 7,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Purchasing/VendorService.cs": {
+   "audit": 8,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Reporting/BudgetService.cs": {
+   "audit": 2,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Reporting/DashboardService.cs": {
+   "audit": 6,
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Reporting/ExecSummarySendService.cs": {
+   "audit": 1,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Reporting/KpiAlertService.cs": {
+   "audit": 4,
+   "tenant": 3
+  },
+  "backend/src/Wrenchwell.Modules.Reporting/KpiLibraryService.cs": {
+   "audit": 4,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Reporting/KpiSnapshotService.cs": {
+   "audit": 2,
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Reporting/KpiTargetService.cs": {
+   "audit": 1,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Reporting/RecordPacketService.cs": {
+   "audit": 4,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Reporting/ReportBuilder.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Reporting/ReportExportRequestService.cs": {
+   "audit": 5,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Reporting/ReportScheduleService.cs": {
+   "audit": 6,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Reporting/ReportingBaseline.cs": {
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Reporting/SavedReportService.cs": {
+   "audit": 4,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Reporting/WebhookService.cs": {
+   "audit": 6,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Retention/RetentionService.cs": {
+   "audit": 12,
+   "tenant": 7
+  },
+  "backend/src/Wrenchwell.Modules.Rules/RulesService.cs": {
+   "audit": 2,
+   "tenant": 6
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/InspectionService.cs": {
+   "audit": 11
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/InspectionShared.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/PlanningAvailability.cs": {
+   "audit": 3
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/PlanningCrafts.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/PlanningDigests.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/PlanningFreeze.cs": {
+   "audit": 5
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/PlanningMyDay.cs": {
+   "audit": 1,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/PlanningPrint.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/PlanningService.cs": {
+   "audit": 4,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/PmCompletion.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/PmCompletionListener.cs": {
+   "audit": 4
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/PmGenerator.cs": {
+   "audit": 9,
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/PmGeneratorR4.cs": {
+   "audit": 1,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/PmGeneratorR5.cs": {
+   "audit": 3
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/PmGeneratorReads.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/PmMeters.cs": {
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/PmRules.cs": {
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/PmScheduleImport.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/PmScheduleR4.cs": {
+   "audit": 1,
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/PmScheduleService.cs": {
+   "audit": 13
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/PmScheduleSupport.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/PmShared.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Scheduling/ReminderService.cs": {
+   "audit": 2,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Tenancy/SiteCalendarService.cs": {
+   "audit": 4
+  },
+  "backend/src/Wrenchwell.Modules.Tenancy/SiteScheduleService.cs": {
+   "audit": 3,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Tenancy/SiteService.cs": {
+   "audit": 3,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Tenancy/TenantProvisioning.cs": {
+   "audit": 3,
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Work/ChecklistTemplateService.cs": {
+   "audit": 9
+  },
+  "backend/src/Wrenchwell.Modules.Work/ClockTemplateService.cs": {
+   "audit": 3
+  },
+  "backend/src/Wrenchwell.Modules.Work/CloseoutOutOfService.cs": {
+   "audit": 2
+  },
+  "backend/src/Wrenchwell.Modules.Work/CloseoutReopen.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/CloseoutService.cs": {
+   "audit": 11
+  },
+  "backend/src/Wrenchwell.Modules.Work/CloseoutSettingsService.cs": {
+   "audit": 3,
+   "tenant": 10
+  },
+  "backend/src/Wrenchwell.Modules.Work/CommentNotices.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/CommentService.cs": {
+   "audit": 6
+  },
+  "backend/src/Wrenchwell.Modules.Work/CommentViews.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/ContactMailSender.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/DeadlineClocks.cs": {
+   "audit": 10
+  },
+  "backend/src/Wrenchwell.Modules.Work/DirectPurchaseCost.cs": {
+   "audit": 1,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/FailureCodeService.cs": {
+   "audit": 2
+  },
+  "backend/src/Wrenchwell.Modules.Work/IntakeLinkService.cs": {
+   "audit": 11
+  },
+  "backend/src/Wrenchwell.Modules.Work/LaborRates.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/ProjectService.cs": {
+   "audit": 5,
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/PublicIntakeService.cs": {
+   "audit": 7,
+   "tenant": 2
+  },
+  "backend/src/Wrenchwell.Modules.Work/RequestCategoryService.cs": {
+   "audit": 5
+  },
+  "backend/src/Wrenchwell.Modules.Work/RequestComments.cs": {
+   "audit": 2
+  },
+  "backend/src/Wrenchwell.Modules.Work/RequestConversion.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/RequestDuplicates.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/RequestNotices.cs": {
+   "audit": 2
+  },
+  "backend/src/Wrenchwell.Modules.Work/RequestRouting.cs": {
+   "audit": 5
+  },
+  "backend/src/Wrenchwell.Modules.Work/RequestSafetyEscalation.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/RequestService.cs": {
+   "audit": 2
+  },
+  "backend/src/Wrenchwell.Modules.Work/RequestSupport.cs": {
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/RequestTriageService.cs": {
+   "audit": 3
+  },
+  "backend/src/Wrenchwell.Modules.Work/SignatureService.cs": {
+   "audit": 7
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkExports.cs": {
+   "audit": 2
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderAddenda.cs": {
+   "audit": 2
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderApprovalLapse.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderApprovals.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderAssetLines.cs": {
+   "audit": 4
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderAssignmentWatch.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderAssignments.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderBulk.cs": {
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderClockBreach.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderClocks.cs": {
+   "audit": 3
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderCloseoutSupport.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderCorrectionRequests.cs": {
+   "audit": 2
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderCreation.cs": {
+   "audit": 3
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderCustomFields.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderDowntime.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderExecutionSupport.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderFiles.cs": {
+   "audit": 2
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderFollowUps.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderGeneration.cs": {
+   "audit": 2
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderImport.cs": {
+   "audit": 2
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderInspections.cs": {
+   "audit": 2
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderOtherCosts.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderPartLines.cs": {
+   "audit": 2
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderPartLinesR2.cs": {
+   "audit": 7
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderPartRelease.cs": {
+   "audit": 2
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderPermits.cs": {
+   "audit": 3
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderPrintAndLinks.cs": {
+   "audit": 3
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderReadinessPort.cs": {
+   "audit": 1
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderSafetyPanel.cs": {
+   "audit": 4
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderService.cs": {
+   "audit": 5
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderSettingsService.cs": {
+   "audit": 7
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderStepService.cs": {
+   "audit": 5
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderTemplateService.cs": {
+   "audit": 6
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkOrderTimeEntries.cs": {
+   "audit": 6
+  },
+  "backend/src/Wrenchwell.Modules.Work/WorkSideEffects.cs": {
+   "tenant": 1
+  },
+  "backend/src/Wrenchwell.Tools/TenantImport.cs": {
+   "audit": 2
+  }
+ },
+ "head": "4232f8e"
+}

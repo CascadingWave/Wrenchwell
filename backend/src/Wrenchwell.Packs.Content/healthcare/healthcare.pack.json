@@ -1,0 +1,2334 @@
+{
+  "pack": {
+    "code": "healthcare",
+    "name": "Healthcare",
+    "version": "1.0.4"
+  },
+  "content": {
+    "version": "1.0.4",
+    "citation": "42 CFR 482.41 as retrieved 2026-10-30; counsel to confirm",
+    "effectiveFrom": "2026-11-27",
+    "releasedOn": "2026-11-27",
+    "summary": "Structure only: the applicability notice, the life-safety flag and class group, empty test templates for the licensee to fill, the code edition, waiver, emergency supply and outside-party test records, and their reports. No standards text and no test frequency ship; the licensee owns its frequencies.",
+    "contentStatus": "unverified",
+    "unverifiedReason": "release gates open: (1) the current official text of the hospital life-safety condition is not re-read for this release; (2) the code editions it names are not confirmed current; (3) counsel and a healthcare facilities practitioner have not reviewed the starter structure",
+    "strictCitations": true,
+    "starterLabel": "starter, review by your life-safety officer",
+    "notices": [
+      {
+        "code": "healthcare_applicability",
+        "family_pack_code": "healthcare",
+        "version": 1,
+        "effective_from": "2026-11-27",
+        "citation": "42 CFR 482.41; counsel to confirm",
+        "text_status": "placeholder",
+        "body": "Notice text supplied by the licensee or counsel.",
+        "statements": [
+          {
+            "code": "built_from_hospital_condition",
+            "text": "This pack is built from the hospital physical environment condition as retrieved; it ships structure only, never the standards text.",
+            "counsel_to_confirm": true,
+            "group": "statement"
+          },
+          {
+            "code": "not_read_facility_types",
+            "text": "Facility types other than hospitals were not collected when this structure was built: tell us which types you run.",
+            "counsel_to_confirm": true,
+            "group": "not_read"
+          },
+          {
+            "code": "state_code_exception",
+            "text": "A State may apply its own fire and safety code in place of the federal requirement; record that finding where it applies.",
+            "counsel_to_confirm": true,
+            "group": "statement"
+          },
+          {
+            "code": "waivers_recorded_only",
+            "text": "A waiver of specific provisions may be granted; the pack records waivers and never decides what a waiver covers.",
+            "counsel_to_confirm": true,
+            "group": "statement"
+          },
+          {
+            "code": "applicability_is_for_counsel",
+            "text": "Whether a requirement applies to a building is for your counsel or life-safety officer to decide.",
+            "counsel_to_confirm": true,
+            "group": "statement"
+          },
+          {
+            "code": "accreditation_not_covered",
+            "text": "Accreditation and State licensure requirements are not covered by this pack; it records, calculates and reminds.",
+            "counsel_to_confirm": true,
+            "group": "statement"
+          }
+        ],
+        "turns_on": [
+          {
+            "code": "life_safety_classes",
+            "label": "The life-safety asset class group and its classes"
+          },
+          {
+            "code": "life_safety_flag",
+            "label": "The life-safety flag, set by a person only"
+          },
+          {
+            "code": "test_templates",
+            "label": "Empty test and inspection templates for your own frequencies"
+          },
+          {
+            "code": "code_editions",
+            "label": "Code edition records with your own document"
+          },
+          {
+            "code": "waivers",
+            "label": "Waiver and State-code finding records with a review date"
+          },
+          {
+            "code": "emergency_supply",
+            "label": "Emergency supply markings per location and their report"
+          },
+          {
+            "code": "outside_tests",
+            "label": "Tests by an outside party, accepted by a different person"
+          },
+          {
+            "code": "impairments",
+            "label": "Fire protection impairment records, their limit clock, the response, the fire watch log and the restoration sign-off"
+          },
+          {
+            "code": "doors",
+            "label": "The door class, its two protected flags, the hardware check and the door round"
+          },
+          {
+            "code": "environment",
+            "label": "Controlled-environment readings against your own ranges"
+          },
+          {
+            "code": "life_safety_requests",
+            "label": "The life-safety concern request category"
+          },
+          {
+            "code": "plans",
+            "label": "The fire control plan register (your own file) and its checklist of topics"
+          },
+          {
+            "code": "agency",
+            "label": "Agency inspections and findings on file"
+          },
+          {
+            "code": "site_file",
+            "label": "The site file packet for a surveyor (records on file)"
+          }
+        ]
+      }
+    ],
+    "flag_definitions": [
+      {
+        "code": "healthcare.life_safety",
+        "label": "Life-safety equipment (your own marking)",
+        "applies_to": "asset",
+        "protected": true,
+        "family": "healthcare",
+        "citation": "42 CFR 482.41; counsel to confirm; unverified",
+        "class_config_fallback": {
+          "shutdown_prompt": {
+            "record_type": "hcf_impairment",
+            "code": "open_impairment",
+            "on": [
+              "work_order_start",
+              "out_of_service"
+            ]
+          },
+          "retire_guards": [
+            "open_out_of_service",
+            "open_regulated_clock",
+            "open_regulated_pm_cycle"
+          ],
+          "return_with_overdue": {
+            "block_flags": [],
+            "notice": "This asset has open regulated items: say why it returns to service now.",
+            "reason_min": 10,
+            "reason_max": 1000
+          }
+        }
+      },
+      {
+        "code": "hcf_door_corridor",
+        "label": "Corridor door (your own marking)",
+        "applies_to": "asset",
+        "protected": true,
+        "family": "healthcare",
+        "citation": "42 CFR 482.41(b)(1)(ii); counsel to confirm; unverified"
+      },
+      {
+        "code": "hcf_door_flammable_room",
+        "label": "Door to a room holding flammable materials (your own marking)",
+        "applies_to": "asset",
+        "protected": true,
+        "family": "healthcare",
+        "citation": "42 CFR 482.41(b)(1)(ii); counsel to confirm; unverified"
+      },
+      {
+        "code": "hcf_controlled_environment",
+        "label": "Controlled-environment area (your own marking)",
+        "applies_to": "location",
+        "protected": true,
+        "family": "healthcare",
+        "citation": "42 CFR 482.41(c)(3); counsel to confirm; unverified"
+      }
+    ],
+    "asset_classes": [
+      {
+        "code": "hcf_life_safety_equipment",
+        "name": "Life-safety equipment",
+        "portable": false,
+        "citation": "42 CFR 482.41; counsel to confirm; unverified"
+      },
+      {
+        "code": "hcf_emergency_power_source",
+        "name": "Emergency power source",
+        "portable": false,
+        "parent": "hcf_life_safety_equipment",
+        "citation": "42 CFR 482.41; counsel to confirm; unverified",
+        "pack_config": {
+          "record_noun": "life-safety asset",
+          "required_fields": [],
+          "protected_fields": [
+            "class",
+            "flag:healthcare.life_safety"
+          ],
+          "expected_flags": [
+            "healthcare.life_safety"
+          ],
+          "shutdown_prompt": {
+            "record_type": "hcf_impairment",
+            "code": "open_impairment",
+            "on": [
+              "work_order_start",
+              "out_of_service"
+            ]
+          },
+          "retire_guards": [
+            "open_out_of_service",
+            "open_regulated_clock",
+            "open_regulated_pm_cycle"
+          ],
+          "return_with_overdue": {
+            "block_flags": [],
+            "notice": "This asset has open regulated items: say why it returns to service now.",
+            "reason_min": 10,
+            "reason_max": 1000
+          }
+        }
+      },
+      {
+        "code": "hcf_emergency_lighting",
+        "name": "Emergency lighting",
+        "portable": false,
+        "parent": "hcf_life_safety_equipment",
+        "citation": "42 CFR 482.41; counsel to confirm; unverified",
+        "pack_config": {
+          "record_noun": "life-safety asset",
+          "required_fields": [],
+          "protected_fields": [
+            "class",
+            "flag:healthcare.life_safety"
+          ],
+          "expected_flags": [
+            "healthcare.life_safety"
+          ],
+          "shutdown_prompt": {
+            "record_type": "hcf_impairment",
+            "code": "open_impairment",
+            "on": [
+              "work_order_start",
+              "out_of_service"
+            ]
+          },
+          "retire_guards": [
+            "open_out_of_service",
+            "open_regulated_clock",
+            "open_regulated_pm_cycle"
+          ],
+          "return_with_overdue": {
+            "block_flags": [],
+            "notice": "This asset has open regulated items: say why it returns to service now.",
+            "reason_min": 10,
+            "reason_max": 1000
+          }
+        }
+      },
+      {
+        "code": "hcf_battery_lamp",
+        "name": "Battery lamp",
+        "portable": true,
+        "parent": "hcf_life_safety_equipment",
+        "citation": "42 CFR 482.41; counsel to confirm; unverified",
+        "pack_config": {
+          "record_noun": "life-safety asset",
+          "required_fields": [],
+          "protected_fields": [
+            "class",
+            "flag:healthcare.life_safety"
+          ],
+          "expected_flags": [
+            "healthcare.life_safety"
+          ],
+          "shutdown_prompt": {
+            "record_type": "hcf_impairment",
+            "code": "open_impairment",
+            "on": [
+              "work_order_start",
+              "out_of_service"
+            ]
+          },
+          "retire_guards": [
+            "open_out_of_service",
+            "open_regulated_clock",
+            "open_regulated_pm_cycle"
+          ],
+          "return_with_overdue": {
+            "block_flags": [],
+            "notice": "This asset has open regulated items: say why it returns to service now.",
+            "reason_min": 10,
+            "reason_max": 1000
+          }
+        }
+      },
+      {
+        "code": "hcf_emergency_gas_supply",
+        "name": "Emergency gas supply",
+        "portable": false,
+        "parent": "hcf_life_safety_equipment",
+        "citation": "42 CFR 482.41(a)(2); counsel to confirm; unverified",
+        "pack_config": {
+          "record_noun": "life-safety asset",
+          "required_fields": [],
+          "protected_fields": [
+            "class",
+            "flag:healthcare.life_safety"
+          ],
+          "expected_flags": [
+            "healthcare.life_safety"
+          ],
+          "shutdown_prompt": {
+            "record_type": "hcf_impairment",
+            "code": "open_impairment",
+            "on": [
+              "work_order_start",
+              "out_of_service"
+            ]
+          },
+          "retire_guards": [
+            "open_out_of_service",
+            "open_regulated_clock",
+            "open_regulated_pm_cycle"
+          ],
+          "return_with_overdue": {
+            "block_flags": [],
+            "notice": "This asset has open regulated items: say why it returns to service now.",
+            "reason_min": 10,
+            "reason_max": 1000
+          }
+        }
+      },
+      {
+        "code": "hcf_emergency_water_supply",
+        "name": "Emergency water supply",
+        "portable": false,
+        "parent": "hcf_life_safety_equipment",
+        "citation": "42 CFR 482.41(a)(2); counsel to confirm; unverified",
+        "pack_config": {
+          "record_noun": "life-safety asset",
+          "required_fields": [],
+          "protected_fields": [
+            "class",
+            "flag:healthcare.life_safety"
+          ],
+          "expected_flags": [
+            "healthcare.life_safety"
+          ],
+          "shutdown_prompt": {
+            "record_type": "hcf_impairment",
+            "code": "open_impairment",
+            "on": [
+              "work_order_start",
+              "out_of_service"
+            ]
+          },
+          "retire_guards": [
+            "open_out_of_service",
+            "open_regulated_clock",
+            "open_regulated_pm_cycle"
+          ],
+          "return_with_overdue": {
+            "block_flags": [],
+            "notice": "This asset has open regulated items: say why it returns to service now.",
+            "reason_min": 10,
+            "reason_max": 1000
+          }
+        }
+      },
+      {
+        "code": "hcf_sprinkler_system",
+        "name": "Sprinkler system",
+        "portable": false,
+        "parent": "hcf_life_safety_equipment",
+        "citation": "42 CFR 482.41; counsel to confirm; unverified",
+        "pack_config": {
+          "record_noun": "life-safety asset",
+          "required_fields": [],
+          "protected_fields": [
+            "class",
+            "flag:healthcare.life_safety"
+          ],
+          "expected_flags": [
+            "healthcare.life_safety"
+          ],
+          "shutdown_prompt": {
+            "record_type": "hcf_impairment",
+            "code": "open_impairment",
+            "on": [
+              "work_order_start",
+              "out_of_service"
+            ]
+          },
+          "retire_guards": [
+            "open_out_of_service",
+            "open_regulated_clock",
+            "open_regulated_pm_cycle"
+          ],
+          "return_with_overdue": {
+            "block_flags": [],
+            "notice": "This asset has open regulated items: say why it returns to service now.",
+            "reason_min": 10,
+            "reason_max": 1000
+          }
+        }
+      },
+      {
+        "code": "hcf_door",
+        "name": "Door",
+        "portable": false,
+        "citation": "42 CFR 482.41(b)(1)(ii); counsel to confirm; unverified",
+        "pack_config": {
+          "record_noun": "door",
+          "required_fields": [],
+          "protected_fields": [
+            "flag:hcf_door_corridor",
+            "flag:hcf_door_flammable_room"
+          ],
+          "value_checks": [
+            {
+              "code": "prohibited_hardware",
+              "attribute": "door_hardware_type",
+              "rule_set": "hcf.door.prohibited_hardware",
+              "when_flags_any": [
+                "hcf_door_corridor",
+                "hcf_door_flammable_room"
+              ],
+              "finding_label": "Prohibited hardware recorded",
+              "offer": "create_work_order"
+            }
+          ]
+        }
+      }
+    ],
+    "checklist_templates": [
+      {
+        "code": "hcf_emergency_power_source_test",
+        "name": "Emergency power source test or inspection",
+        "kind": "inspection",
+        "empty_allowed": true,
+        "starter": true,
+        "starter_label": "starter, review by your life-safety officer",
+        "citation": "the licensee supplies the steps and the frequency with its own source",
+        "steps": []
+      },
+      {
+        "code": "hcf_emergency_lighting_test",
+        "name": "Emergency lighting test or inspection",
+        "kind": "inspection",
+        "empty_allowed": true,
+        "starter": true,
+        "starter_label": "starter, review by your life-safety officer",
+        "citation": "the licensee supplies the steps and the frequency with its own source",
+        "steps": []
+      },
+      {
+        "code": "hcf_battery_lamp_test",
+        "name": "Battery lamp test or inspection",
+        "kind": "inspection",
+        "empty_allowed": true,
+        "starter": true,
+        "starter_label": "starter, review by your life-safety officer",
+        "citation": "the licensee supplies the steps and the frequency with its own source",
+        "steps": []
+      },
+      {
+        "code": "hcf_emergency_gas_supply_test",
+        "name": "Emergency gas supply test or inspection",
+        "kind": "inspection",
+        "empty_allowed": true,
+        "starter": true,
+        "starter_label": "starter, review by your life-safety officer",
+        "citation": "the licensee supplies the steps and the frequency with its own source",
+        "steps": []
+      },
+      {
+        "code": "hcf_emergency_water_supply_test",
+        "name": "Emergency water supply test or inspection",
+        "kind": "inspection",
+        "empty_allowed": true,
+        "starter": true,
+        "starter_label": "starter, review by your life-safety officer",
+        "citation": "the licensee supplies the steps and the frequency with its own source",
+        "steps": []
+      },
+      {
+        "code": "hcf_sprinkler_system_test",
+        "name": "Sprinkler system test or inspection",
+        "kind": "inspection",
+        "empty_allowed": true,
+        "starter": true,
+        "starter_label": "starter, review by your life-safety officer",
+        "citation": "the licensee supplies the steps and the frequency with its own source",
+        "steps": []
+      },
+      {
+        "code": "hcf_follow_up_starter",
+        "name": "Life-safety follow-up",
+        "kind": "inspection",
+        "empty_allowed": true,
+        "starter": true,
+        "starter_label": "starter, review by your life-safety officer",
+        "citation": "none stated",
+        "steps": []
+      },
+      {
+        "code": "hcf.door_round",
+        "name": "Door round",
+        "kind": "inspection",
+        "starter": true,
+        "starter_label": "starter, review by your life-safety officer",
+        "citation": "the licensee supplies its definition and its own schedule",
+        "steps": [
+          {
+            "code": "positive_latching_hardware_present",
+            "label": "Positive latching hardware present",
+            "step_type": "check",
+            "required": true,
+            "on_fail": "follow_up"
+          },
+          {
+            "code": "no_roller_latch",
+            "label": "No roller latch on this door",
+            "step_type": "check",
+            "required": true,
+            "on_fail": "follow_up"
+          },
+          {
+            "code": "photo",
+            "label": "Photo of the latch",
+            "step_type": "photo",
+            "required": false
+          },
+          {
+            "code": "note",
+            "label": "Note",
+            "step_type": "text",
+            "required": false
+          },
+          {
+            "code": "licensee_definition",
+            "label": "Your definition of positive latching (typed by your organization)",
+            "step_type": "text",
+            "required": false
+          }
+        ]
+      },
+      {
+        "code": "hcf.controlled_environment_round",
+        "name": "Controlled-environment reading",
+        "kind": "inspection",
+        "starter": true,
+        "starter_label": "starter, review by your life-safety officer",
+        "citation": "the licensee supplies its ranges, units and schedule",
+        "steps": [
+          {
+            "code": "reading",
+            "label": "Reading (your range applies)",
+            "step_type": "number",
+            "required": true,
+            "limit_key": "hcf_environment_reading",
+            "on_out_of_range": "follow_up_and_notify",
+            "note_required_on_range": true
+          }
+        ]
+      }
+    ],
+    "qualification_requirements": [
+      {
+        "code": "hcf_life_safety_test_performer",
+        "qualification_type": {
+          "code": "hcf_life_safety_test_performer",
+          "name": "Life-safety test performer (your own definition)",
+          "requires_evidence": false,
+          "requires_expiry": false,
+          "person_only": true
+        },
+        "subject_kind": "asset_flag",
+        "subject_ref": "healthcare.life_safety",
+        "mode": "warn",
+        "check_at": [
+          "assignment"
+        ],
+        "citation": "performer qualification is the licensee's own definition; counsel to confirm; unverified",
+        "status": "unverified"
+      }
+    ],
+    "work_order_types": [
+      {
+        "code": "hcf_follow_up",
+        "name": "Life-safety follow-up",
+        "closeout_level": "routine",
+        "regulated": false,
+        "citation": "none stated"
+      }
+    ],
+    "work_order_templates": [
+      {
+        "code": "hcf_outside_test_follow_up",
+        "name": "Follow-up of an outside-party test",
+        "title": "Follow-up of an outside-party test",
+        "description": "The outside party reported a failed result; look at the report and repair what it names.",
+        "type_code": "hcf_follow_up",
+        "checklist_template_code": "hcf_follow_up_starter",
+        "planned_work": false,
+        "estimated_hours": null,
+        "custom_field_codes": [],
+        "citation": "none stated"
+      }
+    ],
+    "record_types": [
+      {
+        "code": "hcf_code_edition",
+        "name": "Code edition on file",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "healthcare",
+        "status_list": [
+          {
+            "code": "in_force",
+            "label": "On file",
+            "closing": false
+          },
+          {
+            "code": "superseded",
+            "label": "Superseded",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "keep": true,
+          "require_source": true,
+          "anchor_event": "closed",
+          "citation": "none stated"
+        },
+        "citation": "42 CFR 482.41; counsel to confirm; unverified"
+      },
+      {
+        "code": "hcf_waiver",
+        "name": "Waiver or State-code finding",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "healthcare",
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "keep": true,
+          "require_source": true,
+          "anchor_event": "closed",
+          "citation": "none stated"
+        },
+        "citation": "42 CFR 482.41; counsel to confirm; unverified"
+      },
+      {
+        "code": "hcf_emergency_supply",
+        "name": "Emergency supply marking",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": false,
+        "pack_code": "healthcare",
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "keep": true,
+          "require_source": true,
+          "anchor_event": "closed",
+          "citation": "none stated"
+        },
+        "citation": "42 CFR 482.41; counsel to confirm; unverified"
+      },
+      {
+        "code": "hcf_outside_party_test",
+        "name": "Test by an outside party",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "healthcare",
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "accepted",
+            "label": "Accepted",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "keep": true,
+          "require_source": true,
+          "anchor_event": "closed",
+          "citation": "none stated"
+        },
+        "citation": "42 CFR 482.41; counsel to confirm; unverified"
+      },
+      {
+        "code": "hcf_impairment",
+        "name": "Fire protection impairment",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "healthcare",
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "restored",
+            "label": "Restored, awaiting sign-off",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "keep": true,
+          "require_source": true,
+          "anchor_event": "closed",
+          "citation": "none stated"
+        },
+        "citation": "42 CFR 482.41(b)(8); counsel to confirm; unverified",
+        "blocks_switch_off": true
+      },
+      {
+        "code": "hcf_impairment_prompt_dismissal",
+        "name": "Impairment prompt dismissed",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "created",
+        "purge": false,
+        "regulated": false,
+        "pack_code": "healthcare",
+        "status_list": [
+          {
+            "code": "recorded",
+            "label": "Recorded",
+            "closing": false
+          }
+        ],
+        "retention": {
+          "keep": true,
+          "require_source": true,
+          "anchor_event": "created",
+          "citation": "none stated"
+        },
+        "citation": "none stated"
+      },
+      {
+        "code": "hcf_fire_control_plan",
+        "name": "Fire control plan header",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "healthcare",
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "approved",
+            "label": "Approved",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "keep": true,
+          "require_source": true,
+          "anchor_event": "closed",
+          "citation": "none stated"
+        },
+        "audit_reads": true,
+        "citation": "42 CFR 482.41; counsel to confirm; unverified"
+      },
+      {
+        "code": "hcf_plan_check",
+        "name": "Plan checklist of topics",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "healthcare",
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "signed",
+            "label": "Signed",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "keep": true,
+          "require_source": true,
+          "anchor_event": "closed",
+          "citation": "none stated"
+        },
+        "audit_reads": true,
+        "citation": "42 CFR 482.41; counsel to confirm; unverified"
+      },
+      {
+        "code": "hcf_agency_inspection",
+        "name": "Agency inspection on file",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "healthcare",
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "filed",
+            "label": "Filed",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "keep": true,
+          "require_source": true,
+          "anchor_event": "closed",
+          "citation": "none stated"
+        },
+        "audit_reads": true,
+        "citation": "42 CFR 482.41; counsel to confirm; unverified"
+      },
+      {
+        "code": "hcf_agency_finding",
+        "name": "Agency finding",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "healthcare",
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "keep": true,
+          "require_source": true,
+          "anchor_event": "closed",
+          "citation": "none stated"
+        },
+        "audit_reads": true,
+        "citation": "42 CFR 482.41; counsel to confirm; unverified"
+      }
+    ],
+    "record_layouts": [
+      {
+        "record_type_code": "hcf_code_edition",
+        "layout_version": 1,
+        "citation": "42 CFR 482.41; counsel to confirm; unverified",
+        "title_default": "Code edition on file",
+        "addenda_while_open": true,
+        "fields": [
+          {
+            "code": "code",
+            "label": "Code",
+            "kind": "choice",
+            "choices": [
+              "nfpa_101",
+              "nfpa_99",
+              "other"
+            ],
+            "required": true,
+            "immutable": true
+          },
+          {
+            "code": "edition_year",
+            "label": "Edition year",
+            "kind": "integer",
+            "required": true,
+            "immutable": true
+          },
+          {
+            "code": "interim_amendments",
+            "label": "Interim amendments you follow",
+            "kind": "text",
+            "max_length": 500,
+            "immutable": true
+          },
+          {
+            "code": "document",
+            "label": "Your own document",
+            "kind": "document_ref",
+            "required": true,
+            "immutable": true
+          },
+          {
+            "code": "effective_from",
+            "label": "Effective from",
+            "kind": "date",
+            "required": true,
+            "immutable": true
+          },
+          {
+            "code": "note",
+            "label": "Note",
+            "kind": "text",
+            "max_length": 1000,
+            "immutable": true
+          }
+        ],
+        "statuses": [
+          {
+            "code": "in_force",
+            "label": "On file",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "superseded",
+            "label": "Superseded",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "ai_draft": false
+      },
+      {
+        "record_type_code": "hcf_waiver",
+        "layout_version": 1,
+        "citation": "42 CFR 482.41; counsel to confirm; unverified",
+        "title_default": "Waiver or State-code finding",
+        "addenda_while_open": true,
+        "fields": [
+          {
+            "code": "kind",
+            "label": "Kind",
+            "kind": "choice",
+            "choices": [
+              "cms_waiver",
+              "state_code_finding"
+            ],
+            "required": true,
+            "immutable": true
+          },
+          {
+            "code": "provision_affected",
+            "label": "Provision affected (your own words)",
+            "kind": "text",
+            "max_length": 500,
+            "required": true,
+            "immutable": true
+          },
+          {
+            "code": "granted_by",
+            "label": "Granted by",
+            "kind": "text",
+            "max_length": 200,
+            "immutable": true
+          },
+          {
+            "code": "granted_on",
+            "label": "Granted on",
+            "kind": "date",
+            "immutable": true
+          },
+          {
+            "code": "period_start",
+            "label": "Period start",
+            "kind": "date",
+            "immutable": true
+          },
+          {
+            "code": "period_end",
+            "label": "Period end",
+            "kind": "date",
+            "immutable": true
+          },
+          {
+            "code": "scope_kind",
+            "label": "Scope",
+            "kind": "choice",
+            "choices": [
+              "building",
+              "portion"
+            ],
+            "immutable": true
+          },
+          {
+            "code": "scope_text",
+            "label": "Building or portion",
+            "kind": "text",
+            "max_length": 500,
+            "immutable": true
+          },
+          {
+            "code": "document",
+            "label": "Letter or finding",
+            "kind": "document_ref",
+            "required_for_status": [
+              "closed"
+            ]
+          },
+          {
+            "code": "review_date",
+            "label": "Review date",
+            "kind": "date",
+            "required": true,
+            "immutable": true
+          }
+        ],
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "on_create": [
+          {
+            "kind": "start_clock",
+            "template": "hcf.waiver_review",
+            "start_at_field": "review_date",
+            "start_key": "hcf_waiver:{record_id}"
+          }
+        ],
+        "ai_draft": false
+      },
+      {
+        "record_type_code": "hcf_emergency_supply",
+        "layout_version": 1,
+        "citation": "42 CFR 482.41; counsel to confirm; unverified",
+        "title_default": "Emergency supply marking",
+        "fields": [
+          {
+            "code": "supply",
+            "label": "Emergency supply (your own marking)",
+            "kind": "choice",
+            "choices": [
+              "yes",
+              "no",
+              "unknown"
+            ],
+            "required": true
+          },
+          {
+            "code": "source_asset",
+            "label": "Source asset",
+            "kind": "asset_ref"
+          },
+          {
+            "code": "battery_lamp",
+            "label": "Battery lamp",
+            "kind": "asset_ref"
+          },
+          {
+            "code": "note",
+            "label": "Note",
+            "kind": "text",
+            "max_length": 1000
+          }
+        ],
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true,
+            "requires_verb": null
+          }
+        ]
+      },
+      {
+        "record_type_code": "hcf_outside_party_test",
+        "layout_version": 1,
+        "citation": "42 CFR 482.41; counsel to confirm; unverified",
+        "title_default": "Test by an outside party",
+        "fields": [
+          {
+            "code": "asset",
+            "label": "Asset tested",
+            "kind": "asset_ref"
+          },
+          {
+            "code": "company",
+            "label": "Company",
+            "kind": "text",
+            "max_length": 200,
+            "required": true
+          },
+          {
+            "code": "person",
+            "label": "Person who did the test",
+            "kind": "text",
+            "max_length": 200,
+            "required": true
+          },
+          {
+            "code": "performed_at",
+            "label": "Performed at",
+            "kind": "datetime",
+            "required": true,
+            "immutable": true
+          },
+          {
+            "code": "late_reason",
+            "label": "Why the test is entered late",
+            "kind": "text",
+            "max_length": 500
+          },
+          {
+            "code": "result",
+            "label": "Result reported",
+            "kind": "choice",
+            "choices": [
+              "pass",
+              "fail",
+              "nothing_found"
+            ],
+            "required": true
+          },
+          {
+            "code": "report",
+            "label": "The outside party's report",
+            "kind": "document_ref"
+          },
+          {
+            "code": "note",
+            "label": "Note",
+            "kind": "text",
+            "max_length": 1000
+          }
+        ],
+        "occurrence": {
+          "field": "performed_at",
+          "late_margin_minutes": 60,
+          "future_tolerance_minutes": 5,
+          "reason_field": "late_reason"
+        },
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "accepted",
+            "label": "Accepted",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "lock_on_signing": true,
+        "locked_status": "accepted",
+        "signed_event": true,
+        "ai_draft": false
+      },
+      {
+        "record_type_code": "hcf_impairment",
+        "layout_version": 1,
+        "citation": "42 CFR 482.41(b)(8); counsel to confirm; unverified",
+        "title_default": "Fire protection impairment",
+        "addenda_while_open": true,
+        "fields": [
+          {
+            "code": "start_at",
+            "label": "System shut down at",
+            "kind": "datetime",
+            "required": true,
+            "immutable": true,
+            "no_addendum": true
+          },
+          {
+            "code": "late_reason",
+            "label": "Why the impairment is entered late",
+            "kind": "text",
+            "max_length": 500,
+            "immutable": true
+          },
+          {
+            "code": "reason",
+            "label": "Why the system is shut down",
+            "kind": "text",
+            "max_length": 500,
+            "required": true,
+            "immutable": true
+          },
+          {
+            "code": "system_label",
+            "label": "System (when it is not an asset)",
+            "kind": "text",
+            "max_length": 200,
+            "immutable": true
+          },
+          {
+            "code": "limit_hours_applied",
+            "label": "Limit applied (hours, from the pack clock)",
+            "kind": "integer",
+            "immutable": true,
+            "no_addendum": true
+          },
+          {
+            "code": "internal_limit_hours",
+            "label": "Your internal limit (hours)",
+            "kind": "integer",
+            "immutable": true
+          },
+          {
+            "code": "internal_limit_reason",
+            "label": "Reason for your internal limit",
+            "kind": "text",
+            "max_length": 1000,
+            "immutable": true
+          },
+          {
+            "code": "internal_limit_setting_id",
+            "label": "Internal limit setting",
+            "kind": "text",
+            "max_length": 60,
+            "immutable": true
+          },
+          {
+            "code": "prompt_source",
+            "label": "Opened from",
+            "kind": "text",
+            "max_length": 200,
+            "immutable": true
+          },
+          {
+            "code": "client_captured_at",
+            "label": "Captured on the device at",
+            "kind": "datetime",
+            "immutable": true
+          },
+          {
+            "code": "restored_at",
+            "label": "Restored at",
+            "kind": "datetime",
+            "immutable": true,
+            "no_addendum": true
+          },
+          {
+            "code": "elapsed_seconds",
+            "label": "Elapsed (seconds)",
+            "kind": "integer",
+            "immutable": true,
+            "no_addendum": true
+          },
+          {
+            "code": "over_limit",
+            "label": "More than the limit",
+            "kind": "bool",
+            "immutable": true,
+            "no_addendum": true
+          },
+          {
+            "code": "internal_limit_passed",
+            "label": "Internal limit passed",
+            "kind": "bool",
+            "immutable": true,
+            "no_addendum": true
+          },
+          {
+            "code": "response_value",
+            "label": "Response recorded",
+            "kind": "text",
+            "max_length": 60,
+            "immutable": true,
+            "no_addendum": true
+          },
+          {
+            "code": "limit_passed_no_response",
+            "label": "Limit passed with no response recorded",
+            "kind": "bool",
+            "immutable": true,
+            "no_addendum": true
+          },
+          {
+            "code": "calc_run_id",
+            "label": "Calculation run",
+            "kind": "text",
+            "max_length": 60,
+            "immutable": true,
+            "no_addendum": true
+          },
+          {
+            "code": "delivery_state",
+            "label": "Warnings while offline",
+            "kind": "text",
+            "max_length": 60,
+            "immutable": true
+          }
+        ],
+        "occurrence": {
+          "field": "start_at",
+          "late_margin_minutes": 60,
+          "future_tolerance_minutes": 5,
+          "reason_field": "late_reason"
+        },
+        "entry_kinds": [
+          {
+            "code": "response",
+            "label": "Response",
+            "fields": [
+              {
+                "code": "choice",
+                "label": "Response",
+                "kind": "choice",
+                "choices": [
+                  "evacuated",
+                  "fire_watch_established"
+                ]
+              },
+              {
+                "code": "decided_by",
+                "label": "Decided by",
+                "kind": "user_ref"
+              },
+              {
+                "code": "carried_out_by",
+                "label": "Carried out by",
+                "kind": "user_ref"
+              },
+              {
+                "code": "late_reason",
+                "label": "Why it is entered late",
+                "kind": "text",
+                "max_length": 500
+              },
+              {
+                "code": "client_captured_at",
+                "label": "Captured on the device at",
+                "kind": "datetime"
+              }
+            ],
+            "statuses": [
+              {
+                "code": "recorded",
+                "closing": false,
+                "transitions": [
+                  "superseded"
+                ]
+              },
+              {
+                "code": "superseded",
+                "closing": true,
+                "transitions": []
+              }
+            ]
+          },
+          {
+            "code": "restoration",
+            "label": "Restoration",
+            "fields": [
+              {
+                "code": "test_note",
+                "label": "Test or check note",
+                "kind": "text",
+                "max_length": 2000
+              },
+              {
+                "code": "late_reason",
+                "label": "Why it is entered late",
+                "kind": "text",
+                "max_length": 500
+              },
+              {
+                "code": "client_captured_at",
+                "label": "Captured on the device at",
+                "kind": "datetime"
+              }
+            ],
+            "statuses": [
+              {
+                "code": "recorded",
+                "closing": false,
+                "transitions": [
+                  "superseded"
+                ]
+              },
+              {
+                "code": "superseded",
+                "closing": true,
+                "transitions": []
+              }
+            ]
+          }
+        ],
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "restored",
+            "label": "Restored, awaiting sign-off",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "module_statuses": [
+          "restored"
+        ],
+        "repairer_entry_kinds": [
+          "restoration"
+        ],
+        "lock_on_signing": true,
+        "locked_status": "closed",
+        "signed_event": true,
+        "ai_draft": false,
+        "clock_governance": {
+          "list_open": true
+        }
+      },
+      {
+        "record_type_code": "hcf_impairment_prompt_dismissal",
+        "layout_version": 1,
+        "citation": "none stated",
+        "title_default": "Impairment prompt dismissed",
+        "fields": [
+          {
+            "code": "work_order_id",
+            "label": "Work order",
+            "kind": "text",
+            "max_length": 60,
+            "immutable": true
+          },
+          {
+            "code": "status_event_id",
+            "label": "Out-of-service event",
+            "kind": "text",
+            "max_length": 60,
+            "immutable": true
+          },
+          {
+            "code": "reason",
+            "label": "Why no impairment was opened",
+            "kind": "text",
+            "max_length": 500,
+            "required": true,
+            "immutable": true
+          }
+        ],
+        "statuses": [
+          {
+            "code": "recorded",
+            "label": "Recorded",
+            "closing": false,
+            "requires_verb": null
+          }
+        ]
+      },
+      {
+        "record_type_code": "hcf_fire_control_plan",
+        "layout_version": 1,
+        "citation": "42 CFR 482.41(b)(5); counsel to confirm; unverified",
+        "title_default": "Fire control plan",
+        "ai_draft": false,
+        "fields": [
+          {
+            "code": "author",
+            "label": "Author",
+            "kind": "user_ref"
+          },
+          {
+            "code": "approver",
+            "label": "Approver (filled at approval)",
+            "kind": "user_ref"
+          },
+          {
+            "code": "effective_date",
+            "label": "Effective date",
+            "kind": "date",
+            "effective_date_field": true
+          },
+          {
+            "code": "reason_for_change",
+            "label": "Reason for the change (from revision 2)",
+            "kind": "text",
+            "max_length": 1000,
+            "required_from_revision": 2
+          },
+          {
+            "code": "sites_covered",
+            "label": "Sites covered",
+            "kind": "text",
+            "max_length": 1000
+          },
+          {
+            "code": "review_date",
+            "label": "Review date (from the register)",
+            "kind": "date"
+          }
+        ],
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "approved",
+            "label": "Approved",
+            "closing": true,
+            "requires_verb": null
+          }
+        ]
+      },
+      {
+        "record_type_code": "hcf_plan_check",
+        "layout_version": 1,
+        "citation": "42 CFR 482.41(b)(5); counsel to confirm; unverified",
+        "title_default": "Plan checklist of topics",
+        "ai_draft": false,
+        "banner": "Checklist of topics only. It does not judge whether the plan is adequate.",
+        "fields": [
+          {
+            "code": "addressed_in_section_reporting",
+            "label": "Where your plan addresses: Prompt reporting of fires",
+            "kind": "text",
+            "max_length": 200,
+            "required_at": "certify"
+          },
+          {
+            "code": "addressed_in_section_extinguishing",
+            "label": "Where your plan addresses: Extinguishing fires",
+            "kind": "text",
+            "max_length": 200,
+            "required_at": "certify"
+          },
+          {
+            "code": "addressed_in_section_protection",
+            "label": "Where your plan addresses: Protection of patients, personnel and guests",
+            "kind": "text",
+            "max_length": 200,
+            "required_at": "certify"
+          },
+          {
+            "code": "addressed_in_section_evacuation",
+            "label": "Where your plan addresses: Evacuation",
+            "kind": "text",
+            "max_length": 200,
+            "required_at": "certify"
+          },
+          {
+            "code": "addressed_in_section_cooperation",
+            "label": "Where your plan addresses: Cooperation with fire fighting authorities",
+            "kind": "text",
+            "max_length": 200,
+            "required_at": "certify"
+          },
+          {
+            "code": "plan_document_id",
+            "label": "Plan document",
+            "kind": "document_ref"
+          },
+          {
+            "code": "plan_revision_no",
+            "label": "Plan revision",
+            "kind": "integer"
+          },
+          {
+            "code": "reviewer",
+            "label": "Reviewer",
+            "kind": "user_ref"
+          },
+          {
+            "code": "reviewed_on",
+            "label": "Reviewed on",
+            "kind": "date"
+          }
+        ],
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "signed",
+            "label": "Signed",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "lock_on_signing": true,
+        "locked_status": "signed",
+        "signed_event": true
+      },
+      {
+        "record_type_code": "hcf_agency_inspection",
+        "layout_version": 1,
+        "citation": "42 CFR 482.41(b)(1); counsel to confirm; unverified",
+        "title_default": "Agency inspection on file",
+        "ai_draft": false,
+        "fields": [
+          {
+            "code": "authority",
+            "label": "Authority",
+            "kind": "text",
+            "max_length": 200,
+            "default": "State or local fire control agency"
+          },
+          {
+            "code": "requirement_label",
+            "label": "Evidence of agency inspection and approval",
+            "kind": "text",
+            "max_length": 1000
+          },
+          {
+            "code": "inspection_date",
+            "label": "Inspection date",
+            "kind": "date",
+            "required": true
+          },
+          {
+            "code": "inspector",
+            "label": "Inspector",
+            "kind": "text",
+            "max_length": 200
+          },
+          {
+            "code": "certificate_number",
+            "label": "Certificate number",
+            "kind": "text",
+            "max_length": 120
+          },
+          {
+            "code": "valid_through",
+            "label": "Valid through",
+            "kind": "date"
+          },
+          {
+            "code": "certificate_file",
+            "label": "Certificate",
+            "kind": "document_ref"
+          },
+          {
+            "code": "licensee_frequency_source",
+            "label": "Your source for the inspection frequency",
+            "kind": "text",
+            "max_length": 500,
+            "required_for_status": [
+              "filed"
+            ]
+          }
+        ],
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "filed",
+            "label": "Filed",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "sealed_on_close": true
+      },
+      {
+        "record_type_code": "hcf_agency_finding",
+        "layout_version": 1,
+        "citation": "42 CFR 482.41(b)(1); counsel to confirm; unverified",
+        "title_default": "Agency finding",
+        "ai_draft": false,
+        "fields": [
+          {
+            "code": "agency_words",
+            "label": "The agency's words",
+            "kind": "text",
+            "max_length": 2000,
+            "required": true
+          },
+          {
+            "code": "licensee_due_date",
+            "label": "Your due date",
+            "kind": "date"
+          },
+          {
+            "code": "agency_record",
+            "label": "Agency inspection",
+            "kind": "text",
+            "max_length": 60
+          },
+          {
+            "code": "closing_note",
+            "label": "Closing note",
+            "kind": "text",
+            "max_length": 2000
+          }
+        ],
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "close_preconditions": [
+          {
+            "kind": "linked_order_closed_with_closeout",
+            "link": "work_order"
+          },
+          {
+            "kind": "note_present",
+            "field": "closing_note",
+            "min": 10,
+            "max": 2000
+          }
+        ]
+      }
+    ],
+    "signature_meanings": [
+      {
+        "code": "hcf_accepted",
+        "label": "Accepted the outside party's report as filed (the product does not read or judge it)",
+        "citation": "none stated"
+      },
+      {
+        "code": "hcf_restoration_verified",
+        "label": "Verified that the system is restored, after the linked test or check (the product does not judge it)",
+        "citation": "none stated"
+      },
+      {
+        "code": "hcf_plan_reviewed",
+        "label": "Reviewed the plan against the five topics (the product does not judge the plan)",
+        "citation": "none stated"
+      }
+    ],
+    "signature_slot_rules": [
+      {
+        "record_type": "hcf_outside_party_test",
+        "slot_no": 1,
+        "label": "Accepted by",
+        "meaning": "hcf_accepted",
+        "signer_role": "verifier",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": [
+          "record_creator"
+        ],
+        "citation": "none stated"
+      },
+      {
+        "record_type": "hcf_impairment",
+        "slot_no": 1,
+        "label": "Restoration verified by",
+        "meaning": "hcf_restoration_verified",
+        "signer_role": "verifier",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": [
+          "repairer"
+        ],
+        "allow_override": false,
+        "allow_after_lock": false,
+        "citation": "none stated"
+      },
+      {
+        "record_type": "hcf_plan_check",
+        "slot_no": 1,
+        "label": "Reviewed by",
+        "meaning": "hcf_plan_reviewed",
+        "signer_role": "verifier",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": [],
+        "citation": "none stated"
+      }
+    ],
+    "clock_templates": [
+      {
+        "code": "hcf.waiver_review",
+        "name": "Waiver or State-code finding: review date",
+        "regulated": false,
+        "unit": "days",
+        "value": 1,
+        "hard_max_months": 1,
+        "extension_max_count": 0,
+        "start_day_counts": false,
+        "end_inclusive": true,
+        "roll": "none",
+        "counting_status": "unverified",
+        "start_by": "hook",
+        "optional": true,
+        "citation": "none stated, the licensee's own review practice",
+        "effective_from": "2026-11-27"
+      },
+      {
+        "code": "healthcare.impairment_limit",
+        "name": "Fire protection impairment limit",
+        "regulated": true,
+        "unit": "hours",
+        "value": 10,
+        "hard_max_months": 1,
+        "hard_max_action": "warn",
+        "extension_max_count": 0,
+        "schedule": "fixed",
+        "start_day_counts": false,
+        "end_inclusive": true,
+        "roll": "none",
+        "counting_status": "unverified",
+        "citation": "42 CFR 482.41(b)(8); counsel to confirm; unverified",
+        "effective_from": "2026-11-27",
+        "start_by": "hook",
+        "breach_strict": true,
+        "warn_lead_setting": "healthcare.warn_lead_hours",
+        "recipient_setting": "healthcare.warn_roles",
+        "escalation_hours": [
+          0
+        ],
+        "escalation_recipient_setting": "healthcare.escalation_roles"
+      }
+    ],
+    "review_task_templates": [
+      {
+        "code": "hcf.waiver_review",
+        "name": "Review a waiver or State-code finding",
+        "clock_template_code": "hcf.waiver_review",
+        "subject_kinds": [
+          "pack_record"
+        ],
+        "renews_on_complete": false,
+        "assignee_role_template": "hcf_life_safety_officer",
+        "justification_min_length": 10,
+        "citation": "none stated"
+      },
+      {
+        "code": "hcf.impairment_clock",
+        "name": "Fire protection impairment: restore and verify",
+        "clock_template_code": "healthcare.impairment_limit",
+        "subject_kinds": [
+          "pack_record"
+        ],
+        "renews_on_complete": false,
+        "assignee_role_template": "hcf_life_safety_officer",
+        "justification_min_length": 10,
+        "citation": "none stated"
+      }
+    ],
+    "role_templates": [
+      {
+        "code": "hcf_life_safety_officer",
+        "label": "Life-safety officer",
+        "family": "healthcare",
+        "per_site": true,
+        "site_pack_required": true,
+        "citation": "none stated",
+        "grants": [
+          {
+            "area": "pack_records",
+            "verb": "view"
+          },
+          {
+            "area": "pack_records",
+            "verb": "create"
+          },
+          {
+            "area": "pack_records",
+            "verb": "edit"
+          },
+          {
+            "area": "pack_records",
+            "verb": "sign"
+          },
+          {
+            "area": "assets",
+            "verb": "view"
+          },
+          {
+            "area": "reports",
+            "verb": "view"
+          },
+          {
+            "area": "clocks",
+            "verb": "view"
+          },
+          {
+            "area": "healthcare",
+            "verb": "view"
+          },
+          {
+            "area": "healthcare",
+            "verb": "create"
+          },
+          {
+            "area": "healthcare",
+            "verb": "sign"
+          }
+        ]
+      },
+      {
+        "code": "hcf_auditor",
+        "label": "Auditor (view only)",
+        "family": "healthcare",
+        "per_site": true,
+        "site_pack_required": true,
+        "citation": "none stated",
+        "grants": [
+          {
+            "area": "pack_records",
+            "verb": "view"
+          },
+          {
+            "area": "assets",
+            "verb": "view"
+          },
+          {
+            "area": "documents",
+            "verb": "view"
+          },
+          {
+            "area": "healthcare",
+            "verb": "view"
+          },
+          {
+            "area": "reports",
+            "verb": "view"
+          }
+        ]
+      }
+    ],
+    "report_definitions": [
+      {
+        "code": "hcf_code_editions",
+        "name": "Code editions on file (your own records) (see applicability notice)",
+        "source": "pack_code_editions",
+        "family": "healthcare",
+        "citation": "none stated"
+      },
+      {
+        "code": "hcf_waivers",
+        "name": "Waivers and State-code findings on file (see applicability notice)",
+        "source": "pack_waivers",
+        "family": "healthcare",
+        "citation": "none stated"
+      },
+      {
+        "code": "hcf_emergency_supply",
+        "name": "Emergency supply coverage, per the customer's own marking (see applicability notice)",
+        "source": "pack_emergency_supply",
+        "family": "healthcare",
+        "citation": "none stated"
+      },
+      {
+        "code": "hcf_life_safety_unflagged",
+        "name": "Life-safety assets without the life-safety flag (see applicability notice)",
+        "source": "pack_life_safety_unflagged",
+        "family": "healthcare",
+        "citation": "none stated"
+      },
+      {
+        "code": "hcf_impairment_board",
+        "name": "Open fire protection impairments (see applicability notice)",
+        "source": "pack_hcf_impairment_board",
+        "family": "healthcare",
+        "citation": "none stated"
+      },
+      {
+        "code": "hcf_impairment_history",
+        "name": "Fire protection impairment history (see applicability notice)",
+        "source": "pack_hcf_impairment_history",
+        "family": "healthcare",
+        "citation": "none stated"
+      },
+      {
+        "code": "hcf_prompt_dismissals",
+        "name": "Impairment prompts dismissed (see applicability notice)",
+        "source": "pack_hcf_prompt_dismissals",
+        "family": "healthcare",
+        "citation": "none stated"
+      },
+      {
+        "code": "hcf.door_exceptions",
+        "name": "Door exceptions (see applicability notice)",
+        "source": "pack_door_exceptions",
+        "family": "healthcare",
+        "citation": "none stated"
+      }
+    ],
+    "pack_settings": [
+      {
+        "key": "healthcare.warn_lead_hours",
+        "label": "Hours before the limit to warn (your own list)",
+        "type": "list",
+        "default": [],
+        "min": 1,
+        "verb": "healthcare.administer",
+        "protected": true,
+        "citation": "the licensee's own source"
+      },
+      {
+        "key": "healthcare.warn_roles",
+        "label": "Roles warned before the limit",
+        "type": "list",
+        "default": [],
+        "verb": "healthcare.administer",
+        "protected": false,
+        "citation": "none stated"
+      },
+      {
+        "key": "healthcare.escalation_roles",
+        "label": "Roles told when the limit is passed",
+        "type": "list",
+        "default": [],
+        "verb": "healthcare.administer",
+        "protected": false,
+        "citation": "none stated"
+      },
+      {
+        "key": "healthcare.internal_limit_hours",
+        "label": "Your internal limit in hours (none until you set it)",
+        "type": "int",
+        "default": null,
+        "min": 1,
+        "verb": "healthcare.approve",
+        "protected": true,
+        "citation": "the licensee's own source"
+      },
+      {
+        "key": "healthcare.late_margin_minutes",
+        "label": "Minutes after which an entry is late",
+        "type": "int",
+        "default": 60,
+        "verb": "healthcare.administer",
+        "protected": true,
+        "citation": "none stated"
+      },
+      {
+        "key": "healthcare.fire_watch_interval_minutes",
+        "label": "Fire watch reminder interval in minutes (no reminder until you set it)",
+        "type": "int",
+        "default": null,
+        "min": 1,
+        "max": 1440,
+        "verb": "healthcare.administer",
+        "protected": true,
+        "citation": "the licensee's own source"
+      },
+      {
+        "key": "healthcare.prompt_dismiss_notify_roles",
+        "label": "Roles told when an impairment prompt is dismissed",
+        "type": "list",
+        "default": [],
+        "verb": "healthcare.administer",
+        "protected": false,
+        "citation": "none stated"
+      },
+      {
+        "key": "hcf.door.check_interval_days",
+        "label": "Days between door checks (your own interval)",
+        "type": "int",
+        "default": null,
+        "min": 1,
+        "max": 3660,
+        "verb": "healthcare.administer",
+        "protected": true,
+        "citation": "the licensee's own source"
+      },
+      {
+        "key": "hcf.life_safety_request.notify_roles",
+        "label": "Roles told of a life-safety concern request (your own list)",
+        "type": "list",
+        "default": [],
+        "verb": "healthcare.administer",
+        "protected": true,
+        "citation": "the licensee's own source"
+      }
+    ],
+    "notification_types": [
+      {
+        "code": "hcf_impairment_internal_limit",
+        "label": "An impairment passed your internal limit",
+        "audience_role": "hcf_life_safety_officer",
+        "template_key": "hcf_impairment_internal_limit",
+        "citation": "none stated"
+      },
+      {
+        "code": "hcf_prompt_dismissed",
+        "label": "An impairment prompt was dismissed",
+        "audience_role": "hcf_life_safety_officer",
+        "template_key": "hcf_prompt_dismissed",
+        "citation": "none stated"
+      }
+    ],
+    "config_lists": [
+      {
+        "code": "door_hardware_type",
+        "name": "Door hardware type",
+        "kind": "type",
+        "owning_area": "assets",
+        "citation": "42 CFR 482.41(b)(1)(ii); counsel to confirm; unverified",
+        "starter": true,
+        "starter_label": "starter, review by your life-safety officer",
+        "values": [
+          {
+            "code": "roller_latch",
+            "label": "Roller latch"
+          }
+        ]
+      }
+    ],
+    "attribute_definitions": [
+      {
+        "code": "door_hardware_type",
+        "label": "Door hardware type",
+        "subject_kind": "asset",
+        "value_type": "text",
+        "protected": false,
+        "citation": "none stated"
+      }
+    ],
+    "ruleSets": [
+      {
+        "name": "hcf.door.prohibited_hardware",
+        "version": 1,
+        "citation": "42 CFR 482.41(b)(1)(ii); counsel to confirm; unverified",
+        "effectiveFrom": "2026-11-27",
+        "values": [
+          {
+            "key": "values",
+            "kind": "json",
+            "value": [
+              "roller_latch"
+            ],
+            "citation": "42 CFR 482.41(b)(1)(ii); counsel to confirm; unverified"
+          }
+        ]
+      }
+    ],
+    "dashboard_tiles": [
+      {
+        "code": "hcf.door_exceptions_count",
+        "label": "Doors with an exception (see applicability notice)",
+        "source": "pack_door_exceptions",
+        "family": "healthcare",
+        "page": {
+          "code": "healthcare_board",
+          "order": 1
+        },
+        "measure": {
+          "kind": "dataset_flag_count",
+          "report": "hcf.door_exceptions",
+          "key": "exception"
+        },
+        "link": "/healthcare/doors",
+        "citation": "none stated"
+      }
+    ],
+    "request_categories": [
+      {
+        "code": "hcf.life_safety_concern",
+        "name": "Life-safety concern",
+        "sets_safety_flag": true,
+        "urgency_floor": "urgent",
+        "fields": [],
+        "citation": "none stated"
+      }
+    ],
+    "document_kinds": [
+      {
+        "code": "hcf_fire_control_plan",
+        "label": "Fire control plan",
+        "controlled": true,
+        "approval_required": true,
+        "regulated": true,
+        "signature_meaning": "approved",
+        "signature_level": "simple",
+        "form": "attached",
+        "header_record_type": "hcf_fire_control_plan",
+        "citation": "42 CFR 482.41(b)(5); counsel to confirm; unverified"
+      }
+    ],
+    "packet_required_items": [
+      {
+        "record_type": "site",
+        "item_code": "fire_control_plan",
+        "label": "Fire control plan on file",
+        "item_kind": "record",
+        "sort_order": 1,
+        "source_ref": {
+          "record_type": "hcf_fire_control_plan",
+          "found_on_field": "effective_date",
+          "due_through_field": "review_date"
+        },
+        "citation": "none stated"
+      },
+      {
+        "record_type": "site",
+        "item_code": "agency_inspection",
+        "label": "Agency inspection on file",
+        "item_kind": "record",
+        "needs_valid_through": true,
+        "sort_order": 2,
+        "source_ref": {
+          "record_type": "hcf_agency_inspection",
+          "found_on_field": "inspection_date",
+          "valid_through_field": "valid_through"
+        },
+        "citation": "none stated"
+      },
+      {
+        "record_type": "site",
+        "item_code": "plan_check",
+        "label": "Plan checklist of topics on file",
+        "item_kind": "record",
+        "sort_order": 3,
+        "source_ref": {
+          "record_type": "hcf_plan_check",
+          "found_on_field": "reviewed_on"
+        },
+        "citation": "none stated"
+      }
+    ],
+    "site_file": {
+      "plan": [
+        "hcf_fire_control_plan"
+      ],
+      "plan_checklists": [
+        "hcf_plan_check"
+      ],
+      "agency_inspections": [
+        "hcf_agency_inspection"
+      ],
+      "agency_findings": [
+        "hcf_agency_finding"
+      ],
+      "impairments": [
+        "hcf_impairment"
+      ],
+      "life_safety_tests": [
+        "hcf_outside_party_test"
+      ],
+      "door_rounds": [],
+      "door_exceptions": [],
+      "editions_and_waivers": [
+        "hcf_code_edition",
+        "hcf_waiver"
+      ],
+      "outside_party_reports": [
+        "hcf_outside_party_test"
+      ],
+      "retention": [],
+      "holds_and_flags": []
+    }
+  }
+}

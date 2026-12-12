@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- ROUTE: /records/holds/new and /records/holds/:id -->
+<!-- SCREEN: SCR-AUD-009 scr-aud-hold-form | add (single-section form) | ADM C M (hold permission) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal hold - Wrenchwell mockup scr-aud-hold-form</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-aud-hold-form" data-screen-no="SCR-AUD-009" data-module="aud" data-route="/records/holds/new and /records/holds/:id" data-kind="add (single-section form)">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Records" data-group="admin"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-aud-hold-form (SCR-AUD-009)</span>
+    <span><b>Viewing as:</b> Administrator (ADM) with hold permission</span>
+    <span><b>Route:</b> <code>/records/holds/new and /records/holds/:id</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-aud-policy-list.html">Records</a></li><li aria-current="page">Legal hold</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Legal hold</h1><p class="ww-sub">Place a hold (new) or release one (existing). One form for both.</p></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="#">Place hold</a></div>
+  </div>
+  <div class="mock-aid" role="group" aria-label="Main action variant"><b>Variant for Auditor (AUD):</b> the one main action, disabled, with the reason beside it.
+    <div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-main">Place hold</button>
+      <p class="ww-why" id="why-main"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for your role. Ask an administrator to place or release holds.</p></div></div>
+  <p class="ww-asof">Auditor (AUD): cannot open this form; read only on the hold list.</p>
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong><a href="#s-default">default: place hold (/records/holds/new)</a><a href="#s-edit">existing hold: release (/records/holds/:id)</a><a href="#s-validation">validation</a><a href="#s-locked">locked</a><a href="#s-conflict">conflict</a><a href="#s-notfound">not found</a><a href="#s-unsaved">unsaved changes</a><a href="#s-saved">saved (toast)</a>
+  </div>
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default: place hold (/records/holds/new)">
+      <div class="ww-state-title">State: default: place hold (/records/holds/new)</div>
+      <form class="ww-form"><fieldset class="ww-fieldset"><legend>Scope (required)</legend><div class="ww-radio"><input type="radio" name="sc" id="sc1" checked><label for="sc1">One record</label></div><div class="ww-radio"><input type="radio" name="sc" id="sc2"><label for="sc2">An asset</label></div><div class="ww-radio"><input type="radio" name="sc" id="sc3"><label for="sc3">Record type and date range</label></div><div class="ww-radio"><input type="radio" name="sc" id="sc4"><label for="sc4">A user</label></div></fieldset><div class="ww-field"><label for="org">Organization</label><input class="ww-input" id="org" type="text" value="Example Manufacturing Org" readonly></div><div class="ww-field"><label for="tg">Scope target <span class="ww-req">(required)</span></label><input class="ww-input" id="tg" type="text" value="AST-000099"><span class="ww-hint">Record id, asset tag, record type with date range, or user. Deactivated users and retired assets can be held.</span></div><div class="ww-field"><label for="rs">Reason <span class="ww-req">(required)</span></label><textarea class="ww-textarea" id="rs">Pending equipment dispute</textarea></div><div class="ww-formfoot"><a class="ww-btn ww-btn--primary" href="#">Place hold</a><a class="ww-btn" href="scr-aud-hold-list.html">Cancel</a><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></div></form>
+    </section>
+
+    <section class="ww-state" id="s-edit" aria-label="State: existing hold: release (/records/holds/:id)">
+      <div class="ww-state-title">State: existing hold: release (/records/holds/:id)</div>
+      <div class="ww-banner ww-banner--hold" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Active legal hold HOLD-0003</h2><p>This hold prevents purge of AST-000099 regardless of expiry.</p></div></div><form class="ww-form"><div class="ww-field"><label for="o2">Organization</label><input class="ww-input" id="o2" type="text" value="Example Manufacturing Org" readonly></div><div class="ww-field"><label for="t2">Scope target</label><input class="ww-input" id="t2" type="text" value="One record: AST-000099" readonly></div><div class="ww-field"><label for="r2">Reason</label><textarea class="ww-textarea" id="r2" readonly>Pending equipment dispute</textarea></div><div class="ww-field"><label for="pb">Placed by</label><input class="ww-input" id="pb" type="text" value="Ada Admin" readonly></div><div class="ww-field"><label for="pa">Placed at</label><input class="ww-input" id="pa" type="text" value="2026-10-12 09:30 CDT" readonly></div><div class="ww-field"><label for="rr">Release reason <span class="ww-req">(required)</span></label><textarea class="ww-textarea" id="rr"></textarea><span class="ww-hint">Release needs a reason; with the creator-cannot-approve rule on, a person other than Ada Admin must release.</span></div><div class="ww-field"><label for="rb">Released by</label><input class="ww-input" id="rb" type="text" value="(set on release)" readonly></div><div class="ww-field"><label for="ra">Released at</label><input class="ww-input" id="ra" type="text" value="(set on release)" readonly></div><div class="ww-formfoot"><a class="ww-btn ww-btn--primary" href="#">Release hold</a><a class="ww-btn" href="scr-aud-hold-list.html">Cancel</a><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></div></form>
+    </section>
+
+    <section class="ww-state" id="s-validation" aria-label="State: validation">
+      <div class="ww-state-title">State: validation</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>2 fields need attention</h2><p>Fix the fields marked below and place the hold again.</p></div></div><form class="ww-form"><fieldset class="ww-fieldset"><legend>Scope (required)</legend><div class="ww-radio"><input type="radio" name="sc" id="sc1" checked><label for="sc1">One record</label></div><div class="ww-radio"><input type="radio" name="sc" id="sc2"><label for="sc2">An asset</label></div><div class="ww-radio"><input type="radio" name="sc" id="sc3"><label for="sc3">Record type and date range</label></div><div class="ww-radio"><input type="radio" name="sc" id="sc4"><label for="sc4">A user</label></div></fieldset><div class="ww-field"><label for="org">Organization</label><input class="ww-input" id="org" type="text" value="Example Manufacturing Org" readonly></div><div class="ww-field is-invalid"><label for="tg">Scope target <span class="ww-req">(required)</span></label><input class="ww-input" id="tg" type="text" value=""><span class="ww-hint">Record id, asset tag, record type with date range, or user. Deactivated users and retired assets can be held.</span><span class="ww-error" role="alert">Scope target is required.</span></div><div class="ww-field is-invalid"><label for="rs">Reason <span class="ww-req">(required)</span></label><textarea class="ww-textarea" id="rs"></textarea><span class="ww-error" role="alert">Reason is required.</span></div><div class="ww-formfoot"><a class="ww-btn ww-btn--primary" href="#">Place hold</a><a class="ww-btn" href="scr-aud-hold-list.html">Cancel</a><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></div></form>
+    </section>
+
+    <section class="ww-state" id="s-locked" aria-label="State: locked">
+      <div class="ww-state-title">State: locked</div>
+      <div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span><div><h2>Hold HOLD-0002 was released</h2><p>Released by Sam Supervisor on 2026-09-15 at 11:00 CDT. Reason: Review closed. A released hold is read only.</p></div></div><div class="ww-form"><div class="ww-field"><label for="lk">Release reason</label><input class="ww-input" id="lk" type="text" value="Review closed" readonly></div></div><button class="ww-btn" type="button" disabled aria-disabled="true">Release hold</button><span class="ww-btn-why">Already released.</span>
+    </section>
+
+    <section class="ww-state" id="s-conflict" aria-label="State: conflict">
+      <div class="ww-state-title">State: conflict</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Hold changed by someone else</h2><p>Sam Supervisor released this hold on 2026-10-30 at 09:10 CDT while you were editing. Reload to see the current state.</p><div class="ww-actions"><a class="ww-btn" href="#s-edit">Reload</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-notfound" aria-label="State: not found">
+      <div class="ww-state-title">State: not found</div>
+      <div class="ww-empty"><h2>This record does not exist or was removed</h2><p>It may belong to another organization or never have existed. No further detail is given.</p><a class="ww-btn" href="#s-default">Back to the list</a></div>
+    </section>
+    <section class="ww-state" id="s-unsaved" aria-label="State: unsaved changes">
+      <div class="ww-state-title">State: unsaved changes (leaving the form after editing)</div>
+      <p><span class="ww-dirty"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></p>
+      <div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-label="Leave this page? (sample)"><h2>Leave this page?</h2><p>Your changes will be lost.</p><div class="ww-dialog-actions"><button type="button" class="ww-btn ww-btn--primary">Keep editing</button><button type="button" class="ww-btn ww-btn--danger">Leave and discard</button></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-saved" aria-label="State: saved">
+      <div class="ww-state-title">State: saved (toast; no Undo because this action is not reversed from the toast)</div>
+      <div class="ww-toastregion is-static"><div class="ww-toast" role="status"><span>Legal hold HOLD-0004 placed.</span></div></div>
+    </section>
+
+  </div>
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

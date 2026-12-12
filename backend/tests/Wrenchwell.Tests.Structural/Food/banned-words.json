@@ -1,0 +1,16 @@
+{
+  "owner": "counsel review",
+  "note": "Run 15 R5 (FDA-04, PD24, F1615): the closed forbidden words of the Food pack surfaces. Whole words, case-insensitive, no negation exception. Counsel may edit this list; no word list lives in code.",
+  "words": [
+    "audit ready",
+    "audit-ready",
+    "compliant",
+    "complies",
+    "compliance status",
+    "meets part 117",
+    "meets part 11",
+    "certified",
+    "fda approved",
+    "approved for food safety"
+  ]
+}

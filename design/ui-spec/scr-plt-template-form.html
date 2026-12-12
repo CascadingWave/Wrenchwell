@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- ROUTE: /operator/templates/new and /operator/templates/:id -->
+<!-- SCREEN: SCR-PLT-014 scr-plt-template-form | kind: add (single-section form) | roles: OPR C E -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provisioning template - Wrenchwell mockup scr-plt-template-form</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-plt-template-form" data-screen-no="SCR-PLT-014" data-module="plt" data-route="/operator/templates/new and /operator/templates/:id" data-kind="add (single-section form)">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app ww-operator">
+
+<div data-ww-shell data-area="operator" data-active="Templates" data-group="console"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-plt-template-form (SCR-PLT-014)</span>
+    <span><b>Viewing as:</b> Platform operator (OPR)</span>
+    <span><b>Route:</b> <code>/operator/templates/new and /operator/templates/:id</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-plt-tenant-list.html">Operator console</a></li><li><a href="scr-plt-template-list.html">Templates</a></li><li aria-current="page">Provisioning template</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Provisioning template</h1><p class="ww-sub">One form for add (/operator/templates/new) and edit (/operator/templates/:id).</p><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="#s-saved">Save template</a></div>
+  </div>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default (add / edit)</a><a href="#s-loading">Loading</a><a href="#s-validation">Validation</a><a href="#s-saving">Saving</a><a href="#s-locked">Read only</a><a href="#s-notfound">Not found</a><a href="#s-conflict">Conflict</a><a href="#s-error">Error</a>
+  <a href="#s-saved">Saved and unsaved guard</a></div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default (add / edit)">
+      <div class="ww-state-title">State: default (add / edit)</div>
+<form class="ww-form ww-form--wide"><div class="ww-grid2"><div class="ww-field"><label for="tn">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="tn" type="text" value="Standard manufacturing"></div><div class="ww-field"><label for="tv">Version <span class="ww-req">(optional)</span></label><input class="ww-input" id="tv" type="text" value="3 (a new version is recorded on save)" disabled></div><div class="ww-field"><label for="dc">Default configuration values <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="dc">Time zone: America/Chicago; numbering prefixes: standard; lists: standard set</textarea></div><div class="ww-field"><label for="dp">Default pack switches <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="dp">Assets on; Notifications on; Audit and Records on</textarea></div><div class="ww-field"><label for="dr">Default roles to seed <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="dr">Administrator; Planner; Supervisor; Technician; Operator; Auditor</textarea></div><div class="ww-field"><label for="fi">First administrator invitation details <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="fi">Subject and body of the invitation email</textarea></div></div><p class="ww-hint">Organizations already provisioned keep the version they came from.</p></form><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="button">Save template</button><a class="ww-btn" href="#s-default">Cancel</a></div>
+    </section>
+
+    <section class="ww-state" id="s-loading" aria-label="State: loading">
+      <div class="ww-state-title">State: loading</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading template...</div></div>
+    </section>
+
+    <section class="ww-state" id="s-validation" aria-label="State: validation">
+      <div class="ww-state-title">State: validation</div>
+<form class="ww-form ww-form--wide"><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>Fix 1 fields before saving</h2><p>Name (required): enter the template name</p></div></div><div class="ww-grid2"><div class="ww-field is-invalid"><label for="tn">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="tn" type="text" value="" aria-invalid="true"><span class="ww-error" id="tn-e">Enter the template name</span></div><div class="ww-field"><label for="tv">Version <span class="ww-req">(optional)</span></label><input class="ww-input" id="tv" type="text" value="3 (a new version is recorded on save)" disabled></div><div class="ww-field"><label for="dc">Default configuration values <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="dc">Time zone: America/Chicago; numbering prefixes: standard; lists: standard set</textarea></div><div class="ww-field"><label for="dp">Default pack switches <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="dp">Assets on; Notifications on; Audit and Records on</textarea></div><div class="ww-field"><label for="dr">Default roles to seed <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="dr">Administrator; Planner; Supervisor; Technician; Operator; Auditor</textarea></div><div class="ww-field"><label for="fi">First administrator invitation details <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="fi">Subject and body of the invitation email</textarea></div></div><p class="ww-hint">Organizations already provisioned keep the version they came from.</p></form><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="button">Save template</button><a class="ww-btn" href="#s-default">Cancel</a></div>
+    </section>
+
+    <section class="ww-state" id="s-saving" aria-label="State: saving">
+      <div class="ww-state-title">State: saving</div>
+<form class="ww-form ww-form--wide"><div class="ww-grid2"><div class="ww-field"><label for="tn">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="tn" type="text" value="Standard manufacturing"></div><div class="ww-field"><label for="tv">Version <span class="ww-req">(optional)</span></label><input class="ww-input" id="tv" type="text" value="3 (a new version is recorded on save)" disabled></div><div class="ww-field"><label for="dc">Default configuration values <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="dc">Time zone: America/Chicago; numbering prefixes: standard; lists: standard set</textarea></div><div class="ww-field"><label for="dp">Default pack switches <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="dp">Assets on; Notifications on; Audit and Records on</textarea></div><div class="ww-field"><label for="dr">Default roles to seed <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="dr">Administrator; Planner; Supervisor; Technician; Operator; Auditor</textarea></div><div class="ww-field"><label for="fi">First administrator invitation details <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="fi">Subject and body of the invitation email</textarea></div></div><p class="ww-hint">Organizations already provisioned keep the version they came from.</p></form><div role="status" class="ww-card"><div class="ww-progress"><i></i></div><div class="ww-loading">Saving template as version 4...</div></div>
+    </section>
+
+    <section class="ww-state" id="s-locked" aria-label="State: read only">
+      <div class="ww-state-title">State: read only</div>
+<div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-s-locked">Save template</button><p class="ww-why" id="why-s-locked"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only: this template is inactive. Reactivate it from the template list.</p></div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span>
+  <div><h2>Read only</h2><p>This template is inactive and cannot be edited. Reactivate it from the list.</p></div></div><form class="ww-form ww-form--wide"><div class="ww-grid2"><div class="ww-field"><label for="tn">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="tn" type="text" value="Standard manufacturing" disabled></div><div class="ww-field"><label for="tv">Version <span class="ww-req">(optional)</span></label><input class="ww-input" id="tv" type="text" value="3 (a new version is recorded on save)" disabled></div><div class="ww-field"><label for="dc">Default configuration values <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="dc" disabled>Time zone: America/Chicago; numbering prefixes: standard; lists: standard set</textarea></div><div class="ww-field"><label for="dp">Default pack switches <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="dp" disabled>Assets on; Notifications on; Audit and Records on</textarea></div><div class="ww-field"><label for="dr">Default roles to seed <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="dr" disabled>Administrator; Planner; Supervisor; Technician; Operator; Auditor</textarea></div><div class="ww-field"><label for="fi">First administrator invitation details <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="fi" disabled>Subject and body of the invitation email</textarea></div></div><p class="ww-hint">Organizations already provisioned keep the version they came from.</p></form>
+    </section>
+
+    <section class="ww-state" id="s-notfound" aria-label="State: not found">
+      <div class="ww-state-title">State: not found</div>
+<div class="ww-empty"><h2>This record does not exist or was removed</h2><p>The template was not found. It may have been removed, or you may not have access to it.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="#s-default">Back to list</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-conflict" aria-label="State: conflict">
+      <div class="ww-state-title">State: conflict</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>This record was changed by someone else</h2><p>Olga Operator saved changes at <time datetime="2026-10-30T09:22-05:00" title="2026-10-30 09:22 CDT (America/Chicago)">2 days ago</time>. Your edits were not saved. Reload to see the current values, or overwrite after reviewing what changed.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Reload</a><a class="ww-btn ww-btn--danger" href="#s-default">Overwrite</a></div></div></div><form class="ww-form ww-form--wide"><div class="ww-grid2"><div class="ww-field"><label for="tn">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="tn" type="text" value="Standard manufacturing"></div><div class="ww-field"><label for="tv">Version <span class="ww-req">(optional)</span></label><input class="ww-input" id="tv" type="text" value="3 (a new version is recorded on save)" disabled></div><div class="ww-field"><label for="dc">Default configuration values <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="dc">Time zone: America/Chicago; numbering prefixes: standard; lists: standard set</textarea></div><div class="ww-field"><label for="dp">Default pack switches <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="dp">Assets on; Notifications on; Audit and Records on</textarea></div><div class="ww-field"><label for="dr">Default roles to seed <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="dr">Administrator; Planner; Supervisor; Technician; Operator; Auditor</textarea></div><div class="ww-field"><label for="fi">First administrator invitation details <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="fi">Subject and body of the invitation email</textarea></div></div><p class="ww-hint">Organizations already provisioned keep the version they came from.</p></form>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>The template could not be saved</h2><p>Nothing was changed. Reference: ERR-5A44.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+<section class="ww-state" id="s-saved" aria-label="State: saved and unsaved-changes guard">
+      <div class="ww-state-title">State: saved and unsaved-changes guard</div>
+<div class="mock-aid"><div class="ww-toastregion is-static" role="status"><div class="ww-toast"><span>Template Standard manufacturing saved. Version 4 recorded.</span></div></div>
+<p><span class="ww-dirty"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></p>
+<div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-label="Leave this page? (sample)"><h2>Leave this page?</h2><p>Your changes will be lost.</p><div class="ww-dialog-actions"><button type="button" class="ww-btn ww-btn--primary">Keep editing</button><button type="button" class="ww-btn ww-btn--danger">Leave and discard</button></div></div></div>
+</div>
+    </section>
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

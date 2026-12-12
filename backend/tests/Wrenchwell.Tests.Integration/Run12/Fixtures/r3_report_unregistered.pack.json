@@ -1,0 +1,13 @@
+{
+  "pack": { "code": "__PACK__", "name": "QA fixture (__PACK__)", "version": "1.0.0" },
+  "content": {
+    "version": "1",
+    "citation": "starter structure",
+    "effectiveFrom": "2027-01-01",
+    "releasedOn": "2027-01-01",
+    "summary": "QA integration fixture (Run 12 R3, SAF-33-AC6): a report definition whose source dataset is not registered",
+    "report_definitions": [
+      { "code": "cmp___PACK___register", "name": "QA register (__PACK__)", "source": "qa_no_such_dataset", "family": "safety_energy_control", "citation": "none stated" }
+    ]
+  }
+}

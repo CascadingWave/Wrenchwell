@@ -1,0 +1,15 @@
+﻿# Files kept in the public snapshot although they sit under an excluded path (read by tests, tools or code).
+docs/podium/domain-rules.md
+docs/prebuild/FunctionalSpec_Wrenchwell_Reporting_v1.md
+docs/prebuild/Wrenchwell_UI_Standard_v2.md
+docs/release/Run15_ReleaseNotes.md
+docs/release/Wrenchwell_Run14_Release_Pack_C_v1.md
+docs/requirements/run5-decision-register.md
+docs/requirements/run9-amendment-log.md
+docs/traceability/requirements.md
+docs/traceability/obligations.md
+docs/work-orders/browser-support.md
+docs/work-orders/field-ownership.md
+docs/requirements/run8-decision-register.md
+docs/requirements/run15-decision-register.md
+docs/requirements/run17-decision-register.md

@@ -1,0 +1,54 @@
+{
+  "pack": {
+    "code": "safety",
+    "name": "Safety",
+    "version": "1.0.0"
+  },
+  "content": {
+    "version": "1",
+    "citation": "Wrenchwell dev seed fixture content (not shipped; Run 9 R7 E2E fixtures, FX16-3)",
+    "effectiveFrom": "2026-01-01",
+    "releasedOn": "2026-12-04",
+    "summary": "Dev seed only: the hot work permit template the Run 9 specs use (Hot work (dev seed R7), field location_detail Work location) stamped under the Safety pack, and an asset packet item. Never shipped; loaded by seed-dev from Wrenchwell.Tools/DevPacks.",
+    "permit_templates": [
+      {
+        "code": "dev_hot_work",
+        "name": "Hot work (dev seed R7)",
+        "legally_required": false,
+        "citation": "none stated",
+        "version": {
+          "max_duration_minutes": 480,
+          "duration_required": true,
+          "cancel_requires_signature": false,
+          "retention_months": 12,
+          "offline_start_allowed": false,
+          "reminder_lead_minutes": [
+            30
+          ],
+          "fields": [
+            {
+              "key": "location_detail",
+              "label": "Work location",
+              "type": "text",
+              "required": true
+            }
+          ]
+        }
+      }
+    ],
+    "packet_required_items": [
+      {
+        "record_type": "asset",
+        "item_code": "inspection_log",
+        "label": "Inspection log",
+        "item_kind": "record",
+        "needs_valid_through": false,
+        "sort_order": 1,
+        "source_ref": {
+          "record_type": "test_pack_inspection_log"
+        },
+        "citation": "none stated"
+      }
+    ]
+  }
+}

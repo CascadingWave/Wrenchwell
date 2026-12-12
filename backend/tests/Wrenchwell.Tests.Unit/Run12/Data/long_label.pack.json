@@ -1,0 +1,32 @@
+{
+  "pack": { "code": "qa_long_label", "name": "QA long label (unit fixture, SAF-15 AC2)", "version": "1.0.0" },
+  "content": {
+    "version": "1",
+    "citation": "starter structure",
+    "effectiveFrom": "2027-01-01",
+    "releasedOn": "2027-01-01",
+    "summary": "QA unit fixture: a field label of 612 characters",
+    "record_types": [
+      {
+        "code": "qa_long_label_type", "name": "Long label (QA)", "module": "records", "table": "app.pack_record", "event": "closed", "purge": false, "regulated": false,
+        "status_list": [ { "code": "open", "label": "Open", "closing": false }, { "code": "closed", "label": "Closed", "closing": true } ],
+        "retention": "none stated"
+      }
+    ],
+    "record_layouts": [
+      {
+        "record_type_code": "qa_long_label_type",
+        "layout_version": 1,
+        "citation": "none stated",
+        "fields": [
+          { "code": "f1", "label": "Field one", "kind": "text", "max_length": 100 },
+          { "code": "f2", "label": "Field two", "kind": "text", "max_length": 100 },
+          { "code": "f3", "label": "Field three", "kind": "text", "max_length": 100 },
+          { "code": "f4", "label": "Field four", "kind": "text", "max_length": 100 },
+          { "code": "f5", "label": "Step text pasted into a label by mistake. Step text pasted into a label by mistake. Step text pasted into a label by mistake. Step text pasted into a label by mistake. Step text pasted into a label by mistake. Step text pasted into a label by mistake. Step text pasted into a label by mistake. Step text pasted into a label by mistake. Step text pasted into a label by mistake. Step text pasted into a label by mistake. Step text pasted into a label by mistake. Step text pasted into a label by mistake. Step text pasted into a label by mistake. Step text pasted into a label by mistake. Step text pasted into a ", "kind": "text", "max_length": 100 }
+        ],
+        "statuses": [ { "code": "open", "label": "Open", "closing": false }, { "code": "closed", "label": "Closed", "closing": true } ]
+      }
+    ]
+  }
+}

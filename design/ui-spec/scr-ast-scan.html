@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- ROUTE: /assets/scan and /a/:code -->
+<!-- SCREEN: SCR-AST-015 scr-ast-scan | kind: tool | roles: ADM V; PLN V; SUP V; TEC V; DRV V -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan - Wrenchwell mockup scr-ast-scan</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-ast-scan" data-screen-no="SCR-AST-015" data-module="ast" data-route="/assets/scan and /a/:code" data-kind="tool">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-bare ww-phone">
+<header class="ww-top"><a class="ww-brandname" href="#main">Wrenchwell</a><span class="ww-spacer"></span><a class="ww-iconbtn" href="scr-ast-asset-list.html">Assets</a><span class="ww-user"><span class="ww-uname">Tess Technician (Technician)</span></span></header>
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-ast-scan (SCR-AST-015)</span>
+    <span><b>Viewing as:</b> Technician (TEC)</span>
+    <span><b>Route:</b> <code>/assets/scan and /a/:code</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-ast-asset-list.html">Assets</a></li><li aria-current="page">Scan</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Scan label</h1><p class="ww-sub">Scan a label or type the code.</p></div>
+    <div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button">Start camera</button></div>
+  </div>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default</a><a href="#s-empty">Empty</a><a href="#s-error">Error</a><a href="#s-denied">Denied</a><a href="#s-unavailable">Unavailable</a><a href="#s-camdenied">Camera permission denied</a><a href="#s-camsecure">Camera unavailable or not secure</a><a href="#s-notorch">Torch hidden</a><a href="#s-found">Found</a>
+  </div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+      <div class="ww-scan"><div class="ww-viewfinder">Point the camera at a label</div><div class="ww-actions" style="justify-content:center;margin-bottom:12px"><span><button class="ww-btn" type="button">Torch</button></span></div><p class="ww-hint">A valid label opens the asset in one step with no confirmation. A scan link opened before sign-in returns to the asset after sign-in. Route /a/:code opens the matched asset directly.</p><div class="ww-fallback"><form class="ww-form"><div class="ww-field"><label for="a-code">Enter code by typing <span class="ww-req">(optional)</span></label><input class="ww-input" id="a-code" type="text" value="K7Q2M9"><span class="ww-hint">The human-readable code printed on the label.</span></div><span><button class="ww-btn" type="button">Open asset</button></span></form></div></div>
+    </section>
+
+    <section class="ww-state" id="s-empty" aria-label="State: empty">
+      <div class="ww-state-title">State: empty</div>
+      <div class="ww-pagehead"><div class="ww-muted mock-aid">Page head in this state</div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button">Start camera</button></div></div>
+      <div class="ww-scan"><div class="ww-viewfinder">Ready. Nothing scanned yet.</div><div class="ww-actions" style="justify-content:center;margin-bottom:12px"><span><button class="ww-btn" type="button">Torch</button></span></div><div class="ww-fallback"><form class="ww-form"><div class="ww-field"><label for="e-code">Enter code by typing <span class="ww-req">(optional)</span></label><input class="ww-input" id="e-code" type="text" value="K7Q2M9"><span class="ww-hint">The human-readable code printed on the label.</span></div><span><button class="ww-btn" type="button">Open asset</button></span></form></div></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+      <div class="ww-pagehead"><div class="ww-muted mock-aid">Page head in this state</div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button">Start camera</button></div></div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Not found in your organization</h2><p>That code does not match an asset you can open. Check the label or type the code. Reference: ERR-5E21.</p></div></div><div class="ww-scan"><div class="ww-viewfinder">Scan again</div><div class="ww-actions" style="justify-content:center;margin-bottom:12px"><span><button class="ww-btn" type="button">Torch</button></span></div><div class="ww-fallback"><form class="ww-form"><div class="ww-field"><label for="r-code">Enter code by typing <span class="ww-req">(optional)</span></label><input class="ww-input" id="r-code" type="text" value="K7Q2M9"><span class="ww-hint">The human-readable code printed on the label.</span></div><span><button class="ww-btn" type="button">Open asset</button></span></form></div></div>
+    </section>
+
+    <section class="ww-state" id="s-denied" aria-label="State: denied">
+      <div class="ww-state-title">State: denied</div>
+      <div class="ww-pagehead"><div class="ww-muted mock-aid">Page head in this state</div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button">Start camera</button></div></div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You do not have permission to open this asset</h2><p>The asset is outside your site scope.</p></div></div><div class="ww-scan"><div class="ww-viewfinder">Scan again</div><div class="ww-actions" style="justify-content:center;margin-bottom:12px"><span><button class="ww-btn" type="button">Torch</button></span></div><div class="ww-fallback"><form class="ww-form"><div class="ww-field"><label for="d-code">Enter code by typing <span class="ww-req">(optional)</span></label><input class="ww-input" id="d-code" type="text" value="K7Q2M9"><span class="ww-hint">The human-readable code printed on the label.</span></div><span><button class="ww-btn" type="button">Open asset</button></span></form></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable</div>
+      <div class="ww-pagehead"><div class="ww-muted mock-aid">Page head in this state</div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button">Start camera</button></div></div>
+      <div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Asset lookup is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly.</p></div></div><div class="ww-scan"><div class="ww-viewfinder">Camera works, lookup is unavailable</div><div class="ww-actions" style="justify-content:center;margin-bottom:12px"></div><div class="ww-fallback"><form class="ww-form"><div class="ww-field"><label for="u-code">Enter code by typing <span class="ww-req">(optional)</span></label><input class="ww-input" id="u-code" type="text" value="K7Q2M9"><span class="ww-hint">The human-readable code printed on the label.</span></div><span><button class="ww-btn" type="button">Open asset</button></span></form></div></div>
+    </section>
+
+    <section class="ww-state" id="s-camdenied" aria-label="State: camera permission denied">
+      <div class="ww-state-title">State: camera permission denied</div>
+      <div class="ww-pagehead"><div class="ww-muted mock-aid">Page head in this state</div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-s-camdenied">Start camera</button><p class="ww-why" id="why-s-camdenied"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Camera permission is blocked. Allow the camera in your browser settings, or type the code below.</p></div></div>
+      <div class="ww-banner ww-banner--hold" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9873;</span><div><h2>Camera access is blocked</h2><p>Allow camera access in the browser site settings (lock icon in the address bar, then Camera, then Allow) and reload. You can type the code below meanwhile.</p></div></div><div class="ww-scan"><div class="ww-viewfinder">Camera blocked</div><div class="ww-actions" style="justify-content:center;margin-bottom:12px"></div><div class="ww-fallback"><form class="ww-form"><div class="ww-field"><label for="p-code">Enter code by typing <span class="ww-req">(optional)</span></label><input class="ww-input" id="p-code" type="text" value="K7Q2M9"><span class="ww-hint">The human-readable code printed on the label.</span></div><span><button class="ww-btn" type="button">Open asset</button></span></form></div></div>
+    </section>
+
+    <section class="ww-state" id="s-camsecure" aria-label="State: camera unavailable or not secure">
+      <div class="ww-state-title">State: camera unavailable or not secure</div>
+      <div class="ww-pagehead"><div class="ww-muted mock-aid">Page head in this state</div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-s-camsecure">Start camera</button><p class="ww-why" id="why-s-camsecure"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>The camera needs a secure connection or a supported device. Type the code below.</p></div></div>
+      <div class="ww-banner ww-banner--hold" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9873;</span><div><h2>The camera is not available</h2><p>This page is not served over a secure connection, or no camera was found. Type the code below; it opens the same asset.</p></div></div><div class="ww-scan"><div class="ww-viewfinder">No camera</div><div class="ww-actions" style="justify-content:center;margin-bottom:12px"></div><div class="ww-fallback"><form class="ww-form"><div class="ww-field"><label for="s-code">Enter code by typing <span class="ww-req">(optional)</span></label><input class="ww-input" id="s-code" type="text" value="K7Q2M9"><span class="ww-hint">The human-readable code printed on the label.</span></div><span><button class="ww-btn" type="button">Open asset</button></span></form></div></div>
+    </section>
+
+    <section class="ww-state" id="s-notorch" aria-label="State: torch hidden">
+      <div class="ww-state-title">State: torch hidden</div>
+      <div class="ww-pagehead"><div class="ww-muted mock-aid">Page head in this state</div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button">Start camera</button></div></div>
+      <div class="ww-scan"><div class="ww-viewfinder">Point the camera at a label</div><div class="ww-actions" style="justify-content:center;margin-bottom:12px"></div><p class="ww-hint">This device does not support a torch, so the control is hidden.</p><div class="ww-fallback"><form class="ww-form"><div class="ww-field"><label for="t-code">Enter code by typing <span class="ww-req">(optional)</span></label><input class="ww-input" id="t-code" type="text" value="K7Q2M9"><span class="ww-hint">The human-readable code printed on the label.</span></div><span><button class="ww-btn" type="button">Open asset</button></span></form></div></div>
+    </section>
+
+    <section class="ww-state" id="s-found" aria-label="State: found">
+      <div class="ww-state-title">State: found</div>
+      <div class="ww-banner ww-banner--success" role="status"><span class="ww-banner-ico" aria-hidden="true">&#10003;</span><div><h2>Found AST-000142</h2><p>Transfer pump 2 (current tag AST-000142). Opening the asset.</p><div class="ww-actions"><a class="ww-btn" href="scr-ast-asset-detail.html">Open asset</a></div></div></div><p class="ww-hint">If the label belongs to a retired asset, it opens with a Retired status label.</p>
+    </section>
+
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

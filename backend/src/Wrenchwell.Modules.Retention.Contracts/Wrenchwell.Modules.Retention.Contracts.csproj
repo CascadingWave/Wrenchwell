@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Wrenchwell.SharedKernel/Wrenchwell.SharedKernel.csproj" />
+    <!-- Run 12 R3 (S40): the site-local date of an instant (LayoutVersionResolver.LocalDate, IANA zones with invariant globalization) -->
+    <ProjectReference Include="../Wrenchwell.Packs.Contracts/Wrenchwell.Packs.Contracts.csproj" />
+  </ItemGroup>
+</Project>

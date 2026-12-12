@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- ROUTE: /work-orders/:id/time/new -->
+<!-- SCREEN: scr-wom-time-add | kind: add (dialog or page) | requirements: WOM-17 WOM-19 WOM-30 | roles: TEC C (self); SUP C; PLN C; ADM C | permission: work_orders.execute (others' time: work_orders.edit) | Run 3 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add time - Wrenchwell mockup scr-wom-time-add</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-wom-time-add" data-module="wom" data-route="/work-orders/:id/time/new" data-kind="add">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Work orders" data-group="workorders"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-wom-time-add - Run 3</span>
+  <span><b>Viewing as:</b> Technician (TEC)</span>
+  <span><b>Route:</b> <code>/work-orders/WO-2026-000412/time/new</code></span>
+  <span><b>Permission:</b> <code>work_orders.execute</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-wom-list.html">Work orders</a></li><li><a href="scr-wom-detail.html">WO-2026-000412</a></li><li aria-current="page">Add time</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Add time</h1><p class="ww-sub">Time is recorded per person per work order, by timer or by hand.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default</a><a href="#s-dialog">As dialog</a><a href="#s-validation">Validation</a><a href="#s-over">Over estimate</a><a href="#s-sealed">Closed (blocked)</a><a href="#s-denied">Denied</a><a href="#s-saved">Saved (toast)</a><a href="#s-error">Error</a></div>
+
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: default">
+<div class="ww-state-title">State: default</div>
+<form class="ww-form" data-ww-form="wom-time-add" aria-label="Add time" onsubmit="return false">
+<div class="ww-field"><label for="t-who">Person <span class="ww-req">(required)</span></label><select class="ww-select" id="t-who" aria-describedby="t-who-h"><option selected>Tess Technician</option><option>Sam Supervisor</option></select><span class="ww-hint" id="t-who-h">Defaults to you. Entering time for someone else needs <code>work_orders.edit</code>.</span></div>
+<div class="ww-field"><label for="t-date">Date <span class="ww-req">(required)</span></label><input class="ww-input" id="t-date" type="date" value="2026-11-01"></div>
+<div class="ww-field"><label for="t-h">Hours <span class="ww-req">(required)</span></label><input class="ww-input" id="t-h" type="text" inputmode="decimal" value="1.50" aria-describedby="t-h-h"><span class="ww-hint" id="t-h-h">Hours and tenths, for example 1.5. Estimate 3.0 h; recorded so far 4.25 h.</span></div>
+<div class="ww-field"><label for="t-k">Kind <span class="ww-req">(required)</span></label><select class="ww-select" id="t-k"><option selected>Labor</option><option>Travel</option><option>Waiting</option></select></div>
+<div class="ww-field"><label for="t-n">Note <span class="ww-req">(optional)</span></label><textarea class="ww-input" id="t-n" rows="3"></textarea></div>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Add time</button><a class="ww-btn" href="scr-wom-detail.html">Cancel</a></div></form>
+</section>
+
+<section class="ww-state" id="s-dialog" aria-label="State: as dialog">
+<div class="ww-state-title">State: as dialog from work order detail</div>
+<div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-modal="true" aria-label="Add time"><h2>Add time</h2>
+<form class="ww-form" data-ww-form="wom-time-add" aria-label="Add time" onsubmit="return false">
+<div class="ww-field"><label for="d-date">Date <span class="ww-req">(required)</span></label><input class="ww-input" id="d-date" type="date" value="2026-11-01"></div>
+<div class="ww-field"><label for="d-h">Hours <span class="ww-req">(required)</span></label><input class="ww-input" id="d-h" type="text" inputmode="decimal" value="1.50"></div></form>
+<div class="ww-dialog-actions"><button class="ww-btn" type="button">Cancel</button><button class="ww-btn ww-btn--primary" type="button">Add time</button></div></div></div>
+</section>
+
+<section class="ww-state" id="s-validation" aria-label="State: validation">
+<div class="ww-state-title">State: validation</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Fix 2 fields before saving</h2><p>Hours must be more than 0 and at most 24. Date cannot be in the future.</p></div></div>
+<form class="ww-form" data-ww-form="wom-time-add" aria-label="Add time" onsubmit="return false">
+<div class="ww-field is-invalid"><label for="v-date">Date <span class="ww-req">(required)</span></label><input class="ww-input" id="v-date" type="date" value="2026-11-09" aria-invalid="true" aria-describedby="v-date-e"><span class="ww-error" id="v-date-e">Date cannot be after 2026-11-02.</span></div>
+<div class="ww-field is-invalid"><label for="v-h">Hours <span class="ww-req">(required)</span></label><input class="ww-input" id="v-h" type="text" value="30" aria-invalid="true" aria-describedby="v-h-e"><span class="ww-error" id="v-h-e">Enter hours between 0.1 and 24.</span></div>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Add time</button></div></form>
+</section>
+
+<section class="ww-state" id="s-over" aria-label="State: over estimate">
+<div class="ww-state-title">State: over estimate (warns, does not block)</div>
+<div class="ww-banner ww-banner--hold" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9650;</span><div><h2>This takes the work order over its estimate</h2><p>Estimate 3.0 h. Recorded 4.25 h. After this entry: 5.75 h. Add a note to explain.</p></div></div>
+</section>
+
+<section class="ww-state" id="s-sealed" aria-label="State: closed">
+<div class="ww-state-title">State: work order Closed (time is read only; correct with an addendum)</div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span><div><h2>Time cannot be added to a Closed work order</h2><p>Use an addendum with a reason on the detail screen.</p><div class="ww-actions"><a class="ww-btn" href="scr-wom-detail.html#s-closed">Open detail</a></div></div></div>
+<button class="ww-btn ww-btn--primary" type="button" disabled>Add time</button>
+</section>
+
+<section class="ww-state" id="s-denied" aria-label="State: denied">
+<div class="ww-state-title">State: permission denied (time for another person)</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You can add your own time only</h2><p>Entering time for someone else needs <code>work_orders.edit</code>.</p></div></div>
+</section>
+
+<section class="ww-state" id="s-saved" aria-label="State: saved">
+<div class="ww-state-title">State: saved (toast)</div>
+<div class="ww-toastregion is-static"><div class="ww-toast" role="status">1.50 h added for Tess Technician. Total 5.75 h. <a href="#s-default">Undo</a></div></div>
+</section>
+
+<section class="ww-state" id="s-error" aria-label="State: error">
+<div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Time was not saved</h2><p>Your entries are still here. Reference: ERR-7C88.</p></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

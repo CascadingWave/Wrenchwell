@@ -1,0 +1,178 @@
+/**
+ * Operator console strings (round R3; PLT-43, PLT-44, PLT-46, PLT-47). Kept apart from core/i18n.ts so the console's
+ * wording has one owner; whole sentences carry named placeholders ({name}) for fmt().
+ */
+export const op = {
+  area: 'Operator console',
+  nav: { main: 'Operator console navigation', tenants: 'Tenants', accounts: 'Operator accounts', templates: 'Templates', operations: 'Operations', sandboxes: 'Sandboxes' },
+  navNote: 'Operator console: registry, health and counts only. No tenant business data is reachable from here.',
+  signOut: 'Operator sign-out',
+  roles: { console_administrator: 'Console administrator', support: 'Operator' } as Record<string, string>,
+  noTenantData: {
+    title: 'This console has no access to tenant data',
+    body: 'The operator console shows registry, health and counts only. Records, audit rows and files of any organization are not offered here and cannot be opened from this screen.',
+  },
+  time: '{time} UTC',
+  notMeasured: 'Not measured',
+  /** UX1 Round B (rule 9.3): row-count nouns and the console's time zone line (the console shows UTC). */
+  list: {
+    tenants: 'tenants', accounts: 'operator accounts', templates: 'templates', operations: 'operations', limits: 'limits', backups: 'records', events: 'events', grants: 'grants',
+    zone: 'Times shown in UTC',
+  },
+
+  signIn: {
+    title: 'Operator sign-in', intro: 'Sign in to the operator console. Organization users sign in on their organization\'s page.',
+    mfaRequired: 'A second factor is required for every operator. You will set it up at your first sign-in.',
+    setupTitle: 'Set your operator password', setupIntro: 'Choose a password for your operator account. You will set up the second factor when you first sign in.',
+    newPassword: 'New password', confirmPassword: 'Confirm password', setPassword: 'Set password',
+    passwordMismatch: 'The passwords do not match.', passwordShort: 'Use at least 12 characters.',
+    setupDone: 'Your password is set. Sign in to continue.', setupInvalid: 'This setup link is not valid, was already used or has expired. Ask a console administrator for a new account link.',
+  },
+
+  status: {
+    provisioning: 'Provisioning', active: 'Active', suspended: 'Suspended', offboarding: 'Offboarding', offboarded: 'Offboarded', deactivated: 'Deactivated',
+  } as Record<string, string>,
+
+  tenants: {
+    title: 'Tenants', intro: 'Organizations on this installation.', provision: 'Provision tenant', open: 'Open tenant', crumb: 'Operator console',
+    filterLabel: 'Filter tenants', name: 'Name', code: 'Code', status: 'Status', users: 'Users', sites: 'Sites', storage: 'Storage used', caption: 'Tenants',
+    empty: 'No tenants yet', emptyBody: 'Provision the first organization from a template.',
+    noResults: 'No tenants match these filters', noResultsBody: 'Try fewer filters or a different search.',
+    what: 'tenant list', whatData: 'Tenant list', unavailableTitle: 'Tenant list is unavailable',
+    unavailableBody: 'The source did not respond. Counts and statuses are not shown because they cannot be confirmed. Try again shortly or contact your administrator. This is not an empty result.',
+    hint: 'Registry, health and counts only. No business content of any tenant is shown.', countsAsOf: 'Counts as of {time}.',
+  },
+
+  add: {
+    title: 'Provision tenant', intro: 'Creates an organization from a template and invites its first administrator.',
+    template: 'Choose template', name: 'Name', code: 'Short code', codeHint: 'Unique across the installation. Lower-case letters, digits and hyphens.',
+    timeZone: 'Default time zone', firstAdmin: 'First administrator email', firstAdminHint: 'An invitation is created for this address.',
+    copyHint: 'No data from another organization is copied. The tenant starts Active with the template defaults and pack switches.',
+    submit: 'Provision tenant', saving: 'Provisioning tenant...', noTemplates: 'Add a provisioning template before provisioning the first tenant.',
+    templateRequired: 'Choose a template.', nameRequired: 'Enter the organization name', codeInvalid: 'Use 3 to 40 lower-case letters, digits or hyphens',
+    timeZoneRequired: 'Choose a time zone', emailInvalid: 'Enter a valid email address',
+    conflictTitle: 'That name or short code is already in use', conflictBody: 'Names and short codes must be unique across the installation.',
+    errorTitle: 'The tenant could not be provisioned',
+    doneTitle: '{name} is provisioned and active',
+    linkTitle: 'First administrator invitation link (shown once)',
+    linkBody: 'Email may not be configured yet, so give this one-time link to the first administrator through a channel you trust. It is not shown again and is not stored in readable form.',
+    copy: 'Copy link', copied: 'Link copied.', openTenant: 'Open tenant',
+    alreadyInvited: 'The first administrator was already invited; no new link was created.',
+  },
+
+  detail: {
+    title: 'Tenant: {name} ({code})', intro: 'Lifecycle, usage, limits and backups. Counts and status only.',
+    tabs: { status: 'Status and lifecycle', usage: 'Usage and storage', limits: 'Limits', backup: 'Backup and export', events: 'Lifecycle events', grants: 'Support grants' },
+    sections: 'Sections', name: 'Name', code: 'Short code', status: 'Status', template: 'Template and version', templateValue: '{name} v{version}', noTemplate: 'Not provisioned from a template',
+    timeZone: 'Default time zone', mode: 'Deployment mode', created: 'Created',
+    suspend: 'Suspend', reactivate: 'Reactivate', startOffboarding: 'Start offboarding', recordDelivery: 'Record export delivery', keepOrPurge: 'Choose keep or purge', markOffboarded: 'Mark offboarded',
+    neverDeleted: 'Organizations are never deleted. A purge request never covers records inside retention or under legal hold.',
+    suspendedTitle: 'Tenant is suspended', suspendedBody: 'Users cannot sign in, sessions ended, background work is paused and data is intact.',
+    lockedTitle: 'Read only', lockedBody: 'Offboarded tenants are read only. Only the lifecycle ledger remains.',
+    provisioningTitle: 'Provisioning did not finish', provisioningBody: 'The organization row exists but the tenant setup did not complete. Resume provisioning to finish it.',
+    resume: 'Resume provisioning', resumeEmail: 'First administrator email',
+    offboardTitle: 'Offboarding', offboardStarted: 'Started {time}', exportStep: 'Tenant export', exportNone: 'Not requested yet', exportState: 'Export {ref}: {status}',
+    deliveryStep: 'Export delivery', deliveryNone: 'Not recorded', deliveryDone: 'Recorded {time}',
+    decisionStep: 'Keep or purge', decisionNone: 'Not chosen (keep is the default; nothing is purged silently)', decisionDone: '{decision}, {time}',
+    gateNote: 'The tenant export is produced and its delivery recorded before keep or purge can be chosen.',
+    keep: 'Keep', purge: 'Purge',
+    confirm: {
+      suspendTitle: 'Suspend {name}?', suspendBody: 'Users of {name} cannot sign in, their sessions end and background work pauses. The data is kept.',
+      reactivateTitle: 'Reactivate {name}?', reactivateBody: 'Users of {name} can sign in again.',
+      offboardTitle: 'Start offboarding for {name}?', offboardBody: 'The tenant export is produced and its delivery recorded before keep or purge can be chosen.',
+      completeTitle: 'Mark {name} offboarded?', completeBody: 'The tenant becomes read only. Only the lifecycle ledger remains.',
+      deliveryTitle: 'Record export delivery for {name}', deliveryBody: 'Record to whom and how the tenant export was delivered. The console never shows the export contents.',
+      deliveryLabel: 'Delivered to (who and how)',
+      reason: 'Reason',
+    },
+    decision: {
+      title: 'Keep or purge data of {name}', body: 'Keep is the default. Purge runs the organization\'s approved purge policies; records inside retention or under legal hold are refused and stay.',
+      legend: 'Decision', keepLabel: 'Keep the data (default)', purgeLabel: 'Purge by the approved purge policies', reason: 'Reason', submit: 'Record decision',
+      purged: 'Purge recorded: {count} record(s) purged in {runs} run(s). The platform ledger keeps the purge record references.', kept: 'Keep recorded. Nothing was purged.',
+    },
+    usage: { users: 'Users', sites: 'Sites', assets: 'Assets', storage: 'Storage used', asOf: 'Counts as of {time}.', hint: 'Counts, status and storage only. No records, audit rows or files are offered.', refresh: 'Refresh counts' },
+    limits: {
+      caption: 'Tenant limits', limit: 'Limit', value: 'Value', currentUse: 'Current use', breach: 'Breach', notSet: 'Not set', none: 'None', breached: 'Breached', unknown: 'Not measured',
+      edit: 'Edit limit', save: 'Save limit', unit: 'Unit', warning: 'Warning threshold', valueInvalid: 'Enter a value of zero or more.', unitRequired: 'Enter the unit.',
+      hint: 'There are no per-seat limits. A breach shows the tenant a specific refusal and the operator the breach.', saved: 'Limit saved.',
+      kinds: { requests_per_period: 'Requests', file_storage_bytes: 'Storage', concurrent_jobs: 'Concurrent jobs', import_rows: 'Import size' } as Record<string, string>,
+    },
+    backup: {
+      requestBackup: 'Request tenant backup', requestRestore: 'Request tenant restore', requestExport: 'Request tenant export', restoreTest: 'Run restore test',
+      byCommand: 'Disabled: backups, restores and restore tests are run by the documented operations commands and recorded in the operations register.',
+      exportDone: 'Tenant export {ref} {status}. It was produced under the organization\'s own context; the console never shows its contents.',
+      caption: 'Backup and restore records', kind: 'Kind', scope: 'Scope', started: 'Started', outcome: 'Outcome', by: 'Performed by', checksum: 'Checksum',
+      empty: 'No backups or restores recorded for this tenant yet.',
+    },
+    events: {
+      caption: 'Lifecycle events (read-only ledger)', when: 'When', event: 'Event', reason: 'Reason', by: 'By', empty: 'No lifecycle events yet.',
+      kinds: { created: 'Provisioned', suspended: 'Suspended', reactivated: 'Reactivated', offboard_started: 'Offboarding started', export_delivered: 'Export delivered', purged: 'Purged' } as Record<string, string>,
+      purgeRef: 'Purge record {ref}', exportRef: 'Export {ref}',
+    },
+    grants: { empty: 'No support grants', emptyBody: 'Support grants are a hosted-only hook. None are active. This tab is read only.', caption: 'Support grants (read only)', operator: 'Operator', starts: 'Starts', expires: 'Expires', status: 'Status', reason: 'Reason' },
+    what: 'tenant', whatData: 'Tenant detail', unavailableTitle: 'Tenant detail is unavailable',
+    unavailableBody: 'The source did not respond. Counts and statuses are not shown because they cannot be confirmed. Try again shortly or contact your administrator. This is not an empty result.',
+    notFoundBody: 'The tenant was not found. It may have been removed, or you may not have access to it.', back: 'Back to list',
+    done: { suspended: 'Tenant suspended.', reactivated: 'Tenant reactivated.', offboarding: 'Offboarding started.', delivered: 'Export delivery recorded.', offboarded: 'Tenant marked offboarded.', resumed: 'Provisioning finished.' } as Record<string, string>,
+  },
+
+  accounts: {
+    title: 'Operator accounts', intro: 'People who can sign in to the operator console.', add: 'Add operator', open: 'Open operator',
+    deactivate: 'Deactivate operator', reactivate: 'Reactivate operator', filterLabel: 'Filter operators', caption: 'Operator accounts',
+    name: 'Name', email: 'Email', role: 'Operator role', status: 'Status', factor: 'Second factor', enrolled: 'Enrolled', notEnrolled: 'Not enrolled',
+    passwordPending: 'Setup link not used yet',
+    empty: 'No operator accounts yet', emptyBody: 'Add the first console administrator.', noResults: 'No operator accounts match these filters',
+    what: 'operator list', whatData: 'Operator list', unavailableTitle: 'Operator list is unavailable',
+    hint: 'Operator accounts are separate from tenant users and never appear in a tenant user list. There is no delete.',
+    readOnlyTitle: 'Read only', readOnlyBody: 'Only the console administrator adds, deactivates or reactivates operators.', why: 'Disabled: requires console administrator',
+    deactivateTitle: 'Deactivate {name}?', deactivateBody: '{name} can no longer sign in to the operator console. The account is kept.',
+    reactivateTitle: 'Reactivate {name}?', reactivateBody: '{name} can sign in to the operator console again.',
+    deactivated: '{name} was deactivated.', reactivated: '{name} was reactivated.',
+  },
+
+  accountForm: {
+    addTitle: 'Add operator', editTitle: 'Edit operator: {name}', save: 'Save operator', saving: 'Saving operator...',
+    mfaNote: 'An operator with no second factor enrolled cannot sign in to the console.',
+    resetMfa: 'Reset MFA', resetNote: 'Requires a second console administrator.', resetTitle: 'Reset the second factor of {name}?',
+    resetBody: '{name}\'s authenticator and recovery codes stop working and their sessions end. They set up a new factor at their next sign-in.', resetDone: 'The second factor was reset.',
+    nameRequired: 'Enter the operator name', emailInvalid: 'Enter a valid email address', roleRequired: 'Choose the operator role.',
+    conflictTitle: 'Email already used, or the record changed', errorTitle: 'The operator could not be saved',
+    readOnlyBody: 'Only the console administrator can change operator accounts. Fields are disabled.',
+    createdTitle: 'Operator {name} added', setupTitle: 'One-time setup link (shown once)',
+    setupBody: 'Give this link to {name} through a channel you trust. It sets their password once and expires {time}. It is not shown again.',
+    notFoundBody: 'The operator account was not found. It may have been removed, or you may not have access to it.', saved: 'Operator saved.',
+  },
+
+  templates: {
+    title: 'Provisioning templates', intro: 'Starting configuration for new organizations.', add: 'Add template', open: 'Open template',
+    deactivate: 'Deactivate template', reactivate: 'Reactivate template', filterLabel: 'Filter templates', caption: 'Provisioning templates',
+    name: 'Name', version: 'Version', active: 'Active state', activeYes: 'Active', activeNo: 'Inactive', activeFilter: 'Active',
+    empty: 'No provisioning templates yet', emptyBody: 'Add a template before provisioning the first tenant.', noResults: 'No templates match these filters',
+    what: 'template list', whatData: 'Template list', unavailableTitle: 'Template list is unavailable',
+  },
+
+  templateForm: {
+    title: 'Provisioning template', save: 'Save template', saving: 'Saving template...', savingVersion: 'Saving template as version {version}...',
+    name: 'Name', version: 'Version', versionValue: '{version} (a new version is recorded on save)', versionNew: '1 (first version)',
+    config: 'Default configuration values', configHint: 'JSON object. Known keys: licensee_display_name, mail_sender_name, mail_sender_address, diagnostics_opt_in.',
+    packs: 'Default pack switches', packsHint: 'JSON object of installed pack codes to "on" or "off", for example {"core": "on"}.',
+    roles: 'Default roles to seed', rolesHint: 'JSON list of baseline role names; must include "Administrator". Baseline roles are always seeded (PLT-16).',
+    invitation: 'First administrator invitation details', invitationHint: 'JSON object with "subject" and "message".',
+    keepsVersion: 'Organizations already provisioned keep the version they came from.',
+    nameRequired: 'Enter the template name', jsonInvalid: 'This is not valid JSON.',
+    lockedBody: 'This template is inactive and cannot be edited. Reactivate it from the list.', olderBody: 'This is an earlier version. Open the latest version to record a new one.',
+    errorTitle: 'The template could not be saved', notFoundBody: 'The template was not found. It may have been removed, or you may not have access to it.',
+    saved: 'Template saved as version {version}.',
+  },
+
+  operations: {
+    title: 'Operations register', intro: 'Upgrades, backups, restores and restore tests. Read only.', filterLabel: 'Filter operations', caption: 'Operations register',
+    kind: 'Kind', scope: 'Scope', outcome: 'Outcome', started: 'Started', by: 'Performed by', note: 'Dependency / note', checksum: 'Checksum',
+    kinds: { upgrade: 'Upgrade', backup: 'Backup', restore: 'Restore', restore_test: 'Restore test' } as Record<string, string>,
+    scopes: { installation: 'Whole installation', organization: 'One organization' } as Record<string, string>,
+    outcomes: { succeeded: 'Succeeded', failed: 'Failed', passed: 'Passed', refused: 'Refused', running: 'Running', rolled_back: 'Rolled back' } as Record<string, string>,
+    empty: 'No operations recorded yet', emptyBody: 'Upgrades, backups and restores appear here once they have run.', noResults: 'No operations match these filters',
+    lastPassed: 'Last passed restore test: {date}.', noPassed: 'No passed restore test recorded.', byCommand: 'Backups, upgrades and restores are run by documented commands, not buttons.',
+    what: 'operations register', whatData: 'Operations register', unavailableTitle: 'Operations register is unavailable',
+  },
+};

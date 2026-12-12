@@ -1,0 +1,2274 @@
+{
+  "pack": {
+    "code": "food",
+    "name": "Food",
+    "version": "1.0.6"
+  },
+  "content": {
+    "version": "1.0.6",
+    "citation": "21 CFR 117 as retrieved 2026-10-30; counsel to confirm",
+    "effectiveFrom": "2026-11-30",
+    "releasedOn": "2026-11-30",
+    "summary": "Structure only: the applicability notice, three food-contact values, prompt lists to edit (hygiene review, lubricant and removed parts, clean and release, sanitation record), a part check, a broken part record, an instrument class, a calibration profile and six reports. No rule text, tolerance or frequency ships; the product records, calculates and reminds.",
+    "contentStatus": "unverified",
+    "unverifiedReason": "release gates open: the parts of the food safety rule on definitions, personnel, plant and grounds, sanitary operations, sanitary facilities, equipment and utensils, holding and distribution, the food safety plan and its records, supply-chain controls and record retention were not read for this release; a persona reading only; counsel has not reviewed the starter structure",
+    "strictCitations": true,
+    "starterLabel": "starter, review by your food safety person",
+    "vectorSetSha256": "2941c451061fb151f3dbd80d51ac97de35a7861c3b9945bf8a7e37fdd387c9f9",
+    "notices": [
+      {
+        "code": "food_applicability",
+        "family_pack_code": "food",
+        "version": 1,
+        "effective_from": "2026-11-30",
+        "citation": "21 CFR 117 as retrieved 2026-10-30; counsel to confirm",
+        "text_status": "placeholder",
+        "body": "Notice text supplied by the licensee or counsel.",
+        "statements": [
+          {
+            "code": "records_not_certifies",
+            "text": "The product records, calculates and reminds; it does not certify that food, equipment or a plant is safe.",
+            "counsel_to_confirm": true,
+            "group": "statement"
+          },
+          {
+            "code": "applicability_is_for_counsel",
+            "text": "Whether the food safety rule applies to a plant, a line or a record is for your counsel or your food safety person to decide.",
+            "counsel_to_confirm": true,
+            "group": "statement"
+          },
+          {
+            "code": "sources_and_versions_cited",
+            "text": "Every item of this pack names its source as retrieved and its version; a newer version is adopted only by a person.",
+            "counsel_to_confirm": true,
+            "group": "statement"
+          },
+          {
+            "code": "part_117_and_part_11_for_counsel",
+            "text": "Whether these records also fall under the electronic records rule is for your counsel to say.",
+            "counsel_to_confirm": true,
+            "group": "statement"
+          },
+          {
+            "code": "not_read_sections",
+            "text": "Not read when this structure was built: the definitions, personnel, plant and grounds, sanitary operations and facilities, equipment and utensils, holding and distribution, the food safety plan, supply-chain controls and record retention.",
+            "counsel_to_confirm": true,
+            "group": "not_read"
+          },
+          {
+            "code": "not_read_judgement",
+            "text": "Who judges a hygiene-design review and how tools and fasteners are counted were not settled when this structure was built.",
+            "counsel_to_confirm": true,
+            "group": "not_read"
+          }
+        ],
+        "turns_on": [
+          {
+            "code": "food_contact_flags",
+            "label": "Three food-contact classification values, set and cleared by a person with a reason"
+          },
+          {
+            "code": "checklist_templates",
+            "label": "A hygiene-design review and a lubricant and removed-parts prompt list for you to edit"
+          },
+          {
+            "code": "role_templates",
+            "label": "A food safety role template that names who is told"
+          },
+          {
+            "code": "notification_types",
+            "label": "Notices of a flag change on an asset with open work, a skipped step, a part warning and a broken part"
+          },
+          {
+            "code": "report_definitions",
+            "label": "Reports of unclassified assets, part warnings and part substitutions"
+          },
+          {
+            "code": "release_and_sanitation",
+            "label": "A clean-and-release prompt list on food-contact work and a sanitation record shell for you to edit"
+          },
+          {
+            "code": "instrument_calibration",
+            "label": "An instrument class and a calibration profile; tolerances, schedules and the rounding rule are yours"
+          }
+        ]
+      }
+    ],
+    "flag_exclusive_groups": [
+      {
+        "code": "food_contact_class",
+        "label": "Food-contact classification",
+        "citation": "21 CFR 117.40(a); counsel to confirm"
+      }
+    ],
+    "flag_definitions": [
+      {
+        "code": "food.food_contact_surface",
+        "label": "Food-contact surface",
+        "applies_to": "asset",
+        "protected": true,
+        "family": "food",
+        "exclusive_group": "food_contact_class",
+        "reason_required": true,
+        "citation": "21 CFR 117.40(a); counsel to confirm",
+        "class_config_fallback": {
+          "return_with_overdue": {
+            "reason_min": 10,
+            "reason_max": 500,
+            "notice": null
+          },
+          "return_confirmation_template": "food.clean_release",
+          "release_verification": {
+            "setting_key": "food.release_verification_required",
+            "self_certify_notice": "food_release_self_certified"
+          }
+        }
+      },
+      {
+        "code": "food.food_area_no_contact",
+        "label": "Food area, no product contact",
+        "applies_to": "asset",
+        "protected": true,
+        "family": "food",
+        "exclusive_group": "food_contact_class",
+        "reason_required": true,
+        "citation": "21 CFR 117.40(a); counsel to confirm"
+      },
+      {
+        "code": "food.not_food_area",
+        "label": "Not a food area",
+        "applies_to": "asset",
+        "protected": true,
+        "family": "food",
+        "exclusive_group": "food_contact_class",
+        "reason_required": true,
+        "citation": "21 CFR 117.40(a); counsel to confirm"
+      },
+      {
+        "code": "food.supports_preventive_control",
+        "label": "Supports a preventive control in your plan",
+        "applies_to": "asset",
+        "protected": true,
+        "family": "food",
+        "reason_required": true,
+        "citation": "none stated",
+        "class_config_fallback": {
+          "return_with_overdue": {
+            "reason_min": 10,
+            "reason_max": 500,
+            "notice": null
+          }
+        }
+      }
+    ],
+    "role_templates": [
+      {
+        "code": "food_safety",
+        "label": "Food safety",
+        "family": "food",
+        "per_site": true,
+        "site_pack_required": true,
+        "audience_only": true,
+        "grants": [],
+        "citation": "none stated"
+      },
+      {
+        "code": "food_record_reviewer",
+        "label": "Food record reviewer (view only)",
+        "family": "food",
+        "per_site": true,
+        "site_pack_required": true,
+        "grants": [
+          {
+            "area": "pack_records",
+            "verb": "view"
+          },
+          {
+            "area": "food",
+            "verb": "view"
+          },
+          {
+            "area": "reports",
+            "verb": "view"
+          },
+          {
+            "area": "reviews",
+            "verb": "view"
+          },
+          {
+            "area": "reviews",
+            "verb": "approve"
+          }
+        ],
+        "citation": "none stated"
+      }
+    ],
+    "notification_types": [
+      {
+        "code": "food_flag_changed_open_work",
+        "label": "Food-contact surface flag set on an asset with open work",
+        "audience_role": "food_safety",
+        "template_key": "food_flag_changed_open_work",
+        "citation": "none stated"
+      },
+      {
+        "code": "food_step_skipped",
+        "label": "Skipped step recorded",
+        "audience_role": "food_safety",
+        "template_key": "food_step_skipped",
+        "citation": "none stated"
+      },
+      {
+        "code": "food_part_warning",
+        "label": "Part warning recorded on a food-contact asset",
+        "audience_role": "food_safety",
+        "template_key": "food_part_warning",
+        "citation": "none stated"
+      },
+      {
+        "code": "food_broken_part",
+        "label": "Broken or missing part recorded",
+        "audience_role": "food_safety",
+        "template_key": "food_broken_part",
+        "citation": "none stated"
+      },
+      {
+        "code": "food_calibration_out_of_tolerance",
+        "label": "Calibration found outside the recorded tolerance",
+        "audience_role": "food_safety",
+        "template_key": "food_calibration_out_of_tolerance",
+        "citation": "none stated"
+      },
+      {
+        "code": "food_release_self_certified",
+        "label": "Release recorded without a second person",
+        "audience_role": "food_safety",
+        "template_key": "food_release_self_certified",
+        "citation": "none stated"
+      },
+      {
+        "code": "food_instrument_overdue_used",
+        "label": "Reading taken with an instrument overdue for calibration or out of service",
+        "audience_role": "food_safety",
+        "template_key": "food_instrument_overdue_used",
+        "citation": "none stated"
+      },
+      {
+        "code": "food_control_equipment_failure",
+        "label": "Failure recorded on equipment that supports a control",
+        "audience_role": "food_safety",
+        "template_key": "food_control_equipment_failure",
+        "citation": "none stated"
+      }
+    ],
+    "signature_meanings": [
+      {
+        "code": "food_accounted_for",
+        "label": "Accounted for",
+        "citation": "none stated"
+      },
+      {
+        "code": "food_decision_recorded",
+        "label": "Decision recorded",
+        "citation": "none stated"
+      },
+      {
+        "code": "food_action_verified",
+        "label": "Action verified as done",
+        "citation": "none stated"
+      },
+      {
+        "code": "food_correction_recorded",
+        "label": "Correction recorded",
+        "citation": "none stated"
+      },
+      {
+        "code": "food_reviewed",
+        "label": "Records reviewed",
+        "citation": "none stated"
+      }
+    ],
+    "checklist_templates": [
+      {
+        "code": "food.hygiene_design_review",
+        "name": "Hygiene-design review",
+        "kind": "checklist",
+        "empty_allowed": true,
+        "starter": true,
+        "starter_label": "starter, review by your food safety person",
+        "ai_draft": false,
+        "citation": "21 CFR 117.40; counsel to confirm",
+        "steps": [
+          {
+            "code": "food.hygiene.cleanable",
+            "label": "Can the equipment be cleaned and maintained?",
+            "step_type": "check",
+            "required": true,
+            "skippable": true,
+            "notify_on_skip": "food_step_skipped",
+            "notify_roles": [
+              "food_safety"
+            ],
+            "on_fail_record_types": [
+              "fda_corrective_action",
+              "fda_correction"
+            ]
+          },
+          {
+            "code": "food.hygiene.adjacent",
+            "label": "Can adjacent spaces be reached?",
+            "step_type": "check",
+            "required": true,
+            "skippable": true,
+            "notify_on_skip": "food_step_skipped",
+            "notify_roles": [
+              "food_safety"
+            ]
+          },
+          {
+            "code": "food.hygiene.materials",
+            "label": "Do materials and seams suit the use?",
+            "step_type": "check",
+            "required": true,
+            "skippable": true,
+            "notify_on_skip": "food_step_skipped",
+            "notify_roles": [
+              "food_safety"
+            ]
+          },
+          {
+            "code": "food.hygiene.closed_system",
+            "label": "Can a closed system be kept clean?",
+            "step_type": "check",
+            "required": true,
+            "skippable": true,
+            "notify_on_skip": "food_step_skipped",
+            "notify_roles": [
+              "food_safety"
+            ]
+          },
+          {
+            "code": "food.hygiene.reviewed_by",
+            "label": "Reviewed by",
+            "step_type": "text",
+            "required": false
+          }
+        ]
+      },
+      {
+        "code": "food.lubricant_and_removed_parts",
+        "name": "Lubricant and removed parts",
+        "kind": "checklist",
+        "empty_allowed": true,
+        "starter": true,
+        "starter_label": "starter, review by your food safety person",
+        "ai_draft": false,
+        "attach_flags": [
+          "food.food_contact_surface",
+          "food.food_area_no_contact"
+        ],
+        "citation": "21 CFR 117.35; 21 CFR 117.40; counsel to confirm",
+        "steps": [
+          {
+            "code": "food.lube.used",
+            "label": "Lubricant, grease, fluid, adhesive or sealant used",
+            "step_type": "pick_list",
+            "required": true,
+            "skippable": false,
+            "choices": [
+              "None used",
+              "Used: recorded as a part issued to this work order",
+              "Used: not a stock part, enter name and supplier below"
+            ]
+          },
+          {
+            "code": "food.lube.where",
+            "label": "Where applied",
+            "step_type": "text",
+            "required": false
+          },
+          {
+            "code": "food.lube.non_stock",
+            "label": "Non-stock item: name and supplier",
+            "step_type": "text",
+            "required": false
+          },
+          {
+            "code": "food.lube.accounted",
+            "label": "Tools, fasteners and removed parts accounted for",
+            "step_type": "signature",
+            "meaning": "accounted for",
+            "required": true,
+            "skippable": true,
+            "notify_on_skip": "food_step_skipped",
+            "notify_roles": [
+              "food_safety"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "food.clean_release",
+        "name": "Clean and release",
+        "kind": "checklist",
+        "empty_allowed": true,
+        "starter": true,
+        "starter_label": "starter, review by your food safety person",
+        "ai_draft": false,
+        "release_gate": true,
+        "attach_flags": [
+          "food.food_contact_surface"
+        ],
+        "citation": "21 CFR 117.35; 21 CFR 117.80; counsel to confirm",
+        "steps": [
+          {
+            "code": "food.release.residue",
+            "label": "Residue and debris removed",
+            "step_type": "check",
+            "required": true,
+            "skippable": true,
+            "notify_on_skip": "food_step_skipped",
+            "notify_roles": [
+              "food_safety"
+            ]
+          },
+          {
+            "code": "food.release.guards",
+            "label": "Guards and covers back in place",
+            "step_type": "check",
+            "required": true,
+            "skippable": true,
+            "notify_on_skip": "food_step_skipped",
+            "notify_roles": [
+              "food_safety"
+            ]
+          },
+          {
+            "code": "food.release.sanitized",
+            "label": "Cleaned and sanitized as your own procedure says",
+            "step_type": "check",
+            "required": true,
+            "skippable": true,
+            "notify_on_skip": "food_step_skipped",
+            "notify_roles": [
+              "food_safety"
+            ]
+          },
+          {
+            "code": "food.release.ready",
+            "label": "Ready for inspection",
+            "step_type": "check",
+            "required": true,
+            "skippable": true,
+            "notify_on_skip": "food_step_skipped",
+            "notify_roles": [
+              "food_safety"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "food.sanitation_record",
+        "name": "Sanitation record",
+        "kind": "inspection",
+        "empty_allowed": true,
+        "starter": true,
+        "starter_label": "starter, review by your food safety person",
+        "ai_draft": false,
+        "citation": "21 CFR 117.35; counsel to confirm",
+        "steps": [
+          {
+            "code": "food.sanitation.taken_apart",
+            "label": "Taken apart as your procedure says",
+            "step_type": "check",
+            "required": true
+          },
+          {
+            "code": "food.sanitation.agent",
+            "label": "Cleaning or sanitizing agent used",
+            "step_type": "pick_list",
+            "required": true,
+            "choices": []
+          },
+          {
+            "code": "food.sanitation.concentration",
+            "label": "Concentration as measured",
+            "step_type": "number",
+            "required": true
+          },
+          {
+            "code": "food.sanitation.verification",
+            "label": "Verification test result",
+            "step_type": "number",
+            "required": true
+          },
+          {
+            "code": "food.sanitation.problem",
+            "label": "Problem found (nothing found is an answer)",
+            "step_type": "check",
+            "required": true
+          }
+        ]
+      }
+    ],
+    "record_types": [
+      {
+        "code": "food_broken_part",
+        "name": "Broken or missing part",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "food",
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          }
+        ],
+        "signature_level": "simple",
+        "blocks_switch_off": true,
+        "retention": {
+          "keep": true,
+          "require_source": true,
+          "anchor_event": "closed",
+          "citation": "none stated"
+        },
+        "citation": "21 CFR 117.80; counsel to confirm"
+      },
+      {
+        "code": "fda_corrective_action",
+        "name": "Corrective action",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "food",
+        "status_list": [
+          {
+            "code": "draft",
+            "label": "Draft",
+            "closing": false
+          },
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          },
+          {
+            "code": "reclassified",
+            "label": "Reclassified",
+            "closing": true
+          }
+        ],
+        "signature_level": "simple",
+        "blocks_switch_off": true,
+        "retention": {
+          "keep": true,
+          "require_source": true,
+          "anchor_event": "closed",
+          "citation": "none stated"
+        },
+        "citation": "21 CFR 117.150; counsel to confirm"
+      },
+      {
+        "code": "fda_correction",
+        "name": "Correction",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "food",
+        "status_list": [
+          {
+            "code": "draft",
+            "label": "Draft",
+            "closing": false
+          },
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          },
+          {
+            "code": "reclassified",
+            "label": "Reclassified",
+            "closing": true
+          }
+        ],
+        "signature_level": "simple",
+        "blocks_switch_off": true,
+        "retention": {
+          "keep": true,
+          "require_source": true,
+          "anchor_event": "closed",
+          "citation": "none stated"
+        },
+        "citation": "21 CFR 117.150(d); counsel to confirm"
+      },
+      {
+        "code": "fda_record_review",
+        "name": "Records review",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "food",
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "reviewed",
+            "label": "Reviewed",
+            "closing": true
+          }
+        ],
+        "signature_level": "simple",
+        "blocks_switch_off": true,
+        "retention": {
+          "keep": true,
+          "require_source": true,
+          "anchor_event": "closed",
+          "citation": "none stated"
+        },
+        "citation": "21 CFR 117.165(a)(4); counsel to confirm"
+      },
+      {
+        "code": "fda_outside_record",
+        "name": "Record kept elsewhere",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "created",
+        "purge": false,
+        "regulated": false,
+        "pack_code": "food",
+        "create_by_service_account": false,
+        "banner": "Reference only; the record is held elsewhere.",
+        "status_list": [
+          {
+            "code": "listed",
+            "label": "Listed",
+            "closing": false
+          },
+          {
+            "code": "retired",
+            "label": "Retired",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "keep": true,
+          "anchor_event": "created",
+          "citation": "none stated"
+        },
+        "citation": "none stated"
+      },
+      {
+        "code": "fda_imported_record",
+        "name": "Imported history record",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "created",
+        "purge": false,
+        "regulated": false,
+        "pack_code": "food",
+        "create_by_service_account": true,
+        "banner": "Imported, unsigned.",
+        "status_list": [
+          {
+            "code": "imported",
+            "label": "Imported",
+            "closing": false
+          }
+        ],
+        "retention": {
+          "keep": true,
+          "anchor_event": "created",
+          "citation": "none stated"
+        },
+        "citation": "none stated"
+      }
+    ],
+    "record_layouts": [
+      {
+        "record_type_code": "food_broken_part",
+        "layout_version": 2,
+        "citation": "21 CFR 117.80; counsel to confirm",
+        "title_default": "Broken or missing part",
+        "fields": [
+          {
+            "code": "part",
+            "label": "Part (as found)",
+            "kind": "text",
+            "max_length": 200,
+            "required": true,
+            "immutable": true
+          },
+          {
+            "code": "kind",
+            "label": "Broken or missing",
+            "kind": "choice",
+            "choices": [
+              "broken",
+              "missing"
+            ],
+            "required": true,
+            "immutable": true
+          },
+          {
+            "code": "work_order_ref",
+            "label": "Work order",
+            "kind": "text",
+            "max_length": 60,
+            "immutable": true
+          },
+          {
+            "code": "note",
+            "label": "Note",
+            "kind": "text",
+            "max_length": 500,
+            "immutable": true
+          },
+          {
+            "code": "occurred_at",
+            "label": "Found at",
+            "kind": "datetime",
+            "immutable": true
+          },
+          {
+            "code": "late_reason",
+            "label": "Why it is entered late",
+            "kind": "text",
+            "max_length": 500
+          }
+        ],
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "occurrence": {
+          "field": "occurred_at",
+          "margin_setting": "food.late_margin_minutes",
+          "future_tolerance_minutes": 5,
+          "reason_field": "late_reason",
+          "late_reason_code": "occurrence_late_reason_required",
+          "future_code": "occurrence_future_time"
+        },
+        "print_identity": true,
+        "initials_setting": "food.show_initials",
+        "ai_draft": false
+      },
+      {
+        "record_type_code": "fda_corrective_action",
+        "layout_version": 2,
+        "citation": "21 CFR 117.150; counsel to confirm",
+        "title_default": "Corrective action",
+        "help_text": "A person records what happened, the steps taken and the decisions made, in their own words. The product records and reminds; it never decides.",
+        "addenda_while_open": true,
+        "sealed_edit_answer": "record_sealed_regulated",
+        "fields": [
+          {
+            "code": "found_at",
+            "label": "Found at",
+            "kind": "datetime"
+          },
+          {
+            "code": "trigger_kind",
+            "label": "What raised it",
+            "kind": "choice",
+            "choices": [
+              "failed_step",
+              "calibration",
+              "inspection",
+              "review_finding",
+              "broken_part",
+              "skipped_release_step",
+              "other"
+            ],
+            "required": true,
+            "immutable": true
+          },
+          {
+            "code": "what_happened",
+            "label": "What happened",
+            "kind": "text",
+            "max_length": 2000,
+            "required_for_status": [
+              "open",
+              "closed"
+            ]
+          },
+          {
+            "code": "steps_identify_correct",
+            "label": "Steps taken to identify and correct the problem",
+            "kind": "text",
+            "max_length": 2000,
+            "required_for_status": [
+              "closed"
+            ]
+          },
+          {
+            "code": "steps_reduce_recurrence",
+            "label": "Steps taken to reduce the chance it happens again",
+            "kind": "text",
+            "max_length": 2000,
+            "required_for_status": [
+              "closed"
+            ]
+          },
+          {
+            "code": "evaluated_by",
+            "label": "Who evaluated the affected food",
+            "kind": "user_ref",
+            "required_for_status": [
+              "closed"
+            ]
+          },
+          {
+            "code": "evaluation_conclusion",
+            "label": "What the evaluator concluded (their words)",
+            "kind": "text",
+            "max_length": 2000,
+            "required_for_status": [
+              "closed"
+            ]
+          },
+          {
+            "code": "product_lot",
+            "label": "Product and lot codes affected",
+            "kind": "text",
+            "max_length": 1000
+          },
+          {
+            "code": "prevented_from_commerce",
+            "label": "Affected food kept from commerce (the person's decision)",
+            "kind": "choice",
+            "choices": [
+              "yes",
+              "no",
+              "no_affected_product"
+            ],
+            "required_for_status": [
+              "closed"
+            ]
+          },
+          {
+            "code": "decided_by",
+            "label": "Decided by",
+            "kind": "user_ref",
+            "required_for_status": [
+              "closed"
+            ]
+          },
+          {
+            "code": "late_reason",
+            "label": "Why it is entered late",
+            "kind": "text",
+            "max_length": 500
+          },
+          {
+            "code": "source_kind",
+            "label": "Opened from",
+            "kind": "text",
+            "max_length": 20,
+            "immutable": true
+          },
+          {
+            "code": "source_id",
+            "label": "Opened from (id)",
+            "kind": "text",
+            "max_length": 40,
+            "immutable": true
+          }
+        ],
+        "statuses": [
+          {
+            "code": "draft",
+            "label": "Draft",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true,
+            "requires_verb": null
+          },
+          {
+            "code": "reclassified",
+            "label": "Reclassified",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "module_statuses": [
+          "reclassified"
+        ],
+        "lock_on_signing": true,
+        "locked_status": "closed",
+        "occurrence": {
+          "field": "found_at",
+          "margin_setting": "food.late_margin_minutes",
+          "future_tolerance_minutes": 5,
+          "reason_field": "late_reason",
+          "late_reason_code": "occurrence_late_reason_required",
+          "future_code": "occurrence_future_time"
+        },
+        "print_identity": true,
+        "initials_setting": "food.show_initials",
+        "ai_draft": false
+      },
+      {
+        "record_type_code": "fda_correction",
+        "layout_version": 2,
+        "citation": "21 CFR 117.150(d); counsel to confirm",
+        "title_default": "Correction",
+        "help_text": "A person chooses whether this is a correction or a corrective action, and may reclassify it with a reason; the product never decides.",
+        "addenda_while_open": true,
+        "sealed_edit_answer": "record_sealed_regulated",
+        "fields": [
+          {
+            "code": "found_at",
+            "label": "Found at",
+            "kind": "datetime"
+          },
+          {
+            "code": "what_found",
+            "label": "What was found",
+            "kind": "text",
+            "max_length": 2000,
+            "required_for_status": [
+              "open",
+              "closed"
+            ]
+          },
+          {
+            "code": "what_done",
+            "label": "What was done",
+            "kind": "text",
+            "max_length": 2000,
+            "required_for_status": [
+              "closed"
+            ]
+          },
+          {
+            "code": "performed_by",
+            "label": "Done by",
+            "kind": "user_ref",
+            "required_for_status": [
+              "closed"
+            ]
+          },
+          {
+            "code": "classed_by",
+            "label": "Recorded as a correction by",
+            "kind": "user_ref",
+            "required_for_status": [
+              "closed"
+            ]
+          },
+          {
+            "code": "product_lot",
+            "label": "Product and lot codes involved",
+            "kind": "text",
+            "max_length": 1000
+          },
+          {
+            "code": "late_reason",
+            "label": "Why it is entered late",
+            "kind": "text",
+            "max_length": 500
+          },
+          {
+            "code": "source_kind",
+            "label": "Opened from",
+            "kind": "text",
+            "max_length": 20,
+            "immutable": true
+          },
+          {
+            "code": "source_id",
+            "label": "Opened from (id)",
+            "kind": "text",
+            "max_length": 40,
+            "immutable": true
+          }
+        ],
+        "statuses": [
+          {
+            "code": "draft",
+            "label": "Draft",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true,
+            "requires_verb": null
+          },
+          {
+            "code": "reclassified",
+            "label": "Reclassified",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "module_statuses": [
+          "reclassified"
+        ],
+        "lock_on_signing": true,
+        "locked_status": "closed",
+        "occurrence": {
+          "field": "found_at",
+          "margin_setting": "food.late_margin_minutes",
+          "future_tolerance_minutes": 5,
+          "reason_field": "late_reason",
+          "late_reason_code": "occurrence_late_reason_required",
+          "future_code": "occurrence_future_time"
+        },
+        "print_identity": true,
+        "initials_setting": "food.show_initials",
+        "ai_draft": false
+      },
+      {
+        "record_type_code": "fda_record_review",
+        "layout_version": 2,
+        "citation": "21 CFR 117.165(a)(4); counsel to confirm",
+        "title_default": "Records review",
+        "help_text": "The reviewer records that the record was reviewed, or a finding in their own words, and signs. The product never says a record is correct or adequate.",
+        "sealed_edit_answer": "record_sealed_regulated",
+        "qualification_warning_only": true,
+        "draft_offers": [
+          "fda_corrective_action",
+          "fda_correction"
+        ],
+        "fields": [
+          {
+            "code": "reviewed_kind",
+            "label": "Reviewed record kind",
+            "kind": "choice",
+            "choices": [
+              "pack_record",
+              "calibration_record"
+            ],
+            "immutable": true
+          },
+          {
+            "code": "reviewed_id",
+            "label": "Reviewed record",
+            "kind": "text",
+            "max_length": 40,
+            "immutable": true
+          },
+          {
+            "code": "review_task_id",
+            "label": "Review task",
+            "kind": "text",
+            "max_length": 40,
+            "immutable": true
+          },
+          {
+            "code": "result",
+            "label": "Result",
+            "kind": "choice",
+            "choices": [
+              "reviewed",
+              "finding"
+            ],
+            "required_for_status": [
+              "reviewed"
+            ]
+          },
+          {
+            "code": "reviewed_by",
+            "label": "Reviewed by",
+            "kind": "user_ref",
+            "immutable": true
+          },
+          {
+            "code": "under_oversight_of",
+            "label": "Under the oversight of",
+            "kind": "user_ref"
+          },
+          {
+            "code": "finding_text",
+            "label": "Finding (the reviewer's words)",
+            "kind": "text",
+            "max_length": 2000
+          },
+          {
+            "code": "justification",
+            "label": "Note",
+            "kind": "text",
+            "max_length": 1000
+          },
+          {
+            "code": "reviewed_at",
+            "label": "Reviewed at",
+            "kind": "datetime"
+          },
+          {
+            "code": "late_reason",
+            "label": "Why it is entered late",
+            "kind": "text",
+            "max_length": 500
+          }
+        ],
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "reviewed",
+            "label": "Reviewed",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "lock_on_signing": true,
+        "locked_status": "reviewed",
+        "occurrence": {
+          "field": "reviewed_at",
+          "margin_setting": "food.late_margin_minutes",
+          "future_tolerance_minutes": 5,
+          "reason_field": "late_reason",
+          "late_reason_code": "occurrence_late_reason_required",
+          "future_code": "occurrence_future_time"
+        },
+        "print_identity": true,
+        "initials_setting": "food.show_initials",
+        "ai_draft": false
+      },
+      {
+        "record_type_code": "fda_outside_record",
+        "layout_version": 1,
+        "citation": "none stated",
+        "title_default": "Record kept elsewhere",
+        "help_text": "A reference to a record your plant keeps in another system or on paper: where it is, who keeps it and its reference. Nothing here is signed.",
+        "banner": "Reference only; the record is held elsewhere.",
+        "create_by_service_account": false,
+        "create_by_import": true,
+        "fields": [
+          {
+            "code": "location",
+            "label": "Where the record is kept",
+            "kind": "text",
+            "max_length": 200,
+            "required": true
+          },
+          {
+            "code": "owner",
+            "label": "Who keeps it",
+            "kind": "text",
+            "max_length": 200,
+            "required": true
+          },
+          {
+            "code": "reference",
+            "label": "Reference",
+            "kind": "text",
+            "max_length": 300,
+            "required": true
+          },
+          {
+            "code": "description",
+            "label": "Description",
+            "kind": "text",
+            "max_length": 1000
+          }
+        ],
+        "statuses": [
+          {
+            "code": "listed",
+            "label": "Listed",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "retired",
+            "label": "Retired",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "ai_draft": false
+      },
+      {
+        "record_type_code": "fda_imported_record",
+        "layout_version": 1,
+        "citation": "none stated",
+        "title_default": "Imported history record",
+        "help_text": "History carried over from another system by a person's import. It is unsigned, not a Food record of this system, and never counted in Food reports.",
+        "banner": "Imported, unsigned.",
+        "create_by_service_account": true,
+        "create_by_import": true,
+        "fields": [
+          {
+            "code": "source_system",
+            "label": "Source system",
+            "kind": "text",
+            "max_length": 200
+          },
+          {
+            "code": "original_record_date",
+            "label": "Date of the original record",
+            "kind": "date"
+          },
+          {
+            "code": "description",
+            "label": "Description",
+            "kind": "text",
+            "max_length": 1000
+          },
+          {
+            "code": "payload_text",
+            "label": "The imported line as text",
+            "kind": "text",
+            "max_length": 4000,
+            "immutable": true
+          }
+        ],
+        "statuses": [
+          {
+            "code": "imported",
+            "label": "Imported",
+            "closing": false,
+            "requires_verb": null
+          }
+        ],
+        "ai_draft": false
+      }
+    ],
+    "part_checks": [
+      {
+        "code": "food.non_food_grade_on_contact",
+        "part_attribute": "food_grade",
+        "required_value": true,
+        "target_flag": "food.food_contact_surface",
+        "applies_to": "asset",
+        "on_events": [
+          "issue"
+        ],
+        "message": "This part is not recorded as food grade and the asset is a food-contact surface.",
+        "notice_type": "food_part_warning",
+        "citation": "21 CFR 117.40(a); counsel to confirm"
+      }
+    ],
+    "report_definitions": [
+      {
+        "code": "food.unclassified_assets",
+        "name": "Assets with no food-contact classification",
+        "source": "pack_food_unclassified",
+        "family": "food",
+        "definition_version": "1",
+        "formula_text": "Every live asset at a site where Food is on that carries none of the three food-contact values (food-contact surface, food area with no product contact, not a food area).",
+        "citation": "none stated"
+      },
+      {
+        "code": "food.part_warnings",
+        "name": "Part warnings on food-contact assets",
+        "source": "pack_food_part_warnings",
+        "family": "food",
+        "definition_version": "1",
+        "formula_text": "Every stored warning of the Food part checks (with the reason given and whether a notice went out), and every non-stock part line on an order of a food-contact surface asset, listed as not evaluated.",
+        "citation": "none stated"
+      },
+      {
+        "code": "food.part_approvals",
+        "name": "Part substitutions on food assets",
+        "source": "pack_food_part_approvals",
+        "family": "food",
+        "definition_version": "1",
+        "formula_text": "Every alternate part substituted under the override on an order of a food-contact surface or food-area asset, with who approved it, when and the reason. A class mismatch is never listed: it stays refused.",
+        "citation": "none stated"
+      },
+      {
+        "code": "food.skipped_release_steps",
+        "name": "Skipped clean-and-release steps",
+        "source": "pack_food_release_skips",
+        "family": "food",
+        "definition_version": "1",
+        "formula_text": "Every step of a clean-and-release prompt list recorded as skipped, with the order, the asset, the step, the reason, who skipped it and when, whether the skip notice went out and the second-person state of the order's closeout.",
+        "citation": "none stated"
+      },
+      {
+        "code": "food.facility_repairs",
+        "name": "Facility repairs by food-safety relevance",
+        "source": "pack_food_facility_repairs",
+        "family": "food",
+        "definition_version": "1",
+        "formula_text": "Every work order whose food-safety relevance field is filled, with the area from its location, the date, the value and the status.",
+        "citation": "none stated"
+      },
+      {
+        "code": "food.instruments_no_schedule",
+        "name": "Instruments with no calibration schedule",
+        "source": "pack_food_instruments_no_schedule",
+        "family": "food",
+        "definition_version": "1",
+        "formula_text": "Every measuring instrument with no active schedule that completes a calibration or accuracy check and no approved calibration record, and every instrument whose recorded next due differs from its schedule's due.",
+        "citation": "none stated"
+      },
+      {
+        "code": "food.sanitation_vs_due",
+        "name": "Sanitation done against due",
+        "source": "pack_food_sanitation_vs_due",
+        "family": "food",
+        "definition_version": "1",
+        "formula_text": "Every sanitation work order of the site with its due date and the date it was completed, counted as on_time (completed on or before the due date), late (completed after it), not_done (open past it) or open. Cancelled and consolidated orders are listed in their own state and never removed from the list; what a cancelled or consolidated order counts as is your planner's decision, not the report's.",
+        "citation": "none stated"
+      },
+      {
+        "code": "food.corrective_actions",
+        "name": "Open corrective actions and corrections by age",
+        "source": "pack_food_corrective_actions",
+        "family": "food",
+        "definition_version": "1",
+        "formula_text": "Every corrective action and correction whose status is not a closing status, with its age in days from when it was opened (database clock) and its age band from the setting food.report_age_bands. Imported history is never listed.",
+        "citation": "none stated"
+      },
+      {
+        "code": "food.review_tasks",
+        "name": "Food review tasks due and late",
+        "source": "pack_food_review_tasks",
+        "family": "food",
+        "definition_version": "1",
+        "formula_text": "Every open review task of a Food review template, with its due time from its clock and its state computed when the report is read: late when the due time has passed, due otherwise. The working-day counting of the clock is labelled unverified.",
+        "citation": "none stated"
+      }
+    ],
+    "work_order_types": [
+      {
+        "code": "food_sanitation",
+        "name": "Sanitation",
+        "closeout_level": "routine",
+        "regulated": false,
+        "citation": "none stated"
+      },
+      {
+        "code": "food_facility_repair",
+        "name": "Facility repair",
+        "closeout_level": "routine",
+        "regulated": false,
+        "citation": "none stated"
+      }
+    ],
+    "custom_fields": [
+      {
+        "code": "food.safety_relevance",
+        "applies_to": "work_order",
+        "label": "Food-safety relevance",
+        "data_kind": "choice",
+        "choices": [
+          "pest exclusion",
+          "building or fixture",
+          "drain, plumbing or backflow",
+          "other"
+        ],
+        "type_requirements": [],
+        "citation": "none stated"
+      }
+    ],
+    "attribute_definitions": [
+      {
+        "code": "instrument_type",
+        "label": "Instrument type",
+        "subject_kind": "asset",
+        "value_type": "choice",
+        "choices": [
+          "temperature",
+          "ph",
+          "acidity",
+          "water_activity",
+          "scale",
+          "other"
+        ],
+        "effective_dated": false,
+        "protected": true,
+        "citation": "21 CFR 117.165(a)(1); counsel to confirm"
+      },
+      {
+        "code": "range_min",
+        "label": "Range low",
+        "subject_kind": "asset",
+        "value_type": "decimal",
+        "scale": 6,
+        "effective_dated": false,
+        "protected": true,
+        "citation": "21 CFR 117.165(a)(1); counsel to confirm"
+      },
+      {
+        "code": "range_max",
+        "label": "Range high",
+        "subject_kind": "asset",
+        "value_type": "decimal",
+        "scale": 6,
+        "effective_dated": false,
+        "protected": true,
+        "citation": "21 CFR 117.165(a)(1); counsel to confirm"
+      },
+      {
+        "code": "resolution",
+        "label": "Resolution",
+        "subject_kind": "asset",
+        "value_type": "decimal",
+        "scale": 6,
+        "effective_dated": false,
+        "protected": false,
+        "citation": "21 CFR 117.165(a)(1); counsel to confirm"
+      },
+      {
+        "code": "monitoring_role",
+        "label": "Who monitors with it",
+        "subject_kind": "asset",
+        "value_type": "text",
+        "effective_dated": false,
+        "protected": false,
+        "citation": "21 CFR 117.165(a)(1); counsel to confirm"
+      },
+      {
+        "code": "control_ref",
+        "label": "Reference in your food safety plan",
+        "subject_kind": "asset",
+        "value_type": "text",
+        "effective_dated": false,
+        "protected": true,
+        "citation": "21 CFR 117.165(a)(1); counsel to confirm"
+      },
+      {
+        "code": "control_type",
+        "label": "Type of control in your plan",
+        "subject_kind": "asset",
+        "value_type": "choice",
+        "choices": [
+          "process",
+          "allergen",
+          "sanitation",
+          "other"
+        ],
+        "effective_dated": true,
+        "protected": true,
+        "citation": "none stated"
+      },
+      {
+        "code": "use_discontinued_on",
+        "label": "Use discontinued on (retention anchor)",
+        "subject_kind": "asset",
+        "value_type": "date",
+        "effective_dated": true,
+        "protected": true,
+        "citation": "21 CFR 117.315(b) as retrieved 2026-10-30; counsel to confirm; unverified"
+      }
+    ],
+    "asset_classes": [
+      {
+        "code": "food.monitoring_instrument",
+        "name": "Food monitoring instrument",
+        "portable": true,
+        "pack_config": {
+          "instrument_file": {
+            "sections": [
+              "instrument",
+              "calibrations",
+              "points",
+              "certificates",
+              "readings_by_instrument",
+              "impact_lists",
+              "corrective_actions",
+              "review_tasks",
+              "retention"
+            ],
+            "cover_facts": [
+              "instrument_type",
+              "range_min",
+              "range_max",
+              "resolution",
+              "control_ref",
+              "control_type"
+            ]
+          }
+        },
+        "citation": "21 CFR 117.165(a)(1); counsel to confirm"
+      }
+    ],
+    "pack_settings": [
+      {
+        "key": "food.release_verification_required",
+        "label": "A second person verifies the release of food-contact work",
+        "type": "bool",
+        "default": false,
+        "protected": true,
+        "citation": "none stated"
+      },
+      {
+        "key": "food.calibration_environment_required",
+        "label": "The calibration record states the environment",
+        "type": "bool",
+        "default": false,
+        "protected": true,
+        "citation": "none stated"
+      },
+      {
+        "key": "food.late_margin_minutes",
+        "label": "Minutes after the work before a Food record is a late entry",
+        "type": "int",
+        "default": 60,
+        "min": 0,
+        "max": 1440,
+        "protected": true,
+        "source_label": "SME working default, to be set by the licensee",
+        "citation": "licensee's own setting; not a source figure"
+      },
+      {
+        "key": "food.show_initials",
+        "label": "Show the performer's initials beside the printed name",
+        "type": "bool",
+        "default": false,
+        "protected": true,
+        "citation": "none stated"
+      },
+      {
+        "key": "food.floor_tap_target",
+        "label": "Taps for a routine floor closeout (working default, to be set with a practitioner)",
+        "type": "int",
+        "default": 3,
+        "min": 1,
+        "max": 10,
+        "protected": false,
+        "citation": "none stated"
+      },
+      {
+        "key": "food.import_max_rows",
+        "label": "Rows per outside-records import file",
+        "type": "int",
+        "default": 5000,
+        "min": 1,
+        "max": 20000,
+        "protected": false,
+        "citation": "none stated"
+      },
+      {
+        "key": "food.report_age_bands",
+        "label": "Age band edges in days for open corrective actions",
+        "type": "list",
+        "default": [
+          7,
+          30,
+          90
+        ],
+        "protected": false,
+        "source_label": "SME working default, to be confirmed",
+        "citation": "none stated"
+      }
+    ],
+    "calibration_profile": {
+      "code": "food.instrument_calibration",
+      "label": "Instrument calibration and accuracy checks",
+      "citation": "21 CFR 117.165(a)(1); 21 CFR 117.190; counsel to confirm",
+      "kinds": [
+        "calibration",
+        "accuracy_check"
+      ],
+      "required_fields": {
+        "calibration": [
+          "occurred_at",
+          "procedure",
+          "reference_standard",
+          "adjustment_choice",
+          "as_left"
+        ],
+        "accuracy_check": [
+          "occurred_at",
+          "procedure",
+          "reference_standard"
+        ]
+      },
+      "environment_required_setting": "food.calibration_environment_required",
+      "tolerance_modes": [
+        "absolute",
+        "percent_of_reading",
+        "percent_of_span"
+      ],
+      "tolerance_parameter_set": "food.calibration.tolerance_compare",
+      "out_of_tolerance": {
+        "set_out_of_service": true,
+        "notice_type": "food_calibration_out_of_tolerance"
+      },
+      "return_requires_pass": true
+    },
+    "calculation_parameter_sets": [
+      {
+        "code": "food.calibration.tolerance_compare",
+        "calculation": "tolerance_compare",
+        "calculation_version": 1,
+        "parameters": {
+          "compare_rounding": "exact",
+          "rounding_scale": "6"
+        },
+        "approver_verb": "inventory.edit",
+        "effective_from": "2026-11-30",
+        "citation": "customer-set; the comparison is exact; the displayed rounding is to be settled with a metrologist; unverified"
+      }
+    ],
+    "calculation_test_vectors": [
+      {
+        "code": "tolerance_compare.v01",
+        "calculation": "tolerance_compare",
+        "version": 1,
+        "status": "draft",
+        "citation": "Wrenchwell synthetic test vector from the spreadsheet; draft until a metrologist reviews it; no figure here is a regulatory statement",
+        "inputs": {
+          "reading": "100.300000",
+          "reference": "100.000000",
+          "tolerance_mode": "absolute",
+          "tolerance_value": "0.500000"
+        },
+        "parameters": {
+          "compare_rounding": "exact",
+          "rounding_scale": "6"
+        },
+        "expected": {
+          "difference": "0.300000000000",
+          "abs_difference": "0.300000000000",
+          "limit": "0.500000000000",
+          "within_tolerance": "true"
+        }
+      },
+      {
+        "code": "tolerance_compare.v02",
+        "calculation": "tolerance_compare",
+        "version": 1,
+        "status": "draft",
+        "citation": "Wrenchwell synthetic test vector from the spreadsheet; draft until a metrologist reviews it; no figure here is a regulatory statement",
+        "inputs": {
+          "reading": "100.500000",
+          "reference": "100.000000",
+          "tolerance_mode": "absolute",
+          "tolerance_value": "0.500000"
+        },
+        "parameters": {
+          "compare_rounding": "exact",
+          "rounding_scale": "6"
+        },
+        "expected": {
+          "difference": "0.500000000000",
+          "abs_difference": "0.500000000000",
+          "limit": "0.500000000000",
+          "within_tolerance": "true"
+        }
+      },
+      {
+        "code": "tolerance_compare.v03",
+        "calculation": "tolerance_compare",
+        "version": 1,
+        "status": "draft",
+        "citation": "Wrenchwell synthetic test vector from the spreadsheet; draft until a metrologist reviews it; no figure here is a regulatory statement",
+        "inputs": {
+          "reading": "100.500001",
+          "reference": "100.000000",
+          "tolerance_mode": "absolute",
+          "tolerance_value": "0.500000"
+        },
+        "parameters": {
+          "compare_rounding": "exact",
+          "rounding_scale": "6"
+        },
+        "expected": {
+          "difference": "0.500001000000",
+          "abs_difference": "0.500001000000",
+          "limit": "0.500000000000",
+          "within_tolerance": "false"
+        }
+      },
+      {
+        "code": "tolerance_compare.v04",
+        "calculation": "tolerance_compare",
+        "version": 1,
+        "status": "draft",
+        "citation": "Wrenchwell synthetic test vector from the spreadsheet; draft until a metrologist reviews it; no figure here is a regulatory statement",
+        "inputs": {
+          "reading": "99.600000",
+          "reference": "100.000000",
+          "tolerance_mode": "absolute",
+          "tolerance_value": "0.500000"
+        },
+        "parameters": {
+          "compare_rounding": "exact",
+          "rounding_scale": "6"
+        },
+        "expected": {
+          "difference": "-0.400000000000",
+          "abs_difference": "0.400000000000",
+          "limit": "0.500000000000",
+          "within_tolerance": "true"
+        }
+      },
+      {
+        "code": "tolerance_compare.v05",
+        "calculation": "tolerance_compare",
+        "version": 1,
+        "status": "draft",
+        "citation": "Wrenchwell synthetic test vector from the spreadsheet; draft until a metrologist reviews it; no figure here is a regulatory statement",
+        "inputs": {
+          "reading": "100.400000",
+          "reference": "100.000000",
+          "tolerance_mode": "percent_of_reading",
+          "tolerance_value": "0.500000"
+        },
+        "parameters": {
+          "compare_rounding": "exact",
+          "rounding_scale": "6"
+        },
+        "expected": {
+          "difference": "0.400000000000",
+          "abs_difference": "0.400000000000",
+          "limit": "0.502000000000",
+          "within_tolerance": "true"
+        }
+      },
+      {
+        "code": "tolerance_compare.v06",
+        "calculation": "tolerance_compare",
+        "version": 1,
+        "status": "draft",
+        "citation": "Wrenchwell synthetic test vector from the spreadsheet; draft until a metrologist reviews it; no figure here is a regulatory statement",
+        "inputs": {
+          "reading": "102.300000",
+          "reference": "100.000000",
+          "tolerance_mode": "percent_of_reading",
+          "tolerance_value": "0.500000"
+        },
+        "parameters": {
+          "compare_rounding": "exact",
+          "rounding_scale": "6"
+        },
+        "expected": {
+          "difference": "2.300000000000",
+          "abs_difference": "2.300000000000",
+          "limit": "0.511500000000",
+          "within_tolerance": "false"
+        }
+      },
+      {
+        "code": "tolerance_compare.v07",
+        "calculation": "tolerance_compare",
+        "version": 1,
+        "status": "draft",
+        "citation": "Wrenchwell synthetic test vector from the spreadsheet; draft until a metrologist reviews it; no figure here is a regulatory statement",
+        "inputs": {
+          "reading": "0.000000",
+          "reference": "0.000000",
+          "tolerance_mode": "percent_of_reading",
+          "tolerance_value": "0.500000"
+        },
+        "parameters": {
+          "compare_rounding": "exact",
+          "rounding_scale": "6"
+        },
+        "expected": {
+          "difference": "0.000000000000",
+          "abs_difference": "0.000000000000",
+          "limit": "0.000000000000",
+          "within_tolerance": "true"
+        }
+      },
+      {
+        "code": "tolerance_compare.v08",
+        "calculation": "tolerance_compare",
+        "version": 1,
+        "status": "draft",
+        "citation": "Wrenchwell synthetic test vector from the spreadsheet; draft until a metrologist reviews it; no figure here is a regulatory statement",
+        "inputs": {
+          "reading": "50.300000",
+          "reference": "50.000000",
+          "tolerance_mode": "percent_of_span",
+          "tolerance_value": "0.200000",
+          "span": "200.000000"
+        },
+        "parameters": {
+          "compare_rounding": "exact",
+          "rounding_scale": "6"
+        },
+        "expected": {
+          "difference": "0.300000000000",
+          "abs_difference": "0.300000000000",
+          "limit": "0.400000000000",
+          "within_tolerance": "true"
+        }
+      },
+      {
+        "code": "tolerance_compare.v09",
+        "calculation": "tolerance_compare",
+        "version": 1,
+        "status": "draft",
+        "citation": "Wrenchwell synthetic test vector from the spreadsheet; draft until a metrologist reviews it; no figure here is a regulatory statement",
+        "inputs": {
+          "reading": "50.500000",
+          "reference": "50.000000",
+          "tolerance_mode": "percent_of_span",
+          "tolerance_value": "0.200000",
+          "span": "200.000000"
+        },
+        "parameters": {
+          "compare_rounding": "exact",
+          "rounding_scale": "6"
+        },
+        "expected": {
+          "difference": "0.500000000000",
+          "abs_difference": "0.500000000000",
+          "limit": "0.400000000000",
+          "within_tolerance": "false"
+        }
+      },
+      {
+        "code": "tolerance_compare.v10",
+        "calculation": "tolerance_compare",
+        "version": 1,
+        "status": "draft",
+        "citation": "Wrenchwell synthetic test vector from the spreadsheet; draft until a metrologist reviews it; no figure here is a regulatory statement",
+        "inputs": {
+          "reading": "50.300000",
+          "reference": "50.000000",
+          "tolerance_mode": "percent_of_span",
+          "tolerance_value": "0.200000",
+          "span": "0.000000"
+        },
+        "parameters": {
+          "compare_rounding": "exact",
+          "rounding_scale": "6"
+        },
+        "expected": {
+          "error": "span"
+        }
+      },
+      {
+        "code": "tolerance_compare.v11",
+        "calculation": "tolerance_compare",
+        "version": 1,
+        "status": "draft",
+        "citation": "Wrenchwell synthetic test vector from the spreadsheet; draft until a metrologist reviews it; no figure here is a regulatory statement",
+        "inputs": {
+          "reading": "100.050000",
+          "reference": "100.000000",
+          "tolerance_mode": "absolute",
+          "tolerance_value": "0.050000"
+        },
+        "parameters": {
+          "compare_rounding": "exact",
+          "rounding_scale": "1"
+        },
+        "expected": {
+          "difference": "0.050000000000",
+          "abs_difference": "0.050000000000",
+          "limit": "0.050000000000",
+          "within_tolerance": "true"
+        }
+      },
+      {
+        "code": "tolerance_compare.v12",
+        "calculation": "tolerance_compare",
+        "version": 1,
+        "status": "draft",
+        "citation": "Wrenchwell synthetic test vector from the spreadsheet; draft until a metrologist reviews it; no figure here is a regulatory statement",
+        "inputs": {
+          "reading": "100.050000",
+          "reference": "100.000000",
+          "tolerance_mode": "absolute",
+          "tolerance_value": "0.050000"
+        },
+        "parameters": {
+          "compare_rounding": "exact",
+          "rounding_scale": "6"
+        },
+        "expected": {
+          "difference": "0.050000000000",
+          "abs_difference": "0.050000000000",
+          "limit": "0.050000000000",
+          "within_tolerance": "true"
+        }
+      },
+      {
+        "code": "tolerance_compare.v13",
+        "calculation": "tolerance_compare",
+        "version": 1,
+        "status": "draft",
+        "citation": "Wrenchwell synthetic test vector from the spreadsheet; draft until a metrologist reviews it; no figure here is a regulatory statement",
+        "inputs": {
+          "reading": "100.050000",
+          "reference": "100.000000",
+          "tolerance_mode": "absolute",
+          "tolerance_value": "0.050000"
+        },
+        "parameters": {
+          "compare_rounding": "round_half_away",
+          "rounding_scale": "1"
+        },
+        "expected": {
+          "error": "compare_rounding"
+        }
+      }
+    ],
+    "signature_slot_rules": [
+      {
+        "record_type": "fda_corrective_action",
+        "slot_no": 1,
+        "label": "Decision recorded by",
+        "meaning": "food_decision_recorded",
+        "signer_role": "completer",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": [],
+        "allow_override": false,
+        "citation": "none stated"
+      },
+      {
+        "record_type": "fda_corrective_action",
+        "slot_no": 2,
+        "label": "Verified by",
+        "meaning": "food_action_verified",
+        "signer_role": "verifier",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": [
+          "earlier_signer"
+        ],
+        "allow_override": false,
+        "citation": "none stated"
+      },
+      {
+        "record_type": "fda_correction",
+        "slot_no": 1,
+        "label": "Correction recorded by",
+        "meaning": "food_correction_recorded",
+        "signer_role": "completer",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": [],
+        "allow_override": false,
+        "citation": "none stated"
+      },
+      {
+        "record_type": "fda_record_review",
+        "slot_no": 1,
+        "label": "Reviewed by",
+        "meaning": "food_reviewed",
+        "signer_role": "verifier",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": [],
+        "allow_override": false,
+        "citation": "none stated"
+      }
+    ],
+    "clock_templates": [
+      {
+        "code": "food.review_7wd",
+        "name": "Food records review (working days)",
+        "regulated": true,
+        "unit": "working_days",
+        "value": 7,
+        "hard_max_months": 1,
+        "hard_max_action": "warn",
+        "extension_max_count": 1,
+        "start_day_counts": false,
+        "end_inclusive": true,
+        "roll": "none",
+        "counting_status": "unverified",
+        "citation": "21 CFR 117.165(a)(4)(i); counsel to confirm; unverified",
+        "effective_from": "2026-11-30"
+      },
+      {
+        "code": "food.review_calibration",
+        "name": "Calibration record review (placeholder: your food safety person sets it)",
+        "regulated": true,
+        "unit": "days",
+        "value": 30,
+        "hard_max_months": 2,
+        "hard_max_action": "warn",
+        "extension_max_count": 1,
+        "start_day_counts": false,
+        "end_inclusive": true,
+        "roll": "none",
+        "counting_status": "unverified",
+        "citation": "none stated, a reasonable time; your food safety person sets it; unverified",
+        "effective_from": "2026-11-30"
+      }
+    ],
+    "review_task_templates": [
+      {
+        "code": "food.review_corrective_action",
+        "name": "Review a corrective action record",
+        "clock_template_code": "food.review_7wd",
+        "subject_kinds": [
+          "pack_record"
+        ],
+        "create_on_event_code": "pack_record_created",
+        "record_type": "fda_corrective_action",
+        "renews_on_complete": false,
+        "assignee_role_template": "food_record_reviewer",
+        "justification_min_length": 10,
+        "complete_by_record": true,
+        "blocks_switch_off": true,
+        "ai_draft": false,
+        "citation": "21 CFR 117.165(a)(4); counsel to confirm"
+      },
+      {
+        "code": "food.review_correction",
+        "name": "Review a correction record",
+        "clock_template_code": "food.review_7wd",
+        "subject_kinds": [
+          "pack_record"
+        ],
+        "create_on_event_code": "pack_record_created",
+        "record_type": "fda_correction",
+        "renews_on_complete": false,
+        "assignee_role_template": "food_record_reviewer",
+        "justification_min_length": 10,
+        "complete_by_record": true,
+        "blocks_switch_off": true,
+        "ai_draft": false,
+        "citation": "21 CFR 117.165(a)(4); counsel to confirm"
+      },
+      {
+        "code": "food.review_calibration",
+        "name": "Review an approved calibration record",
+        "clock_template_code": "food.review_calibration",
+        "subject_kinds": [
+          "calibration_record"
+        ],
+        "create_on_event_code": "calibration_approved",
+        "renews_on_complete": false,
+        "assignee_role_template": "food_record_reviewer",
+        "justification_min_length": 10,
+        "complete_by_record": true,
+        "blocks_switch_off": true,
+        "ai_draft": false,
+        "citation": "21 CFR 117.165(a)(4); counsel to confirm"
+      }
+    ],
+    "qualification_requirements": [
+      {
+        "code": "food_qualified_individual_review",
+        "qualification_type": {
+          "code": "food_qualified_individual",
+          "name": "Food qualified individual (your own definition)",
+          "requires_evidence": false,
+          "requires_expiry": false,
+          "person_only": true
+        },
+        "subject_kind": "record_type",
+        "subject_ref": "fda_record_review",
+        "slot_no": 1,
+        "mode": "warn",
+        "check_at": [
+          "signing"
+        ],
+        "citation": "21 CFR 117.180; counsel to confirm; unverified",
+        "status": "unverified"
+      }
+    ],
+    "retention_policies": [
+      {
+        "record_type": "food_broken_part",
+        "clock_slot": 1,
+        "period_value": 2,
+        "period_unit": "year",
+        "basis": "regulation",
+        "floor_value": 2,
+        "floor_unit": "year",
+        "anchor_kind": "own_event",
+        "anchor_event": "created",
+        "effective_from": "2026-11-30",
+        "status": "unverified",
+        "citation": "21 CFR 117.315(a)(1) as retrieved 2026-10-30 (at least 2 years after the record was prepared); counsel to confirm; unverified"
+      },
+      {
+        "record_type": "fda_corrective_action",
+        "clock_slot": 1,
+        "period_value": 2,
+        "period_unit": "year",
+        "basis": "regulation",
+        "floor_value": 2,
+        "floor_unit": "year",
+        "anchor_kind": "own_event",
+        "anchor_event": "created",
+        "effective_from": "2026-11-30",
+        "status": "unverified",
+        "citation": "21 CFR 117.315(a)(1) as retrieved 2026-10-30 (at least 2 years after the record was prepared); counsel to confirm; unverified"
+      },
+      {
+        "record_type": "fda_correction",
+        "clock_slot": 1,
+        "period_value": 2,
+        "period_unit": "year",
+        "basis": "regulation",
+        "floor_value": 2,
+        "floor_unit": "year",
+        "anchor_kind": "own_event",
+        "anchor_event": "created",
+        "effective_from": "2026-11-30",
+        "status": "unverified",
+        "citation": "21 CFR 117.315(a)(1) as retrieved 2026-10-30 (at least 2 years after the record was prepared); counsel to confirm; unverified"
+      },
+      {
+        "record_type": "fda_record_review",
+        "clock_slot": 1,
+        "period_value": 2,
+        "period_unit": "year",
+        "basis": "regulation",
+        "floor_value": 2,
+        "floor_unit": "year",
+        "anchor_kind": "own_event",
+        "anchor_event": "created",
+        "effective_from": "2026-11-30",
+        "status": "unverified",
+        "citation": "21 CFR 117.315(a)(1) as retrieved 2026-10-30 (at least 2 years after the record was prepared); counsel to confirm; unverified"
+      },
+      {
+        "record_type": "calibration_record",
+        "clock_slot": 1,
+        "applies_to_class_code": "food.monitoring_instrument",
+        "period_value": 2,
+        "period_unit": "year",
+        "basis": "regulation",
+        "floor_value": 2,
+        "floor_unit": "year",
+        "anchor_kind": "own_event",
+        "anchor_event": "created",
+        "effective_from": "2026-11-30",
+        "status": "unverified",
+        "citation": "21 CFR 117.315(a)(1) as retrieved 2026-10-30 (at least 2 years after the record was prepared); counsel to confirm; unverified"
+      },
+      {
+        "record_type": "calibration_record",
+        "clock_slot": 2,
+        "applies_to_class_code": "food.monitoring_instrument",
+        "period_value": 2,
+        "period_unit": "year",
+        "basis": "regulation",
+        "floor_value": 2,
+        "floor_unit": "year",
+        "anchor_kind": "linked_record_event",
+        "anchor_event": "asset.retired",
+        "anchor_link_relation": "calibration_record.asset",
+        "effective_from": "2026-11-30",
+        "status": "unverified",
+        "citation": "21 CFR 117.315(b) as retrieved 2026-10-30 (at least 2 years after use of the equipment is discontinued); counsel to confirm; unverified"
+      },
+      {
+        "record_type": "calibration_record",
+        "clock_slot": 2,
+        "applies_to_class_code": "food.monitoring_instrument",
+        "period_value": 2,
+        "period_unit": "year",
+        "basis": "regulation",
+        "floor_value": 2,
+        "floor_unit": "year",
+        "anchor_kind": "linked_record_event",
+        "anchor_event": "asset.disposed",
+        "anchor_link_relation": "calibration_record.asset",
+        "effective_from": "2026-11-30",
+        "status": "unverified",
+        "citation": "21 CFR 117.315(b) as retrieved 2026-10-30 (at least 2 years after use of the equipment is discontinued); counsel to confirm; unverified"
+      },
+      {
+        "record_type": "calibration_record",
+        "clock_slot": 2,
+        "applies_to_class_code": "food.monitoring_instrument",
+        "period_value": 2,
+        "period_unit": "year",
+        "basis": "regulation",
+        "floor_value": 2,
+        "floor_unit": "year",
+        "anchor_kind": "linked_record_event",
+        "anchor_event": "asset.attribute:use_discontinued_on",
+        "anchor_link_relation": "calibration_record.asset",
+        "effective_from": "2026-11-30",
+        "status": "unverified",
+        "citation": "21 CFR 117.315(b) as retrieved 2026-10-30 (at least 2 years after use of the equipment is discontinued); counsel to confirm; unverified"
+      }
+    ],
+    "site_file": {
+      "food_calibration": [
+        "calibration_record"
+      ],
+      "food_sanitation": [
+        "fda_outside_record",
+        "fda_imported_record"
+      ],
+      "food_corrective_actions": [
+        "fda_corrective_action",
+        "fda_correction"
+      ],
+      "food_lubricants": [
+        "food_broken_part"
+      ],
+      "food_reviews": [
+        "fda_record_review"
+      ]
+    },
+    "packet_required_items": [
+      {
+        "record_type": "instrument",
+        "item_code": "calibration_record_review",
+        "label": "Review of the calibration records on file",
+        "item_kind": "record",
+        "sort_order": 1,
+        "source_ref": {
+          "record_type": "fda_record_review",
+          "found_on_field": "reviewed_at"
+        },
+        "citation": "none stated"
+      }
+    ]
+  }
+}

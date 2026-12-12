@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- ROUTE: /locations/new -->
+<!-- SCREEN: SCR-AST-002 scr-ast-location-add | kind: add | roles: ADM C; PLN C -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add location - Wrenchwell mockup scr-ast-location-add</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-ast-location-add" data-screen-no="SCR-AST-002" data-module="ast" data-route="/locations/new" data-kind="add">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Locations" data-group="assets"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-ast-location-add (SCR-AST-002)</span>
+    <span><b>Viewing as:</b> Planner (PLN)</span>
+    <span><b>Route:</b> <code>/locations/new</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-ast-asset-list.html">Assets</a></li><li><a href="scr-ast-location-list.html">Locations</a></li><li aria-current="page">Add location</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Add location</h1><p class="ww-sub">Place a new node under a parent location.</p></div>
+    <div class="ww-mainaction"><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span><button class="ww-btn ww-btn--primary" type="submit" form="f-default">Save location</button></div>
+  </div>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default</a><a href="#s-validation">Validation</a><a href="#s-conflict">Conflict</a><a href="#s-denied">Denied</a><a href="#s-error">Error</a><a href="#s-saved">Saved (toast)</a><a href="#s-unsaved">Unsaved changes</a>
+  </div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+      <form class="ww-form" id="f-default" onsubmit="return false" aria-label="Add location"><div class="ww-field"><label for="a-name">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="a-name" type="text" value="Pump room"></div><div class="ww-field"><label for="a-type">Node type <span class="ww-req">(required)</span></label><select class="ww-select" id="a-type" aria-describedby="a-type-h"><option>Building</option><option>Area</option><option selected>Room</option><option>Site (use Add site instead)</option></select><span class="ww-hint" id="a-type-h">Choosing Site sends you to Add site.</span></div><div class="ww-field"><label for="a-parent">Parent location <span class="ww-req">(required)</span></label><select class="ww-select" id="a-parent" aria-describedby="a-parent-h"><option selected>Northgate Plant / Building A / Line 1</option><option>Northgate Plant / Building A</option></select><span class="ww-hint" id="a-parent-h">A parent cannot be the node itself or one of its own descendants.</span></div><div class="ww-field"><label for="a-code">Short code <span class="ww-req">(required)</span></label><input class="ww-input" id="a-code" type="text" value="PR"></div><div class="ww-field"><label for="a-desc">Description <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="a-desc">Transfer and coolant pumps.</textarea></div><div class="ww-field"><label for="a-ext">External key <span class="ww-req">(optional)</span></label><input class="ww-input" id="a-ext" type="text" value="LOC-0042" aria-describedby="a-ext-h"><span class="ww-hint" id="a-ext-h">Used to match records on re-import.</span></div><div class="ww-formfoot"><a class="ww-btn" href="scr-ast-location-list.html">Cancel</a></div></form>
+    </section>
+
+    <section class="ww-state" id="s-validation" aria-label="State: validation">
+      <div class="ww-state-title">State: validation</div>
+      <div class="ww-pagehead"><div class="ww-muted mock-aid">Page head in this state</div><div class="ww-mainaction"><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span><button class="ww-btn ww-btn--primary" type="submit" form="f-validation">Save location</button></div></div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Fix 2 fields before saving</h2><p>Name is required. Short code PR is already used under this parent.</p></div></div><form class="ww-form" id="f-validation" onsubmit="return false" aria-label="Add location"><div class="ww-field is-invalid"><label for="v-name">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="v-name" type="text" value="" aria-describedby="v-name-h"><span class="ww-error" id="v-name-h">Name is required.</span></div><div class="ww-field"><label for="v-type">Node type <span class="ww-req">(required)</span></label><select class="ww-select" id="v-type" aria-describedby="v-type-h"><option>Building</option><option>Area</option><option selected>Room</option><option>Site (use Add site instead)</option></select><span class="ww-hint" id="v-type-h">Choosing Site sends you to Add site.</span></div><div class="ww-field"><label for="v-parent">Parent location <span class="ww-req">(required)</span></label><select class="ww-select" id="v-parent" aria-describedby="v-parent-h"><option selected>Northgate Plant / Building A / Line 1</option><option>Northgate Plant / Building A</option></select><span class="ww-hint" id="v-parent-h">A parent cannot be the node itself or one of its own descendants.</span></div><div class="ww-field is-invalid"><label for="v-code">Short code <span class="ww-req">(required)</span></label><input class="ww-input" id="v-code" type="text" value="PR" aria-describedby="v-code-h"><span class="ww-error" id="v-code-h">Short code PR is already used under this parent.</span></div><div class="ww-field"><label for="v-desc">Description <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="v-desc">Transfer and coolant pumps.</textarea></div><div class="ww-field"><label for="v-ext">External key <span class="ww-req">(optional)</span></label><input class="ww-input" id="v-ext" type="text" value="LOC-0042" aria-describedby="v-ext-h"><span class="ww-hint" id="v-ext-h">Used to match records on re-import.</span></div><div class="ww-formfoot"><a class="ww-btn" href="scr-ast-location-list.html">Cancel</a></div></form>
+    </section>
+
+    <section class="ww-state" id="s-conflict" aria-label="State: conflict">
+      <div class="ww-state-title">State: conflict</div>
+      <div class="ww-pagehead"><div class="ww-muted mock-aid">Page head in this state</div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="submit" form="f-conflict" disabled aria-describedby="why-s-conflict">Save location</button><p class="ww-why" id="why-s-conflict"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Unavailable until the duplicate or newer change is resolved.</p></div></div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Duplicate or changed elsewhere</h2><p>Short code PR was just created under Line 1 by Sam Supervisor (2026-10-30 09:12). Choose another code or open the existing location.</p><div class="ww-actions"><a class="ww-btn" href="scr-ast-location-detail.html">Open existing</a></div></div></div><form class="ww-form" id="f-conflict" onsubmit="return false" aria-label="Add location"><div class="ww-field"><label for="c-name">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="c-name" type="text" value="Pump room" disabled></div><div class="ww-field"><label for="c-type">Node type <span class="ww-req">(required)</span></label><select class="ww-select" id="c-type" disabled aria-describedby="c-type-h"><option>Building</option><option>Area</option><option selected>Room</option><option>Site (use Add site instead)</option></select><span class="ww-hint" id="c-type-h">Choosing Site sends you to Add site.</span></div><div class="ww-field"><label for="c-parent">Parent location <span class="ww-req">(required)</span></label><select class="ww-select" id="c-parent" disabled aria-describedby="c-parent-h"><option selected>Northgate Plant / Building A / Line 1</option><option>Northgate Plant / Building A</option></select><span class="ww-hint" id="c-parent-h">A parent cannot be the node itself or one of its own descendants.</span></div><div class="ww-field"><label for="c-code">Short code <span class="ww-req">(required)</span></label><input class="ww-input" id="c-code" type="text" value="PR" disabled></div><div class="ww-field"><label for="c-desc">Description <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="c-desc" disabled>Transfer and coolant pumps.</textarea></div><div class="ww-field"><label for="c-ext">External key <span class="ww-req">(optional)</span></label><input class="ww-input" id="c-ext" type="text" value="LOC-0042" disabled aria-describedby="c-ext-h"><span class="ww-hint" id="c-ext-h">Used to match records on re-import.</span></div><div class="ww-formfoot"><a class="ww-btn" href="scr-ast-location-list.html">Cancel</a></div></form>
+    </section>
+
+    <section class="ww-state" id="s-denied" aria-label="State: denied">
+      <div class="ww-state-title">State: denied</div>
+      <div class="ww-pagehead"><div class="ww-muted mock-aid">Page head in this state</div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="submit" form="f-denied" disabled aria-describedby="why-s-denied">Save location</button><p class="ww-why" id="why-s-denied"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for your role. Ask an administrator or planner to add locations.</p></div></div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You do not have permission to add locations</h2><p>Add location needs Administrator or Planner rights.</p></div></div><form class="ww-form" id="f-denied" onsubmit="return false" aria-label="Add location"><div class="ww-field"><label for="d-name">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="d-name" type="text" value="Pump room" disabled></div><div class="ww-field"><label for="d-type">Node type <span class="ww-req">(required)</span></label><select class="ww-select" id="d-type" disabled aria-describedby="d-type-h"><option>Building</option><option>Area</option><option selected>Room</option><option>Site (use Add site instead)</option></select><span class="ww-hint" id="d-type-h">Choosing Site sends you to Add site.</span></div><div class="ww-field"><label for="d-parent">Parent location <span class="ww-req">(required)</span></label><select class="ww-select" id="d-parent" disabled aria-describedby="d-parent-h"><option selected>Northgate Plant / Building A / Line 1</option><option>Northgate Plant / Building A</option></select><span class="ww-hint" id="d-parent-h">A parent cannot be the node itself or one of its own descendants.</span></div><div class="ww-field"><label for="d-code">Short code <span class="ww-req">(required)</span></label><input class="ww-input" id="d-code" type="text" value="PR" disabled></div><div class="ww-field"><label for="d-desc">Description <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="d-desc" disabled>Transfer and coolant pumps.</textarea></div><div class="ww-field"><label for="d-ext">External key <span class="ww-req">(optional)</span></label><input class="ww-input" id="d-ext" type="text" value="LOC-0042" disabled aria-describedby="d-ext-h"><span class="ww-hint" id="d-ext-h">Used to match records on re-import.</span></div><div class="ww-formfoot"><a class="ww-btn" href="scr-ast-location-list.html">Cancel</a></div></form><span class="ww-btn-why">Save is unavailable: your role (Supervisor) can view locations only.</span>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The location could not be saved</h2><p>The request failed. Nothing was changed. Reference: ERR-2C91.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-saved" aria-label="State: saved (toast)">
+      <div class="ww-state-title">State: saved (rule 9.10)</div>
+      <div class="ww-toastregion is-static"><div class="ww-toast" role="status"><span>Location saved.</span></div></div><p class="ww-hint mock-aid">After Save the toast says what was saved, is announced, and lasts about 4 seconds. Undo is not offered: this save is not reversed with one click.</p>
+    </section>
+
+    <section class="ww-state" id="s-unsaved" aria-label="State: unsaved changes">
+      <div class="ww-state-title">State: unsaved changes (leaving the page, rule 9.10)</div>
+      <div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-modal="true" aria-label="Leave this page?"><h2>Leave this page?</h2><p>Your changes will be lost.</p><div class="ww-dialog-actions"><button type="button" class="ww-btn ww-btn--primary">Keep editing</button><button type="button" class="ww-btn ww-btn--danger">Leave and discard</button></div></div></div>
+    </section>
+
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+<script>/* mockup-only: a save shows the toast and clears the unsaved tag (rule 9.10) */document.addEventListener("submit",function(e){if(window.WWShell){WWShell.saved("Location saved.");}});</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "comment": "Run 9 R1b (QA, red first) PEN-03 minimum wait: ClockInstantMath.EarliestClose(startAt, length, unit, siteTzId). Hours are absolute (startAt + n real hours); days are n site-local calendar days later at the local start time, resolved with SiteDateMath.ResolveLocalTime (inside a DST gap the first valid minute after the gap; inside an overlap the earlier occurrence). America/Chicago 2027 changes: 2027-03-14 and 2027-11-07. Synthetic.",
+  "cases": [
+    { "id": "W1", "source": "PEN-03-AC1 (1 hour, block)", "zone": "America/Chicago", "startAt": "2027-06-10T19:30:00Z", "length": 1, "unit": "hours", "expected": "2027-06-10T20:30:00Z" },
+    { "id": "W2", "source": "PEN-03-AC4 (2 days across the spring change: 09:00 CST to 09:00 CDT, 47 real hours)", "zone": "America/Chicago", "startAt": "2027-03-13T15:00:00Z", "length": 2, "unit": "days", "expected": "2027-03-15T14:00:00Z" },
+    { "id": "W3", "source": "1 day across the autumn change: 09:00 CDT to 09:00 CST (25 real hours)", "zone": "America/Chicago", "startAt": "2027-11-06T14:00:00Z", "length": 1, "unit": "days", "expected": "2027-11-07T15:00:00Z" },
+    { "id": "W4", "source": "2 hours across the spring change stay 2 real hours", "zone": "America/Chicago", "startAt": "2027-03-14T07:30:00Z", "length": 2, "unit": "hours", "expected": "2027-03-14T09:30:00Z" },
+    { "id": "W5", "source": "1 day landing in the spring gap (02:30 does not exist on 2027-03-14): the first valid minute after it, 03:00 CDT", "zone": "America/Chicago", "startAt": "2027-03-13T08:30:00Z", "length": 1, "unit": "days", "expected": "2027-03-14T08:00:00Z" },
+    { "id": "W6", "source": "1 day landing in the autumn overlap (01:30 twice on 2027-11-07): the earlier occurrence, 01:30 CDT", "zone": "America/Chicago", "startAt": "2027-11-06T06:30:00Z", "length": 1, "unit": "days", "expected": "2027-11-07T06:30:00Z" },
+    { "id": "W7", "source": "days in a zone without DST are 24-hour days", "zone": "Etc/UTC", "startAt": "2027-12-31T10:00:00Z", "length": 3, "unit": "days", "expected": "2028-01-03T10:00:00Z" }
+  ]
+}

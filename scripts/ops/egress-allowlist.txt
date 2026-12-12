@@ -1,0 +1,52 @@
+# Reviewed absolute addresses for scripts/ops/egress-scan (PLT-04 AC3). One regular expression per line, then
+# "  # " and the reason. "third-party:" limits an entry to files that are not Wrenchwell's own (library assemblies).
+# Every entry is a string that is never requested by the installed product: an identifier, a documentation or licence
+# link shown as text, or signature metadata. Adding a line needs the reason and a review (docs/security/egress.md).
+# Reviewed 2026-10-31 (R6a) against the API, Worker and Tools build output and the production web build.
+
+# --- Wrenchwell's own assemblies and web build
+^http://schemas\.xmlsoap\.org/ws/2005/05/identity/claims/  # .NET ClaimTypes constants compiled into Wrenchwell.Api (claim identifiers, not addresses)
+^http://schemas\.microsoft\.com/ws/2008/06/identity/claims/  # .NET ClaimTypes constants (claim identifiers)
+^https://registry\.npmjs\.org/(@angular/[a-z-]+|jsqr|rxjs|tslib)$  # package source column of docs/licence-register.md, embedded in Wrenchwell.Modules.Operations for the About screen (text)
+^https://github\.com/(dotnet/aspnetcore|dotnet/roslyn|microsoft/vstest|npgsql/npgsql|npgsql/efcore\.pg|Azure/azure-sdk-for-net|aws/aws-sdk-net)$  # project URL column of the embedded licence register (text)
+^https://docs\.microsoft\.com/ef/core/$  # project URL column of the embedded licence register (text)
+^https://asp\.net/$  # project URL column of the embedded licence register (text)
+^http://www\.mimekit\.net/$  # project URL column of the embedded licence register (text)
+^http://www\.apache\.org/licenses/(LICENSE-2\.0)?$  # licence text in frontend/dist/wrenchwell-web/3rdpartylicenses.txt (not served: the image copies browser/ only)
+^https://angular\.dev/license$  # licence text in 3rdpartylicenses.txt (not served)
+
+# --- third-party library assemblies (strings inside NuGet packages; the product never opens them)
+third-party:^https?://www\.microsoft\.com(0|/pki/certs/[A-Za-z0-9_.-]+\.crt0?)?/?$  # Authenticode signature and timestamp certificate metadata of signed Microsoft assemblies ("0" is the ASN.1 byte after the string)
+third-party:^http://(crl|crt|ocsp)\.(sectigo|usertrust|comodoca)\.com  # Authenticode certificate chain metadata of the signed BouncyCastle.Cryptography assembly (assemblies are not revocation-checked at load on Linux)
+third-party:^https?://sectigo\.com/  # same signature metadata (CPS link)
+third-party:^https?://(aka\.ms|go\.microsoft\.com|learn\.microsoft\.com|docs\.microsoft\.com)/  # documentation links in exception and warning messages
+third-party:^https?://github\.com/  # project, issue and source links in library messages and metadata
+third-party:^https?://schemas\.(microsoft\.com|xmlsoap\.org)/  # XML and claim namespace identifiers
+third-party:^https?://openid\.net/specs/  # JWT/OpenID specification identifiers in Microsoft.IdentityModel
+third-party:^https?://www\.npgsql\.org/  # documentation links in Npgsql exception messages
+third-party:^https?://www\.postgresql\.org/docs/  # documentation links in Npgsql.EntityFrameworkCore.PostgreSQL messages
+third-party:^https://wa\.me/$  # QRCoder payload template (WhatsApp QR content builder), not used by Wrenchwell; a QR content format, never requested
+third-party:^http://maps\.google\.com/maps\?q=$  # QRCoder payload template (geolocation QR content builder), not used by Wrenchwell
+third-party:^https://mds3\.fido\.tools/  # Fido2NetLib (C-02): address of the optional FIDO metadata service; Wrenchwell does not configure the metadata service, so it is never requested
+third-party:^https://nsec\.rocks/  # NSec.Cryptography (Fido2 dependency): documentation link in its native-library load error message
+^http://:[0-9]+$  # Caddy site address with no host (deploy/Caddyfile "http://:8080 {"): a local listener on that port, never an outbound address
+third-party:^https?://(www\.)?docs\.oasis-open\.org/(wss|ws-rx|ws-sx|ws-tx)/  # C-01 SAML: OASIS WS-Security, WS-ReliableMessaging, WS-SecureConversation/Trust and WS-AtomicTransaction namespace identifiers in ITfoxtec.Identity.Saml2, Microsoft.IdentityModel.Tokens.Saml/Xml and System.ServiceModel.Primitives (XML names, never requested; Wrenchwell makes no SAML outbound call)
+third-party:^http://www\.oasis-open\.org/committees/security$  # C-01 SAML: OASIS SAML namespace identifier in ITfoxtec.Identity.Saml2
+third-party:^http://schemas\.itfoxtec\.com/ws/2014/02/identity/claims/  # C-01 SAML: ITfoxtec claim type identifiers (saml2nameid, sessionindex, ...), not addresses
+third-party:^http://tempuri\.org/0?$  # System.ServiceModel.Primitives (ITfoxtec dependency): WCF default namespace placeholder
+third-party:^http://Dummy$  # System.ServiceModel.Primitives: placeholder URI in WCF message code, never requested
+third-party:^http://ws-i\.org/profiles/basic-security/core/1\.0$  # System.ServiceModel.Primitives: WS-I Basic Security Profile identifier
+
+# --- Run 18 R2 (E1b, F1963): object storage SDKs, reviewed 2026-12-08 against the API Debug build output. Reached ONLY when
+# Storage:Provider selects the provider (docs/security/egress.md "Run 18"); with Local (the default) none of these is ever requested.
+third-party:^http://(ocsp|cacerts|crl3)\.digicert\.com|^http://www\.digicert\.com/CPS  # Authenticode certificate chain metadata of the signed AWS SDK assemblies (not requested at load)
+third-party:^http://crl\.microsoft\.com/pki/crl/products/  # Authenticode signature metadata of System.Security.Cryptography.ProtectedData
+third-party:^https://opentelemetry\.io/schemas/  # schema identifier constant in Azure.Core / Azure.Storage (no exporter is configured)
+third-party:^http://s3\.amazonaws\.com/doc/2006-03-01/  # XML namespace of the S3 REST responses (an identifier)
+third-party:^https://(s3|s3-fips|s3express-control|s3express-control-fips|s3-object-lambda|s3-object-lambda-fips)(\.dualstack)?(\.us-east-1)?$  # S3 endpoint templates: used only with Storage:Provider=S3 and Storage:S3:Region (the licensee's own bucket)
+third-party:^https://ip-ranges\.amazonaws\.com/ip-ranges\.json$|^https://identitycenter\.amazonaws\.com/$  # AWS SDK utility and SSO profile constants; the product never calls these helpers
+third-party:^http://169\.254\.169\.254$|^http://169\.254\.169\.254/latest/api/token$|^http://169\.254\.169\.254/latest/meta-data/iam/security-credentials/?$|^http://169\.254\.169\.254/metadata/identity/oauth2/token$|^http://169\.254\.169\.254/metadata/instance/compute/location$|^http://\[fd00:ec2::254\]?$|^http://\[fd00:ec2::254\]/latest/api/token$  # instance metadata: the exact base address the SDKs hold (paths appended at run time) and the exact credential paths, nothing else (Gate 4, CSE-C-9); read only by the selected providers credential chain (S3 with an instance role, Azure managed identity)
+third-party:^https://(login\.microsoftonline\.(com|us|de)|login\.chinacloudapi\.cn)(/|$)  # Entra ID authority constants in Azure.Core / MSAL; managed identity on Container Apps uses the platform identity endpoint, these authorities are not requested by the product's ManagedIdentityCredential
+third-party:^https://(management\.azure\.com/|management\.chinacloudapi\.cn|management\.microsoftazure\.de|management\.usgovcloudapi\.net|cognitiveservices\.azure\.com)/?\.default$  # token scope identifiers (strings, not addresses requested)
+third-party:^https://storage\.azure\.com(/\.default)?$  # the Azure Storage token scope identifier (a string sent in the token request, not an address)
+third-party:^https://replyUrlNotSet$|^https://www\.bing\.com$|^https://enterpriseregistration(\.windows\.net/)?$  # MSAL constants for interactive and device sign-in flows the product never uses

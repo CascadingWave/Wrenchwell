@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- ROUTE: /admin/sites/new -->
+<!-- SCREEN: SCR-PLT-002 scr-plt-site-add | kind: add | roles: ADM C -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add site - Wrenchwell mockup scr-plt-site-add</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-plt-site-add" data-screen-no="SCR-PLT-002" data-module="plt" data-route="/admin/sites/new" data-kind="add">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Sites and settings" data-group="admin"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-plt-site-add (SCR-PLT-002)</span>
+    <span><b>Viewing as:</b> Administrator (ADM)</span>
+    <span><b>Route:</b> <code>/admin/sites/new</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-plt-site-list.html">Admin</a></li><li><a href="scr-plt-site-list.html">Sites</a></li><li aria-current="page">Add site</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Add site</h1><p class="ww-sub">Creates the site and its root location node.</p><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="#s-saved">Save site</a></div>
+  </div>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default</a><a href="#s-validation">Validation</a><a href="#s-saving">Saving</a><a href="#s-conflict">Conflict</a><a href="#s-denied">Permission denied</a><a href="#s-error">Error</a>
+  <a href="#s-saved">Saved and unsaved guard</a></div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+<form class="ww-form ww-form--wide"><div class="ww-grid2">
+<div class="ww-field"><label for="sn">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="sn" type="text" value="Harbor Annex (HA4)"></div><div class="ww-field"><label for="sa">Address <span class="ww-req">(optional)</span></label><input class="ww-input" id="sa" type="text" value="1 Sample Street, Springfield"></div><div class="ww-field"><label for="sc">Coordinates <span class="ww-req">(optional)</span></label><input class="ww-input" id="sc" type="text" value="39.7817, -89.6501"><span class="ww-hint">Latitude, longitude</span></div><div class="ww-field"><label for="tz">Time zone <span class="ww-req">(required)</span></label><select class="ww-select" id="tz"><option></option><option selected>America/Chicago</option><option>America/New_York</option></select></div><div class="ww-field"><label for="cn">Contact name <span class="ww-req">(optional)</span></label><input class="ww-input" id="cn" type="text" value="Sam Supervisor"></div><div class="ww-field"><label for="cd">Contact details <span class="ww-req">(optional)</span></label><input class="ww-input" id="cd" type="text" value="site.contact@example.test"></div></div></form><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="button">Save site</button><a class="ww-btn" href="#s-default">Cancel</a></div>
+    </section>
+
+    <section class="ww-state" id="s-validation" aria-label="State: validation">
+      <div class="ww-state-title">State: validation</div>
+<form class="ww-form ww-form--wide"><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>Fix 2 fields before saving</h2><p>Name (required): enter a site name<br>Time zone (required): choose the site time zone</p></div></div><div class="ww-grid2">
+<div class="ww-field is-invalid"><label for="sn">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="sn" type="text" value="" aria-invalid="true"><span class="ww-error" id="sn-e">Enter a site name</span></div><div class="ww-field"><label for="sa">Address <span class="ww-req">(optional)</span></label><input class="ww-input" id="sa" type="text" value="1 Sample Street, Springfield"></div><div class="ww-field"><label for="sc">Coordinates <span class="ww-req">(optional)</span></label><input class="ww-input" id="sc" type="text" value="39.7817, -89.6501"><span class="ww-hint">Latitude, longitude</span></div><div class="ww-field is-invalid"><label for="tz">Time zone <span class="ww-req">(required)</span></label><select class="ww-select" id="tz"><option selected></option><option>America/Chicago</option><option>America/New_York</option></select><span class="ww-error" id="tz-e">Choose a time zone</span></div><div class="ww-field"><label for="cn">Contact name <span class="ww-req">(optional)</span></label><input class="ww-input" id="cn" type="text" value="Sam Supervisor"></div><div class="ww-field"><label for="cd">Contact details <span class="ww-req">(optional)</span></label><input class="ww-input" id="cd" type="text" value="site.contact@example.test"></div></div></form><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="button">Save site</button><a class="ww-btn" href="#s-default">Cancel</a></div>
+    </section>
+
+    <section class="ww-state" id="s-saving" aria-label="State: saving">
+      <div class="ww-state-title">State: saving</div>
+<form class="ww-form ww-form--wide"><div class="ww-grid2">
+<div class="ww-field"><label for="sn">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="sn" type="text" value="Harbor Annex (HA4)"></div><div class="ww-field"><label for="sa">Address <span class="ww-req">(optional)</span></label><input class="ww-input" id="sa" type="text" value="1 Sample Street, Springfield"></div><div class="ww-field"><label for="sc">Coordinates <span class="ww-req">(optional)</span></label><input class="ww-input" id="sc" type="text" value="39.7817, -89.6501"><span class="ww-hint">Latitude, longitude</span></div><div class="ww-field"><label for="tz">Time zone <span class="ww-req">(required)</span></label><select class="ww-select" id="tz"><option></option><option selected>America/Chicago</option><option>America/New_York</option></select></div><div class="ww-field"><label for="cn">Contact name <span class="ww-req">(optional)</span></label><input class="ww-input" id="cn" type="text" value="Sam Supervisor"></div><div class="ww-field"><label for="cd">Contact details <span class="ww-req">(optional)</span></label><input class="ww-input" id="cd" type="text" value="site.contact@example.test"></div></div></form><div role="status" class="ww-card"><div class="ww-progress"><i></i></div><div class="ww-loading">Saving site...</div></div>
+    </section>
+
+    <section class="ww-state" id="s-conflict" aria-label="State: conflict">
+      <div class="ww-state-title">State: conflict</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>A site named Riverside Depot (RD2) already exists</h2><p>Site names must be unique within the organization. The same name in another organization is allowed. Choose a different name.</p></div></div><form class="ww-form ww-form--wide"><div class="ww-grid2">
+<div class="ww-field"><label for="sn">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="sn" type="text" value="Harbor Annex (HA4)"></div><div class="ww-field"><label for="sa">Address <span class="ww-req">(optional)</span></label><input class="ww-input" id="sa" type="text" value="1 Sample Street, Springfield"></div><div class="ww-field"><label for="sc">Coordinates <span class="ww-req">(optional)</span></label><input class="ww-input" id="sc" type="text" value="39.7817, -89.6501"><span class="ww-hint">Latitude, longitude</span></div><div class="ww-field"><label for="tz">Time zone <span class="ww-req">(required)</span></label><select class="ww-select" id="tz"><option></option><option selected>America/Chicago</option><option>America/New_York</option></select></div><div class="ww-field"><label for="cn">Contact name <span class="ww-req">(optional)</span></label><input class="ww-input" id="cn" type="text" value="Sam Supervisor"></div><div class="ww-field"><label for="cd">Contact details <span class="ww-req">(optional)</span></label><input class="ww-input" id="cd" type="text" value="site.contact@example.test"></div></div></form>
+    </section>
+
+    <section class="ww-state" id="s-denied" aria-label="State: permission denied">
+      <div class="ww-state-title">State: permission denied</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>You do not have permission to add a site</h2><p>requires Organization administrator (ADM C)</p></div></div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" disabled aria-describedby="why1" aria-describedby="why1">Add a site</button><p class="ww-why" id="why1"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Disabled: requires Organization administrator (ADM C)</p></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>The site could not be saved</h2><p>Nothing was changed. Reference: ERR-2C91.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+<section class="ww-state" id="s-saved" aria-label="State: saved and unsaved-changes guard">
+      <div class="ww-state-title">State: saved and unsaved-changes guard</div>
+<div class="mock-aid"><div class="ww-toastregion is-static" role="status"><div class="ww-toast"><span>Site Harbor Annex (HA4) saved.</span></div></div>
+<p><span class="ww-dirty"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></p>
+<div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-label="Leave this page? (sample)"><h2>Leave this page?</h2><p>Your changes will be lost.</p><div class="ww-dialog-actions"><button type="button" class="ww-btn ww-btn--primary">Keep editing</button><button type="button" class="ww-btn ww-btn--danger">Leave and discard</button></div></div></div>
+</div>
+    </section>
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

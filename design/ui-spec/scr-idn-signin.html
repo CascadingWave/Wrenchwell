@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- ROUTE: /sign-in and /operator/sign-in -->
+<!-- SCREEN: SCR-IDN-012 scr-idn-signin | kind: flow | roles: PUB -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - Wrenchwell mockup scr-idn-signin</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-idn-signin" data-screen-no="SCR-IDN-012" data-module="idn" data-route="/sign-in and /operator/sign-in" data-kind="flow">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-bare">
+<header class="ww-top">
+  <a class="ww-brandname" href="#main">Wrenchwell</a>
+  <span class="ww-spacer"></span>
+</header>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-idn-signin (SCR-IDN-012)</span>
+  <span><b>Viewing as:</b> Public (PUB), not signed in</span>
+  <span><b>Route:</b> <code>/sign-in and /operator/sign-in</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="#">Wrenchwell</a></li><li aria-current="page">Sign in</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Sign in</h1><p class="ww-sub">Steps are states: credentials, authenticator code, recovery code, passkey, company sign-in.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Credentials (tenant route)</a><a href="#s-loading">Loading</a><a href="#s-code">Authenticator code</a><a href="#s-recovery">Recovery code</a><a href="#s-passkey">Passkey</a><a href="#s-sso">Single sign-on redirect</a><a href="#s-operator">Operator realm route</a><a href="#s-validation">Validation</a><a href="#s-error">Error (generic, no account enumeration)</a><a href="#s-lockedout">Locked out</a><a href="#s-unavailable">Unavailable</a><a href="#s-timedout">Session timed out</a><a href="#s-ssodown">Single sign-on provider unavailable</a><a href="#s-clock">Wrong device clock</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: credentials (tenant route)">
+<div class="ww-state-title">State: credentials (tenant route)</div>
+<div class="ww-card"><h2>Sign in</h2><form class="ww-form" onsubmit="return false"><div class="ww-field"><label for="em">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="em" type="email" value="pat.planner@example.test"></div><div class="ww-field"><label for="pw">Password <span class="ww-req">(required)</span></label><input class="ww-input" id="pw" type="password" value=""></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button><a class="ww-btn" href="#s-sso">Sign in with company account</a><a href="scr-idn-password-reset.html">Forgot password</a></div></form></div>
+</section>
+<section class="ww-state" id="s-loading" aria-label="State: loading">
+<div class="ww-state-title">State: loading</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading sign-in...</div></div>
+</section>
+<section class="ww-state" id="s-code" aria-label="State: authenticator code">
+<div class="ww-state-title">State: authenticator code</div>
+<div class="ww-card"><h2>Enter authenticator code</h2><form class="ww-form" onsubmit="return false"><div class="ww-field"><label for="ac">Authenticator code <span class="ww-req">(required)</span></label><input class="ww-input" id="ac" type="text" value="" aria-describedby="ac-h"><span class="ww-hint" id="ac-h">6-digit code from your authenticator app. A code works within one time step only.</span></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button><a class="ww-btn" href="#s-recovery">Use a recovery code</a><a class="ww-btn" href="#s-passkey">Use a passkey</a></div></form></div>
+</section>
+<section class="ww-state" id="s-recovery" aria-label="State: recovery code">
+<div class="ww-state-title">State: recovery code</div>
+<div class="ww-card"><h2>Use a recovery code</h2><form class="ww-form" onsubmit="return false"><div class="ww-field"><label for="rc">Recovery code <span class="ww-req">(required)</span></label><input class="ww-input" id="rc" type="text" value="" aria-describedby="rc-h"><span class="ww-hint" id="rc-h">Each recovery code works once and its use is logged.</span></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button><a class="ww-btn" href="#s-code">Back to authenticator code</a></div></form></div>
+</section>
+<section class="ww-state" id="s-passkey" aria-label="State: passkey">
+<div class="ww-state-title">State: passkey</div>
+<div class="ww-card"><h2>Use a passkey</h2><div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#8505;</span><div><h2>Passkeys are not available in this version</h2><p>Use your authenticator app or a recovery code.</p></div></div><a class="ww-btn" href="#s-code">Back</a></div>
+</section>
+<section class="ww-state" id="s-sso" aria-label="State: single sign-on redirect">
+<div class="ww-state-title">State: single sign-on redirect</div>
+<div class="ww-card"><h2>Sign in with company account</h2><div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading company sign-in...</div></div><p>You will be sent only to the identity provider your organization configured (Example SSO).</p></div>
+</section>
+<section class="ww-state" id="s-operator" aria-label="State: operator realm route">
+<div class="ww-state-title">State: operator realm route</div>
+<div class="ww-card"><h2>Operator console sign-in</h2><span class="ww-area-tag">Operator console</span><p class="ww-hint">Separate realm for platform operators. A second factor is required; operators without one cannot sign in.</p><form class="ww-form" onsubmit="return false"><div class="ww-field"><label for="em">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="em" type="email" value="pat.planner@example.test"></div><div class="ww-field"><label for="pw">Password <span class="ww-req">(required)</span></label><input class="ww-input" id="pw" type="password" value=""></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button><a class="ww-btn" href="#s-sso">Sign in with company account</a><a href="scr-idn-password-reset.html">Forgot password</a></div></form></div>
+</section>
+<section class="ww-state" id="s-validation" aria-label="State: validation">
+<div class="ww-state-title">State: validation</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Please fix 2 problems before continuing</h2><p>Email: enter your email address.<br>Password is required.</p></div></div><div class="ww-card"><h2>Sign in</h2><form class="ww-form" onsubmit="return false"><div class="ww-field"><label for="em">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="em" type="email" value="pat.planner@example.test"></div><div class="ww-field is-invalid"><label for="pw">Password <span class="ww-req">(required)</span></label><input class="ww-input" id="pw" type="password" value="" aria-invalid="true" aria-describedby="pw-e"><span class="ww-error" id="pw-e">Password is required.</span></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button><a class="ww-btn" href="#s-sso">Sign in with company account</a><a href="scr-idn-password-reset.html">Forgot password</a></div></form></div>
+</section>
+<section class="ww-state" id="s-error" aria-label="State: error (generic, no account enumeration)">
+<div class="ww-state-title">State: error (generic, no account enumeration)</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>We could not sign you in with those details. Check them and try again.</h2><p>The same message is shown for unknown accounts, deactivated users and wrong passwords. Reference: ERR-7F3A.</p></div></div><div class="ww-card"><h2>Sign in</h2><form class="ww-form" onsubmit="return false"><div class="ww-field"><label for="em">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="em" type="email" value="pat.planner@example.test"></div><div class="ww-field"><label for="pw">Password <span class="ww-req">(required)</span></label><input class="ww-input" id="pw" type="password" value=""></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button><a class="ww-btn" href="#s-sso">Sign in with company account</a><a href="scr-idn-password-reset.html">Forgot password</a></div></form></div>
+</section>
+<section class="ww-state" id="s-lockedout" aria-label="State: locked out">
+<div class="ww-state-title">State: locked out</div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span><div><h2>Sign-in is temporarily locked</h2><p>Too many failed attempts. Try again after 2026-10-30 09:45 CDT (Value set by rule data (see Functional Spec)). The correct password is still refused during lockout. An administrator has been alerted.</p></div></div><div class="ww-card"><h2>Sign in</h2><form class="ww-form" onsubmit="return false"><div class="ww-field"><label for="em">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="em" type="email" value="pat.planner@example.test"></div><div class="ww-field"><label for="pw">Password <span class="ww-req">(required)</span></label><input class="ww-input" id="pw" type="password" value=""></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button><a class="ww-btn" href="#s-sso">Sign in with company account</a><a href="scr-idn-password-reset.html">Forgot password</a></div></form></div>
+</section>
+<section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+<div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Sign-in is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly or contact your administrator.</p></div></div>
+</section>
+<section class="ww-state" id="s-timedout" aria-label="State: session timed out">
+<div class="ww-state-title">State: session timed out</div>
+<div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#8505;</span><div><h2>Your session timed out</h2><p>Sign in again to return to where you were (/work-orders/WO-2026-00031). Unsaved work was preserved.</p></div></div><div class="ww-card"><h2>Sign in</h2><form class="ww-form" onsubmit="return false"><div class="ww-field"><label for="em">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="em" type="email" value="pat.planner@example.test"></div><div class="ww-field"><label for="pw">Password <span class="ww-req">(required)</span></label><input class="ww-input" id="pw" type="password" value=""></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button><a class="ww-btn" href="#s-sso">Sign in with company account</a><a href="scr-idn-password-reset.html">Forgot password</a></div></form></div>
+</section>
+<section class="ww-state" id="s-ssodown" aria-label="State: single sign-on provider unavailable">
+<div class="ww-state-title">State: single sign-on provider unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Company sign-in is unavailable</h2><p>Example SSO did not respond. You can sign in with your email and password if your organization allows it.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Sign in with email</a></div></div></div><div class="ww-card"><h2>Sign in</h2><form class="ww-form" onsubmit="return false"><div class="ww-field"><label for="em">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="em" type="email" value="pat.planner@example.test"></div><div class="ww-field"><label for="pw">Password <span class="ww-req">(required)</span></label><input class="ww-input" id="pw" type="password" value=""></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button><a class="ww-btn" href="#s-sso">Sign in with company account</a><a href="scr-idn-password-reset.html">Forgot password</a></div></form></div>
+</section>
+<section class="ww-state" id="s-clock" aria-label="State: wrong device clock">
+<div class="ww-state-title">State: wrong device clock</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>That code was not accepted</h2><p>Your device clock may be wrong. Check that the time is set automatically and try the next code.</p></div></div><div class="ww-card"><h2>Enter authenticator code</h2><form class="ww-form" onsubmit="return false"><div class="ww-field"><label for="ac">Authenticator code <span class="ww-req">(required)</span></label><input class="ww-input" id="ac" type="text" value="" aria-describedby="ac-h"><span class="ww-hint" id="ac-h">6-digit code from your authenticator app. A code works within one time step only.</span></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button><a class="ww-btn" href="#s-recovery">Use a recovery code</a><a class="ww-btn" href="#s-passkey">Use a passkey</a></div></form></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

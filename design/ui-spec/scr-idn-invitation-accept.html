@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- ROUTE: /invitation/:token -->
+<!-- SCREEN: SCR-IDN-014 scr-idn-invitation-accept | kind: flow | roles: PUB (token) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accept invitation - Wrenchwell mockup scr-idn-invitation-accept</title>
+<link rel="stylesheet" href="assets/mockups.css">
+<link rel="stylesheet" href="assets/wizard.css">
+</head>
+<body data-screen="scr-idn-invitation-accept" data-screen-no="SCR-IDN-014" data-module="idn" data-route="/invitation/:token" data-kind="flow">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-bare">
+<header class="ww-top">
+  <a class="ww-brandname" href="#main">Wrenchwell</a>
+  <span class="ww-spacer"></span>
+</header>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-idn-invitation-accept (SCR-IDN-014)</span>
+  <span><b>Viewing as:</b> Public (PUB), with invitation token</span>
+  <span><b>Route:</b> <code>/invitation/:token</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-idn-signin.html">Sign in</a></li><li aria-current="page">Accept invitation</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Accept invitation</h1><p class="ww-sub">Set your name and password to activate your account.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default</a><a href="#s-loading">Loading</a><a href="#s-validation">Validation</a><a href="#s-error">Error (expired or withdrawn)</a><a href="#s-lockedout">Locked out</a><a href="#s-unavailable">Unavailable</a><a href="#s-accepted">Accepted</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: default">
+<div class="ww-state-title">State: default</div>
+<nav class="wz-steps" aria-label="Account setup steps"><p class="wz-phoneline"><button type="button" aria-expanded="false" aria-controls="sl-idn1">Step 1 of 3: Set name and password<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></p><ol class="wz-steplist" id="sl-idn1"><li class="wz-step is-current" aria-current="step"><span class="wz-step-in"><span class="wz-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="wz-fill" cx="12" cy="12" r="5"/></svg></span><span class="wz-line1"><span class="wz-num">1</span><span class="wz-label">Set name and password</span></span><span class="wz-word">Current</span></span></li><li class="wz-step is-upcoming"><span class="wz-step-in"><span class="wz-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/></svg></span><span class="wz-line1"><span class="wz-num">2</span><span class="wz-label">Enrol MFA</span></span><span class="wz-word">Upcoming</span></span></li><li class="wz-step is-upcoming"><span class="wz-step-in"><span class="wz-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/></svg></span><span class="wz-line1"><span class="wz-num">3</span><span class="wz-label">Save recovery codes</span></span><span class="wz-word">Upcoming</span></span></li></ol></nav><div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#8505;</span><div><h2>You are invited to Example Org (synthetic)</h2><p>Role: Technician. Site: Northgate Plant (NG1). This invitation is single-use and expires (Value set by rule data (see Functional Spec)). After accepting, you will set up multi-factor sign-in.</p></div></div><div class="ww-card"><h2>Accept invitation</h2><form class="ww-form" onsubmit="return false"><div class="ww-field"><label for="fn">Full name <span class="ww-req">(required)</span></label><input class="ww-input" id="fn" type="text" value="Ivan Invitee"></div><div class="ww-field"><label for="np">New password <span class="ww-req">(required)</span></label><input class="ww-input" id="np" type="password" value="" aria-describedby="np-h"><span class="ww-hint" id="np-h">Policy: length, uniqueness, common-password list. Value set by rule data (see Functional Spec).</span></div><div class="ww-field"><label for="cp">Confirm new password <span class="ww-req">(required)</span></label><input class="ww-input" id="cp" type="password" value=""></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Accept invitation</button></div></form></div>
+</section>
+<section class="ww-state" id="s-loading" aria-label="State: loading">
+<div class="ww-state-title">State: loading</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading invitation...</div></div>
+</section>
+<section class="ww-state" id="s-validation" aria-label="State: validation">
+<div class="ww-state-title">State: validation</div>
+<nav class="wz-steps" aria-label="Account setup steps"><p class="wz-phoneline"><button type="button" aria-expanded="false" aria-controls="sl-idn2">Step 1 of 3: Set name and password<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></p><ol class="wz-steplist" id="sl-idn2"><li class="wz-step is-attention" aria-current="step"><span class="wz-step-in"><span class="wz-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5L21.5 20h-19z"/><path d="M12 10v4.5"/><path d="M12 17.2v.3"/></svg></span><span class="wz-line1"><span class="wz-num">1</span><span class="wz-label">Set name and password</span></span><span class="wz-word">Needs attention</span></span></li><li class="wz-step is-upcoming"><span class="wz-step-in"><span class="wz-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/></svg></span><span class="wz-line1"><span class="wz-num">2</span><span class="wz-label">Enrol MFA</span></span><span class="wz-word">Upcoming</span></span></li><li class="wz-step is-upcoming"><span class="wz-step-in"><span class="wz-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/></svg></span><span class="wz-line1"><span class="wz-num">3</span><span class="wz-label">Save recovery codes</span></span><span class="wz-word">Upcoming</span></span></li></ol></nav><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Please fix 3 problems before continuing</h2><p>Full name is required.<br>New password does not meet the policy.<br>Passwords must match.</p></div></div><div class="ww-card"><h2>Accept invitation</h2><form class="ww-form" onsubmit="return false"><div class="ww-field is-invalid"><label for="fn">Full name <span class="ww-req">(required)</span></label><input class="ww-input" id="fn" type="text" value="Ivan Invitee" aria-invalid="true" aria-describedby="fn-e"><span class="ww-error" id="fn-e">Full name is required.</span></div><div class="ww-field is-invalid"><label for="np">New password <span class="ww-req">(required)</span></label><input class="ww-input" id="np" type="password" value="" aria-invalid="true" aria-describedby="np-e"><span class="ww-hint" id="np-h">Policy: length, uniqueness, common-password list. Value set by rule data (see Functional Spec).</span><span class="ww-error" id="np-e">Choose a longer password.</span></div><div class="ww-field is-invalid"><label for="cp">Confirm new password <span class="ww-req">(required)</span></label><input class="ww-input" id="cp" type="password" value="" aria-invalid="true" aria-describedby="cp-e"><span class="ww-error" id="cp-e">The two passwords do not match.</span></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Accept invitation</button></div></form></div>
+</section>
+<section class="ww-state" id="s-error" aria-label="State: error (expired or withdrawn)">
+<div class="ww-state-title">State: error (expired or withdrawn)</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>This invitation can no longer be used</h2><p>It has expired, was withdrawn or was already accepted. Ask your administrator for a new invitation.</p></div></div>
+</section>
+<section class="ww-state" id="s-lockedout" aria-label="State: locked out">
+<div class="ww-state-title">State: locked out</div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span><div><h2>Too many attempts</h2><p>Try again after 2026-10-30 09:45 CDT (Value set by rule data (see Functional Spec)).</p></div></div>
+</section>
+<section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+<div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Invitations are unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly or contact your administrator.</p></div></div>
+</section>
+<section class="ww-state" id="s-accepted" aria-label="State: accepted">
+<div class="ww-state-title">State: accepted</div>
+<nav class="wz-steps" aria-label="Account setup steps"><p class="wz-phoneline"><button type="button" aria-expanded="false" aria-controls="sl-idn3">Step 2 of 3: Enrol MFA<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></p><ol class="wz-steplist" id="sl-idn3"><li class="wz-step is-done"><span class="wz-step-in"><span class="wz-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="wz-line1"><span class="wz-num">1</span><span class="wz-label">Set name and password</span></span><span class="wz-word">Done</span></span></li><li class="wz-step is-current" aria-current="step"><span class="wz-step-in"><span class="wz-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="wz-fill" cx="12" cy="12" r="5"/></svg></span><span class="wz-line1"><span class="wz-num">2</span><span class="wz-label">Enrol MFA</span></span><span class="wz-word">Current</span></span></li><li class="wz-step is-upcoming"><span class="wz-step-in"><span class="wz-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/></svg></span><span class="wz-line1"><span class="wz-num">3</span><span class="wz-label">Save recovery codes</span></span><span class="wz-word">Upcoming</span></span></li></ol></nav><div class="ww-banner ww-banner--success" role="status"><span class="ww-banner-ico" aria-hidden="true">&#10003;</span><div><h2>Invitation accepted</h2><p>Your account is active and the invited roles apply. Next: set up multi-factor sign-in.</p><div class="ww-actions"><a class="ww-btn ww-btn--primary" href="scr-idn-mfa-enrol.html">Set up multi-factor sign-in</a></div></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+<script>/* mockup-only: phone step list toggle (same behaviour as scr-wiz-first-time-setup) */document.addEventListener("click",function(e){var t=e.target.closest(".wz-phoneline button");if(t){var n=t.closest(".wz-steps");var o=n.classList.toggle("is-open");t.setAttribute("aria-expanded",o?"true":"false");}});</script>
+</body>
+</html>

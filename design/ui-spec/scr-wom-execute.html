@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- ROUTE: /my-work/:id -->
+<!-- SCREEN: scr-wom-execute | kind: work screen (phone first, 320 px) | requirements: WOM-13 WOM-14 WOM-16 WOM-17 WOM-23 WOM-26 WOM-27 WOM-11 MOB-24 MOB-08 MOB-09 | roles: TEC CE (assigned); SUP CE | permission: work_orders.execute (assigned work orders only) | Run 3 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do the work - Wrenchwell mockup scr-wom-execute</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-wom-execute" data-module="wom" data-route="/my-work/:id" data-kind="work-phone">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-bare ww-phone">
+<header class="ww-top"><a class="ww-brandname" href="scr-wom-my-work.html">Wrenchwell</a><span class="ww-spacer"></span><span class="ww-user">Tess Technician</span></header>
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-wom-execute - Run 3 (320 px first)</span>
+  <span><b>Viewing as:</b> Technician (TEC)</span>
+  <span><b>Route:</b> <code>/my-work/WO-2026-000412</code></span>
+  <span><b>Permission:</b> <code>work_orders.execute</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-wom-my-work.html">My work</a></li><li aria-current="page">WO-2026-000412</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Replace seal on transfer pump 2</h1><p class="ww-sub">WO-2026-000412 - AST-000142 - Northgate / Line 1 - Urgent</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Start gate (ready)</a><a href="#s-blocked">Blocked start</a><a href="#s-qual">Qualification warning</a><a href="#s-running">Working: steps, readings, photos</a><a href="#s-failed">Failed step</a><a href="#s-closeout">Routine closeout (3 taps)</a><a href="#s-denied">Denied</a><a href="#s-error">Error</a></div>
+
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: start gate ready">
+<div class="ww-state-title">State: safety panel and start gate (all conditions met)</div>
+<div class="ww-card"><h2>Problem</h2><p>Seal leaking at drive end. Photos from the request are attached (2). Last 3 jobs on this asset: seal replaced 2025-04-10; bearing 2025-09-02.</p></div>
+<div class="ww-card"><h2>Safety panel</h2>
+<dl class="ww-kv"><dt>Hazards</dt><dd>Stored pressure, hot surface</dd><dt>PPE required</dt><dd>Gloves, face shield, safety boots</dd><dt>Permit</dt><dd>Hot work permit HW-0098, valid to 2026-11-02 17:00 <span class="ww-chip ww-chip--success">Current</span></dd><dt>Lockout</dt><dd>Procedure LOTO-PMP-02 <a href="#s-default">view</a></dd></dl>
+<form class="ww-form" data-ww-form="wom-start-gate" aria-label="Start gate" onsubmit="return false">
+<div class="ww-check"><input type="checkbox" id="g1" checked><label for="g1">I have read the hazards and I am wearing the required PPE</label></div>
+<div class="ww-check"><input type="checkbox" id="g2" checked><label for="g2">Lockout LOTO-PMP-02 is applied and verified</label></div>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Start work</button></div></form></div>
+</section>
+
+<section class="ww-state" id="s-blocked" aria-label="State: blocked start">
+<div class="ww-state-title">State: blocked start (a required permit or safety step is missing)</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You cannot start yet</h2><p>2 conditions are not met. Start work is unavailable until they are.</p></div></div>
+<div class="ww-card"><ul><li><span class="ww-chip ww-chip--danger">Missing</span> Hot work permit: none on file for this asset today</li><li><span class="ww-chip ww-chip--danger">Missing</span> Lockout LOTO-PMP-02 not confirmed</li></ul>
+<button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="blk-why">Start work</button><span class="ww-btn-why" id="blk-why">Unavailable: a permit must exist and be current, and lockout must be confirmed.</span>
+<div class="ww-actions"><a class="ww-btn" href="scr-wiz-hotwork-permit.html">Request a permit</a><button class="ww-btn" type="button">Call supervisor</button></div></div>
+</section>
+
+<section class="ww-state" id="s-qual" aria-label="State: qualification warning">
+<div class="ww-state-title">State: qualification warning (warns; the supervisor may override with a reason)</div>
+<div class="ww-banner ww-banner--hold" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9650;</span><div><h2>Your pressure-equipment qualification expired on 2026-11-01</h2><p>This work order needs a current one. Ask a supervisor to confirm or reassign. Start is held until they do.</p></div></div>
+<div class="ww-card"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="q-why">Start work</button><span class="ww-btn-why" id="q-why">Held for supervisor confirmation (work_orders.assign).</span><div class="ww-actions"><button class="ww-btn" type="button">Ask supervisor</button></div></div>
+</section>
+
+<section class="ww-state" id="s-running" aria-label="State: working">
+<div class="ww-state-title">State: working (timer running; steps with readings and photos)</div>
+<div class="ww-card"><h2>Time</h2><p><span class="ww-num" style="font-size:24px">1:12:45</span> running since 08:14 <button class="ww-btn" type="button">Pause</button></p><p class="ww-hint">Estimate 3.0 h. Add time by hand on the time screen if you forgot the timer.</p><a class="ww-btn" href="scr-wom-time-add.html">Add time by hand</a></div>
+<form class="ww-form" data-ww-form="wom-execute-steps" aria-label="Steps" onsubmit="return false">
+<fieldset class="ww-fieldset"><legend>Step 1 - Isolate and lock out (safety)</legend><div class="ww-check"><input type="checkbox" id="st1" checked><label for="st1">Done 08:20</label></div></fieldset>
+<fieldset class="ww-fieldset"><legend>Step 2 - Shaft runout (number)</legend><div class="ww-field"><label for="st2">Reading in mm <span class="ww-req">(required)</span></label><input class="ww-input" id="st2" type="text" inputmode="decimal" value="0.04" aria-describedby="st2-h"><span class="ww-hint" id="st2-h">Limit 0.00 to 0.05 mm. Within limit.</span></div></fieldset>
+<fieldset class="ww-fieldset"><legend>Step 3 - Photo of fitted seal</legend><div class="ww-actions"><button class="ww-btn" type="button">Take photo</button><button class="ww-btn" type="button">Choose from gallery</button></div><p class="ww-hint">1 photo attached (IMG-0412-03.jpg, 2.1 MB).</p></fieldset>
+<fieldset class="ww-fieldset"><legend>Step 4 - Leak test at pressure (pass or fail)</legend><div class="ww-radio"><input type="radio" name="st4" id="st4p"><label for="st4p">Pass</label></div><div class="ww-radio"><input type="radio" name="st4" id="st4f"><label for="st4f">Fail</label></div></fieldset>
+<div class="ww-field"><label for="st-n">Notes <span class="ww-req">(optional)</span></label><textarea class="ww-input" id="st-n" rows="3"></textarea></div>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Save steps</button></div></form>
+<div class="ww-card"><h2>Parts</h2><p class="ww-hint">Parts placeholder: issued parts show here when the parts module is enabled.</p></div>
+</section>
+
+<section class="ww-state" id="s-failed" aria-label="State: failed step">
+<div class="ww-state-title">State: failed step (offers a follow-up work order)</div>
+<div class="ww-banner ww-banner--hold" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9650;</span><div><h2>Step 4 failed: leak test</h2><p>Add a note and a photo. You can create a follow-up work order, and the supervisor is notified.</p></div></div>
+<form class="ww-form" data-ww-form="wom-failed-step" aria-label="Failed step" onsubmit="return false">
+<div class="ww-field is-invalid"><label for="f-n">What did you see? <span class="ww-req">(required for a failed step)</span></label><textarea class="ww-input" id="f-n" rows="3" aria-invalid="true" aria-describedby="f-n-e"></textarea><span class="ww-error" id="f-n-e">Describe the failure.</span></div>
+<div class="ww-check"><input type="checkbox" id="f-fu" checked><label for="f-fu">Create a follow-up work order</label></div>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Save failed step</button></div></form>
+</section>
+
+<section class="ww-state" id="s-closeout" aria-label="State: routine closeout">
+<div class="ww-state-title">State: routine closeout in 3 taps (standard level; no heavy detail)</div>
+<div class="ww-card"><h2>Finish: 3 taps</h2><ol><li>All steps done: confirmed (4 of 4)</li><li>Time: 4.25 h confirmed</li><li>Mark Completed</li></ol>
+<div class="ww-actions"><button class="ww-btn ww-btn--primary" type="button">Mark Completed</button></div>
+<p class="ww-hint">After you tap, the work order is Completed and waits for verification by another person. Safety-critical types, failures and heavy closeout levels open the full closeout screen instead.</p>
+<a class="ww-btn" href="scr-wom-closeout.html">Add failure or detail (full closeout)</a></div>
+<div class="ww-toastregion is-static"><div class="ww-toast" role="status">WO-2026-000412 marked Completed. Waiting for verification. <a href="#s-running">Undo</a></div></div>
+</section>
+
+<section class="ww-state" id="s-denied" aria-label="State: denied">
+<div class="ww-state-title">State: permission denied (not assigned to you)</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>This work order is not assigned to you</h2><p>Needs <code>work_orders.execute</code> and an assignment. You can view it, not start it.</p><div class="ww-actions"><a class="ww-btn" href="scr-wom-detail.html">View</a></div></div></div>
+</section>
+
+<section class="ww-state" id="s-error" aria-label="State: error">
+<div class="ww-state-title">State: error (screen and entries kept)</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Your steps were not saved</h2><p>Your entries are still here. Check your connection and try again. Reference: ERR-9D44.</p><div class="ww-actions"><button class="ww-btn" type="button">Try again</button></div></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

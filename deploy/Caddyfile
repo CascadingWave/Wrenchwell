@@ -1,0 +1,169 @@
+# Wrenchwell reverse proxy (Caddy 2, Apache-2.0; decision D76). Read by the web image at /etc/caddy/Caddyfile.
+# Settings come from the environment (deploy/env.example):
+#   WW_PUBLIC_HOSTNAME  the host name users type (for example cmms.example.com); the certificate must cover it
+#   WW_PUBLIC_URL       the full address users type (https://cmms.example.com, with :port when not 443)
+#   WW_TLS_MODE         files    = the licensee's certificate and key files under /certs (default, recommended)
+#                       internal = Caddy's own local certificate authority (no outbound call; browsers must be told
+#                                  to trust its root, which is in the caddy_data volume at /data/caddy/pki/authorities/local)
+#                       edge     = Run 18 (F1968): behind a cloud load balancer that ends TLS (Azure Front Door, AWS ALB): the app is
+#                                  served on plain HTTP 8080 with the same security headers; port 8443 stays an inert internal-TLS listener
+#   WW_TLS_CERT_FILE, WW_TLS_KEY_FILE  file names inside the certificate folder (mode files)
+#   WW_API_UPSTREAM     the API address (default api:5400, the compose service); the cloud kits set their internal API address
+#   WW_EDGE_FDID        edge mode, Azure: the Front Door profile id; any request without this X-Azure-FDID value gets 403
+#   WW_EDGE_KEY         edge mode, Azure: the shared key Front Door adds as X-WW-Edge-Key; any request without it gets 403 (the id is
+#                       not a secret; the key is, so a request sent straight to the app's own address is refused)
+#   WW_EDGE_CLIENT_IP_HEADER  edge mode: the header the load balancer puts the client address in (Azure Front Door: X-Azure-ClientIP);
+#                       it is sent to the API as X-Forwarded-For. Default X-Forwarded-For.
+# No ACME request is ever made (local_certs), no OCSP responder is contacted (ocsp_stapling off), the admin API is
+# off and nothing is persisted outside /data and /config: the proxy makes no outbound connection (PLT-04).
+{
+	admin off
+	persist_config off
+	local_certs
+	skip_install_trust
+	ocsp_stapling off
+	auto_https disable_redirects
+	servers {
+		protocols h1 h2
+	}
+	log default {
+		output stdout
+		format json
+		# errors and start-up only; per-request access logs stay off because invitation and reset links carry
+		# one-time tokens in their paths (R6b observation 1)
+		level WARN
+	}
+}
+
+(tls-files) {
+	tls /certs/{$WW_TLS_CERT_FILE} /certs/{$WW_TLS_KEY_FILE} {
+		protocols tls1.2 tls1.3
+	}
+}
+
+(tls-internal) {
+	tls internal {
+		protocols tls1.2 tls1.3
+	}
+}
+
+# edge mode: TLS ends at the load balancer; the 8443 listener keeps an internal certificate and receives no traffic
+(tls-edge) {
+	tls internal {
+		protocols tls1.2 tls1.3
+	}
+}
+
+(security-headers) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
+		Permissions-Policy "camera=(self), microphone=(), geolocation=(), payment=(), usb=()"
+		# script-src: own files plus the one fixed inline loader the Angular build adds for its stylesheet
+		# (sha256 of that snippet; re-check it when Angular is upgraded: scripts/ops/egress-scan prints it)
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-LMY6wYoFV9I4wWzxaq1N/dTpl4iurQktw706UCHK3vM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		-Server
+	}
+}
+
+(http-files) {
+	handle {
+		redir {$WW_PUBLIC_URL}{uri} 308
+	}
+}
+
+(http-internal) {
+	import http-files
+}
+
+(http-edge) {
+	import security-headers
+	encode zstd gzip
+	# the gate order is deliberate: the two 403 handles below come before /api/* and the web build (caddy adapt keeps this order; kit test)
+	# only requests that came through the configured Front Door profile (when WW_EDGE_FDID is set)
+	@foreign expression `{env.WW_EDGE_FDID} != "" && {http.request.header.X-Azure-FDID} != {env.WW_EDGE_FDID}`
+	handle @foreign {
+		respond 403
+	}
+	# Gate 4 (CSE-A-1): and only requests that carry the shared key Front Door adds (when WW_EDGE_KEY is set)
+	@nokey expression `{env.WW_EDGE_KEY} != "" && {http.request.header.X-WW-Edge-Key} != {env.WW_EDGE_KEY}`
+	handle @nokey {
+		respond 403
+	}
+	# the same application as the HTTPS site below (kept identical; only the API address and the client address header differ)
+	handle /api/* {
+		request_body {
+			max_size 100MB
+		}
+		reverse_proxy {$WW_API_UPSTREAM:api:5400} {
+			# review fix round 2 (B): Container Apps ingress routes by Host, so the API's own address is sent (the active health check
+			# already uses the upstream address as its Host)
+			header_up Host {upstream_hostport}
+			header_up X-Forwarded-Proto https
+			# the client address the load balancer put in WW_EDGE_CLIENT_IP_HEADER (Front Door: X-Azure-ClientIP); a client-sent X-Forwarded-For is dropped
+			header_up X-Forwarded-For {http.request.header.{$WW_EDGE_CLIENT_IP_HEADER:X-Forwarded-For}}
+			# the API answers on its own health address; the proxy checks it before sending traffic
+			health_uri /healthz
+			health_interval 30s
+		}
+	}
+
+	handle {
+		root * /srv
+		# hashed build files (main-XXXXXXXX.js, chunk-XXXXXXXX.js, styles-XXXXXXXX.css) never change; the rest is revalidated
+		@immutable path_regexp ^/(main|chunk|polyfills|styles)-[0-9A-Za-z_-]{8}\.(js|css)$
+		@mutable not path_regexp ^/(main|chunk|polyfills|styles)-[0-9A-Za-z_-]{8}\.(js|css)$
+		header @immutable Cache-Control "public, max-age=31536000, immutable"
+		header @mutable Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+# Plain HTTP: health for the container check; files and internal modes redirect everything else to HTTPS; edge mode serves the app.
+http://:8080 {
+	handle /healthz {
+		header Content-Type "application/json"
+		respond `{"status":"healthy"}` 200
+	}
+	import http-{$WW_TLS_MODE}
+}
+
+# HTTPS for the installation's host name.
+https://{$WW_PUBLIC_HOSTNAME}:8443 {
+	import tls-{$WW_TLS_MODE}
+	import security-headers
+	encode zstd gzip
+
+	handle /healthz {
+		header Content-Type "application/json"
+		respond `{"status":"healthy"}` 200
+	}
+
+	handle /api/* {
+		request_body {
+			max_size 100MB
+		}
+		reverse_proxy api:5400 {
+			header_up X-Forwarded-Proto https
+			# the API answers on its own health address; the proxy checks it before sending traffic
+			health_uri /healthz
+			health_interval 30s
+		}
+	}
+
+	handle {
+		root * /srv
+		# hashed build files (main-XXXXXXXX.js, chunk-XXXXXXXX.js, styles-XXXXXXXX.css) never change; the rest is revalidated
+		@immutable path_regexp ^/(main|chunk|polyfills|styles)-[0-9A-Za-z_-]{8}\.(js|css)$
+		@mutable not path_regexp ^/(main|chunk|polyfills|styles)-[0-9A-Za-z_-]{8}\.(js|css)$
+		header @immutable Cache-Control "public, max-age=31536000, immutable"
+		header @mutable Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}

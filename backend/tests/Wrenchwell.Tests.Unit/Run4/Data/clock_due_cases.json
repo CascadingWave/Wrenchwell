@@ -1,0 +1,1776 @@
+{
+  "comment": "PEN-01-AC1 data table (AC2-AC8 rows, PMS-21 AC1 and AC6, Clocks spec 5 rows). Template data only: editing a row changes the result with no code change. Dates are site-local; startInstant rows derive the start date with SiteDateMath.ToSiteLocalDate in the row zone. calendar null = the site has no calendar. weekdays: 0 = Sunday .. 6 = Saturday. expected.explanation = substrings (case-insensitive) that must appear in the explanation lines. completeBefore is null unless end_inclusive is false; cap is null unless kind is capped.",
+  "cases": [
+    {
+      "id": "D1",
+      "source": "PEN-01-AC2",
+      "rule": {
+        "kind": "duration",
+        "unit": "days",
+        "length": 30,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-01",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-03-31",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "D2",
+      "source": "PEN-01-AC2",
+      "rule": {
+        "kind": "duration",
+        "unit": "days",
+        "length": 30,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": true,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-01",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-03-30",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "D3",
+      "source": "PEN-01-AC2",
+      "note": "shown as complete before 31 Mar",
+      "rule": {
+        "kind": "duration",
+        "unit": "days",
+        "length": 30,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": false,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-01",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-03-30",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": "2027-03-31",
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "D4",
+      "source": "PEN-01-AC2",
+      "note": "unaffected by the 14 Mar DST change",
+      "rule": {
+        "kind": "duration",
+        "unit": "days",
+        "length": 7,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-08",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-03-15",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "M1",
+      "source": "PEN-01-AC3",
+      "rule": {
+        "kind": "duration",
+        "unit": "months",
+        "length": 1,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-01-31",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-02-28",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "M2",
+      "source": "PEN-01-AC3",
+      "note": "leap year",
+      "rule": {
+        "kind": "duration",
+        "unit": "months",
+        "length": 1,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2028-01-31",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2028-02-29",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "M3",
+      "source": "PEN-01-AC3",
+      "rule": {
+        "kind": "duration",
+        "unit": "months",
+        "length": 12,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2028-02-29",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2029-02-28",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "M4",
+      "source": "PEN-01-AC3",
+      "rule": {
+        "kind": "duration",
+        "unit": "months",
+        "length": 1,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": true,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-01-31",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-02-27",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "F1",
+      "source": "PEN-01-AC4",
+      "rule": {
+        "kind": "fixed_date",
+        "unit": "days",
+        "length": 1,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": 3,
+        "fixedDay": 1,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2026-12-10",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-03-01",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "F2",
+      "source": "PEN-01-AC4",
+      "rule": {
+        "kind": "fixed_date",
+        "unit": "days",
+        "length": 1,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": 3,
+        "fixedDay": 1,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-05",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2028-03-01",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "F3",
+      "source": "PEN-01-AC4",
+      "note": "the occurrence must be strictly after the start",
+      "rule": {
+        "kind": "fixed_date",
+        "unit": "days",
+        "length": 1,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": 3,
+        "fixedDay": 1,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-01",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2028-03-01",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "F4",
+      "source": "PEN-01-AC4",
+      "rule": {
+        "kind": "fixed_date",
+        "unit": "days",
+        "length": 1,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": 3,
+        "fixedDay": 1,
+        "fixedYearOffset": 1,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2026-12-10",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2028-03-01",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "F5",
+      "source": "PEN-01-AC4",
+      "rule": {
+        "kind": "fixed_date",
+        "unit": "days",
+        "length": 1,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": 2,
+        "fixedDay": 29,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-01",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2028-02-29",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "F6",
+      "source": "PEN-01-AC4",
+      "note": "non-leap year",
+      "rule": {
+        "kind": "fixed_date",
+        "unit": "days",
+        "length": 1,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": 2,
+        "fixedDay": 29,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2028-03-01",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2029-02-28",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "W1",
+      "source": "PEN-01-AC5",
+      "rule": {
+        "kind": "working_days",
+        "unit": "working_days",
+        "length": 5,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-05",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-03-12",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "W2",
+      "source": "PEN-01-AC5",
+      "rule": {
+        "kind": "working_days",
+        "unit": "working_days",
+        "length": 5,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": true,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-05",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-03-11",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "W3",
+      "source": "PEN-01-AC5",
+      "rule": {
+        "kind": "working_days",
+        "unit": "working_days",
+        "length": 10,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-01",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-03-15",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "W4",
+      "source": "PEN-01-AC5",
+      "rule": {
+        "kind": "working_days",
+        "unit": "working_days",
+        "length": 5,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-01",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": [
+          {
+            "date": "2027-03-04",
+            "kind": "closed"
+          }
+        ]
+      },
+      "expected": {
+        "due": "2027-03-09",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "W5",
+      "source": "PEN-01-AC5",
+      "note": "closed day after the window",
+      "rule": {
+        "kind": "working_days",
+        "unit": "working_days",
+        "length": 5,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-01",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": [
+          {
+            "date": "2027-03-10",
+            "kind": "closed"
+          }
+        ]
+      },
+      "expected": {
+        "due": "2027-03-08",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "W6",
+      "source": "PEN-01-AC5",
+      "rule": {
+        "kind": "working_days",
+        "unit": "working_days",
+        "length": 30,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-05",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-04-16",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "W7",
+      "source": "PEN-01-AC5",
+      "note": "Saturday worked; start day excluded",
+      "rule": {
+        "kind": "working_days",
+        "unit": "working_days",
+        "length": 1,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-06",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": [
+          {
+            "date": "2027-03-06",
+            "kind": "extra_working_day",
+            "start": "08:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      "expected": {
+        "due": "2027-03-08",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "W1-NOCAL",
+      "source": "PEN-01-AC5",
+      "note": "no site calendar: Monday to Friday assumed and said",
+      "rule": {
+        "kind": "working_days",
+        "unit": "working_days",
+        "length": 5,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-05",
+      "secondInput": null,
+      "calendar": null,
+      "expected": {
+        "due": "2027-03-12",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": true,
+        "explanation": [
+          "No site calendar; Monday to Friday assumed"
+        ]
+      }
+    },
+    {
+      "id": "R1",
+      "source": "PEN-01-AC6",
+      "rule": {
+        "kind": "duration",
+        "unit": "days",
+        "length": 30,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-05",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-04-04",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "R2",
+      "source": "PEN-01-AC6",
+      "rule": {
+        "kind": "duration",
+        "unit": "days",
+        "length": 30,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "forward"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-05",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-04-05",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "R3",
+      "source": "PEN-01-AC6",
+      "rule": {
+        "kind": "duration",
+        "unit": "days",
+        "length": 30,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "back"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-05",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-04-02",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "R4",
+      "source": "PEN-01-AC6",
+      "rule": {
+        "kind": "duration",
+        "unit": "months",
+        "length": 1,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "forward"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-01-31",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-03-01",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "R5",
+      "source": "PEN-01-AC6",
+      "rule": {
+        "kind": "duration",
+        "unit": "months",
+        "length": 1,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "back"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-01-31",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-02-26",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "R6",
+      "source": "PEN-01-AC6",
+      "note": "no change on a working day",
+      "rule": {
+        "kind": "duration",
+        "unit": "days",
+        "length": 30,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "forward"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-01",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-03-31",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "R7-EXCL",
+      "source": "PEN-01-AC6 / Clocks spec 5",
+      "note": "a calendar exclusion on the raw date rolls the same way as a weekend",
+      "rule": {
+        "kind": "duration",
+        "unit": "days",
+        "length": 30,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "forward"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-01",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": [
+          {
+            "date": "2027-03-31",
+            "kind": "closed"
+          }
+        ]
+      },
+      "expected": {
+        "due": "2027-04-01",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "C1",
+      "source": "PEN-01-AC7",
+      "note": "F27: base counts from the second input, cap from the start; base is earlier",
+      "rule": {
+        "kind": "capped",
+        "unit": "days",
+        "length": 30,
+        "capDays": 180,
+        "capAnchor": "second_input",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-01-04",
+      "secondInput": "2027-02-01",
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-03-03",
+        "cap": "2027-07-03",
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": [
+          "cap"
+        ]
+      }
+    },
+    {
+      "id": "C2",
+      "source": "PEN-01-AC7",
+      "note": "base 2027-07-20; the cap wins and is not rolled",
+      "rule": {
+        "kind": "capped",
+        "unit": "days",
+        "length": 30,
+        "capDays": 180,
+        "capAnchor": "second_input",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-01-04",
+      "secondInput": "2027-06-20",
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-07-03",
+        "cap": "2027-07-03",
+        "capWon": true,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": [
+          "cap"
+        ]
+      }
+    },
+    {
+      "id": "C3",
+      "source": "PEN-01-AC7",
+      "note": "base 2027-10-11",
+      "rule": {
+        "kind": "capped",
+        "unit": "working_days",
+        "length": 200,
+        "capDays": 180,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-01-04",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-07-03",
+        "cap": "2027-07-03",
+        "capWon": true,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": [
+          "cap"
+        ]
+      }
+    },
+    {
+      "id": "C4",
+      "source": "PEN-01-AC7 / Clocks spec 5",
+      "note": "raw 2027-04-04 would roll to 2027-04-05: a roll never passes the cap (E7)",
+      "rule": {
+        "kind": "capped",
+        "unit": "days",
+        "length": 30,
+        "capDays": 30,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "forward"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-05",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-04-04",
+        "cap": "2027-04-04",
+        "capWon": true,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": [
+          "cap"
+        ]
+      }
+    },
+    {
+      "id": "Z1",
+      "source": "PEN-01-AC8",
+      "rule": {
+        "kind": "duration",
+        "unit": "days",
+        "length": 30,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "startInstant": "2027-01-01T05:30:00Z",
+      "startLocal": "2026-12-31",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-01-30",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "Z2",
+      "source": "PEN-01-AC8",
+      "rule": {
+        "kind": "duration",
+        "unit": "days",
+        "length": 30,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "Pacific/Auckland",
+      "startInstant": "2027-03-01T12:30:00Z",
+      "startLocal": "2027-03-02",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-04-01",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "Z3",
+      "source": "PEN-01-AC8",
+      "rule": {
+        "kind": "duration",
+        "unit": "days",
+        "length": 30,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "Asia/Kolkata",
+      "startInstant": "2027-03-01T19:00:00Z",
+      "startLocal": "2027-03-02",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-04-01",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "PMS21-AC1-NOT-COUNTED",
+      "source": "PMS-21-AC1",
+      "note": "start event 23:30 on 1 March site time",
+      "rule": {
+        "kind": "duration",
+        "unit": "days",
+        "length": 30,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "startInstant": "2027-03-02T05:30:00Z",
+      "startLocal": "2027-03-01",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-03-31",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": [
+          "not counted"
+        ]
+      }
+    },
+    {
+      "id": "PMS21-AC1-COUNTED",
+      "source": "PMS-21-AC1",
+      "rule": {
+        "kind": "duration",
+        "unit": "days",
+        "length": 30,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": true,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "startInstant": "2027-03-02T05:30:00Z",
+      "startLocal": "2027-03-01",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-03-30",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": [
+          "counted"
+        ]
+      }
+    },
+    {
+      "id": "PMS21-AC6",
+      "source": "PMS-21-AC6",
+      "note": "23:30 local on 31 Dec; UTC is still 31 Dec 10:30",
+      "rule": {
+        "kind": "duration",
+        "unit": "days",
+        "length": 30,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "Pacific/Auckland",
+      "startInstant": "2026-12-31T10:30:00Z",
+      "startLocal": "2026-12-31",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-01-30",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "S5-CHATHAM",
+      "source": "Clocks spec 5",
+      "note": "+12:45",
+      "rule": {
+        "kind": "duration",
+        "unit": "days",
+        "length": 30,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "Pacific/Chatham",
+      "startInstant": "2027-07-01T11:30:00Z",
+      "startLocal": "2027-07-02",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-08-01",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "S5-LONDON",
+      "source": "Clocks spec 5",
+      "note": "BST, UTC+1",
+      "rule": {
+        "kind": "duration",
+        "unit": "days",
+        "length": 30,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "Europe/London",
+      "startInstant": "2027-06-30T23:30:00Z",
+      "startLocal": "2027-07-01",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-07-31",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "S5-PHOENIX",
+      "source": "Clocks spec 5",
+      "note": "MST all year; the same instant is already 14 Mar in Chicago",
+      "rule": {
+        "kind": "duration",
+        "unit": "days",
+        "length": 30,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Phoenix",
+      "startInstant": "2027-03-14T06:30:00Z",
+      "startLocal": "2027-03-13",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-04-12",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "S5-DST-START",
+      "source": "Clocks spec 5",
+      "note": "01:30 CST on the spring-forward day; the counted period crosses the change",
+      "rule": {
+        "kind": "duration",
+        "unit": "days",
+        "length": 30,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "none"
+      },
+      "zone": "America/Chicago",
+      "startInstant": "2027-03-14T07:30:00Z",
+      "startLocal": "2027-03-14",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-04-13",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "S5-WD-ROLL",
+      "source": "Clocks spec 5",
+      "note": "30 working days, Friday start, roll forward",
+      "rule": {
+        "kind": "working_days",
+        "unit": "working_days",
+        "length": 30,
+        "capDays": null,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "forward"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-05",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-04-16",
+        "cap": null,
+        "capWon": false,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": []
+      }
+    },
+    {
+      "id": "S5-ROLL-PAST-CAP",
+      "source": "Clocks spec 5",
+      "note": "raw Sat 2027-03-13 rolls forward to Mon 2027-03-15, past the cap Sun 2027-03-14: the cap wins (E7)",
+      "rule": {
+        "kind": "capped",
+        "unit": "days",
+        "length": 8,
+        "capDays": 9,
+        "capAnchor": "start",
+        "fixedMonth": null,
+        "fixedDay": null,
+        "fixedYearOffset": 0,
+        "startDayCounts": false,
+        "endInclusive": true,
+        "roll": "forward"
+      },
+      "zone": "America/Chicago",
+      "start": "2027-03-05",
+      "secondInput": null,
+      "calendar": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exceptions": []
+      },
+      "expected": {
+        "due": "2027-03-14",
+        "cap": "2027-03-14",
+        "capWon": true,
+        "completeBefore": null,
+        "calendarAssumed": false,
+        "explanation": [
+          "cap"
+        ]
+      }
+    }
+  ]
+}

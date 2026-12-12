@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- ROUTE: /work-orders/:id -->
+<!-- SCREEN: scr-wom-detail | kind: detail | requirements: WOM-02 WOM-04 WOM-05 WOM-12 WOM-17 WOM-21 WOM-28 WOM-30 WOM-31 WOM-42 WOM-57 WOM-59 WOM-64 | roles: ADM VCE; PLN VCE; SUP VCE; TEC V (assigned: execute); AUD V | permission: work_orders.view (edit: work_orders.edit; reopen: work_orders.reopen) | Run 3 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work order detail - Wrenchwell mockup scr-wom-detail</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-wom-detail" data-module="wom" data-route="/work-orders/:id" data-kind="detail">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Work orders" data-group="workorders"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-wom-detail - Run 3</span>
+  <span><b>Viewing as:</b> Planner (PLN)</span>
+  <span><b>Route:</b> <code>/work-orders/WO-2026-000412</code></span>
+  <span><b>Permission:</b> <code>work_orders.view</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-wom-list.html">Work orders</a></li><li aria-current="page">WO-2026-000412</li></ol></nav>
+<div class="ww-pagehead">
+  <div><h1>WO-2026-000412 Replace seal on transfer pump 2</h1><p class="ww-sub">Corrective, Urgent, unplanned work. Created 2026-10-30 from request WR-2026-000088.</p></div>
+  <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="scr-wom-closeout.html">Complete work order</a></div>
+</div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">In progress</a><a href="#s-hold">On hold</a><a href="#s-blocked">Blocked start</a><a href="#s-closed">Closed (sealed, read only)</a><a href="#s-denied">Denied</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a></div>
+
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: in progress">
+<div class="ww-state-title">State: in progress (populated)</div>
+<div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9432;</span><div><h2>Status: In progress</h2><p>Started 2026-11-01 08:14 by Tess Technician. Safety flag on. Next step: Completed, then verification by a different person.</p></div></div>
+<div class="ww-tabs" role="navigation" aria-label="Work order sections"><a href="#s-default" aria-current="page">Overview</a><a href="#s-default">Steps</a><a href="#s-default">Time</a><a href="#s-default">Parts</a><a href="#s-default">Comments</a><a href="#s-default">History</a></div>
+<div class="ww-grid2">
+<div class="ww-card"><h2>Details</h2><dl class="ww-kv"><dt>Status</dt><dd><span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>In progress</span></dd><dt>Type</dt><dd>Corrective (closeout level: standard)</dd><dt>Priority</dt><dd>Urgent (target 4 hours)</dd><dt>Safety flag</dt><dd><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Safety</span></dd><dt>Assigned</dt><dd>Tess Technician <a class="ww-btn ww-btn-sm" href="scr-wom-assign.html">Change</a></dd><dt>Due</dt><dd><time datetime="2026-11-02">2026-11-02</time></dd><dt>Requester</dt><dd>Riley Operator</dd><dt>Cost centre</dt><dd>CC-210 Maintenance</dd></dl></div>
+<div class="ww-card"><h2>Asset lines</h2><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Assets on this work order</caption><thead><tr><th scope="col">Asset</th><th scope="col">Task</th><th scope="col">Outcome</th><th scope="col" class="ww-r">Downtime</th></tr></thead><tbody><tr><td><a class="ww-rec" href="scr-ast-asset-detail.html">AST-000142</a> Transfer pump 2</td><td>Replace drive end seal</td><td><span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Open</span></td><td class="ww-r">3.5 h so far</td></tr><tr><td><a class="ww-rec" href="scr-ast-asset-detail.html">AST-000143</a> Transfer pump 3</td><td>Check coupling guard</td><td><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg>Not started</span></td><td class="ww-r">-</td></tr></tbody></table></div></div>
+</div>
+<div class="ww-card"><h2>Steps</h2><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Steps</caption><thead><tr><th scope="col">#</th><th scope="col">Step</th><th scope="col">Type</th><th scope="col">Result</th></tr></thead><tbody><tr><td>1</td><td>Isolate and lock out pump 2</td><td>Safety</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Done 08:20</span></td></tr><tr><td>2</td><td>Remove old seal; record shaft runout (mm)</td><td>Number</td><td>0.04 mm</td></tr><tr><td>3</td><td>Fit new seal; photo of fitted seal</td><td>Photo</td><td>1 photo</td></tr><tr><td>4</td><td>Leak test at pressure</td><td>Pass or fail</td><td><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg>Not done</span></td></tr></tbody></table></div></div>
+<div class="ww-grid2">
+<div class="ww-card"><h2>Time</h2><p>Estimate 3.0 h. Actual so far 4.25 h (over estimate).</p><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Time entries</caption><thead><tr><th scope="col">Person</th><th scope="col">Date</th><th scope="col" class="ww-r">Hours</th></tr></thead><tbody><tr><td>Tess Technician</td><td><time datetime="2026-11-01">2026-11-01</time></td><td class="ww-r">3.50</td></tr><tr><td>Sam Supervisor</td><td><time datetime="2026-11-01">2026-11-01</time></td><td class="ww-r">0.75</td></tr></tbody></table></div><div class="ww-actions" style="margin-top:8px"><a class="ww-btn" href="scr-wom-time-add.html">Add time</a></div></div>
+<div class="ww-card"><h2>Parts</h2><div class="ww-empty" style="padding:16px"><p>Parts are added when the parts module is enabled. Until then use the notes on the steps.</p></div><p class="ww-hint">Placeholder: reserved, issued and returned parts appear here. (work_order_part_line)</p></div>
+</div>
+<div class="ww-card"><h2>Comments</h2><p class="ww-hint">Comments panel placeholder: the shared comment thread (scr-cmt-thread) is shown here, with mention picker and internal or requester-visible choice. Default internal on safety-flagged work orders.</p><div class="ww-actions"><a class="ww-btn" href="scr-cmt-thread.html">Open comments (3)</a></div></div>
+<div class="ww-card"><h2>History</h2><ol class="ww-timeline"><li><time datetime="2026-11-01T08:14">2026-11-01 08:14</time><span class="ww-ev">Started</span> by Tess Technician (workorders.workorder.started)</li><li><time datetime="2026-10-31T13:02">2026-10-31 13:02</time><span class="ww-ev">Scheduled</span> by Pat Planner</li><li><time datetime="2026-10-31T09:40">2026-10-31 09:40</time><span class="ww-ev">Approved</span> by Sam Supervisor (workorders.workorder.approved)</li><li><time datetime="2026-10-30T16:25">2026-10-30 16:25</time><span class="ww-ev">Created from request</span> by Pat Planner</li></ol></div>
+<div class="ww-card"><h2>Addenda</h2><p class="ww-muted">None. Addenda are dated corrections with a reason, added only after the work order is Closed.</p></div>
+</section>
+
+<section class="ww-state" id="s-hold" aria-label="State: on hold">
+<div class="ww-state-title">State: on hold</div>
+<div class="ww-banner ww-banner--hold" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9650;</span><div><h2>Status: On hold - Waiting for parts</h2><p>Held by Pat Planner on 2026-11-02 09:05. Reason chosen from the hold reason list. Timers are stopped.</p><div class="ww-actions"><button class="ww-btn" type="button">Resume work order</button><button class="ww-btn ww-btn--danger" type="button">Cancel work order</button></div></div></div>
+<p class="ww-hint">Hold and Cancel each ask for a reason from the admin-managed list (see scr-wom-status-reasons).</p>
+</section>
+
+<section class="ww-state" id="s-blocked" aria-label="State: blocked start">
+<div class="ww-state-title">State: blocked start (safety gate not met)</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>This work order cannot be started</h2><p>Lockout procedure LOTO-PMP-02 is not confirmed and no current hot work permit is on file. Start is unavailable until both are met.</p><div class="ww-actions"><a class="ww-btn" href="scr-wom-execute.html#s-blocked">See what is missing</a></div></div></div>
+</section>
+
+<section class="ww-state" id="s-closed" aria-label="State: closed sealed read only">
+<div class="ww-state-title">State: Closed (sealed, read only; corrections only as dated addenda)</div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span><div><h2>Closed and locked - WO-2026-000377</h2><p>Verified by Sam Supervisor on 2026-10-21 15:40. Fields cannot be edited. Add an addendum to correct a detail.</p><div class="ww-actions"><button class="ww-btn" type="button">Add addendum</button><button class="ww-btn" type="button" aria-describedby="ro-why">Reopen</button></div><p class="ww-hint" id="ro-why">Reopen needs <code>work_orders.reopen</code>, is allowed for 14 days after closing, and needs a reason.</p></div></div>
+<div class="ww-card"><h2>Addenda</h2><ol class="ww-timeline"><li><time datetime="2026-10-23T10:12">2026-10-23 10:12</time><span class="ww-ev">Addendum</span> by Sam Supervisor. Reason: wrong part number recorded. Correction: belt B-88 (was B-80). Original entry kept.</li></ol></div>
+<div class="ww-card"><h2>Comments on a sealed record</h2><p class="ww-muted">New comments are appended and time-stamped; they do not alter the sealed record.</p></div>
+</section>
+
+<section class="ww-state" id="s-denied" aria-label="State: denied">
+<div class="ww-state-title">State: permission denied</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You cannot open this work order</h2><p>It belongs to a site outside your scope, or your role lacks <code>work_orders.view</code>.</p></div></div>
+</section>
+
+<section class="ww-state" id="s-error" aria-label="State: error">
+<div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The work order could not be loaded</h2><p>Nothing was changed. Reference: ERR-2E19.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+</section>
+
+<section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+<div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Time and cost are unavailable</h2><p>The service did not respond. Totals are not shown because they cannot be confirmed.</p></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

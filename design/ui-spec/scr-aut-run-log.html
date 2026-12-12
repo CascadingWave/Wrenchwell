@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- ROUTE: /admin/automation/runs -->
+<!-- SCREEN: scr-aut-run-log | kind: list-search | requirements: PLT-59 PLT-60 PLT-61 | roles: ADM VX; AUD VX | permission: automation.view (export: audited) | Run 4 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation run log - Wrenchwell mockup scr-aut-run-log</title>
+<link rel="stylesheet" href="assets/mockups.css">
+<style>
+.pln-tz{font-size:12px;color:var(--ww-mid);border:1px solid var(--ww-border);border-radius:4px;padding:0 4px;margin-left:2px}
+.pln-board{display:grid;grid-template-columns:170px repeat(7,minmax(128px,1fr));border:1px solid var(--ww-border);border-radius:var(--ww-r2);overflow-x:auto;background:var(--ww-surface)}
+.pln-board>div{border-right:1px solid var(--ww-border);border-bottom:1px solid var(--ww-border);padding:6px;min-height:44px;font-size:14px}
+.pln-board .pln-h{background:var(--ww-surface-alt,#f3f2fb);font-weight:700;position:sticky;top:0}
+.pln-board .pln-off{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(120,120,160,.12) 6px 12px)}
+.pln-board .pln-who{font-weight:700}
+.pln-card{border:1px solid var(--ww-border);border-left:4px solid var(--ww-brand-strong,#4a47a3);border-radius:6px;padding:4px 6px;margin:4px 0;background:var(--ww-surface)}
+.pln-card .ww-btn{min-height:28px;padding:2px 8px;font-size:13px;margin-top:4px}
+.pln-cap{display:block;font-size:12px;color:var(--ww-mid)}
+.pln-daylist{display:none}
+.pln-frozen{background:rgba(120,120,160,.08)}
+@media (max-width:759px){.pln-board{display:none}.pln-daylist{display:block}}
+</style></head>
+<body data-screen="scr-aut-run-log" data-module="aut" data-route="/admin/automation/runs" data-kind="list-search">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Automation" data-group="admin"></div><script src="assets/shell.js"></script>
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-aut-run-log - Run 4</span>
+  <span><b>Viewing as:</b> Administrator (ADM)</span>
+  <span><b>Route:</b> <code>/admin/automation/runs</code></span>
+  <span><b>Permission:</b> <code>automation.view (export: audited)</code></span>
+  <span><b>Requirements:</b> PLT-59 PLT-60 PLT-61</span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-aut-rule-list.html">Admin</a></li><li><a href="scr-aut-rule-list.html">Automation</a></li><li aria-current="page">Run log</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Automation run log</h1><p class="ww-sub">Every run with its outcome: executed, failed, skipped, throttled or loop-blocked.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default</a><a href="#s-empty">Empty</a><a href="#s-noresults">No results</a><a href="#s-loading">Loading</a><a href="#s-denied">Denied</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: Default"><div class="ww-state-title">State: Default</div><form class="ww-filters" role="search" aria-label="Filter runs" data-ww-form="aut-run-filter" onsubmit="return false"><div class="ww-field"><label for="rn-rule">Filter: rule <span class="ww-req">(optional)</span></label><select class="ww-select" id="rn-rule"><option selected>All rules</option><option>Emergency work order alert</option><option>Overdue PM escalation</option></select></div><div class="ww-field"><label for="rn-out">Filter: outcome <span class="ww-req">(optional)</span></label><select class="ww-select" id="rn-out"><option selected>Any</option><option>Queued</option><option>Executed</option><option>Failed</option><option>Skipped</option><option>Throttled</option><option>Loop-blocked</option><option>Dry-run</option></select></div><div class="ww-field"><label for="rn-from">From <span class="ww-req">(optional)</span></label><input class="ww-input" id="rn-from" type="date" value="2026-11-03" aria-describedby="rn-from-h"><span class="ww-hint" id="rn-from-h">Site time zone: America/Chicago (CT)</span></div><button class="ww-btn" type="button">Apply filters</button></form><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Automation runs</caption><thead><tr><th scope="col">When</th><th scope="col">Rule</th><th scope="col">Record</th><th scope="col">Outcome</th><th scope="col">Detail</th></tr></thead><tbody><tr><td>2026-11-04 09:12 <span class="pln-tz">CT</span></td><td>Emergency work order alert</td><td>WO-2026-000405</td><td><span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-pulse"/></svg>Dry-run</span></td><td>Test by Admin Alex; nothing changed</td></tr><tr><td>2026-11-04 08:41 <span class="pln-tz">CT</span></td><td>Emergency work order alert</td><td>WO-2026-000458</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Executed</span></td><td>2 actions done; notice sent to 3 people</td></tr><tr><td>2026-11-04 08:41 <span class="pln-tz">CT</span></td><td>Emergency work order alert</td><td>WO-2026-000458</td><td><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Loop-blocked</span></td><td>Comment action would re-trigger the rule; stopped</td></tr><tr><td>2026-11-04 07:55 <span class="pln-tz">CT</span></td><td>Overdue PM escalation</td><td>WO-2026-000388</td><td><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Throttled</span></td><td>Limit of 10 runs per hour reached; run postponed</td></tr><tr><td>2026-11-04 07:02 <span class="pln-tz">CT</span></td><td>Overdue PM escalation</td><td>WO-2026-000390</td><td><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>Skipped</span></td><td>Condition not met: Type is Planned maintenance</td></tr><tr><td>2026-11-03 06:00 <span class="pln-tz">CT</span></td><td>Overdue PM escalation</td><td>WO-2026-000377</td><td><span class="ww-status ww-status--danger"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Failed</span></td><td>Action 1 failed: team Supervisors has no members. Reference ERR-4C21</td></tr><tr><td>2026-11-04 09:13 <span class="pln-tz">CT</span></td><td>Auto-assign pump repairs</td><td>REQ-2026-000214</td><td><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Queued</span></td><td>Waiting for the worker</td></tr></tbody></table><div class="ww-listfoot"><span>Showing 7 of 7 runs</span><span>Dates shown in the site time zone, America/Chicago (CT)</span><span class="ww-paginator"><span>Items per page: 25</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div></div><p class="ww-hint">Notice addresses are never written to this log.</p></section>
+<section class="ww-state" id="s-empty" aria-label="State: Empty"><div class="ww-state-title">State: Empty</div><div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-pulse"/></svg><h2>No runs yet</h2><p>Runs appear here after a rule is enabled and its event happens.</p></div></section>
+<section class="ww-state" id="s-noresults" aria-label="State: No results"><div class="ww-state-title">State: No results</div><div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-filter"/></svg><h2>No runs match these filters</h2><p>Try a wider date range.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="#s-default">Clear all filters</a></div></div></section>
+<section class="ww-state" id="s-loading" aria-label="State: Loading"><div class="ww-state-title">State: Loading</div><div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading the run log...</div></div></section>
+<section class="ww-state" id="s-denied" aria-label="State: Denied"><div class="ww-state-title">State: Denied</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You do not have access to the run log</h2><p>This needs the permission <code>automation.view</code>. Ask an administrator to grant it. Nothing was changed.</p></div></div></section>
+<section class="ww-state" id="s-error" aria-label="State: Error"><div class="ww-state-title">State: Error</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The run log could not be loaded</h2><p>Your entries are still here. Nothing was lost. Reference: ERR-4C21.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div></section>
+<section class="ww-state" id="s-unavailable" aria-label="State: Unavailable"><div class="ww-state-title">State: Unavailable</div><div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>The run log is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly.</p></div></div></section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Dates in the site time zone (Northgate Plant, America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

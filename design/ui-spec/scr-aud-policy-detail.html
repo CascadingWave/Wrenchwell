@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- ROUTE: /records/retention/:id -->
+<!-- SCREEN: SCR-AUD-006 scr-aud-policy-detail | edit-detail | ADM VM; AUD V -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retention policy: Audit rows - Wrenchwell mockup scr-aud-policy-detail</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-aud-policy-detail" data-screen-no="SCR-AUD-006" data-module="aud" data-route="/records/retention/:id" data-kind="edit-detail">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Records" data-group="admin"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-aud-policy-detail (SCR-AUD-006)</span>
+    <span><b>Viewing as:</b> Administrator (ADM) (also AUD)</span>
+    <span><b>Route:</b> <code>/records/retention/:id</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-aud-policy-list.html">Records</a></li><li aria-current="page">Audit rows</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Retention policy: Audit rows</h1><p class="ww-sub">One retention policy with its versions.</p></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="#">Create new version</a></div>
+  </div>
+  <div class="mock-aid" role="group" aria-label="Main action variant"><b>Variant for Auditor (AUD):</b> the one main action, disabled, with the reason beside it.
+    <div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-main">Create new version</button>
+      <p class="ww-why" id="why-main"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for your role. Ask an administrator to create a new version.</p></div></div>
+  <p class="ww-asof">Auditor (AUD): read only; version and approval controls are disabled.</p>
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong><a href="#s-default">default</a><a href="#s-notfound">not found</a><a href="#s-locked">locked</a><a href="#s-conflict">conflict</a><a href="#s-unavailable">unavailable</a><a href="#s-unsaved">unsaved changes</a><a href="#s-saved">saved (toast)</a>
+  </div>
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+      <div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9432;</span><div><h2>An override may lengthen but not shorten a regulatory default</h2><p>The longest applicable rule wins. A shortened rule never shrinks retain-until dates already stamped.</p></div></div><div class="ww-card"><h2>Current version</h2><dl class="ww-kv"><dt>Record type</dt><dd>Audit rows</dd><dt>Period value and unit</dt><dd><span class="ww-hint">Value set by rule data (see Functional Spec)</span></dd><dt>Trigger event</dt><dd>Created</dd><dt>Basis</dt><dd>Company policy (options: regulation, contract, company policy)</dd><dt>Source citation</dt><dd>Required for regulatory basis; held in rule data</dd><dt>Version</dt><dd>2 (current)</dd><dt>Effective from and to</dt><dd>2026-09-01 to (open)</dd><dt>Scope</dt><dd>Organization override (options: platform default, pack default, Organization override)</dd><dt>Approved by</dt><dd>Ada Admin (required for an override)</dd></dl></div><div class="ww-card"><h2>Create new version (earlier versions are never edited)</h2><form class="ww-form"><div class="ww-field"><label for="pv">Set period (value) <span class="ww-req">(required)</span></label><input class="ww-input" id="pv" type="text" value=""><span class="ww-hint">Value set by rule data (see Functional Spec)</span></div><div class="ww-field"><label for="pu">Period unit <span class="ww-req">(required)</span></label><select class="ww-select" id="pu"><option selected>Years</option><option>Months</option><option>Days</option></select></div><div class="ww-field"><label for="bs">Basis <span class="ww-req">(required)</span></label><select class="ww-select" id="bs"><option>Regulation</option><option>Contract</option><option selected>Company policy</option></select></div><div class="ww-field"><label for="ct">Cite basis <span class="ww-req">(optional)</span></label><input class="ww-input" id="ct" type="text" value=""><span class="ww-hint">Required for a regulatory basis</span></div><div class="ww-formfoot"><a class="ww-btn ww-btn--primary" href="#">Create new version</a><button class="ww-btn" type="button" disabled aria-disabled="true">Approve override</button><span class="ww-btn-why">You created this version; the creator-cannot-approve rule is on.</span><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></div></form></div><div class="ww-card"><h2>Policy versions</h2><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Policy versions</caption><thead><tr><th scope="col" aria-sort="none"><button type="button">Version <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Scope <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Period <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="descending"><button type="button">Effective <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortdown"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Approved by <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Status <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th></tr></thead><tbody><tr><td>2</td><td>Organization override</td><td><span class="ww-hint">Value set by rule data (see Functional Spec)</span></td><td>2026-09-01 to open</td><td>Ada Admin</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Current</span></td></tr><tr><td>1</td><td>Pack default (pack 1.0)</td><td><span class="ww-hint">Value set by rule data (see Functional Spec)</span></td><td>to 2026-08-31</td><td>&mdash;</td><td><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-dots"/></svg>Superseded, read only</span></td></tr></tbody></table><div class="ww-listfoot"><span aria-live="polite">Showing 2 of 2 policy versions</span><span>Times shown in America/Chicago</span><span class="ww-paginator"><span>Items per page: 25</span><span>1 - 2 of 2</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div></div></div><p><a class="ww-btn" href="scr-aud-stamp-list.html">View stamped records</a></p>
+    </section>
+
+    <section class="ww-state" id="s-notfound" aria-label="State: not found">
+      <div class="ww-state-title">State: not found</div>
+      <div class="ww-empty"><h2>This record does not exist or was removed</h2><p>It may belong to another organization or never have existed. No further detail is given.</p><a class="ww-btn" href="#s-default">Back to the list</a></div>
+    </section>
+
+    <section class="ww-state" id="s-locked" aria-label="State: locked">
+      <div class="ww-state-title">State: locked</div>
+      <div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span><div><h2>Version 1 is read only</h2><p>Earlier versions are never edited. Create a new version to change the rule.</p></div></div><div class="ww-card"><h2>Version 1</h2><dl class="ww-kv"><dt>Scope</dt><dd>Pack default (pack 1.0)</dd><dt>Period</dt><dd><span class="ww-hint">Value set by rule data (see Functional Spec)</span></dd><dt>Editable</dt><dd>No</dd></dl></div>
+    </section>
+
+    <section class="ww-state" id="s-conflict" aria-label="State: conflict">
+      <div class="ww-state-title">State: conflict</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Policy changed by someone else</h2><p>Sam Supervisor saved version 3 of this policy on 2026-10-30 at 09:02 CDT while you edited. Reload to see it, or discard your draft.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Reload</a><a class="ww-btn" href="#s-default">Discard my draft</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable</div>
+      <div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Retention policy is unavailable</h2><p>The policy source did not respond. Nothing is shown as zero or empty because it cannot be confirmed.</p></div></div>
+    </section>
+    <section class="ww-state" id="s-unsaved" aria-label="State: unsaved changes">
+      <div class="ww-state-title">State: unsaved changes (leaving the form after editing)</div>
+      <p><span class="ww-dirty"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></p>
+      <div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-label="Leave this page? (sample)"><h2>Leave this page?</h2><p>Your changes will be lost.</p><div class="ww-dialog-actions"><button type="button" class="ww-btn ww-btn--primary">Keep editing</button><button type="button" class="ww-btn ww-btn--danger">Leave and discard</button></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-saved" aria-label="State: saved">
+      <div class="ww-state-title">State: saved (toast; no Undo because this action is not reversed from the toast)</div>
+      <div class="ww-toastregion is-static"><div class="ww-toast" role="status"><span>Version 3 of the Audit rows retention policy created.</span></div></div>
+    </section>
+
+  </div>
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

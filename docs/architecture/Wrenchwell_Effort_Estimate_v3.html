@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wrenchwell - Effort Estimate v3 (recorded actuals)</title>
+<style>
+  :root{
+    --blue-50:#E6F1FB; --blue-600:#185FA5; --blue-800:#0C447C;
+    --green-50:#EAF3DE; --green-800:#27500A;
+    --amber-50:#FAEEDA; --amber-800:#633806;
+    --gray-50:#F1EFE8; --gray-800:#444441;
+    --red-50:#FCEBEB; --red-800:#791F1F;
+    --teal-50:#E1F5EE; --teal-800:#085041;
+    --ink:#1a1a18; --sec:#6b6b67; --muted:#9c9a92;
+    --bg:#fff; --bg2:#f7f6f2; --bg3:#f0efe9; --bdr:rgba(0,0,0,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13px;color:var(--ink);background:var(--bg3);line-height:1.6}
+  .hdr{background:var(--bg);border-bottom:.5px solid var(--bdr);padding:28px 48px 24px}
+  .hdr .lbl{font-size:11px;font-weight:500;color:var(--blue-600);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+  .hdr h1{font-size:28px;font-weight:500;margin-bottom:4px}
+  .hdr .sub{font-size:13.5px;color:var(--sec)}
+  .meta{display:flex;gap:24px;margin-top:16px;padding-top:16px;border-top:.5px solid var(--bdr);flex-wrap:wrap}
+  .mi{display:flex;flex-direction:column;gap:2px}
+  .ml{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .mv{font-size:12px;font-weight:500}
+  .wrap{max-width:1140px;margin:0 auto;padding:32px 48px}
+  h2.sec{font-size:16px;font-weight:500;margin:32px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--bdr)}
+  .card{background:var(--bg);border:.5px solid var(--bdr);border-radius:12px;padding:18px 22px;margin-bottom:18px}
+  .note{border-left:3px solid #BA7517;background:var(--amber-50);padding:12px 16px;border-radius:8px;font-size:12px;color:var(--amber-800);margin-bottom:12px}
+  .note.grn{border-left-color:#639922;background:var(--green-50);color:var(--green-800)}
+  .note.red{border-left-color:#E24B4A;background:var(--red-50);color:var(--red-800)}
+  .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px}
+  .hc{border-radius:12px;padding:16px 18px;border:.5px solid var(--bdr)}
+  .hc .hl{font-size:10px;text-transform:uppercase;letter-spacing:.04em;opacity:.8}
+  .hc .hv{font-size:24px;font-weight:600;margin:4px 0 2px}
+  .hc .hd{font-size:10.5px;opacity:.8}
+  .h-trad{background:var(--gray-50);color:var(--gray-800)}
+  .h-pod{background:var(--blue-50);color:var(--blue-800)}
+  .h-sav{background:var(--green-50);color:var(--green-800)}
+  .h-hrs{background:var(--teal-50);color:var(--teal-800)}
+  table.est{width:100%;border-collapse:collapse;font-size:12px;background:var(--bg);border:.5px solid var(--bdr);border-radius:12px;overflow:hidden}
+  table.est th{text-align:left;padding:8px 10px;font-size:10.5px;font-weight:500;color:var(--sec);background:var(--bg2);border-bottom:.5px solid var(--bdr)}
+  table.est td{padding:6px 10px;border-bottom:.5px solid var(--bdr);vertical-align:top}
+  table.est td.n{text-align:right;white-space:nowrap}
+  tr.phase td{background:var(--bg3);font-weight:600}
+  tr.tot td{background:var(--blue-50);font-weight:600;color:var(--blue-800)}
+  .tag{display:inline-block;font-size:9px;font-weight:600;padding:1px 6px;border-radius:8px;margin-left:5px}
+  .t-ai{background:var(--teal-50);color:var(--teal-800)}
+  .t-req{background:var(--amber-50);color:var(--amber-800)}
+  .t-swag{background:var(--red-50);color:var(--red-800)}
+  code{background:var(--bg2);padding:1px 5px;border-radius:4px;font-size:11px}
+  .foot{text-align:center;padding:24px;font-size:11px;color:var(--muted);border-top:.5px solid var(--bdr);background:var(--bg);margin-top:32px}
+  ul.rules{font-size:12px;color:var(--sec);padding-left:18px;line-height:1.8}
+  /* v3 additions: source markers and not-recorded cells */
+  a.s{font-size:9.5px;font-weight:600;color:var(--blue-600);text-decoration:none;margin-left:2px}
+  .nr{color:var(--muted);font-style:italic}
+  .toc a{color:var(--blue-600);text-decoration:none;margin-right:14px;font-size:12px}
+  p.par{font-size:12.5px;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="lbl">Podium 2 - Architecture set version 3</div>
+  <h1>Effort Estimate v3: recorded actuals</h1>
+  <div class="sub">What the Gate 1 estimate said, what the runs recorded, and where the two can and cannot be compared. <strong>No hour or cost in this file is estimated by its writer;</strong> every figure names the file it was read from.</div>
+  <div class="meta">
+    <div class="mi"><span class="ml">Product</span><span class="mv">Wrenchwell</span></div>
+    <div class="mi"><span class="ml">Version</span><span class="mv">3.0 (Run 19, round R5)</span></div>
+    <div class="mi"><span class="ml">Date</span><span class="mv">2026-12-10</span></div>
+    <div class="mi"><span class="ml">Code</span><span class="mv">main 6507b61f</span></div>
+    <div class="mi"><span class="ml">Docs head</span><span class="mv">7c7f3fac</span></div>
+    <div class="mi"><span class="ml">Replaces</span><span class="mv"><a href="Wrenchwell_Effort_Estimate_v1.html">Effort Estimate v1</a> (kept as history; there is no v2)</span></div>
+    <div class="mi"><span class="ml">Classification</span><span class="mv">Confidential</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="card toc">
+    <a href="#verified">1 Verified against</a>
+    <a href="#v1">2 What v1 estimated</a>
+    <a href="#actuals">3 Actuals by run</a>
+    <a href="#inventory">4 Inventory now vs v1</a>
+    <a href="#compare">5 Estimate vs actual</a>
+    <a href="#record">6 What to record per run</a>
+    <a href="#sources">7 Sources</a>
+  </div>
+
+  <!-- 1 -->
+  <h2 class="sec" id="verified">1. Verified against, and what changed from v1</h2>
+  <div class="note grn">
+    <strong>Verified against:</strong> code at commit <code>6507b61f</code> (main, merge of PR 25, Run 18) and the documentation head of this branch (feature/20261210-wrenchwell-run19, the Run 19 final head; its code is identical to main 6507b61f), on 2026-12-10.
+    <strong>How checked:</strong> every hour, duration and cost below was read from a run record on disk (Gate 5 reports and packages, the run logs, <code>dev_status.md</code> efficiency sections, the efficiency experiment file, the V1 run plan and the run-cost slide; full list in <a href="#sources">section 7</a>). Component counts come from <a href="run19-verification.md">run19-verification.md</a> (V-rows and T-rows, taken by command on the head). Each figure carries a source marker such as <a class="s" href="#S1">[S1]</a>; the fact list with file and line is <code>Runs\Run19\work\dev_scratch\facts\ee_v3_numbers.md</code> (E1 to E47, in the product folder, not in the repository).
+    <strong>No invented figures:</strong> where a run has no recorded figure the cell says <span class="nr">not recorded</span>. The only arithmetic is a span between two recorded clock times or a sum of recorded parts, and each such value is marked <em>computed</em>.
+  </div>
+  <div class="note red">
+    <strong>The preferred baseline file is not on disk.</strong> The Run 19 scope named <code>Runs\Run16_Efficiency_Baseline.md</code> as the preferred source. It does not exist in the product folder (checked with <code>Test-Path</code>; the Run 19 R1 note in <code>dev_status.md</code> records a full search that found nothing). The Run 16 run log, line 183, says the baseline was "drafted in Project doc claude/Run16_Efficiency_Baseline.md", that is, in the chat Project, not on disk <a class="s" href="#S7">[S7]</a>. This file therefore uses the Run 16 "numbers to beat" as restated in <code>Runs\Run19\Developer_Addendum_Efficiency.md</code> section D <a class="s" href="#S6">[S6]</a>.
+  </div>
+  <div class="card">
+    <p class="par"><strong>What changed from v1</strong></p>
+    <ul class="rules">
+      <li><strong>Kind of document.</strong> v1 (2026-10-30, Gate 1 of Run 1) was a forward estimate <em>generated</em> by the catalog engine from the 339-row component inventory of Technical Architecture v1. v3 is a <em>record</em>: what the 18 runs that were built (Runs 1 to 9, 12, 13, 13b, 14 to 19) actually recorded about time and cost, set beside the estimates that were made for them.</li>
+      <li><strong>No re-pricing.</strong> v3 does not re-run the catalog engine on the current code. The catalog baselines are still the uncalibrated placeholders v1 warned about; pricing today's inventory with them would produce new uncalibrated hours, which the Run 19 rule forbids. Section 4 counts the current components; it does not price them.</li>
+      <li><strong>Two more estimate sources found.</strong> Besides v1, two recorded estimates exist on disk and are compared in section 5: the per-run elapsed-hour ranges in <code>Wrenchwell_V1_Run_Plan.md</code> <a class="s" href="#S4">[S4]</a> and the per-run API-equivalent cost projections in <code>Wrenchwell_Run_Cost_Slide.html</code> <a class="s" href="#S5">[S5]</a>.</li>
+      <li><strong>No configuration panel, no script.</strong> v1's rate inputs and calculator are not carried over: nothing here is computed from a rate.</li>
+      <li><strong>v1 is unchanged</strong> apart from the Run 19 pointer line at its top. Reading order for the whole set: <a href="README.md">README.md</a>; differences found against the code: <a href="run19-drift-record.md">run19-drift-record.md</a>.</li>
+    </ul>
+  </div>
+
+  <!-- 2 -->
+  <h2 class="sec" id="v1">2. What v1 estimated</h2>
+  <div class="hero">
+    <div class="hc h-trad"><div class="hl">Traditional (v1)</div><div class="hv">8,532 h</div><div class="hd">7,419 build + 1,113 requirements gathering</div></div>
+    <div class="hc h-pod"><div class="hl">Podium (v1)</div><div class="hv">1,572 h</div><div class="hd">1,310 base + 131 contingency + 131 admin</div></div>
+    <div class="hc h-sav"><div class="hl">Reduction (v1)</div><div class="hv">82%</div><div class="hd">6,960 h; below 90% because of REQ, overheads and the 1-hour floor</div></div>
+    <div class="hc h-hrs"><div class="hl">Scope (v1)</div><div class="hv">339</div><div class="hd">components; 323 priced, 16 excluded; slice S1 only</div></div>
+  </div>
+  <div class="card">
+    <p class="par">All figures from <a href="Wrenchwell_Effort_Estimate_v1.html">Wrenchwell_Effort_Estimate_v1.html</a> <a class="s" href="#S27">[S27]</a>, sections "Executive summary", "Reconciliation" and "Component counts by type".</p>
+    <ul class="rules">
+      <li><strong>Basis:</strong> the Technical Architecture v1 component inventory (section 27, 339 rows) for slice S1 Foundation only; traditional hours from <code>Podium2_Standard_Costs_Catalog.html</code>; Podium hours = standard work x 0.10, AI features / 2, requirements gathering 15% distributed, plus 10% contingency and 10% admin. Blended rate 150 USD/h was "a template default and not a Wrenchwell rate".</li>
+      <li><strong>Its own warning:</strong> "Absolute effort is UNCALIBRATED. The catalog is [ORG] placeholder baselines (version 1.1, no calibration date, sample size 0 runs) ... Read the hours as an index, not a commitment."</li>
+      <li><strong>Shape:</strong> largest types by traditional hours were UI (51 lines, 2,160 h), Application_Component (32 lines, 1,280 h), Business_Rule (39, 936 h), Batch (19, 820 h), Demo_Test_Script (25, 520 h). By stream: Frontend 32%, Backend services 23%, Delivery and operations 15%, Backend platform 14%, Quality 7%, Data layer 5%, Integration and runtime 4%.</li>
+      <li><strong>Out of scope in v1:</strong> everything after S1: requests and work orders, PM, parts, reporting, the mobile app, all packs, AI features, SAML, push, offline writes, and more (v1 "Basis and assumptions").</li>
+      <li><strong>What happened next:</strong> the Run 1 Gate 5 report recorded that the estimate was not re-run and that "the measured Developer time was about 14.5 hours ... a first calibration point for the catalog" <a class="s" href="#S8">[S8]</a>. No later estimate from the catalog engine was found in the files read.</li>
+    </ul>
+  </div>
+
+  <!-- 3 -->
+  <h2 class="sec" id="actuals">3. Actuals by run</h2>
+  <div class="note">
+    <strong>How to read the columns.</strong> <em>Run window (recorded)</em> is the start and end that the run's own Gate 5 report or package states (usually orchestrator start to the Gate 5 package, not to the merge). <em>Wall clock from the event log</em> is the span between the first and last line-leading timestamps of the run log (<code>_RunScope_RunN_v1.md</code>; for Runs 18 and 19 also <code>Runs\RunN\run\run_events.md</code>), taken by a read-only script <a class="s" href="#S35">[S35]</a>: it is <strong>wall clock, not effort</strong>; it includes pre-launch preparation, waits on the Orchestrator, usage-limit and memory pauses and close-out lines, and several runs overlapped (Runs 7 and 8, 8 and 9, 13 and 14). <em>Developer hours</em> are only those tallied from the Developer transcript (Runs 6 and 7) or stated by a report. Costs are <strong>API-equivalent, not billed</strong>: the runs used a flat monthly plan <a class="s" href="#S3">[S3]</a>. Runs 10 and 11 were moved to version 1.1 and never ran <a class="s" href="#S4">[S4]</a>.
+  </div>
+  <table class="est">
+    <thead>
+      <tr><th>Run</th><th>Scope (one line)</th><th>Run window (recorded)</th><th>Wall clock from the event log</th><th>Developer hours; testing hours</th><th>Full-regression duration</th><th>API-equivalent cost; review cost</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>S1 Foundation: platform and assets, 68 items <a class="s" href="#S8">[S8]</a></td><td>2026-10-30 19:20 to the draft PR, about 20 h <a class="s" href="#S8">[S8]</a>; 22.6 h to merge, 22.8 h to close-out <a class="s" href="#S4">[S4]</a></td><td>48.5 h (10-30 19:15 to 11-01 19:48; the log's last line is the Run 2 start) <a class="s" href="#S7">[S7]</a></td><td>about 14.5 h <a class="s" href="#S8">[S8]</a>; round minutes R1 54, R2 39, R3 91, R4 126, R5 114, R6 343, fix round 1 48, walk round 59, fix round 2 55, in-flight fix at Gate 5 51 <a class="s" href="#S8">[S8]</a>; testing <span class="nr">not recorded</span></td><td><span class="nr">not recorded</span></td><td>533 USD <a class="s" href="#S3">[S3]</a>; reviews 24.50 USD + 2.09 self-check <a class="s" href="#S8">[S8]</a></td></tr>
+      <tr><td>2</td><td>Hardening and carry-overs, SAML, asset check-in/out; 20 entries <a class="s" href="#S9">[S9]</a></td><td>2026-11-01 19:47 to 11-02 09:30 (13 h 43 min) <a class="s" href="#S9">[S9]</a></td><td>14.7 h <a class="s" href="#S7">[S7]</a></td><td><span class="nr">not recorded</span></td><td><span class="nr">not recorded</span></td><td>232 USD <a class="s" href="#S3">[S3]</a>; reviews 7.02 + 2.17 self <a class="s" href="#S9">[S9]</a></td></tr>
+      <tr><td>3</td><td>S2 requests, public intake, work orders, checklists, closeout, comments, mobile web <a class="s" href="#S10">[S10]</a></td><td>2026-11-02 09:37 to 11-04 22:20 (about 60 h 43 min, incl. three usage-limit stops) <a class="s" href="#S10">[S10]</a></td><td>61.3 h <a class="s" href="#S7">[S7]</a></td><td>round wall times only (R1 ~4 h to R6 ~11 h), no total; testing <span class="nr">not recorded</span> <a class="s" href="#S10">[S10]</a></td><td><span class="nr">not recorded</span></td><td>1,018 USD <a class="s" href="#S3">[S3]</a>; reviews 7.89 <a class="s" href="#S10">[S10]</a></td></tr>
+      <tr><td>4</td><td>S3 PM and scheduling, deadline clocks, inspections, planning board, automation rules, projects <a class="s" href="#S11">[S11]</a></td><td>2026-11-04 23:05 to 11-07 about 13:40 (computed 62 h 35 min) <a class="s" href="#S11">[S11]</a></td><td>63.1 h <a class="s" href="#S7">[S7]</a></td><td>STOP IDLE intervals only (4 h 14 to 7 h 55 per round), no total; testing <span class="nr">not recorded</span> <a class="s" href="#S11">[S11]</a></td><td><span class="nr">not recorded</span></td><td>810 USD <a class="s" href="#S3">[S3]</a>; reviews 14.54 + 5.38 self-close <a class="s" href="#S11">[S11]</a></td></tr>
+      <tr><td>5</td><td>S4 parts, inventory and purchasing; 32 entries <a class="s" href="#S12">[S12]</a></td><td>2026-11-07 14:11 to 11-08 23:35, incl. a usage pause about 10:20 to 14:45 (computed 33 h 24 min) <a class="s" href="#S12">[S12]</a></td><td>37.5 h <a class="s" href="#S7">[S7]</a></td><td>Developer time per round R1 ~4.5, R2 ~4, R3 ~4.5, R4 ~5, Gate 4 + fixes ~9.5 h (sum 27.5 h, computed) <a class="s" href="#S12">[S12]</a>; testing <span class="nr">not recorded</span></td><td><span class="nr">not recorded</span></td><td>489 USD <a class="s" href="#S3">[S3]</a>; reviews about 12.7 <a class="s" href="#S12">[S12]</a></td></tr>
+      <tr><td>6</td><td>S5 reporting and KPIs, platform API, carry-overs; 36 entries <a class="s" href="#S13">[S13]</a></td><td>2026-11-09 04:43 to 11-11 02:50 (computed 46 h 07 min) <a class="s" href="#S13">[S13]</a>; 46.2 h elapsed <a class="s" href="#S4">[S4]</a></td><td>47.6 h <a class="s" href="#S7">[S7]</a></td><td><strong>42.4 h; testing 24.1 h (57%)</strong>, idle 27% <a class="s" href="#S1">[S1]</a> <a class="s" href="#S2">[S2]</a></td><td>several; the orchestrator's serial full run 2.5 h <a class="s" href="#S2">[S2]</a></td><td>641 USD (orchestrator 85, Developer 550, reviews 6) <a class="s" href="#S2">[S2]</a>; reviews about 8.6 + about 8.2 self-close <a class="s" href="#S13">[S13]</a></td></tr>
+      <tr><td>7</td><td>S6 onboarding and release-candidate hardening; 34 entries <a class="s" href="#S14">[S14]</a></td><td>2026-11-11 03:26 to Gate 5 on 11-12 <a class="s" href="#S14">[S14]</a>; 39.7 h elapsed to merge <a class="s" href="#S4">[S4]</a></td><td>39.4 h <a class="s" href="#S7">[S7]</a></td><td><strong>25.2 h to first Gate 5 (testing 13.4 h, 53%); 39.0 h whole run (testing 20.2 h, 52%)</strong> <a class="s" href="#S1">[S1]</a> <a class="s" href="#S2">[S2]</a></td><td>7 h 8 min at Gate 4 <a class="s" href="#S14">[S14]</a>; 5.2 h after the fix round <a class="s" href="#S2">[S2]</a></td><td>609 USD (51, 545, 14) <a class="s" href="#S2">[S2]</a>; reviews about 29.6 <a class="s" href="#S14">[S14]</a></td></tr>
+      <tr><td>8</td><td>Native mobile (Phase 1b): 66 entries in 5 rounds <a class="s" href="#S30">[S30]</a></td><td>launched 2026-11-11 13:49 <a class="s" href="#S7">[S7]</a>; 89.5 h elapsed <a class="s" href="#S4">[S4]</a></td><td>82.0 h <a class="s" href="#S7">[S7]</a></td><td><span class="nr">not recorded</span></td><td>2 backend integration regressions, 4 h 55 min each <a class="s" href="#S15">[S15]</a></td><td><span class="nr">not recorded</span> (per-review costs in the run log only, no total) <a class="s" href="#S7">[S7]</a></td></tr>
+      <tr><td>9</td><td>Module K core hooks: 78 entries in 7 rounds <a class="s" href="#S30">[S30]</a> <a class="s" href="#S7">[S7]</a></td><td>93.9 h elapsed <a class="s" href="#S4">[S4]</a>; EFFICIENCY RECORD: 2026-11-12 19:18 to 11-16 about 17:10, about 94 h <a class="s" href="#S7">[S7]</a> (no Gate 5 package file on disk)</td><td>94.8 h <a class="s" href="#S7">[S7]</a></td><td>Developer hours <span class="nr">not recorded</span>; round wall clock R1 about 6 h 20, R2 8 h 05, R3 8 h 10, R4 about 8 h 26, R5 about 3 h, R6 about 3.5 h, R7 about 8 h; R6-FIX, rebase and Gate 4 fix loop about 31 h (wall clock) <a class="s" href="#S7">[S7]</a>; testing "NOT metered per hour" <a class="s" href="#S7">[S7]</a>; failed test runs: 23 runs of 15+ min took 13.8 h, 55 immediate repeat failures 3.7 h <a class="s" href="#S6">[S6]</a></td><td>one full regression; the full sequence about 8.75 h wall clock (GO to the last Run 8 rerun, incl. interruptions) <a class="s" href="#S7">[S7]</a></td><td><span class="nr">not recorded</span> (per-review costs in the run log only) <a class="s" href="#S7">[S7]</a></td></tr>
+      <tr><td>12</td><td>Pack A Safety: 59 of 72 rows, 6 rounds <a class="s" href="#S16">[S16]</a></td><td>2026-11-16 17:13 to 11-21 05:40 (about 4 d 12 h) <a class="s" href="#S16">[S16]</a></td><td>138.2 h (log opens 11-15 12:05 with preparation) <a class="s" href="#S7">[S7]</a></td><td>whole run <span class="nr">not recorded</span>; Developer Gate 4 wall 33 h 23 min incl. a 4 h 14 min wrapper hang; Gate 4 test time: integration 1,133 min (100 runs), structural 120 min (312), E2E 178 min, frontend ~19, mobile ~3, unit 1.9, builds 14 <a class="s" href="#S16">[S16]</a></td><td>one regression on a3fbc95a; a single duration <span class="nr">not recorded</span> (integration part 1,133 min) <a class="s" href="#S16">[S16]</a></td><td><span class="nr">not recorded</span>; reviews 16.41 <a class="s" href="#S16">[S16]</a></td></tr>
+      <tr><td>13</td><td>Pack B Fleet, 5 rounds <a class="s" href="#S30">[S30]</a></td><td>2026-11-21 06:26 to 11-24 about 04:30 (2 d 22 h; paused 11-22 11:25 to 16:23) <a class="s" href="#S17">[S17]</a></td><td>69.7 h <a class="s" href="#S7">[S7]</a></td><td>round walls R1 5 h 52, R2 5 h 21, R3 7 h 06, R4 9 h 28, R5 ~8 h 40, Gate 4 ~26 h <a class="s" href="#S17">[S17]</a>; testing <span class="nr">not recorded</span></td><td>12 h 13 min <a class="s" href="#S17">[S17]</a></td><td><span class="nr">not recorded</span>; reviews about 19.5 <a class="s" href="#S17">[S17]</a></td></tr>
+      <tr><td>13b</td><td>Pack B2 Healthcare facilities: 43 of 47 rows + 12 carried, 4 rounds <a class="s" href="#S18">[S18]</a></td><td>2026-11-27 17:45 to 11-29 about 12:00 (about 1 d 18 h) <a class="s" href="#S18">[S18]</a></td><td>48.5 h <a class="s" href="#S7">[S7]</a></td><td><span class="nr">not recorded</span> (round end times only) <a class="s" href="#S18">[S18]</a></td><td>about 00:00 to 06:00 (about 6 h) plus the E2E chain about 3 h 15 min detached <a class="s" href="#S18">[S18]</a></td><td><span class="nr">not recorded</span>; reviews about 11.4 <a class="s" href="#S18">[S18]</a></td></tr>
+      <tr><td>14</td><td>Pack C HVAC and refrigerant, 7 rounds <a class="s" href="#S30">[S30]</a></td><td>2026-11-24 04:03 to 11-27 about 17:20 (about 3 d 13 h) <a class="s" href="#S19">[S19]</a></td><td>95.9 h (log opens 11-23 17:50) <a class="s" href="#S7">[S7]</a></td><td><span class="nr">not recorded</span></td><td>04:58 to about 16:50 (computed 11 h 52 min) <a class="s" href="#S19">[S19]</a></td><td><span class="nr">not recorded</span>; reviews about 31.1 <a class="s" href="#S19">[S19]</a></td></tr>
+      <tr><td>15</td><td>Pack D Regulated electronic records and Food, carried FX15; 143 entries <a class="s" href="#S20">[S20]</a></td><td>2026-11-29 12:15 to 12-03 about 17:10 <a class="s" href="#S20">[S20]</a></td><td>115.8 h <a class="s" href="#S7">[S7]</a></td><td><span class="nr">not recorded</span></td><td>12-02 14:26 to 12-03 06:15 (computed 15 h 49 min), <strong>not green</strong>; delta regression 07:05 to 16:01 <a class="s" href="#S20">[S20]</a></td><td><span class="nr">not recorded</span> ("Usage readings: not measured by the Developer"); reviews 0.56 + 1.02 + 0.50 + 1.13 orchestrator and 0.83 + 0.30 self, "so far" <a class="s" href="#S20">[S20]</a></td></tr>
+      <tr><td>16</td><td>INV-14 FIFO costing, INV-25 vendor invoices, carried FX16; 64 entries <a class="s" href="#S21">[S21]</a></td><td>2026-12-04 07:04 to 12-06 about 19:30 <a class="s" href="#S21">[S21]</a></td><td>62.2 h <a class="s" href="#S7">[S7]</a></td><td><span class="nr">not recorded</span> (Gate 3 reading about 0.75 h only) <a class="s" href="#S32">[S32]</a></td><td>12.5 h (06:01 to 18:35) <a class="s" href="#S6">[S6]</a></td><td><span class="nr">not recorded</span>; reviews roughly 40 <a class="s" href="#S21">[S21]</a></td></tr>
+      <tr><td>17</td><td>1.0 acceptance, no new features; one migration M293 <a class="s" href="#S22">[S22]</a></td><td>launched 2026-12-06 about 21:35 <a class="s" href="#S7">[S7]</a>; Gate 5 package dated 12-08 <a class="s" href="#S22">[S22]</a></td><td>32.9 h <a class="s" href="#S7">[S7]</a></td><td><span class="nr">not recorded</span></td><td>backend driver 12-07 12:52 to 12-08 00:49 (computed 11 h 57 min); last code change to a passing regression about 16.5 h <a class="s" href="#S22">[S22]</a></td><td><span class="nr">not recorded</span> ("not measurable from inside the sessions"); reviews about 13.5 <a class="s" href="#S22">[S22]</a></td></tr>
+      <tr><td>18</td><td>Cloud install kit (Azure and AWS), dry run only; M294, M295 <a class="s" href="#S23">[S23]</a></td><td>2026-12-08 06:32 to Gate 5 ready 12-09 22:14 (computed 39 h 42 min) <a class="s" href="#S7">[S7]</a></td><td>39.8 h (run log) / 47.7 h (run_events.md, to 12-10 06:12) <a class="s" href="#S7">[S7]</a></td><td>per-round approximations only (section 3a); no total <a class="s" href="#S24">[S24]</a></td><td>12 h 47 min (fr3); 2 restarts <a class="s" href="#S23">[S23]</a></td><td><span class="nr">not recorded</span> ("Developer: not measured by it"); reviews about 17 <a class="s" href="#S23">[S23]</a></td></tr>
+      <tr><td>19</td><td>Architecture set version 3, documentation only <a class="s" href="#S30">[S30]</a></td><td>in progress (R5 started 2026-12-10 09:54) <a class="s" href="#S7">[S7]</a></td><td>2.3 h so far (run_events.md 07:36 to 09:55) <a class="s" href="#S7">[S7]</a></td><td><span class="nr">not recorded</span> (efficiency record per round still open) <a class="s" href="#S25">[S25]</a></td><td>none (no product change, no test run)</td><td><span class="nr">not recorded</span></td></tr>
+      <tr class="tot"><td colspan="6">Runs 1 to 7, API-equivalent total (recorded): "about 4,330 USD". Runs 8 onward: no API-equivalent total recorded in any file read.</td><td>about 4,330 USD <a class="s" href="#S2">[S2]</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec">3a. Test-time detail that was recorded</h2>
+  <div class="card">
+    <p class="par"><strong>Seven efficiency measures, Runs 16 to 18</strong> (measure set defined in the Run 17 and later Developer addendum, section D; Run 16 column is the "numbers to beat" restated there).</p>
+    <table class="est">
+      <thead><tr><th>#</th><th>Measure</th><th>Run 16 <a class="s" href="#S6">[S6]</a></th><th>Run 17 <a class="s" href="#S22">[S22]</a></th><th>Run 18 <a class="s" href="#S23">[S23]</a></th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Last code change to a passing full regression</td><td>12.5 h (06:01 to 18:35)</td><td>about 16.5 h; "the 6 h target was NOT met"</td><td>12 h 51 min (regression 12 h 47 min)</td></tr>
+        <tr><td>2</td><td>Full-regression restarts</td><td>2 (cc82047a, 46c430f5) <a class="s" href="#S33">[S33]</a></td><td>0 (reruns: core x2, E2E chain x3)</td><td>2</td></tr>
+        <tr><td>3</td><td>Longest single test step</td><td>integration Run12 family 2 h 33 m</td><td>Run12 2 h 37 m</td><td>Run12 2 h 34 min (1280 tests)</td></tr>
+        <tr><td>4</td><td>Memory emergencies / pause hours</td><td>2 low-memory stops and a nudge</td><td>about 5 / about 1.5 h</td><td>0 / 0; one PC reboot (about 15 min lost)</td></tr>
+        <tr><td>5</td><td>Failures first found by the full regression</td><td>3 (F1881, F1882, E2E)</td><td>no product defect</td><td>1 (test helper race), product 0</td></tr>
+        <tr><td>6</td><td>Fix rounds before Gate 5</td><td><span class="nr">not recorded</span> in this form</td><td>R2 9 items, R3-R5 10, final 5</td><td>Gate 4: 7</td></tr>
+        <tr><td>7</td><td>Usage consumed</td><td><span class="nr">not recorded</span></td><td>not measurable inside the sessions; review CLI about 13.5 USD</td><td>Developer not measured; reviews about 17 USD</td></tr>
+        <tr><td></td><td>E2E per project (fresh database)</td><td>desktop 2.1 h, phone 27 min, demo 30 min; 31 first-run failures</td><td>desktop 36 min, phone 3.3 min, demo 36 min <a class="s" href="#S33">[S33]</a></td><td><span class="nr">not recorded</span> as durations</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <p class="par"><strong>Run 18 hours by category</strong>, as written by the Developer per round ("approx.") in <code>Runs\Run18\work\dev_status.md</code> <a class="s" href="#S24">[S24]</a>. Only these five sections carry hours; R5, the two orchestrator review fix rounds and the final regression fr3 have none in this form, so no run total exists.</p>
+    <table class="est">
+      <thead><tr><th>Section</th><th>Hours as recorded (approx.)</th><th>Of which test runs and waiting</th></tr></thead>
+      <tbody>
+        <tr><td>R1 (workstreams A, B)</td><td>plan 0.3; QA red tests 0.3; code 0.6; docs 0.3; test runs and waiting 2.3; fixes 0.2</td><td class="n">2.3</td></tr>
+        <tr><td>R2 (storage providers)</td><td>QA red tests 0.5; code 0.6; docs/scripts 0.4; test runs and waiting 1.2; fixes 0.1</td><td class="n">1.2</td></tr>
+        <tr><td>R3 (Azure kit)</td><td>read 0.1; QA red tests 0.25; templates/scripts 0.8; product change 0.1; docs 0.3; test runs and waiting 1.3</td><td class="n">1.3</td></tr>
+        <tr><td>R4 (AWS kit)</td><td>QA red tests 0.2; Terraform/scripts 0.5; docs 0.2; fixes and checks 0.2; "no heavy waiting"</td><td class="n">-</td></tr>
+        <tr><td>Gate 4 (first pass)</td><td>security review and fixes 2.0; code review rounds and fixes 2.5; kit checks 0.3; full regression wall clock 12.8 (unattended, polled); failure analysis and loop 0.5</td><td class="n">12.8</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <p class="par"><strong>Earlier testing records.</strong> Run 6 to Run 7 (same tally method, Developer transcript): the targeted-tests-per-round rule cut the original run from 42.4 h to 25.2 h (-41%) and test hours from 24.1 h to 13.4 h (-44%) <a class="s" href="#S2">[S2]</a>. Run 8: about 12 memory-guard pauses or reaps; targeted integration reruns of about 29, 28, 2, 2 and 30 min <a class="s" href="#S15">[S15]</a>. Run 9: 13.8 h in 23 failed runs of 15+ minutes and 3.7 h in 55 immediate repeat failures <a class="s" href="#S6">[S6]</a>. Run 13b regression parts: structural 1 h 37 m, integration Run13b 46 m 44 s, Run3 52 m 57 s, Run9 1 h 1 m <a class="s" href="#S18">[S18]</a>. Run 14 regression parts: shards 36 min, integration Run14 1 h 25 m, rest 1 h 38 m, siblings 2 h 31 m, 1 h 2 m, 54 m, 3 m, 17 m, 56 m <a class="s" href="#S19">[S19]</a>.</p>
+  </div>
+
+  <!-- 4 -->
+  <h2 class="sec" id="inventory">4. Component inventory now, against v1</h2>
+  <div class="note">
+    The v1 inventory was a <em>plan</em> for slice S1 (339 rows of Technical Architecture v1). The current counts are taken from the code and the live run database on <code>6507b61f</code> and recorded by command in <a href="run19-verification.md">run19-verification.md</a> <a class="s" href="#S29">[S29]</a>. The units differ (an inventory row is not a table, a route or a test), so the two columns show scale, not a like-for-like ratio. Today's inventory is <strong>not priced</strong> (section 1).
+  </div>
+  <table class="est">
+    <thead><tr><th>Measure</th><th>v1 (Gate 1, slice S1)</th><th>Now (code 6507b61f)</th><th>Source of the current figure</th></tr></thead>
+    <tbody>
+      <tr><td>Backend modules</td><td>15 module projects, each with a .Contracts sibling <a class="s" href="#S28">[S28]</a></td><td>29 modules, each with a .Contracts project; 65 csproj in all (29 x 2 + 7)</td><td>V14, V15, T4</td></tr>
+      <tr><td>Database tables</td><td>114 in the Gate 1 PDM; 121 at the end of Run 1 <a class="s" href="#S8">[S8]</a></td><td>342 product tables (5 schemas), 11 views, 1 partitioned table with 7 partitions</td><td>V7, V8, V9, V13, V48</td></tr>
+      <tr><td>Migrations</td><td>through M024 at the end of Run 1 <a class="s" href="#S8">[S8]</a>; v1 Database type: 16 lines (C-049 to C-064)</td><td>209 applied, M001 to M295 (86 numbers unused); 216 SQL files</td><td>V3, V4, V5</td></tr>
+      <tr><td>API</td><td>41 API resource-group lines (C-084 to C-124, priced as Micro_Service)</td><td>1168 paths, 1350 operations in OpenAPI; 1383 Map calls in code (operator routes are outside OpenAPI by design)</td><td>V16, V17, T1, T2</td></tr>
+      <tr><td>Permissions</td><td><span class="nr">not counted in v1</span></td><td>310 permissions in 43 areas, 148 sensitive</td><td>T10</td></tr>
+      <tr><td>Background work</td><td>Batch 19 lines, Background_Process 17 lines</td><td>56 Worker steps per cycle (1 queued-job runner, 1 nightly records set, 54 per-organization steps)</td><td>T8</td></tr>
+      <tr><td>Web front end</td><td>UI 51 lines, UI_Shell 4, UI_Component 6</td><td>38 feature folders; 319 Vitest spec files</td><td>T15</td></tr>
+      <tr><td>Mobile app</td><td>deferred (S6, not in v1)</td><td>native app present: 173 mobile Jest test files; 50 e2e-mobile spec files</td><td>T15, T16</td></tr>
+      <tr><td>Tests (static)</td><td>Demo_Test_Script 25 lines (24 test-suite rows C-316 to C-339 priced as stand-ins); at the end of Run 1 unit 323, structural 19, integration 524, frontend 187, E2E 44 <a class="s" href="#S8">[S8]</a></td><td>test attributes: unit 1365, structural 1784, integration 8594 (11743 across the three projects; static, not executed); 96 Playwright desktop specs</td><td>V21, T15</td></tr>
+      <tr><td>Tests (executed, Run 18 record)</td><td>-</td><td>unit 3505, structural 2914, integration 10668, mobile 960 (+8 skips), E2E desktop 263 (+2 skipped), phone 48, demo 55</td><td>V22 (from the Run 18 Gate 5 package)</td></tr>
+      <tr><td>Packs</td><td>none (all packs deferred)</td><td>10 pack JSON files in 6 folders (fleet, food, healthcare, hvac_refrigerant, regulated_records, safety x5)</td><td>T4</td></tr>
+      <tr><td>Deployment kits</td><td>compose install only (cloud not in v1)</td><td>two cloud kits, dry run only: Azure 10 Bicep modules + main.bicep; AWS 16 .tf files; compose with 5 services</td><td>T17, V25</td></tr>
+      <tr><td>Requirement entries</td><td>68 items in S1 <a class="s" href="#S8">[S8]</a></td><td>987 entries: Closed 275, Resolved 659, Open 6, Deferred 33, Carried 12, Accepted 1, Withdrawn 1</td><td>V20, T7</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 5 -->
+  <h2 class="sec" id="compare">5. Estimate versus actual</h2>
+  <div class="note">
+    Only pairs where <strong>both</strong> the estimate and an actual measured the same way are on disk are compared. Every other pair reads <span class="nr">cannot be compared: not recorded</span>. Differences are stated as recorded; no new estimate is offered.
+  </div>
+
+  <div class="card">
+    <p class="par"><strong>5a. Effort Estimate v1 (Gate 1) against Run 1</strong></p>
+    <table class="est">
+      <thead><tr><th>Estimate</th><th>Actual recorded</th><th>Comparable?</th></tr></thead>
+      <tbody>
+        <tr><td>Podium 1,572 h for slice S1 (uncalibrated index) <a class="s" href="#S27">[S27]</a></td><td>Developer about 14.5 h <a class="s" href="#S8">[S8]</a>; 22.8 h elapsed to close-out <a class="s" href="#S4">[S4]</a>; 533 USD API-equivalent <a class="s" href="#S3">[S3]</a></td><td>Only as an index. v1 counted team hours from placeholder baselines and said so; the actuals are agent session and wall-clock hours. The Run 1 report called the 14.5 h "a first calibration point for the catalog" <a class="s" href="#S8">[S8]</a>; no recalibrated catalog was found in the files read.</td></tr>
+        <tr><td>Traditional 8,532 h <a class="s" href="#S27">[S27]</a></td><td>no traditional delivery took place</td><td><span class="nr">cannot be compared: not recorded</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <p class="par"><strong>5b. V1 run plan elapsed-hour ranges against elapsed actuals</strong> <a class="s" href="#S4">[S4]</a>. The plan defines its estimate as "elapsed hours from starting the orchestrator session to merge and close-out ... unattended, overnight included", built from Run 1 alone ("Confidence: low"). The plan itself records the matching actual for Runs 1, 6, 7, 8 and 9, and an approximate one for Run 2 (its figure is the Gate 5 window). For later runs the only recorded windows end at the Gate 5 package, not at merge and close-out, so they are shown for context but are <em>not</em> the same measure.</p>
+    <table class="est">
+      <thead><tr><th>Run</th><th>Plan estimate (h)</th><th>Actual, same definition (h)</th><th>Result</th><th>Context: recorded run window</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>- (the basis)</td><td class="n">22.8</td><td>basis of the model</td><td>about 20 h to the draft PR <a class="s" href="#S8">[S8]</a></td></tr>
+        <tr><td>2</td><td class="n">7 to 12</td><td class="n">about 13.7 (approximate)</td><td>above the range, approximately: the plan's "about 13.7 h wall time" equals the Gate 5 window (19:47 to 09:30), not the time to merge</td><td>13 h 43 min <a class="s" href="#S9">[S9]</a> (Gate5_Report_Run2 line 94)</td></tr>
+        <tr><td>3</td><td class="n">17 to 31</td><td class="nr">not recorded</td><td><span class="nr">cannot be compared: not recorded</span></td><td>about 60 h 43 min to Gate 5 <a class="s" href="#S10">[S10]</a></td></tr>
+        <tr><td>4</td><td class="n">11 to 19</td><td class="nr">not recorded</td><td><span class="nr">cannot be compared: not recorded</span></td><td>computed 62 h 35 min to Gate 5 <a class="s" href="#S11">[S11]</a></td></tr>
+        <tr><td>5</td><td class="n">9 to 14</td><td class="nr">not recorded</td><td><span class="nr">cannot be compared: not recorded</span></td><td>computed 33 h 24 min to Gate 5 <a class="s" href="#S12">[S12]</a></td></tr>
+        <tr><td>6</td><td class="n">10 to 16</td><td class="n">46.2</td><td>above the range</td><td>computed 46 h 07 min <a class="s" href="#S13">[S13]</a></td></tr>
+        <tr><td>7</td><td class="n">9 to 14</td><td class="n">39.7</td><td>above the range</td><td>Gate 5 on 11-12 <a class="s" href="#S14">[S14]</a></td></tr>
+        <tr><td>8</td><td class="n">19 to 30</td><td class="n">89.5</td><td>above the range</td><td>ran in parallel with Runs 7 and 9 <a class="s" href="#S7">[S7]</a></td></tr>
+        <tr><td>9</td><td class="n">12 to 21</td><td class="n">93.9</td><td>above the range; flagged during the run: "exceeds the Run plan estimate of 12 to 21 h" <a class="s" href="#S7">[S7]</a></td><td>-</td></tr>
+        <tr><td>12</td><td class="n">19 to 30</td><td class="nr">not recorded</td><td><span class="nr">cannot be compared: not recorded</span></td><td>about 4 d 12 h to Gate 5 <a class="s" href="#S16">[S16]</a></td></tr>
+        <tr><td>13</td><td class="n">15 to 23</td><td class="nr">not recorded</td><td><span class="nr">cannot be compared: not recorded</span></td><td>2 d 22 h to Gate 5 <a class="s" href="#S17">[S17]</a></td></tr>
+        <tr><td>13b</td><td class="n">14 to 22</td><td class="nr">not recorded</td><td><span class="nr">cannot be compared: not recorded</span>; the plan marks this run "In 1.1" and its range "a rough new estimate" (plan lines 58-61)</td><td>about 1 d 18 h to Gate 5 <a class="s" href="#S18">[S18]</a></td></tr>
+        <tr><td>14</td><td class="n">21 to 33</td><td class="nr">not recorded</td><td><span class="nr">cannot be compared: not recorded</span>; the plan marks this run "Moved to 1.1" (plan lines 58-61)</td><td>about 3 d 13 h to Gate 5 <a class="s" href="#S19">[S19]</a></td></tr>
+        <tr><td>15</td><td class="n">29 to 47</td><td class="nr">not recorded</td><td><span class="nr">cannot be compared: not recorded</span>; the plan marks this run "Moved to 1.1" (plan lines 58-61)</td><td>11-29 12:15 to 12-03 about 17:10 <a class="s" href="#S20">[S20]</a></td></tr>
+        <tr><td>16</td><td class="n">5 to 7</td><td class="nr">not recorded</td><td><span class="nr">cannot be compared: not recorded</span> (the scope grew: 64 entries with carried items, against "about 5" planned); the plan marks this run "Moved to 1.1" (plan lines 58-61)</td><td>12-04 07:04 to 12-06 about 19:30 <a class="s" href="#S21">[S21]</a></td></tr>
+        <tr><td>17</td><td class="n">12 to 19</td><td class="nr">not recorded</td><td><span class="nr">cannot be compared: not recorded</span></td><td>event log 32.9 h <a class="s" href="#S7">[S7]</a></td></tr>
+        <tr><td>18</td><td class="n">9 to 14</td><td class="nr">not recorded</td><td><span class="nr">cannot be compared: not recorded</span></td><td>computed 39 h 42 min to Gate 5 ready <a class="s" href="#S7">[S7]</a></td></tr>
+        <tr><td>19</td><td class="n">4 to 8</td><td class="nr">in progress</td><td><span class="nr">cannot be compared: not recorded</span></td><td>2.3 h of event log at R5 start <a class="s" href="#S7">[S7]</a></td></tr>
+        <tr class="tot"><td>1.0 total</td><td class="n">172 to 266 (all 13 runs of 1.0)</td><td class="nr">not recorded</td><td colspan="2">cannot be compared: no run total of elapsed hours to merge exists after Run 9</td></tr>
+      </tbody>
+    </table>
+    <p class="par" style="margin-top:10px">What the four comparable rows (Runs 6, 7, 8, 9) plus the one approximate row (Run 2, measured to Gate 5 rather than to merge) show, in the plan's own terms: every one took longer than the high end of its range. The plan's assumptions list why the model could miss: one data point, hours scaling in a straight line with size, and Gate 5 wait taken from Run 1 <a class="s" href="#S4">[S4]</a>. The run records name the time sinks: test runs and waiting (52 to 57% of Developer time in Runs 6 and 7) <a class="s" href="#S2">[S2]</a>, memory pauses and reaps when two runs shared the machine <a class="s" href="#S1">[S1]</a>, and full regressions of 5 to 16 hours (section 3).</p>
+  </div>
+
+  <div class="card">
+    <p class="par"><strong>5c. Run-cost slide projections (2026-11-11) against API-equivalent actuals</strong> <a class="s" href="#S5">[S5]</a></p>
+    <table class="est">
+      <thead><tr><th>Run</th><th>Projected (USD, API-equivalent)</th><th>Actual recorded</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>7</td><td class="n">about 545</td><td class="n">609 <a class="s" href="#S2">[S2]</a></td><td>above the projection</td></tr>
+        <tr><td>8</td><td class="n">700 to 1,100</td><td class="nr">not recorded</td><td><span class="nr">cannot be compared: not recorded</span></td></tr>
+        <tr><td>9</td><td class="n">450 to 750</td><td class="nr">not recorded</td><td><span class="nr">cannot be compared: not recorded</span></td></tr>
+        <tr><td>12</td><td class="n">500 to 800</td><td class="nr">not recorded</td><td><span class="nr">cannot be compared: not recorded</span></td></tr>
+        <tr><td>13</td><td class="n">500 to 800</td><td class="nr">not recorded</td><td><span class="nr">cannot be compared: not recorded</span></td></tr>
+        <tr><td>17</td><td class="n">300 to 600</td><td class="nr">not recorded</td><td><span class="nr">cannot be compared: not recorded</span></td></tr>
+        <tr><td>18</td><td class="n">250 to 500</td><td class="nr">not recorded</td><td><span class="nr">cannot be compared: not recorded</span></td></tr>
+        <tr class="tot"><td>8 to 18</td><td class="n">2,700 to 4,550</td><td class="nr">not recorded</td><td>cannot be compared: the token table in Run7\Efficiency_Tracking.md still reads "TBD" for Runs 8 to 18 <a class="s" href="#S3">[S3]</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <p class="par"><strong>5d. Run 16 numbers to beat against Runs 17 and 18</strong> (the Developer addendum's own target, not an effort estimate): time from the last code change to a passing full regression was 12.5 h in Run 16 <a class="s" href="#S6">[S6]</a>, about 16.5 h in Run 17 against a 6 h target that "was NOT met" <a class="s" href="#S22">[S22]</a>, and 12 h 51 min in Run 18 <a class="s" href="#S23">[S23]</a>. E2E desktop time fell from 2.1 h (Run 16) to 36 min (Run 17) <a class="s" href="#S33">[S33]</a>; the sequential integration families (Run12 family alone 2 h 33 m to 2 h 37 m) remain the longest step in all three runs.</p>
+  </div>
+
+  <!-- 6 -->
+  <h2 class="sec" id="record">6. What would make a future estimate better</h2>
+  <div class="card">
+    <p class="par">The gaps in section 3 are the reason most rows of section 5 cannot be compared. Recording these per run, in one fixed place, would make the next estimate calibratable:</p>
+    <ul class="rules">
+      <li><strong>One end-to-end elapsed figure with the run plan's definition</strong> (orchestrator start to merge and close-out) written into the run plan at close-out for every run. It stopped after Run 9 when the plan was last updated (2026-11-17).</li>
+      <li><strong>Developer session hours and testing hours from the transcript tally</strong> (the Run 6/Run 7 method: tallied hours, testing, thinking, idle over 15 minutes). Only Runs 6 and 7 have it.</li>
+      <li><strong>API-equivalent cost per run</strong> (orchestrator, Developer, reviews), continuing the Runs 1 to 7 token table. Gate 5 packages from Run 15 on say usage was "not measured" or "not measurable from inside the session": the overseer, who can read all transcripts, should own this figure.</li>
+      <li><strong>Waiting time kept apart from work</strong>: waits on the Orchestrator (the SCOTT WAIT LOG started in Run 18), usage-limit stops, memory-guard pause hours, reboots, and hours when another run held the machine.</li>
+      <li><strong>Every full regression with start, end, head, green or not, restarts</strong>, and each integration family's duration (Runs 13b, 14, 16 to 18 already do this well).</li>
+      <li><strong>Hours by category per round, with a run total</strong>, as Run 18 began to do, including the Gate 4 fix rounds and the final regression.</li>
+      <li><strong>Size in countable units</strong> per run: requirement entries Resolved, migrations, tables, API operations and test attributes added, read by command at the merge head, so hours per unit can be computed later instead of using the Run 1 per-item rate.</li>
+      <li><strong>A single named file per run for these figures</strong> (the Gate 5 template's section 6 "Run metrics" already asks for usage "and say when not measured"), so a later reader does not have to search reports, logs and status files. The baseline file named for this run should be copied from the chat Project into the product folder so it is on disk.</li>
+      <li><strong>Recalibrate the catalog</strong> from those figures before any new catalog-engine estimate; until then, label any catalog figure uncalibrated, as v1 did.</li>
+    </ul>
+  </div>
+
+  <!-- 7 -->
+  <h2 class="sec" id="sources">7. Sources</h2>
+  <div class="note">Paths starting with <code>W\</code> are under the product folder <code>OneDrive\PodiumProducts\Wrenchwell</code> (read only; not in the repository, so not linked). Repository files are linked. Each row says what was taken from the file.</div>
+  <table class="est">
+    <thead><tr><th>Id</th><th>File</th><th>What was taken</th></tr></thead>
+    <tbody>
+      <tr id="S1"><td>S1</td><td><code>W\Runs\Efficiency_Experiment.md</code></td><td>Baselines: Run 6 42.4 h, testing 24.1 h (57%), idle 27%, 641 USD; Run 7 25.2 h / 39.0 h, testing 13.4 / 20.2 h, 609 USD; adjustments A1-A15 and memory-guard events (log ends 2026-11-15; no later run figures)</td></tr>
+      <tr id="S2"><td>S2</td><td><code>W\Runs\Run7\Run6_vs_Run7_Comparison.md</code></td><td>Developer tally table, regressions (Run 7 second regression 5.2 h; Run 6 orchestrator serial run 2.5 h), token and cost split (85/550/6, 51/545/14), Runs 1-7 about 4,330 USD</td></tr>
+      <tr id="S3"><td>S3</td><td><code>W\Runs\Run7\Efficiency_Tracking.md</code></td><td>API-equivalent cost per run 1-7 (533, 232, 1018, 810, 489, 641, 609); Runs 8-18 "TBD"; not-billed note</td></tr>
+      <tr id="S4"><td>S4</td><td><code>W\Wrenchwell_V1_Run_Plan.md</code> (v0.3, file dated 2026-11-17)</td><td>Per-run estimate ranges, definition of Est. time, Run 1 actuals (22.6 / 22.8 h), recorded actuals for Runs 2, 6, 7, 8, 9; Runs 10 and 11 moved to 1.1</td></tr>
+      <tr id="S5"><td>S5</td><td><code>W\Wrenchwell_Run_Cost_Slide.html</code> (2026-11-11)</td><td>Cost projections for Run 7 (about 545) and Runs 8-18</td></tr>
+      <tr id="S6"><td>S6</td><td><code>W\Runs\Run19\Developer_Addendum_Efficiency.md</code></td><td>Section D Run 16 numbers to beat (12.5 h regression, E2E 2.1 h / 27 min / 30 min, Run12 family 2 h 33 m); section B Run 9 failed-run hours (13.8 h, 3.7 h). The same file is in Runs 17 and 18; it carries no Run 18 measures (those are in S23)</td></tr>
+      <tr id="S7"><td>S7</td><td>Run logs <code>W\_RunScope_RunN_v1.md</code> (N = 1-9, 12-19); <code>W\Runs\Run18\run\run_events.md</code>; <code>W\Runs\Run19\run\run_events.md</code></td><td>First and last timestamps (wall clock from the event log); Run 8 and 17 launch times; Run 9 estimate remark (line 76) and Run 9 EFFICIENCY RECORD (line 348: elapsed about 94 h, round wall times, Gate 4 fix loop about 31 h, full-regression sequence about 8.75 h, testing not metered per hour); Run 16 line 183 (baseline in the chat Project); Run 18 GATE 5 READY 22:14 (line 229) and SCOTT WAIT LOG; per-review costs in Runs 8 and 9</td></tr>
+      <tr id="S8"><td>S8</td><td><code>W\Runs\Run1\Gate5_Report_Run1.md</code></td><td>Scope, window, round minutes, about 14.5 h Developer, 121 tables / PDM 114, M024, tests at end, review cost 24.50 USD</td></tr>
+      <tr id="S9"><td>S9</td><td><code>W\Runs\Run2\Gate5_Report_Run2.md</code></td><td>Window 13 h 43 min, 20 entries, reviews 7.02 + 2.17 USD</td></tr>
+      <tr id="S10"><td>S10</td><td><code>W\Runs\Run3\Gate5_Report_Run3.md</code></td><td>Window about 60 h 43 min, round times, reviews 7.89 USD</td></tr>
+      <tr id="S11"><td>S11</td><td><code>W\Runs\Run4\Gate5_Report_Run4.md</code></td><td>Window, STOP IDLE intervals, reviews 14.54 + 5.38 USD</td></tr>
+      <tr id="S12"><td>S12</td><td><code>W\Runs\Run5\Gate5_Report_Run5.md</code></td><td>Window, per-round Developer time, 32 entries, reviews about 12.7 USD</td></tr>
+      <tr id="S13"><td>S13</td><td><code>W\Runs\Run6\Gate5_Report_Run6.md</code></td><td>Window, round times, 36 entries, reviews about 8.6 + 8.2 USD</td></tr>
+      <tr id="S14"><td>S14</td><td><code>W\Runs\Run7\Gate5_Report_Run7.md</code></td><td>Window, Gate 4 regression 7 h 8 min, reviews about 29.6 USD</td></tr>
+      <tr id="S15"><td>S15</td><td><code>W\Runs\Run8\work\Gate5_Package.md</code></td><td>Section 7: two integration regressions of 4 h 55 min, reruns, about 12 memory events</td></tr>
+      <tr id="S16"><td>S16</td><td><code>W\Runs\Run12\work\gate5.txt</code></td><td>Window, scope 59 of 72, section 9 efficiency record (Gate 4 wall and test minutes), reviews 16.41 USD</td></tr>
+      <tr id="S17"><td>S17</td><td><code>W\Runs\Run13\Gate5_Report_Run13.md</code></td><td>Window and pause, round walls, regression 12 h 13 min, reviews about 19.5 USD</td></tr>
+      <tr id="S18"><td>S18</td><td><code>W\Runs\Run13b\Gate5_Report_Run13b.md</code></td><td>Window, scope, regression parts, reviews about 11.4 USD</td></tr>
+      <tr id="S19"><td>S19</td><td><code>W\Runs\Run14\Gate5_Report_Run14.md</code></td><td>Window, regression 04:58 to about 16:50 and its parts, reviews about 31.1 USD</td></tr>
+      <tr id="S20"><td>S20</td><td><code>W\Runs\Run15\work\gate5_package.md</code></td><td>Window, 143 entries, regressions 8a/8b, review costs, "usage readings not measured"</td></tr>
+      <tr id="S21"><td>S21</td><td><code>W\Runs\Run16\work\gate5_package.md</code></td><td>Window, 64 entries, reviews roughly 40 USD</td></tr>
+      <tr id="S22"><td>S22</td><td><code>W\Runs\Run17\work\gate5_package.md</code></td><td>Scope, section 5 regression and seven measures, reviews about 13.5 USD</td></tr>
+      <tr id="S23"><td>S23</td><td><code>W\Runs\Run18\work\gate5_package.md</code></td><td>Scope, section 7 regression, section 9 seven measures, reviews about 17 USD</td></tr>
+      <tr id="S24"><td>S24</td><td><code>W\Runs\Run18\work\dev_status.md</code></td><td>Five "Hours by category (approx.)" sections and the per-round measures</td></tr>
+      <tr id="S25"><td>S25</td><td><code>W\Runs\Run19\work\dev_status.md</code></td><td>Run 19 efficiency record (R1 row only); R1 note that no *Efficiency_Baseline* file exists on disk</td></tr>
+      <tr id="S26"><td>S26</td><td><code>W\Runs\RunN\work\Podium2_Gate5_Report_Template.md</code> (Runs 9, 12-16)</td><td>Read: seven identical copies of the blank template (same MD5); no figures. Its section 6 asks for usage readings "and say when not measured"</td></tr>
+      <tr id="S27"><td>S27</td><td><a href="Wrenchwell_Effort_Estimate_v1.html">Wrenchwell_Effort_Estimate_v1.html</a></td><td>v1 totals, basis, inventory counts by type, style block reused here</td></tr>
+      <tr id="S28"><td>S28</td><td><a href="Wrenchwell_Technical_Architecture_v1.html">Wrenchwell_Technical_Architecture_v1.html</a></td><td>Module count in v1: 15 module projects</td></tr>
+      <tr id="S29"><td>S29</td><td><a href="run19-verification.md">run19-verification.md</a></td><td>V3-V5, V7-V9, V13-V17, V20-V22, V25, V48, T1, T2, T4, T7, T8, T10, T15-T17 (current inventory)</td></tr>
+      <tr id="S30"><td>S30</td><td><a href="../requirements/run8-rounds.md">run8-rounds.md</a>, <a href="../requirements/run9-rounds.md">run9</a>, <a href="../requirements/run13-rounds.md">run13</a>, <a href="../requirements/run14-rounds.md">run14</a>, <a href="../requirements/run19-rounds.md">run19-rounds.md</a></td><td>Scope one-liners and round counts</td></tr>
+      <tr id="S31"><td>S31</td><td><code>W\Runs\tools_hours\*.py</code> (allruns.py, runs.py, wasted.py and others)</td><td>Read only, not run (runs.py and wasted.py write files). allruns.py tallies Developer transcripts (wall, model, tool time, idle gaps over 15 min) and holds elapsed constants 46.2, 39.7, 89.5, 93.9 h for Runs 6-9, the same values as S4. Its output was not found as a file</td></tr>
+      <tr id="S32"><td>S32</td><td><code>W\Runs\Run16\work\dev_status.md</code></td><td>Section 8 "Hours by category (Gate 3)": reading about 0.75 h; no later hours</td></tr>
+      <tr id="S33"><td>S33</td><td><code>W\Runs\Run17\work\dev_status.md</code></td><td>Seven measures at the end of R3 with the Run 16 column (2 restarts) and E2E per project</td></tr>
+      <tr id="S34"><td>S34</td><td><code>W\Runs\Run8\work\dev_status.md</code>, <code>W\Runs\Run12\work\dev_status.md</code> to <code>Run15</code></td><td>Searched for efficiency or hours sections: Run 8 has an efficiency table with the Gate 3 row only; Runs 9, 12 to 15 have none</td></tr>
+      <tr id="S35"><td>S35</td><td><code>W\Runs\Run19\work\dev_scratch\ee_v3\walls.py</code> and <code>W\Runs\Run19\work\dev_scratch\facts\ee_v3_numbers.md</code></td><td>The read-only timestamp script and the fact list E1-E47 behind every number in this file</td></tr>
+    </tbody>
+  </table>
+
+</div>
+
+<div class="foot">Wrenchwell Effort Estimate v3, 2026-12-10, Run 19 (documentation only). Verified against code 6507b61f and the documentation head of this branch (the Run 19 final head). A record of recorded figures, not a new estimate; written by a writer helper; every figure has an S-source and an E-row.</div>
+</body>
+</html>

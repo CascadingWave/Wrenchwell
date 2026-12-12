@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- ROUTE: /admin/sites/:id -->
+<!-- SCREEN: SCR-PLT-003 scr-plt-site-detail | kind: edit-detail | roles: ADM VEM; PLN V; SUP V; TEC V; AUD V -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site: Northgate Plant (NG1) - Wrenchwell mockup scr-plt-site-detail</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-plt-site-detail" data-screen-no="SCR-PLT-003" data-module="plt" data-route="/admin/sites/:id" data-kind="edit-detail">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Sites and settings" data-group="admin"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-plt-site-detail (SCR-PLT-003)</span>
+    <span><b>Viewing as:</b> Administrator (ADM); PLN/SUP/TEC/AUD view only</span>
+    <span><b>Route:</b> <code>/admin/sites/:id</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-plt-site-list.html">Admin</a></li><li><a href="scr-plt-site-list.html">Sites</a></li><li aria-current="page">Northgate Plant</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Site: Northgate Plant (NG1)</h1><p class="ww-sub">Overview and business calendar of one site. <span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for this role</span></p><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="#s-default">Save</a></div>
+  </div>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default</a><a href="#s-calendar">Business calendar tab</a><a href="#s-readonly">Read only (non-admin)</a><a href="#s-closedlock">Locked (closed site)</a><a href="#s-notfound">Not found</a><a href="#s-conflict">Conflict</a><a href="#s-unavailable">Unavailable</a>
+  <a href="#s-saved">Saved and unsaved guard</a></div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+<nav class="ww-tabs" aria-label="Sections"><a href="#" aria-current="page">Overview</a><a href="#">Business calendar</a><a href="#">Pack switches</a><a href="#">Location tree</a></nav><form class="ww-form ww-form--wide"><div class="ww-grid2"><div class="ww-field"><label for="sn">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="sn" type="text" value="Northgate Plant (NG1)"></div><div class="ww-field"><label for="sa">Address <span class="ww-req">(optional)</span></label><input class="ww-input" id="sa" type="text" value="100 Example Way, Springfield"></div><div class="ww-field"><label for="sc">Coordinates <span class="ww-req">(optional)</span></label><input class="ww-input" id="sc" type="text" value="39.7817, -89.6501"></div><div class="ww-field"><label for="tz">Time zone <span class="ww-req">(required)</span></label><select class="ww-select" id="tz"><option selected>America/Chicago</option><option>America/New_York</option></select></div><div class="ww-field"><label for="cn">Contact name <span class="ww-req">(optional)</span></label><input class="ww-input" id="cn" type="text" value="Sam Supervisor"></div><div class="ww-field"><label for="cd">Contact details <span class="ww-req">(optional)</span></label><input class="ww-input" id="cd" type="text" value="site.contact@example.test"></div></div><p>Status: <span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Open</span> Times for this site are shown in America/Chicago (CT).</p></form><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="button">Save</button><a class="ww-btn" href="#s-default">Cancel</a></div><p><a class="ww-btn ww-btn--danger" href="#s-default">Close site</a> <a class="ww-btn ww-btn-sm" href="#">Reopen site</a> <a class="ww-btn ww-btn-sm" href="scr-ast-location-list.html">Open location tree</a></p>
+    </section>
+
+    <section class="ww-state" id="s-calendar" aria-label="State: business calendar tab">
+      <div class="ww-state-title">State: business calendar tab</div>
+<nav class="ww-tabs" aria-label="Sections"><a href="#">Overview</a><a href="#" aria-current="page">Business calendar</a><a href="#">Pack switches</a><a href="#">Location tree</a></nav><p class="ww-actions"><a class="ww-btn" href="#">Set working pattern</a><a class="ww-btn" href="#">Add calendar exception</a></p><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Business calendar entries</caption><thead><tr><th scope="col" aria-sort="ascending"><button type="button">Entry <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Kind <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Entered <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">State <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th></tr></thead><tbody><tr><td>Mon-Fri 06:00-14:30</td><td>Working pattern</td><td>2026-01-01</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Current</span></td></tr><tr><td>2026-11-26 closed (Thanksgiving)</td><td>Exception</td><td>2026-09-02</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Current</span></td></tr><tr><td>2026-11-26 half day</td><td>Exception</td><td>2026-06-15</td><td><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-dots"/></svg>Superseded</span></td></tr></tbody></table><div class="ww-listfoot"><span>Showing 3 of 3 rows</span><span>Times shown in America/Chicago</span></div></div><p class="ww-hint">A changed exception keeps the earlier entry as superseded and adds a new one. Pack switches and Location tree open in their own screens.</p>
+    </section>
+
+    <section class="ww-state" id="s-readonly" aria-label="State: read only (non-admin)">
+      <div class="ww-state-title">State: read only (non-admin)</div>
+<div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-s-readonly">Save</button><p class="ww-why" id="why-s-readonly"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for your role. Requires Organization administrator.</p></div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span>
+  <div><h2>Read only</h2><p>Your role can view this site but not change it. Save, Close site and Reopen site are disabled: requires Organization administrator.</p></div></div><nav class="ww-tabs" aria-label="Sections"><a href="#" aria-current="page">Overview</a><a href="#">Business calendar</a><a href="#">Pack switches</a><a href="#">Location tree</a></nav><form class="ww-form ww-form--wide"><div class="ww-grid2"><div class="ww-field"><label for="sn">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="sn" type="text" value="Northgate Plant (NG1)" disabled></div><div class="ww-field"><label for="sa">Address <span class="ww-req">(optional)</span></label><input class="ww-input" id="sa" type="text" value="100 Example Way, Springfield" disabled></div><div class="ww-field"><label for="sc">Coordinates <span class="ww-req">(optional)</span></label><input class="ww-input" id="sc" type="text" value="39.7817, -89.6501" disabled></div><div class="ww-field"><label for="tz">Time zone <span class="ww-req">(required)</span></label><select class="ww-select" id="tz" disabled><option selected>America/Chicago</option><option>America/New_York</option></select></div><div class="ww-field"><label for="cn">Contact name <span class="ww-req">(optional)</span></label><input class="ww-input" id="cn" type="text" value="Sam Supervisor" disabled></div><div class="ww-field"><label for="cd">Contact details <span class="ww-req">(optional)</span></label><input class="ww-input" id="cd" type="text" value="site.contact@example.test" disabled></div></div><p>Status: <span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Open</span> Times for this site are shown in America/Chicago (CT).</p></form><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="button" disabled>Save</button><a class="ww-btn" href="#s-default">Cancel</a></div><p><a class="ww-btn ww-btn--danger" href="#s-default">Close site</a> <a class="ww-btn ww-btn-sm" href="#">Reopen site</a> <a class="ww-btn ww-btn-sm" href="scr-ast-location-list.html">Open location tree</a></p>
+    </section>
+
+    <section class="ww-state" id="s-closedlock" aria-label="State: locked (closed site)">
+      <div class="ww-state-title">State: locked (closed site)</div>
+<div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-s-closedlock">Save</button><p class="ww-why" id="why-s-closedlock"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>This site is closed. Use Reopen site to make it editable.</p></div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span>
+  <div><h2>This site is closed</h2><p>No new asset can be placed under it. Existing records stay readable. Use Reopen site to make it editable.</p></div></div><nav class="ww-tabs" aria-label="Sections"><a href="#" aria-current="page">Overview</a><a href="#">Business calendar</a><a href="#">Pack switches</a><a href="#">Location tree</a></nav><form class="ww-form ww-form--wide"><div class="ww-grid2"><div class="ww-field"><label for="sn">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="sn" type="text" value="Northgate Plant (NG1)" disabled></div><div class="ww-field"><label for="sa">Address <span class="ww-req">(optional)</span></label><input class="ww-input" id="sa" type="text" value="100 Example Way, Springfield" disabled></div><div class="ww-field"><label for="sc">Coordinates <span class="ww-req">(optional)</span></label><input class="ww-input" id="sc" type="text" value="39.7817, -89.6501" disabled></div><div class="ww-field"><label for="tz">Time zone <span class="ww-req">(required)</span></label><select class="ww-select" id="tz" disabled><option selected>America/Chicago</option><option>America/New_York</option></select></div><div class="ww-field"><label for="cn">Contact name <span class="ww-req">(optional)</span></label><input class="ww-input" id="cn" type="text" value="Sam Supervisor" disabled></div><div class="ww-field"><label for="cd">Contact details <span class="ww-req">(optional)</span></label><input class="ww-input" id="cd" type="text" value="site.contact@example.test" disabled></div></div><p>Status: <span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Open</span> Times for this site are shown in America/Chicago (CT).</p></form><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="button" disabled>Save</button><a class="ww-btn" href="#s-default">Cancel</a></div><p><a class="ww-btn ww-btn--danger" href="#s-default">Close site</a> <a class="ww-btn ww-btn-sm" href="#">Reopen site</a> <a class="ww-btn ww-btn-sm" href="scr-ast-location-list.html">Open location tree</a></p>
+    </section>
+
+    <section class="ww-state" id="s-notfound" aria-label="State: not found">
+      <div class="ww-state-title">State: not found</div>
+<div class="ww-empty"><h2>This record does not exist or was removed</h2><p>The site was not found. It may have been removed, or you may not have access to it.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="#s-default">Back to list</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-conflict" aria-label="State: conflict">
+      <div class="ww-state-title">State: conflict</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>This record was changed by someone else</h2><p>Ada Admin saved changes at <time datetime="2026-10-30T09:12-05:00" title="2026-10-30 09:12 CDT (America/Chicago)">2 days ago</time>. Your edits were not saved. Reload to see the current values, or overwrite after reviewing what changed.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Reload</a><a class="ww-btn ww-btn--danger" href="#s-default">Overwrite</a></div></div></div><nav class="ww-tabs" aria-label="Sections"><a href="#" aria-current="page">Overview</a><a href="#">Business calendar</a><a href="#">Pack switches</a><a href="#">Location tree</a></nav><form class="ww-form ww-form--wide"><div class="ww-grid2"><div class="ww-field"><label for="sn">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="sn" type="text" value="Northgate Plant (NG1)"></div><div class="ww-field"><label for="sa">Address <span class="ww-req">(optional)</span></label><input class="ww-input" id="sa" type="text" value="100 Example Way, Springfield"></div><div class="ww-field"><label for="sc">Coordinates <span class="ww-req">(optional)</span></label><input class="ww-input" id="sc" type="text" value="39.7817, -89.6501"></div><div class="ww-field"><label for="tz">Time zone <span class="ww-req">(required)</span></label><select class="ww-select" id="tz"><option selected>America/Chicago</option><option>America/New_York</option></select></div><div class="ww-field"><label for="cn">Contact name <span class="ww-req">(optional)</span></label><input class="ww-input" id="cn" type="text" value="Sam Supervisor"></div><div class="ww-field"><label for="cd">Contact details <span class="ww-req">(optional)</span></label><input class="ww-input" id="cd" type="text" value="site.contact@example.test"></div></div><p>Status: <span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Open</span> Times for this site are shown in America/Chicago (CT).</p></form><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="button">Save</button><a class="ww-btn" href="#s-default">Cancel</a></div><p><a class="ww-btn ww-btn--danger" href="#s-default">Close site</a> <a class="ww-btn ww-btn-sm" href="#">Reopen site</a> <a class="ww-btn ww-btn-sm" href="scr-ast-location-list.html">Open location tree</a></p>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span>
+  <div><h2>Site detail is unavailable</h2><p>The source did not respond. Counts and statuses are not shown because they cannot be confirmed. Try again shortly or contact your administrator. This is not an empty result.</p></div></div>
+    </section>
+
+<section class="ww-state" id="s-saved" aria-label="State: saved and unsaved-changes guard">
+      <div class="ww-state-title">State: saved and unsaved-changes guard</div>
+<div class="mock-aid"><div class="ww-toastregion is-static" role="status"><div class="ww-toast"><span>Site Northgate Plant (NG1) saved.</span></div></div>
+<p><span class="ww-dirty"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></p>
+<div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-label="Leave this page? (sample)"><h2>Leave this page?</h2><p>Your changes will be lost.</p><div class="ww-dialog-actions"><button type="button" class="ww-btn ww-btn--primary">Keep editing</button><button type="button" class="ww-btn ww-btn--danger">Leave and discard</button></div></div></div>
+</div>
+    </section>
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

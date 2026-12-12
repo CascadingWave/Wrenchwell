@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<!-- ROUTE: (shared layout: wraps every staff and operator screen; no route of its own) -->
+<!-- SCREEN: scr-shell-usability | kind: shared-layout | roles: all staff roles; operator console uses data-area="operator" | governs: Wrenchwell_UI_Standard.md v2 section 9 (9.1 to 9.14) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared layout (usability standard) - Wrenchwell mockup scr-shell-usability</title>
+<link rel="stylesheet" href="assets/mockups.css">
+<style>
+/* page-local layout for the states gallery only (design aid; no new colours) */
+.sx-row{display:flex;flex-wrap:wrap;gap:var(--ww-s5);align-items:flex-start}
+.sx-col{flex:0 1 auto;min-width:0}
+.sx-col>h3{font-size:.9375rem;color:var(--ww-mid);font-weight:600}
+.sx-frame{border:1px solid var(--ww-border);border-radius:var(--ww-r2);overflow:visible;background:var(--ww-sidebar)}
+.sx-frame .ww-side{border-radius:var(--ww-r2);min-height:100%}
+.sx-menu{width:var(--ww-sidebar-w)}
+.sx-rail{width:var(--ww-rail-w)}
+.sx-rail-room{padding-inline-end:200px}
+.sx-wide{flex:1 1 520px}
+.sx-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:var(--ww-s2);list-style:none;margin:0;padding:0}
+.sx-icons li{display:flex;align-items:center;gap:var(--ww-s2);padding:var(--ww-s2);border:1px solid var(--ww-border);border-radius:var(--ww-r1);background:var(--ww-surface);font-size:.875rem}
+.sx-mode{border:1px solid var(--ww-border);border-radius:var(--ww-r2);padding:var(--ww-s3);flex:1 1 320px}
+.sx-mode h3{margin-bottom:var(--ww-s2)}
+.sx-ts p{margin:0 0 var(--ww-s1)}
+</style>
+</head>
+<body data-screen="scr-shell-usability" data-screen-no="SCR-SHELL-001" data-module="shell" data-route="(shared layout)" data-kind="shared-layout">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Imports" data-group="assets"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-shell-usability (shared layout)</span>
+    <span><b>Viewing as:</b> Planner (PLN)</span>
+    <span><b>Governs:</b> UI Standard v2, section 9 (rules 9.1 to 9.14)</span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <div class="mock-aid" role="group" aria-label="Try the shell" data-ww-noguard>
+    <b>Try it:</b>
+    <button type="button" class="ww-btn ww-btn-sm" id="try-qf">Open quick find (Ctrl K)</button>
+    <button type="button" class="ww-btn ww-btn-sm" id="try-sess">Start session warning (120 s)</button>
+    <button type="button" class="ww-btn ww-btn-sm" id="try-sessfail">Next keep-alive fails</button>
+    <button type="button" class="ww-btn ww-btn-sm" id="try-toast">Toast: saved</button>
+    <button type="button" class="ww-btn ww-btn-sm" id="try-undo">Toast with Undo</button>
+    <label class="ww-check" style="display:inline-flex;min-height:36px;margin-inline-start:8px"><input type="checkbox" id="try-role"> Sample role switch: view as Auditor (read only)</label>
+    <span>The menu button top left switches the full menu and the 64px icon menu; the star on a menu row pins it; view options and the bell are top right; type in the batch note, then click a menu link.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-ast-asset-list.html">Assets</a></li><li aria-current="page">Imports</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Imports</h1><p class="ww-sub">CSV import batches and their results. Sample list for rules 9.3, 9.4 and 9.6.</p></div>
+    <div class="ww-mainaction">
+      <a class="ww-btn ww-btn--primary" id="main-act" href="scr-ast-import-wizard.html">Start import</a>
+      <button class="ww-btn ww-btn--primary" id="main-act-off" type="button" disabled aria-describedby="main-why" hidden>Start import</button>
+      <p class="ww-why" id="main-why" hidden><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for your role. Ask an administrator to start imports.</p>
+    </div>
+  </div>
+
+  <!-- ===== 9.6 filters: fields, removable chips, Clear all, saved filters ===== -->
+  <form class="ww-filters" role="search" aria-label="Filter import batches" data-ww-noguard onsubmit="return false">
+    <div class="ww-field"><label for="f-kind">Kind <span class="ww-req">(optional)</span></label><select class="ww-select" id="f-kind"><option value="">Any</option><option>Assets</option><option>Locations</option><option>Asset classes</option><option>Meters</option><option>Meter readings</option></select></div>
+    <div class="ww-field"><label for="f-status">Status <span class="ww-req">(optional)</span></label><select class="ww-select" id="f-status"><option value="">Any</option><option>Uploaded</option><option>Validated</option><option>Dry run done</option><option>Committed</option><option>Rejected</option><option>Undone</option></select></div>
+    <div class="ww-savedfilters">
+      <div class="ww-field"><label for="f-saved">Saved filters</label><select class="ww-select" id="f-saved"><option value="">None</option><option value="Status=Dry run done">My dry runs</option><option value="Status=Rejected">Rejected imports</option></select></div>
+      <button class="ww-btn" type="button" id="f-del" disabled>Delete saved filter</button>
+    </div>
+  </form>
+  <div class="ww-chipbar" id="chipbar" aria-label="Applied filters" role="group" data-ww-noguard>
+    <span class="ww-chipbar-lbl">No filters applied.</span>
+  </div>
+  <div class="ww-chipbar" id="savebar" data-ww-noguard hidden>
+    <div class="ww-field" style="flex-direction:row;align-items:center;gap:8px"><label for="f-name">Name this filter</label><input class="ww-input" id="f-name" type="text" style="width:220px" value="My filter"></div>
+    <button class="ww-btn" type="button" id="f-save"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-bookmark"/></svg>Save filter</button>
+  </div>
+
+  <!-- ===== 9.3 table: status badges icon + word, sort buttons with aria-sort, sticky header in its own scroll container, row count, friendly dates ===== -->
+  <div class="ww-tablewrap ww-tablewrap--scroll" id="tw">
+    <table class="ww-table" id="tbl">
+      <caption class="ww-sr">Import batches</caption>
+      <thead><tr>
+        <th scope="col" aria-sort="none"><button type="button" data-k="id">Batch <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th>
+        <th scope="col" aria-sort="none"><button type="button" data-k="kind">Kind <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th>
+        <th scope="col">File name</th>
+        <th scope="col" aria-sort="none"><button type="button" data-k="by">Started by <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th>
+        <th scope="col" aria-sort="descending"><button type="button" data-k="t">Uploaded <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortdown"/></svg></button></th>
+        <th scope="col" aria-sort="none"><button type="button" data-k="status">Status <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th>
+        <th scope="col" class="ww-r">Rows (ok / error)</th>
+        <th scope="col"><span class="ww-sr">Actions</span></th>
+      </tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+    <div class="ww-empty" id="live-empty" hidden>
+      <svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-filter"/></svg>
+      <h2>No import batches match these filters</h2><p>Remove a filter, or clear them all to see every batch.</p>
+      <button class="ww-btn" type="button" data-clear>Clear all filters</button>
+    </div>
+    <div class="ww-listfoot"><span id="count" aria-live="polite">Showing 6 of 6 import batches</span><span>Times shown in America/Chicago</span>
+      <span class="ww-paginator"><span>Items per page: 25</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div>
+  </div>
+  <p class="ww-hint">Sort survives paging. Hover or focus a time for the exact time in America/Chicago (the site's zone when sites have their own).</p>
+
+  <!-- ===== 9.10 unsaved changes ===== -->
+  <div class="ww-card">
+    <h2>Batch note <span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></h2>
+    <div class="ww-field"><label for="note">Note for IMP-0008 <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="note" aria-describedby="note-h"></textarea>
+      <span class="ww-hint" id="note-h">Type here, then click any menu link: the app asks before your text is lost. Closing the tab uses the browser's own prompt.</span></div>
+    <div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="button" id="note-save">Save note</button></div>
+  </div>
+
+  <!-- =================================== STATES GALLERY =================================== -->
+  <div class="mock-aid" role="note"><b>States gallery.</b> Each shell element of rules 9.1 to 9.11 drawn in its states. The drawings below are design aids; in the app each element appears once, where the live shell above shows it.</div>
+
+  <section class="ww-card" aria-labelledby="g91">
+    <h2 id="g91">9.1 and 9.7 Menu: tiles, line icons, labels, groups, Favorites and Recent, star, active item, icon rail</h2>
+    <div class="sx-row">
+      <div class="sx-col"><h3>Full menu (Assets open, Imports active and starred)</h3>
+        <div class="sx-frame sx-menu"><div data-ww-shell-part="menu" data-active="Imports" data-group="assets" data-note="off"></div></div></div>
+      <div class="sx-col"><h3>Admin open, Audit active</h3>
+        <div class="sx-frame sx-menu"><div data-ww-shell-part="menu" data-active="Audit" data-group="admin" data-note="off"></div></div></div>
+      <div class="sx-col sx-rail-room"><h3>Icon rail, 64px (tooltip on Locations)</h3>
+        <div class="sx-frame sx-rail"><div data-ww-shell-part="menu" data-active="Imports" data-group="assets" data-rail="true" data-tip="Locations" data-note="off"></div></div></div>
+      <div class="sx-col"><h3>Operator console menu</h3>
+        <div class="sx-frame sx-menu"><div data-ww-shell-part="menu" data-area="operator" data-active="Tenants" data-group="console" data-note="off"></div></div></div>
+    </div>
+    <ul class="ww-hint">
+      <li>Module tiles t1 to t6 (Requests t1, Work orders t2, Assets t3, Planned work t4, Parts t5, Reports t6, Admin t1); sub-items carry an 18px line icon; the label is always shown in the full menu.</li>
+      <li>Group headers are buttons with <code>aria-expanded</code>; on load only the group holding the active page is open, then each person's open and closed groups are remembered (9.12).</li>
+      <li>The active item has the active fill, a 4px bar on the inline start and <code>aria-current="page"</code>. Stars show on hover and focus and stay shown when on (<code>aria-pressed="true"</code>); removing a favorite offers Undo.</li>
+      <li>Rail: every item keeps its label as accessible name and shows it as a tooltip on hover and keyboard focus. Below 760px the menu becomes a top panel opened by the menu button.</li>
+      <li>Later-run modules (Requests, Work orders, Planned work, Parts, Reports) are shown here only to place them; in the product a module the person may not use, or that is not built, is not shown.</li>
+    </ul>
+  </section>
+
+  <section class="ww-card" aria-labelledby="g92">
+    <h2 id="g92">9.2 Quick find (top bar box and Ctrl K)</h2>
+    <div class="sx-row">
+      <div class="sx-col sx-wide"><h3>Open, typing "asset": grouped results Pages, Assets, Label codes</h3>
+        <div data-ww-shell-part="quickfind" data-query="asset"></div></div>
+      <div class="sx-col sx-wide"><h3>Typing "K7Q": a label code</h3>
+        <div data-ww-shell-part="quickfind" data-query="K7Q"></div></div>
+      <div class="sx-col sx-wide"><h3>Nothing found</h3>
+        <div data-ww-shell-part="quickfind" data-query="zzz"></div></div>
+    </div>
+    <p class="ww-hint">Arrow keys move, Enter opens, Esc closes and returns focus to the box. Typing waits about 250 ms before asking the server; up to 8 results per group with "Show all" where a full list exists. Only records the person may open are returned (server-side permission, same tenant and site scope as the record's own page).</p>
+  </section>
+
+  <section class="ww-card" aria-labelledby="g98">
+    <h2 id="g98">9.8 Notification bell</h2>
+    <div class="sx-row">
+      <div class="sx-col" style="width:min(360px,100%)"><h3>Open: 3 unread, newest first</h3><div data-ww-shell-part="bell"></div></div>
+      <div class="sx-col" style="width:min(360px,100%)"><h3>Empty</h3><div data-ww-shell-part="bell" data-empty="true"></div></div>
+      <div class="sx-col"><h3>Bell button states</h3>
+        <p><span class="ww-top ww-top--demo" style="display:inline-flex;min-height:48px;padding:0 8px;border-radius:var(--ww-r1)"><span class="ww-popwrap"><span class="ww-iconbtn" role="img" aria-label="Notifications, 3 unread"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg><span class="ww-count" aria-hidden="true">3</span></span></span></span> name: "Notifications, 3 unread"</p>
+        <p><span class="ww-top ww-top--demo" style="display:inline-flex;min-height:48px;padding:0 8px;border-radius:var(--ww-r1)"><span class="ww-popwrap"><span class="ww-iconbtn" role="img" aria-label="Notifications"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg></span></span></span> zero: badge hidden, name "Notifications"</p>
+      </div>
+    </div>
+    <p class="ww-hint">Mark all read offers Undo. Esc or a click outside closes; focus returns to the bell. The list reads the existing inbox data; "Open the full inbox" goes to the inbox list.</p>
+  </section>
+
+  <section class="ww-card" aria-labelledby="g911">
+    <h2 id="g911">9.11 View options: density, text size, colours</h2>
+    <div class="sx-row">
+      <div class="sx-col" style="width:min(360px,100%)"><h3>View options (top bar, sliders button)</h3><div data-ww-shell-part="viewoptions"></div></div>
+      <div class="sx-mode ww-light-scope"><h3>Light, comfortable (44px rows)</h3>
+        <div class="ww-tablewrap" style="--ww-row-h:44px"><table class="ww-table"><caption class="ww-sr">Light comfortable sample</caption><thead><tr><th scope="col">Batch</th><th scope="col">Status</th></tr></thead><tbody>
+          <tr><td><a class="ww-rec" href="scr-ast-import-detail.html">IMP-0008</a></td><td><span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Dry run done</span></td></tr>
+          <tr><td><a class="ww-rec" href="scr-ast-import-detail.html">IMP-0007</a></td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Committed</span></td></tr></tbody></table></div>
+        <p style="margin-top:8px"><button class="ww-btn ww-btn--primary" type="button">Primary</button> <button class="ww-btn" type="button">Secondary</button></p></div>
+      <div class="sx-mode ww-dark-scope"><h3>Dark, compact (32px rows)</h3>
+        <div class="ww-tablewrap" style="--ww-row-h:32px"><table class="ww-table"><caption class="ww-sr">Dark compact sample</caption><thead><tr><th scope="col">Batch</th><th scope="col">Status</th></tr></thead><tbody>
+          <tr><td><a class="ww-rec" href="scr-ast-import-detail.html">IMP-0008</a></td><td><span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Dry run done</span></td></tr>
+          <tr><td><a class="ww-rec" href="scr-ast-import-detail.html">IMP-0007</a></td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Committed</span></td></tr></tbody></table></div>
+        <p style="margin-top:8px"><button class="ww-btn ww-btn--primary" type="button">Primary</button> <button class="ww-btn" type="button">Secondary</button></p></div>
+      <div class="sx-mode sx-ts"><h3>Text size: 5 steps, default 16px</h3>
+        <p style="font-size:14px">14px: Transfer pump 2</p><p style="font-size:15px">15px: Transfer pump 2</p><p style="font-size:16px"><b>16px (default):</b> Transfer pump 2</p><p style="font-size:18px">18px: Transfer pump 2</p><p style="font-size:20px">20px: Transfer pump 2</p></div>
+    </div>
+    <p class="ww-hint">Options apply at once, are remembered per person on the server (9.12) and cover the whole app. Dark mode uses only the tokens and pairs in section 1b. "Follow device" uses the device's light or dark setting.</p>
+  </section>
+
+  <section class="ww-card" aria-labelledby="g95">
+    <h2 id="g95">9.5 Session warning band</h2>
+    <div class="ww-sessionband is-static" role="region" aria-label="Session warning (sample)"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><span>You will be signed out in <span class="ww-cd">120</span> seconds because of inactivity.</span><button type="button" class="ww-btn">Stay signed in</button></div>
+    <div class="ww-sessionband is-static is-failed" role="region" aria-label="Session warning, keep-alive failed (sample)"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg><span>We could not keep you signed in. You will be signed out in <span class="ww-cd">42</span> seconds. Try again, or copy any unsaved text.</span><button type="button" class="ww-btn">Try again</button></div>
+    <p class="ww-hint">Live countdown; announced politely at start and at 60, 30 and 10 seconds, not every second. Stay signed in calls the race-safe keep-alive (D92, D93). A failed keep-alive says so and never signs out silently. At zero the person goes to sign-in with the reason and the page to return to.</p>
+  </section>
+
+  <section class="ww-card" aria-labelledby="g910">
+    <h2 id="g910">9.10 Feedback and safety: toast, Undo, unsaved-changes dialog</h2>
+    <div class="sx-row">
+      <div class="sx-col"><h3>Toast after a save (about 4 s)</h3>
+        <div class="ww-toastregion is-static"><div class="ww-toast"><span>Asset AST-000142 saved.</span></div></div>
+        <h3>Toast with Undo (about 9 s)</h3>
+        <div class="ww-toastregion is-static"><div class="ww-toast"><span>Removed Imports from favorites.</span><button type="button" class="ww-toast-undo"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-undo"/></svg>Undo</button></div></div></div>
+      <div class="sx-col sx-wide"><h3>Leaving with unsaved changes (route change or sign-out)</h3>
+        <div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-label="Leave this page? (sample)"><h2>Leave this page?</h2><p>Your changes will be lost.</p>
+          <div class="ww-dialog-actions"><button type="button" class="ww-btn ww-btn--primary">Keep editing</button><button type="button" class="ww-btn ww-btn--danger">Leave and discard</button></div></div></div></div>
+    </div>
+    <p class="ww-hint">Toasts are announced (<code>role="status"</code>). Undo only for reversible actions (removing a favorite or saved filter, marking notifications read, revoking a delegation where the domain allows reinstating it); an irreversible action is confirmed first, naming the record. Closing the tab uses the browser's unload prompt, the only browser prompt allowed.</p>
+  </section>
+
+  <section class="ww-card" aria-labelledby="g94">
+    <h2 id="g94">9.4 Main action: one place, top right of the page head</h2>
+    <div class="ww-pagehead" style="border:1px solid var(--ww-border);border-radius:var(--ww-r1);padding:12px">
+      <div><h3 style="margin:0">Imports (role may start imports)</h3></div>
+      <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="scr-ast-import-wizard.html">Start import</a></div>
+    </div>
+    <div class="ww-pagehead" style="border:1px solid var(--ww-border);border-radius:var(--ww-r1);padding:12px">
+      <div><h3 style="margin:0">Imports (Auditor: read only)</h3></div>
+      <div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-s">Start import</button>
+        <p class="ww-why" id="why-s"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for your role. Ask an administrator to start imports.</p></div>
+    </div>
+    <p class="ww-hint">One primary per view. Disabled with the reason beside it, linked by <code>aria-describedby</code>; hidden only when the person can never see the page's subject at all.</p>
+  </section>
+
+  <section class="ww-card" aria-labelledby="g93">
+    <h2 id="g93">9.3 and 9.6 Empty states with a next step, filter chips</h2>
+    <div class="sx-row">
+      <div class="sx-col sx-wide"><h3>No records yet</h3>
+        <div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-upload"/></svg><h2>No import batches yet</h2><p>Start an import from a CSV file to add assets, locations or meters in bulk.</p><a class="ww-btn ww-btn--primary" href="scr-ast-import-wizard.html">Start import</a></div></div>
+      <div class="sx-col sx-wide"><h3>Filters match nothing</h3>
+        <div class="ww-chipbar"><span class="ww-fchip">Kind: Meters<button type="button" aria-label="Remove filter Kind: Meters"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><span class="ww-fchip">Status: Rejected<button type="button" aria-label="Remove filter Status: Rejected"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><button type="button" class="ww-btn ww-btn--text ww-btn-sm">Clear all</button></div>
+        <div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-filter"/></svg><h2>No import batches match these filters</h2><p>Remove a filter, or clear them all to see every batch.</p><button class="ww-btn" type="button">Clear all filters</button></div></div>
+    </div>
+    <h3>Status badges: icon plus word, never colour alone</h3>
+    <p class="ww-chip-set">
+      <span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-upload"/></svg>Uploaded</span>
+      <span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Validated</span>
+      <span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Dry run done</span>
+      <span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Committed</span>
+      <span class="ww-status ww-status--danger"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Rejected</span>
+      <span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-undo"/></svg>Undone</span>
+      <span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Inspection overdue</span>
+    </p>
+  </section>
+
+  <section class="ww-card" aria-labelledby="g99">
+    <h2 id="g99">9.9, 9.12, 9.13, 9.14 Design aids, preferences, icons, accessibility</h2>
+    <ul>
+      <li><b>9.9</b> Everything marked "Design aid (mockup only)" (class <code>mock-aid</code>), the mockup meta panel, "States shown" bars and the sample role switch never appear in the built app; a structural test fails the build if one does.</li>
+      <li><b>9.12</b> Favorites, recent items, saved filters, open menu groups, the icon-menu choice and view options are stored per person on the server (tenant and person, row-level isolation, audited). This mockup keeps a browser copy only.</li>
+      <li><b>9.13</b> One line-icon set shipped with the app (below: the mockup set in <code>assets/shell.js</code>), stroke icons on a 24px grid, <code>aria-hidden</code> next to a label; icon-only buttons always have an accessible name.</li>
+      <li><b>9.14</b> Keyboard: Tab, Shift Tab, Enter, Space everywhere; arrows in quick find; Esc closes popovers and dialogs and returns focus; dialogs trap focus; live regions are polite; nothing relies on hover alone.</li>
+    </ul>
+    <h3>Icon set</h3>
+    <ul class="sx-icons" id="icons" aria-label="Icon set"></ul>
+  </section>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css; shell drawn by assets/shell.js). Times shown in America/Chicago.</p>
+</main>
+</div>
+
+<script>
+/* page-local demo behaviour (design aid): list filters, chips, saved filters, sort, role switch, icon gallery */
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  function ico(n) { return '<svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-' + n + '"/></svg>'; }
+  var ST = { 'Uploaded': ['neutral', 'upload'], 'Validated': ['info', 'check'], 'Dry run done': ['info', 'info'], 'Committed': ['success', 'check'], 'Rejected': ['danger', 'x'], 'Undone': ['warning', 'undo'] };
+  var ROWS = [
+    { id: 'IMP-0010', kind: 'Meter readings', file: 'readings_nov.csv', by: 'Pat Planner', t: 202611010855, when: '5 min ago', exact: '2026-11-01 08:55 CST', status: 'Uploaded', rows: '48 (48 / 0)' },
+    { id: 'IMP-0009', kind: 'Meters', file: 'meters_q4.csv', by: 'Pat Planner', t: 202611010602, when: '3 hours ago', exact: '2026-11-01 06:02 CST', status: 'Validated', rows: '20 (20 / 0)' },
+    { id: 'IMP-0008', kind: 'Assets', file: 'assets_ng1.csv', by: 'Pat Planner', t: 202610300755, when: '2 days ago', exact: '2026-10-30 07:55 CDT', status: 'Dry run done', rows: '100 (97 / 3)' },
+    { id: 'IMP-0007', kind: 'Assets', file: 'assets_2024.csv', by: 'Ada Admin', t: 202603010800, when: '2026-03-01', exact: '2026-03-01 08:00 CST', status: 'Committed', rows: '212 (212 / 0)' },
+    { id: 'IMP-0006', kind: 'Locations', file: 'locations.csv', by: 'Ada Admin', t: 202602281610, when: '2026-02-28', exact: '2026-02-28 16:10 CST', status: 'Rejected', rows: '40 (0 / 40)' },
+    { id: 'IMP-0005', kind: 'Asset classes', file: 'classes.csv', by: 'Ada Admin', t: 202602201400, when: '2026-02-20', exact: '2026-02-20 14:00 CST', status: 'Undone', rows: '12 (12 / 0)' }
+  ];
+  var F = { Kind: '', Status: '' }, sortK = 't', sortD = -1;
+  function render() {
+    var r = ROWS.filter(function (x) { return (!F.Kind || x.kind === F.Kind) && (!F.Status || x.status === F.Status); });
+    r.sort(function (a, b) { return (a[sortK] > b[sortK] ? 1 : a[sortK] < b[sortK] ? -1 : 0) * sortD; });
+    $('#tb').innerHTML = r.map(function (x) {
+      var s = ST[x.status];
+      return '<tr><td><a class="ww-rec" href="scr-ast-import-detail.html">' + x.id + '</a></td><td>' + x.kind + '</td><td><span class="ww-mono">' + x.file + '</span></td><td>' + x.by +
+        '</td><td><time title="' + x.exact + ' (America/Chicago)">' + x.when + '</time></td><td><span class="ww-status ww-status--' + s[0] + '">' + ico(s[1]) + x.status +
+        '</span></td><td class="ww-r ww-num">' + x.rows + '</td><td><div class="ww-rowact"><a class="ww-btn ww-btn-sm" href="scr-ast-import-detail.html">Open batch</a></div></td></tr>';
+    }).join('');
+    var any = F.Kind || F.Status;
+    $('#tbl').hidden = !r.length; $('#live-empty').hidden = !!r.length;
+    $('#count').textContent = 'Showing ' + r.length + ' of ' + ROWS.length + ' import batches' + (any ? ' (filtered)' : '');
+    document.querySelectorAll('#tbl th[aria-sort]').forEach(function (th) {
+      var b = th.querySelector('button'), on = b.getAttribute('data-k') === sortK;
+      th.setAttribute('aria-sort', on ? (sortD > 0 ? 'ascending' : 'descending') : 'none');
+      b.querySelector('use').setAttribute('href', '#i-' + (on ? (sortD > 0 ? 'sortup' : 'sortdown') : 'sort'));
+    });
+    var h = '';
+    ['Kind', 'Status'].forEach(function (k) {
+      if (F[k]) h += '<span class="ww-fchip">' + k + ': ' + F[k] + '<button type="button" data-rm="' + k + '" aria-label="Remove filter ' + k + ': ' + F[k] + '">' +
+        '<svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span>';
+    });
+    $('#chipbar').innerHTML = any ? h + '<button type="button" class="ww-btn ww-btn--text ww-btn-sm" data-clear>Clear all</button>' : '<span class="ww-chipbar-lbl">No filters applied.</span>';
+    $('#savebar').hidden = !any;
+    $('#f-kind').value = F.Kind; $('#f-status').value = F.Status;
+    $('#f-del').disabled = !$('#f-saved').value;
+  }
+  $('#f-kind').onchange = function () { F.Kind = this.value; $('#f-saved').value = ''; render(); };
+  $('#f-status').onchange = function () { F.Status = this.value; $('#f-saved').value = ''; render(); };
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target : null; if (!t) return;
+    var rm = t.closest('[data-rm]');
+    if (rm) { F[rm.getAttribute('data-rm')] = ''; $('#f-saved').value = ''; render(); ($('#chipbar button') || $('#f-kind')).focus(); return; }
+    if (t.closest('[data-clear]')) { F.Kind = ''; F.Status = ''; $('#f-saved').value = ''; render(); $('#f-kind').focus(); return; }
+    var sb = t.closest('#tbl th button');
+    if (sb) { var k = sb.getAttribute('data-k'); sortD = sortK === k ? -sortD : 1; sortK = k; render(); sb.focus(); }
+  });
+  $('#f-saved').onchange = function () {
+    F.Kind = ''; F.Status = '';
+    this.value.split('&').forEach(function (p) { var kv = p.split('='); if (kv[0]) F[kv[0]] = kv[1]; });
+    var keep = this.value; render(); $('#f-saved').value = keep; $('#f-del').disabled = !keep;
+  };
+  $('#f-save').onclick = function () {
+    var name = $('#f-name').value.trim() || 'My filter', v = [];
+    if (F.Kind) v.push('Kind=' + F.Kind); if (F.Status) v.push('Status=' + F.Status);
+    var o = document.createElement('option'); o.value = v.join('&'); o.textContent = name; $('#f-saved').appendChild(o); $('#f-saved').value = o.value; $('#f-del').disabled = false;
+    WWShell.toast('Saved filter "' + name + '".');
+  };
+  $('#f-del').onclick = function () {
+    var sel = $('#f-saved'), o = sel.options[sel.selectedIndex], i = sel.selectedIndex; if (!o || !o.value) return;
+    sel.removeChild(o); sel.value = ''; this.disabled = true; sel.focus();
+    WWShell.toast('Deleted saved filter "' + o.textContent + '".', function () { sel.insertBefore(o, sel.options[i] || null); sel.value = o.value; $('#f-del').disabled = false; });
+  };
+  $('#note-save').onclick = function () { WWShell.saved('Note for IMP-0008 saved.'); };
+  $('#try-qf').onclick = function () { WWShell.openQuickFind(); };
+  $('#try-sess').onclick = function () { WWShell.startSession(120); };
+  $('#try-sessfail').onclick = function () { WWShell.failKeepAlive(); WWShell.toast('The next Stay signed in will fail (sample).'); };
+  $('#try-toast').onclick = function () { WWShell.toast('Asset AST-000142 saved.'); };
+  $('#try-undo').onclick = function () { WWShell.toast('Delegation DLG-0003 revoked.', function () {}); };
+  $('#try-role').onchange = function () {
+    var ro = this.checked;
+    $('#main-act').hidden = ro; $('#main-act-off').hidden = !ro; $('#main-why').hidden = !ro;
+  };
+  var ids = Array.prototype.map.call(document.querySelectorAll('#ww-sprite symbol'), function (s) { return s.id.slice(2); });
+  $('#icons').innerHTML = ids.map(function (n) { return '<li>' + ico(n) + '<code>' + n + '</code></li>'; }).join('');
+  render();
+})();
+</script>
+</body>
+</html>

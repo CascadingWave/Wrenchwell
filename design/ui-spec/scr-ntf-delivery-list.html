@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- ROUTE: /admin/notifications/delivery -->
+<!-- SCREEN: SCR-NTF-003 scr-ntf-delivery-list | kind: list-search | roles: ADM V + retry (M); AUD V -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery log - Wrenchwell mockup scr-ntf-delivery-list</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-ntf-delivery-list" data-screen-no="SCR-NTF-003" data-module="ntf" data-route="/admin/notifications/delivery" data-kind="list-search">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Notification delivery" data-group="admin"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-ntf-delivery-list (SCR-NTF-003)</span>
+    <span><b>Viewing as:</b> Administrator (ADM); AUD view only</span>
+    <span><b>Route:</b> <code>/admin/notifications/delivery</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-plt-site-list.html">Admin</a></li><li aria-current="page">Delivery log</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Delivery log</h1><p class="ww-sub">Every delivery attempt for email and in-app messages. <span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for this role</span></p></div>
+    <div class="ww-mainaction"></div>
+  </div>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default</a><a href="#s-loading">Loading</a><a href="#s-empty">Empty</a><a href="#s-noresults">No results</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a><a href="#s-detail">Message detail</a><a href="#s-nomail">Mail not configured</a><a href="#s-auditor">Read only (AUD)</a><a href="#s-denied">Permission denied</a>
+  </div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+<form class="ww-filters" role="search" aria-label="Filter delivery log"><div class="ww-field"><label for="fs">Status</label><select class="ww-select" id="fs"><option>Any</option><option>Sent</option><option>Deferred</option><option>Failed</option><option>Bounced</option><option>Dead</option></select></div><div class="ww-field"><label for="fc">Channel</label><select class="ww-select" id="fc"><option>Any</option><option>Email</option><option>In-app</option></select></div><div class="ww-field"><label for="ft">Type</label><select class="ww-select" id="ft"><option>Any</option><option>Asset status</option><option>Transfer</option><option>Import</option></select></div><div class="ww-field"><label for="dr">Date range <span class="ww-req">(optional)</span></label><input class="ww-input" id="dr" value="2026-10-30 to 2026-10-30"></div><button class="ww-btn" type="button">Apply filters</button><div class="ww-savedfilters"><div class="ww-field"><label for="sf">Saved filters</label><select class="ww-select" id="sf"><option>None</option><option>Failed deliveries</option></select></div><button class="ww-btn" type="button">Save filter</button></div></form><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Delivery log</caption><thead><tr><th scope="col" aria-sort="ascending"><button type="button">Time <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Channel <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Recipient address <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Type <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Outcome <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Failure reason <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Attempts <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col">Actions</th></tr></thead><tbody><tr><td><time datetime="2026-10-30T08:55-05:00" title="2026-10-30 08:55 CDT (America/Chicago)">2 days ago</time></td><td>Email</td><td>pat.planner@example.test</td><td>Asset status</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Sent</span></td><td>&mdash;</td><td>1</td><td><a class="ww-btn ww-btn-sm" href="#s-detail">Open message</a></td></tr><tr><td><time datetime="2026-10-30T07:30-05:00" title="2026-10-30 07:30 CDT (America/Chicago)">2 days ago</time></td><td>Email</td><td>sam.supervisor@example.test</td><td>Transfer</td><td><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Deferred</span></td><td>Quiet hours</td><td>1</td><td><a class="ww-btn ww-btn-sm" href="#s-detail">Open message</a></td></tr><tr><td><time datetime="2026-10-30T06:10-05:00" title="2026-10-30 06:10 CDT (America/Chicago)">2 days ago</time></td><td>Email</td><td>tess.technician@example.test</td><td>Asset status</td><td><span class="ww-status ww-status--danger"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Dead</span></td><td>Mailbox full; bounced; 5 attempts</td><td>5</td><td><a class="ww-btn ww-btn-sm" href="#s-detail">Open message</a> <a class="ww-btn ww-btn-sm" href="#">Retry dead message</a></td></tr><tr><td><time datetime="2026-10-30T06:00-05:00" title="2026-10-30 06:00 CDT (America/Chicago)">2 days ago</time></td><td>In-app</td><td>ada.admin (in-app)</td><td>Import</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Sent</span></td><td>&mdash;</td><td>1</td><td><a class="ww-btn ww-btn-sm" href="#s-detail">Open message</a></td></tr></tbody></table><div class="ww-listfoot"><span>Showing 4 of 4 delivery entries</span><span>Times shown in America/Chicago</span><span class="ww-paginator"><span>Items per page: 25</span><span>1 - 4 of 4</span><button class="ww-btn ww-btn-sm" disabled>Previous</button><button class="ww-btn ww-btn-sm" disabled>Next</button></span></div></div><p class="ww-hint">No message secret or token is shown. A dead message raised an administrator alert; Retry dead message re-queues it. Test emails from organization settings appear here.</p>
+    </section>
+
+    <section class="ww-state" id="s-loading" aria-label="State: loading">
+      <div class="ww-state-title">State: loading</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading delivery entries...</div></div>
+    </section>
+
+    <section class="ww-state" id="s-empty" aria-label="State: empty">
+      <div class="ww-state-title">State: empty</div>
+<div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg><h2>No deliveries yet</h2><p>Deliveries appear once the first notification is sent. You can send a test email from organization settings.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="scr-plt-orgsettings-detail.html">Open organization settings</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-noresults" aria-label="State: no results">
+      <div class="ww-state-title">State: no results</div>
+<div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Search: zzz<button type="button" aria-label="Remove filter Search: zzz"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div><div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-filter"/></svg><h2>No delivery entries match these filters</h2><p>Try fewer filters or a different search.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="#s-default">Clear all filters</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>The delivery log could not be loaded</h2><p>The request failed. Nothing was changed. Reference: ERR-7F3A.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span>
+  <div><h2>Delivery log is unavailable</h2><p>The source did not respond. Counts and statuses are not shown because they cannot be confirmed. Try again shortly or contact your administrator. This is not an empty result.</p></div></div>
+    </section>
+
+    <section class="ww-state" id="s-detail" aria-label="State: message detail">
+      <div class="ww-state-title">State: message detail</div>
+<dl class="ww-kv"><dt>Time</dt><dd>2026-10-30 06:10 CT</dd><dt>Channel</dt><dd>Email</dd><dt>Recipient address</dt><dd>tess.technician@example.test</dd><dt>Type</dt><dd>Asset status</dd><dt>Outcome</dt><dd><span class="ww-status ww-status--danger"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Dead</span></dd><dt>Failure reason</dt><dd>Mailbox full; bounced</dd><dt>Attempts</dt><dd>5; next retry none (dead)</dd></dl><p><a class="ww-btn ww-btn--primary" href="#s-default">Retry dead message</a></p>
+    </section>
+
+    <section class="ww-state" id="s-nomail" aria-label="State: mail not configured">
+      <div class="ww-state-title">State: mail not configured</div>
+<div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#8505;</span>
+  <div><h2>Mail is not configured</h2><p>Email cannot be sent until a mail server is set up in organization settings. In-app notifications still work.</p><div class="ww-actions"><a class="ww-btn" href="scr-plt-orgsettings-detail.html">Open organization settings</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-auditor" aria-label="State: read only (aud)">
+      <div class="ww-state-title">State: read only (aud)</div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span>
+  <div><h2>Read only</h2><p>Auditors view the log but cannot retry messages.</p></div></div><div class="ww-mainaction"><button class="ww-btn" disabled aria-describedby="why1" aria-describedby="why1">Retry dead message</button><p class="ww-why" id="why1"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Disabled: requires Organization administrator (M)</p></div>
+    </section>
+
+    <section class="ww-state" id="s-denied" aria-label="State: permission denied">
+      <div class="ww-state-title">State: permission denied</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>You do not have permission to view the delivery log</h2><p>The delivery log is available to administrators and auditors only.</p></div></div>
+    </section>
+
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

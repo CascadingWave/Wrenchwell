@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- ROUTE: /admin/jobs -->
+<!-- SCREEN: SCR-PLT-007 scr-plt-jobs-list | kind: list-search | roles: ADM V + retry/cancel (M); AUD V -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Background jobs - Wrenchwell mockup scr-plt-jobs-list</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-plt-jobs-list" data-screen-no="SCR-PLT-007" data-module="plt" data-route="/admin/jobs" data-kind="list-search">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Background jobs" data-group="admin"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-plt-jobs-list (SCR-PLT-007)</span>
+    <span><b>Viewing as:</b> Administrator (ADM); AUD view only</span>
+    <span><b>Route:</b> <code>/admin/jobs</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-plt-site-list.html">Admin</a></li><li aria-current="page">Background jobs</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Background jobs</h1><p class="ww-sub">Failed jobs raise an administrator alert. <span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for this role</span></p></div>
+    <div class="ww-mainaction"></div>
+  </div>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default</a><a href="#s-loading">Loading</a><a href="#s-empty">Empty</a><a href="#s-noresults">No results</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a><a href="#s-failure">Failure detail</a><a href="#s-auditor">Read only (AUD)</a><a href="#s-suspended">Suspended tenant</a>
+  </div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+<form class="ww-filters" role="search" aria-label="Filter jobs"><div class="ww-field ww-search"><label for="q">Search <span class="ww-req">(optional)</span></label><input class="ww-input" id="q" type="search" value=""></div><div class="ww-field"><label for="fs">Status</label><select class="ww-select" id="fs"><option>Any</option><option>Failed</option><option>Running</option><option>Queued</option><option>Succeeded</option><option>Cancelled</option></select></div><div class="ww-field"><label for="fk">Kind</label><select class="ww-select" id="fk"><option>Any</option><option>Import</option><option>Notification delivery</option><option>Audit chain verification</option><option>Retention</option></select></div><button class="ww-btn" type="button">Apply filters</button><div class="ww-savedfilters"><div class="ww-field"><label for="sf">Saved filters</label><select class="ww-select" id="sf"><option>None</option><option>Failed jobs</option></select></div><button class="ww-btn" type="button">Save filter</button></div></form><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Background jobs</caption><thead><tr><th scope="col" aria-sort="ascending"><button type="button">Kind <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Status <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Started <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Finished <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Attempts <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Failure detail <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col">Actions</th></tr></thead><tbody><tr><td><a class="ww-rec" href="#s-failure">Audit chain verification</a></td><td><span class="ww-status ww-status--danger"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Failed</span></td><td><time datetime="2026-10-30T02:00-05:00" title="2026-10-30 02:00 CDT (America/Chicago)">2 days ago</time></td><td><time datetime="2026-10-30T02:04-05:00" title="2026-10-30 02:04 CDT (America/Chicago)">2 days ago</time></td><td>3</td><td>Checksum mismatch in segment 41</td><td><a class="ww-btn ww-btn-sm" href="#s-failure">Open failure detail</a> <a class="ww-btn ww-btn-sm" href="#">Retry job</a></td></tr><tr><td>Retention</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Succeeded</span></td><td><time datetime="2026-10-30T01:00-05:00" title="2026-10-30 01:00 CDT (America/Chicago)">2 days ago</time></td><td><time datetime="2026-10-30T01:09-05:00" title="2026-10-30 01:09 CDT (America/Chicago)">2 days ago</time></td><td>1</td><td>&mdash;</td><td></td></tr><tr><td>Import</td><td><span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Running</span></td><td><time datetime="2026-10-30T10:15-05:00" title="2026-10-30 10:15 CDT (America/Chicago)">2 days ago</time></td><td>&mdash;</td><td>1</td><td>&mdash;</td><td><a class="ww-btn ww-btn-sm" href="#">Cancel job</a></td></tr><tr><td>Notification delivery</td><td><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Queued</span></td><td>&mdash;</td><td>&mdash;</td><td>0</td><td>&mdash;</td><td><a class="ww-btn ww-btn-sm" href="#">Cancel job</a></td></tr></tbody></table><div class="ww-listfoot"><span>Showing 4 of 4 jobs</span><span>Times shown in America/Chicago</span><span class="ww-paginator"><span>Items per page: 25</span><span>1 - 4 of 4</span><button class="ww-btn ww-btn-sm" disabled>Previous</button><button class="ww-btn ww-btn-sm" disabled>Next</button></span></div></div><p class="ww-hint">Organization: Northgate Works. Platform jobs without an organization are not shown to tenant administrators.</p>
+    </section>
+
+    <section class="ww-state" id="s-loading" aria-label="State: loading">
+      <div class="ww-state-title">State: loading</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading jobs...</div></div>
+    </section>
+
+    <section class="ww-state" id="s-empty" aria-label="State: empty">
+      <div class="ww-state-title">State: empty</div>
+<div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><h2>No background jobs yet</h2><p>Jobs appear here after the first import, notification, verification or retention run.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="scr-ast-import-list.html">Go to imports</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-noresults" aria-label="State: no results">
+      <div class="ww-state-title">State: no results</div>
+<div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Search: zzz<button type="button" aria-label="Remove filter Search: zzz"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div><div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-filter"/></svg><h2>No jobs match these filters</h2><p>Try fewer filters or a different search.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="#s-default">Clear all filters</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>The job list could not be loaded</h2><p>The request failed. Nothing was changed. Reference: ERR-7F3A.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span>
+  <div><h2>Job list is unavailable</h2><p>The source did not respond. Counts and statuses are not shown because they cannot be confirmed. Try again shortly or contact your administrator. This is not an empty result.</p></div></div>
+    </section>
+
+    <section class="ww-state" id="s-failure" aria-label="State: failure detail">
+      <div class="ww-state-title">State: failure detail</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>Audit chain verification failed</h2><p>Attempt 3 of 3 at <time datetime="2026-10-30T02:04-05:00" title="2026-10-30 02:04 CDT (America/Chicago)">2 days ago</time>. Failure detail: checksum mismatch in segment 41. An administrator alert was raised.</p><div class="ww-actions"><a class="ww-btn ww-btn--primary" href="#s-default">Retry job</a><a class="ww-btn" href="#s-default">Cancel job</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-auditor" aria-label="State: read only (aud)">
+      <div class="ww-state-title">State: read only (aud)</div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span>
+  <div><h2>Read only</h2><p>Auditors view jobs but cannot retry or cancel.</p></div></div><div class="ww-mainaction"><button class="ww-btn" disabled aria-describedby="why1" aria-describedby="why1">Retry job</button><p class="ww-why" id="why1"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Disabled: requires Organization administrator (M)</p></div>
+    </section>
+
+    <section class="ww-state" id="s-suspended" aria-label="State: suspended tenant">
+      <div class="ww-state-title">State: suspended tenant</div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span>
+  <div><h2>Your organization is suspended</h2><p>Northgate Works is suspended by the platform operator (reason recorded 2026-10-12). Users cannot sign in and background work is paused; data is intact. Contact your platform operator to reactivate.</p></div></div><p class="ww-hint">Background work is paused for a suspended organization.</p>
+    </section>
+
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>
