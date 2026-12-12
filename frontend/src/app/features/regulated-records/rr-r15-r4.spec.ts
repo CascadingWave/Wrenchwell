@@ -140,7 +140,13 @@ async function open(url: string, permissions: string[], table: Record<string, un
   signInAs(permissions, userId);
   const h = await RouterTestingHarness.create();
   const nav = h.navigateByUrl(url);
-  await pump(http, table);
+  // the screens are lazy loaded: keep answering requests until the navigation ends (a fixed number of rounds is not enough on a slow machine)
+  let navEnded = false;
+  nav.then(() => { navEnded = true; }, () => { navEnded = true; });
+  for (let i = 0; i < 1500 && !navEnded; i++) {
+    await pump(http, table, 2);
+    await new Promise((r) => setTimeout(r, 10));
+  }
   await nav;
   await settle(h);
   await pump(http, table, 4);
