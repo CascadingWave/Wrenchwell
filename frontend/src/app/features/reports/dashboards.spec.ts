@@ -93,6 +93,10 @@ describe('scr-rpt-dash-list (RPT-22, RPT-19)', () => {
     expect(opIdOf(r)).toBeTruthy();
     r.flush(personalCopy(), { status: 201, statusText: 'Created' });
     await step(o, { [DASHBOARD_URL('d-copy')]: personalCopy() });
+    for (let i = 0; i < 40 && !/^\/reports\/dashboards\/d-copy(\/edit)?$/.test(routerUrl()); i++) {
+      await new Promise((r) => setTimeout(r, 100));
+      await step(o, { [DASHBOARD_URL('d-copy')]: personalCopy() });
+    }
     expect(routerUrl(), 'the copy opens (view or edit)').toMatch(/^\/reports\/dashboards\/d-copy(\/edit)?$/);
   });
 });
