@@ -194,9 +194,13 @@ public sealed class Run13RoundR5Tests
     [Fact] // spec 2 (red): one additive migration adds app.pack_record offline_unverified boolean NOT NULL DEFAULT false and client_hold_as_of timestamptz, with no DROP
     public void Migration_GivenSql_WhenScanned_ThenOfflineColumnsAdded()
     {
-        var hit = Files(SqlDir, "*.sql").Select(f => (f, t: File.ReadAllText(f))).FirstOrDefault(x => x.t.Contains("offline_unverified", StringComparison.Ordinal));
-        Assert.True(hit.f is not null, "a migration adds offline_unverified");
-        Assert.Matches(new Regex(@"offline_unverified\s+boolean\s+(NOT NULL\s+DEFAULT\s+false|DEFAULT\s+false\s+NOT NULL)", RegexOptions.IgnoreCase), hit.t);
+        // File enumeration order is not defined (it differs between Windows and Linux), so look at every file that mentions the column and
+        // pick the one that adds it; a later migration may mention it in a comment only.
+        var mentions = Files(SqlDir, "*.sql").Select(f => (f, t: File.ReadAllText(f))).Where(x => x.t.Contains("offline_unverified", StringComparison.Ordinal)).ToList();
+        Assert.True(mentions.Count > 0, "a migration adds offline_unverified");
+        var addCol = new Regex(@"offline_unverified\s+boolean\s+(NOT NULL\s+DEFAULT\s+false|DEFAULT\s+false\s+NOT NULL)", RegexOptions.IgnoreCase);
+        var hit = mentions.FirstOrDefault(x => addCol.IsMatch(x.t));
+        Assert.True(hit.f is not null, "a migration adds offline_unverified boolean NOT NULL DEFAULT false");
         Assert.Matches(new Regex(@"client_hold_as_of\s+timestamptz", RegexOptions.IgnoreCase), hit.t);
         Assert.DoesNotMatch(new Regex(@"\bDROP\s+(TABLE|COLUMN)\b", RegexOptions.IgnoreCase), hit.t);
     }
