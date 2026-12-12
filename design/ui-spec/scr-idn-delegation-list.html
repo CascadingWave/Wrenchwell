@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- ROUTE: /admin/delegations -->
+<!-- SCREEN: SCR-IDN-010 scr-idn-delegation-list | kind: list-search | roles: SUP V own, C own; ADM V all; PLN C own; AUD V -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delegations - Wrenchwell mockup scr-idn-delegation-list</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-idn-delegation-list" data-screen-no="SCR-IDN-010" data-module="idn" data-route="/admin/delegations" data-kind="list-search">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Users and roles" data-group="admin"></div><script src="assets/shell.js"></script>
+
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-idn-delegation-list (SCR-IDN-010)</span>
+  <span><b>Viewing as:</b> Supervisor (SUP), Sam Supervisor (own delegations)</span>
+  <span><b>Route:</b> <code>/admin/delegations</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-idn-user-list.html">Users and roles</a></li><li aria-current="page">Delegations</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Delegations</h1><p class="ww-sub">Temporary hand-over of approvals. Supervisors and planners see their own; administrators see all.</p></div><div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="scr-idn-delegation-form.html">Add delegation</a></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default</a><a href="#s-loading">Loading</a><a href="#s-empty">Empty</a><a href="#s-noresults">No results</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a><a href="#s-readonly">Auditor view</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: default">
+<div class="ww-state-title">State: default</div>
+<form class="ww-filters" role="search" aria-label="Filter delegations"><div class="ww-field ww-search"><label for="q">Search <span class="ww-req">(optional)</span></label><input class="ww-input" id="q" type="search" value=""></div><div class="ww-field"><label for="fa">Filter: active <span class="ww-req">(optional)</span></label><select class="ww-select" id="fa"><option selected>Any</option><option>Active</option><option>Ended</option><option>Revoked</option></select></div><div class="ww-field"><label for="fd">Filter: delegator <span class="ww-req">(optional)</span></label><select class="ww-select" id="fd"><option selected>Any</option><option>Sam Supervisor</option><option>Pat Planner</option></select></div><button class="ww-btn" type="button">Apply filters</button><div class="ww-savedfilters"><div class="ww-field"><label for="sf">Saved filters</label><select class="ww-select" id="sf"><option>None</option><option>My usual view</option></select></div><button class="ww-btn" type="button">Save filter</button></div></form><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Delegations</caption><thead><tr><th scope="col" aria-sort="ascending"><button type="button">Delegator <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Delegate <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Period <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Scope <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Status <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col">Actions</th></tr></thead><tbody><tr><td><a class="ww-rec" href="scr-idn-delegation-form.html">Sam Supervisor</a></td><td>Pat Planner</td><td><time datetime="2026-11-02T00:00-06:00" title="2026-11-02 00:00 CST (America/Chicago)">2026-11-02</time> to <time datetime="2026-11-13T00:00-06:00" title="2026-11-13 00:00 CST (America/Chicago)">2026-11-13</time></td><td>Asset transfer approvals</td><td><span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></td><td><div class="ww-rowact"><a class="ww-btn" href="scr-idn-delegation-form.html">Open delegation</a><a class="ww-btn" href="#s-default">Revoke delegation</a></div></td></tr><tr><td><a class="ww-rec" href="scr-idn-delegation-form.html">Sam Supervisor</a></td><td>Tess Technician</td><td><time datetime="2026-09-01T00:00-05:00" title="2026-09-01 00:00 CDT (America/Chicago)">2026-09-01</time> to <time datetime="2026-09-05T00:00-05:00" title="2026-09-05 00:00 CDT (America/Chicago)">2026-09-05</time></td><td>Status change approvals</td><td><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Ended</span></td><td><div class="ww-rowact"><a class="ww-btn" href="scr-idn-delegation-form.html">Open delegation</a></div></td></tr><tr><td><a class="ww-rec" href="scr-idn-delegation-form.html">Pat Planner</a></td><td>Sam Supervisor</td><td><time datetime="2026-08-10T00:00-05:00" title="2026-08-10 00:00 CDT (America/Chicago)">2026-08-10</time> to <time datetime="2026-08-20T00:00-05:00" title="2026-08-20 00:00 CDT (America/Chicago)">2026-08-20</time></td><td>Asset transfer approvals</td><td><span class="ww-status ww-status--danger"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Revoked</span></td><td><div class="ww-rowact"><a class="ww-btn" href="scr-idn-delegation-form.html">Open delegation</a></div></td></tr></tbody></table><div class="ww-listfoot"><span>Showing 3 of 3 delegations</span><span>Times shown in America/Chicago</span><span class="ww-paginator"><span>Items per page: 25</span><span>1 - 3 of 3</span><button class="ww-btn ww-btn-sm" disabled>Previous</button><button class="ww-btn ww-btn-sm" disabled>Next</button></span></div></div>
+</section>
+<section class="ww-state" id="s-loading" aria-label="State: loading">
+<div class="ww-state-title">State: loading</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading delegations...</div></div>
+</section>
+<section class="ww-state" id="s-empty" aria-label="State: empty">
+<div class="ww-state-title">State: empty</div>
+<div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-users"/></svg><h2>No delegations yet</h2><p>Add a delegation when you will be away.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn ww-btn--primary" href="scr-idn-delegation-form.html">Add delegation</a></div></div>
+</section>
+<section class="ww-state" id="s-noresults" aria-label="State: no results">
+<div class="ww-state-title">State: no results</div>
+<div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Search: example<button type="button" aria-label="Remove filter Search: example"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div><div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-filter"/></svg><h2>No delegations match these filters</h2><p>Try fewer filters or a different search.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="#s-default">Clear all filters</a></div></div>
+</section>
+<section class="ww-state" id="s-error" aria-label="State: error">
+<div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The delegations list could not be loaded</h2><p>Nothing was changed. Reference: ERR-7F3A.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+</section>
+<section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+<div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Delegations data is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly or contact your administrator.</p></div></div>
+</section>
+<section class="ww-state" id="s-readonly" aria-label="State: auditor view">
+<div class="ww-state-title">State: auditor view</div>
+<div class="ww-pagehead"><div class="ww-muted">Page head as this role sees it</div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-ro">Add delegation</button><p class="ww-why" id="why-ro"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for your role. Ask an administrator to add delegations.</p></div></div><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for this role</span><p class="ww-hint">Auditors see all delegations; the Add, Open and Revoke controls are not shown.</p>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

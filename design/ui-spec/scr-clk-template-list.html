@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- ROUTE: /clocks/templates -->
+<!-- SCREEN: scr-clk-template-list | kind: list | roles: ADM VCE; SUP V; PLN V; AUD VX | requirements: PMS-20 | permissions: clocks.view (create/edit/retire: clocks.administer) | Run 4 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock templates - Wrenchwell mockup scr-clk-template-list</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-clk-template-list" data-screen-no="PMS-20" data-module="clk" data-route="/clocks/templates" data-kind="list">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Clocks" data-group="admin"></div><script src="assets/shell.js"></script>
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-clk-template-list (PMS-20) - Run 4</span>
+  <span><b>Viewing as:</b> Administrator (ADM)</span>
+  <span><b>Route:</b> <code>/clocks/templates</code></span>
+  <span><b>Permission:</b> <code>clocks.view (create/edit/retire: clocks.administer)</code></span>
+  <span><b>Requirements:</b> PMS-20</span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-pm-list.html">Scheduling</a></li><li aria-current="page">Clock templates</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Clock templates</h1><p class="ww-sub">Timing rules that run on work orders. Targets are in elapsed or working time on the site calendar (America/Chicago).</p></div><div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="scr-clk-template-form.html">Add template</a></div></div>
+<p class="ww-hint">Editing creates a new version; running clocks keep the version they started on. Retire hides a template from new work orders.</p>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default (populated)</a><a href="#s-empty">Empty</a><a href="#s-loading">Loading</a><a href="#s-denied">Denied</a><a href="#s-error">Error</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: Default (populated)"><div class="ww-state-title">State: Default (populated)</div><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Clock templates</caption><thead><tr><th scope="col">Template</th><th scope="col">Starts when</th><th scope="col">Stops when</th><th scope="col">Target</th><th scope="col">Pauses on</th><th scope="col">Version</th><th scope="col">Status</th></tr></thead><tbody><tr><td>Response, Urgent</td><td>Work order created</td><td>Work order started</td><td>4 hours</td><td>On hold; outside working hours</td><td>v2</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></td></tr><tr><td>Resolve, Normal</td><td>Work order approved</td><td>Work order completed</td><td>3 working days</td><td>On hold: waiting for parts</td><td>v1</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></td></tr><tr><td>Regulated inspection window</td><td>PM work order generated</td><td>Work order completed</td><td>14 days</td><td>Never</td><td>v1</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span> <span class="ww-chip ww-chip--warning">Regulated</span></td></tr><tr><td>Old response clock</td><td>Work order created</td><td>Work order started</td><td>8 hours</td><td>On hold</td><td>v3</td><td><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Retired</span></td></tr></tbody></table><div class="ww-listfoot"><span>4 templates</span><span>Times shown in America/Chicago</span><span class="ww-paginator"><span>Items per page: 25</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div></div></section>
+<section class="ww-state" id="s-empty" aria-label="State: Empty"><div class="ww-state-title">State: Empty</div><div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><h2>No clock templates yet</h2><p>Add a template to time response or resolution.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn ww-btn--primary" href="scr-clk-template-form.html">Add template</a></div></div></section>
+<section class="ww-state" id="s-loading" aria-label="State: Loading"><div class="ww-state-title">State: Loading</div><div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading clock templates</div><p class="ww-hint">Still working. This is taking longer than usual on your connection. Your entries are kept.</p></div></section>
+<section class="ww-state" id="s-denied" aria-label="State: Denied"><div class="ww-state-title">State: Denied</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You do not have access to clock templates</h2><p>This needs the permission <code>clocks.view</code>. Ask an administrator to grant it. Nothing was changed.</p></div></div></section>
+<section class="ww-state" id="s-error" aria-label="State: Error"><div class="ww-state-title">State: Error</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Clock templates could not be loaded</h2><p>Your entries are still here. Nothing was lost. Reference: ERR-4C21.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div></section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

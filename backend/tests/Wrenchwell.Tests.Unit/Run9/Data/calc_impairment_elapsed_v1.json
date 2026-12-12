@@ -1,0 +1,18 @@
+{
+  "comment": "Run 13b R2 golden vectors for impairment_elapsed v1 (HR8, RC5, HCF-25). elapsed_seconds = whole seconds between two UTC instants; elapsed_minutes = seconds / 60 truncated; over_limit = elapsed_seconds > limit_hours x 3600 (strictly more than). The limit is an input the caller passes from the clock template (one owner of the value), never a parameter set. Synthetic instants; 2027-11-07 is the America/Chicago fall-back night (00:30 CDT = 05:30Z to 09:30 CST = 15:30Z is 10 hours), 2027-03-14 the spring-forward night. 'error' = a CalcInputException is expected whose message contains the text ('*' = any message).",
+  "calculation": "impairment_elapsed",
+  "version": 1,
+  "cases": [
+    { "id": "exactly_ten_hours_not_over", "inputs": { "start_at": "2027-06-15T13:00:00Z", "end_at": "2027-06-15T23:00:00Z", "limit_hours": "10" }, "parameters": {},
+      "results": { "elapsed_seconds": "36000", "elapsed_minutes": "600", "over_limit": "false" } },
+    { "id": "one_second_over", "inputs": { "start_at": "2027-06-15T13:00:00Z", "end_at": "2027-06-15T23:00:01Z", "limit_hours": "10" }, "parameters": {},
+      "results": { "elapsed_seconds": "36001", "elapsed_minutes": "600", "over_limit": "true" } },
+    { "id": "one_minute_over", "inputs": { "start_at": "2027-06-15T13:00:00Z", "end_at": "2027-06-15T23:01:00Z", "limit_hours": "10" }, "parameters": {},
+      "results": { "elapsed_seconds": "36060", "elapsed_minutes": "601", "over_limit": "true" } },
+    { "id": "fall_back_night_is_ten_hours", "inputs": { "start_at": "2027-11-07T05:30:00Z", "end_at": "2027-11-07T15:30:00Z", "limit_hours": "10" }, "parameters": {},
+      "results": { "elapsed_seconds": "36000", "elapsed_minutes": "600", "over_limit": "false" } },
+    { "id": "spring_forward_night_is_nine_hours", "inputs": { "start_at": "2027-03-14T06:30:00Z", "end_at": "2027-03-14T15:30:00Z", "limit_hours": "10" }, "parameters": {},
+      "results": { "elapsed_seconds": "32400", "elapsed_minutes": "540", "over_limit": "false" } },
+    { "id": "end_before_start", "inputs": { "start_at": "2027-06-15T13:00:00Z", "end_at": "2027-06-15T12:59:59Z", "limit_hours": "10" }, "parameters": {}, "error": "*" }
+  ]
+}

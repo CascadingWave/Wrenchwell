@@ -1,0 +1,66 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <!-- Run 6 R4a PLT-29 (K325): the OpenAPI 3 document (docs/licence-register.md) -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Wrenchwell.SharedKernel/Wrenchwell.SharedKernel.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Mobile/Wrenchwell.Modules.Mobile.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Mobile.Contracts/Wrenchwell.Modules.Mobile.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Data/Wrenchwell.Data.csproj" />
+    <ProjectReference Include="../Wrenchwell.Packs.Contracts/Wrenchwell.Packs.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Audit/Wrenchwell.Modules.Audit.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Audit.Contracts/Wrenchwell.Modules.Audit.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Access/Wrenchwell.Modules.Access.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Access.Contracts/Wrenchwell.Modules.Access.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Identity/Wrenchwell.Modules.Identity.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Identity.Contracts/Wrenchwell.Modules.Identity.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Tenancy/Wrenchwell.Modules.Tenancy.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Tenancy.Contracts/Wrenchwell.Modules.Tenancy.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Hosting/Wrenchwell.Hosting.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Retention/Wrenchwell.Modules.Retention.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Retention.Contracts/Wrenchwell.Modules.Retention.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Rules/Wrenchwell.Modules.Rules.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Rules.Contracts/Wrenchwell.Modules.Rules.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Exports/Wrenchwell.Modules.Exports.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Exports.Contracts/Wrenchwell.Modules.Exports.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Files/Wrenchwell.Modules.Files.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Files.Contracts/Wrenchwell.Modules.Files.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Platform/Wrenchwell.Modules.Platform.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Platform.Contracts/Wrenchwell.Modules.Platform.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Notifications/Wrenchwell.Modules.Notifications.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Notifications.Contracts/Wrenchwell.Modules.Notifications.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Operations/Wrenchwell.Modules.Operations.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Operations.Contracts/Wrenchwell.Modules.Operations.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Locations/Wrenchwell.Modules.Locations.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Locations.Contracts/Wrenchwell.Modules.Locations.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Catalog/Wrenchwell.Modules.Catalog.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Catalog.Contracts/Wrenchwell.Modules.Catalog.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Assets/Wrenchwell.Modules.Assets.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Assets.Contracts/Wrenchwell.Modules.Assets.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Meters/Wrenchwell.Modules.Meters.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Scheduling/Wrenchwell.Modules.Scheduling.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Scheduling.Contracts/Wrenchwell.Modules.Scheduling.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Meters.Contracts/Wrenchwell.Modules.Meters.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Imports/Wrenchwell.Modules.Imports.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Imports.Contracts/Wrenchwell.Modules.Imports.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Labels/Wrenchwell.Modules.Labels.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Labels.Contracts/Wrenchwell.Modules.Labels.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Inventory/Wrenchwell.Modules.Inventory.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Inventory.Contracts/Wrenchwell.Modules.Inventory.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Purchasing/Wrenchwell.Modules.Purchasing.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Purchasing.Contracts/Wrenchwell.Modules.Purchasing.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Work/Wrenchwell.Modules.Work.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Work.Contracts/Wrenchwell.Modules.Work.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Calculations/Wrenchwell.Modules.Calculations.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Calculations.Contracts/Wrenchwell.Modules.Calculations.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Automation/Wrenchwell.Modules.Automation.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Automation.Contracts/Wrenchwell.Modules.Automation.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Reporting/Wrenchwell.Modules.Reporting.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Reporting.Contracts/Wrenchwell.Modules.Reporting.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Run 9 R7 PEN-50 (SAF-50b): the release record of this build (version, changes, the [Migration] ids), read by ReleaseRecordJobs -->
+    <EmbeddedResource Include="release-record.json" LogicalName="Wrenchwell.Api.release-record.json" />
+  </ItemGroup>
+</Project>

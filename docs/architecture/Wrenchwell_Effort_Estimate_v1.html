@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wrenchwell — Effort Estimate v1</title>
+<style>
+  :root{
+    --blue-50:#E6F1FB; --blue-600:#185FA5; --blue-800:#0C447C;
+    --green-50:#EAF3DE; --green-800:#27500A;
+    --amber-50:#FAEEDA; --amber-800:#633806;
+    --gray-50:#F1EFE8; --gray-800:#444441;
+    --red-50:#FCEBEB; --red-800:#791F1F;
+    --teal-50:#E1F5EE; --teal-800:#085041;
+    --ink:#1a1a18; --sec:#6b6b67; --muted:#9c9a92;
+    --bg:#fff; --bg2:#f7f6f2; --bg3:#f0efe9; --bdr:rgba(0,0,0,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13px;color:var(--ink);background:var(--bg3);line-height:1.6}
+  .hdr{background:var(--bg);border-bottom:.5px solid var(--bdr);padding:28px 48px 24px}
+  .hdr .lbl{font-size:11px;font-weight:500;color:var(--blue-600);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+  .hdr h1{font-size:28px;font-weight:500;margin-bottom:4px}
+  .hdr .sub{font-size:13.5px;color:var(--sec)}
+  .meta{display:flex;gap:24px;margin-top:16px;padding-top:16px;border-top:.5px solid var(--bdr);flex-wrap:wrap}
+  .mi{display:flex;flex-direction:column;gap:2px}
+  .ml{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .mv{font-size:12px;font-weight:500}
+  .wrap{max-width:1140px;margin:0 auto;padding:32px 48px}
+  h2.sec{font-size:16px;font-weight:500;margin:32px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--bdr)}
+  .card{background:var(--bg);border:.5px solid var(--bdr);border-radius:12px;padding:18px 22px;margin-bottom:18px}
+  .note{border-left:3px solid #BA7517;background:var(--amber-50);padding:12px 16px;border-radius:8px;font-size:12px;color:var(--amber-800);margin-bottom:12px}
+  .note.grn{border-left-color:#639922;background:var(--green-50);color:var(--green-800)}
+  .note.red{border-left-color:#E24B4A;background:var(--red-50);color:var(--red-800)}
+  .cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+  .fld label{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+  .fld input,.fld select{width:100%;font-family:inherit;font-size:12px;color:var(--ink);background:var(--bg);border:1.4px solid var(--bdr);border-radius:8px;padding:6px 9px;outline:none}
+  .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px}
+  .hc{border-radius:12px;padding:16px 18px;border:.5px solid var(--bdr)}
+  .hc .hl{font-size:10px;text-transform:uppercase;letter-spacing:.04em;opacity:.8}
+  .hc .hv{font-size:24px;font-weight:600;margin:4px 0 2px}
+  .hc .hd{font-size:10.5px;opacity:.8}
+  .h-trad{background:var(--gray-50);color:var(--gray-800)}
+  .h-pod{background:var(--blue-50);color:var(--blue-800)}
+  .h-sav{background:var(--green-50);color:var(--green-800)}
+  .h-hrs{background:var(--teal-50);color:var(--teal-800)}
+  table.est{width:100%;border-collapse:collapse;font-size:12px;background:var(--bg);border:.5px solid var(--bdr);border-radius:12px;overflow:hidden}
+  table.est th{text-align:left;padding:8px 10px;font-size:10.5px;font-weight:500;color:var(--sec);background:var(--bg2);border-bottom:.5px solid var(--bdr)}
+  table.est td{padding:6px 10px;border-bottom:.5px solid var(--bdr)}
+  table.est td.n{text-align:right;white-space:nowrap}
+  tr.phase td{background:var(--bg3);font-weight:600}
+  tr.stream td{background:var(--bg2);font-weight:600}
+  tr.group td{cursor:pointer;font-weight:500}
+  tr.item td{color:var(--sec)}
+  tr.item td:first-child{padding-left:26px}
+  tr.tot td{background:var(--blue-50);font-weight:600;color:var(--blue-800)}
+  .tag{display:inline-block;font-size:9px;font-weight:600;padding:1px 6px;border-radius:8px;margin-left:5px}
+  .t-ai{background:var(--teal-50);color:var(--teal-800)}
+  .t-req{background:var(--amber-50);color:var(--amber-800)}
+  .t-swag{background:var(--red-50);color:var(--red-800)}
+  code{background:var(--bg2);padding:1px 5px;border-radius:4px;font-size:11px}
+  .foot{text-align:center;padding:24px;font-size:11px;color:var(--muted);border-top:.5px solid var(--bdr);background:var(--bg);margin-top:32px}
+  ul.rules{font-size:12px;color:var(--sec);padding-left:18px;line-height:1.8}
+</style>
+</head>
+<body><div style="background:#FFF0D1;color:#6B3A00;border-bottom:1px solid #6E6C9A;padding:8px 16px;font-size:14px"><b>Run 19 pointer (2026-12-10):</b> kept as history and not updated. The current description is <a href="Wrenchwell_Effort_Estimate_v3.html" style="color:#2A2970">Wrenchwell_Effort_Estimate_v3.html</a>; reading order: <a href="README.md" style="color:#2A2970">README.md</a>; differences found against the code: <a href="run19-drift-record.md" style="color:#2A2970">run19-drift-record.md</a>.</div>
+
+<div class="hdr">
+  <div class="lbl">Podium 2 — Level 4</div>
+  <h1>Effort Estimate</h1>
+  <div class="sub">Traditional vs Podium · standard work <strong>× 0.10</strong> (90% reduction) · AI features <strong>÷ 2</strong> (50%) · requirements gathering 15% distributed · 10% contingency + 10% admin on the Podium total</div>
+  <div class="meta">
+    <div class="mi"><span class="ml">Product</span><span class="mv">Wrenchwell</span></div>
+    <div class="mi"><span class="ml">Version</span><span class="mv">1.0 (Run 1, slice S1)</span></div>
+    <div class="mi"><span class="ml">Date</span><span class="mv">2026-10-30</span></div>
+    <div class="mi"><span class="ml">Source</span><span class="mv">Technical Architecture v1, section 27 (339 rows)</span></div>
+    <div class="mi"><span class="ml">Classification</span><span class="mv">Confidential</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="note">
+    <strong>This estimate is generated, not authored.</strong> Every line traces to a row of the Technical Architecture's component inventory (<code>Podium2_Architecture_Standard.md</code> §4.1); traditional hours come from <code>Podium2_Standard_Costs_Catalog.html</code>; Podium hours are <strong>computed, never hand-entered</strong>. The Orchestrator reviews the number at Gate 1 — they do not produce it.
+  </div>
+
+
+  <div class="note red">
+    <strong>Absolute effort is UNCALIBRATED.</strong> The catalog is [ORG] placeholder baselines (version 1.1, no calibration date, sample size 0 runs) and this is the first run for this organization and stack. The traditional and Podium hours below are computed from those baselines as the Standard requires, but they are not a prediction of how long Wrenchwell will take. The component counts and the relative sizing are reliable (they come from the inventory); the absolute hours and costs are not. Read the hours as an index, not a commitment.
+  </div>
+
+  <h2 class="sec">Configuration</h2>
+  <div class="card">
+    <div class="cfg">
+      <div class="fld"><label>Blended rate (per hour)</label><input id="rate" type="number" value="150"></div>
+      <div class="fld"><label>Currency</label><input id="cur" type="text" value="USD"></div>
+      <div class="fld"><label>Standard factor</label><input id="fStd" type="number" step="0.01" value="0.10"></div>
+      <div class="fld"><label>AI factor</label><input id="fAi" type="number" step="0.01" value="0.50"></div>
+      <div class="fld"><label>REQ % of build hrs</label><input id="fReq" type="number" step="0.01" value="0.15"></div>
+      <div class="fld"><label>Contingency %</label><input id="fCon" type="number" step="0.01" value="0.10"></div>
+      <div class="fld"><label>Admin %</label><input id="fAdm" type="number" step="0.01" value="0.10"></div>
+      <div class="fld"><label>Additional UI languages</label><input id="langs" type="number" value="0"></div>
+    </div>
+  </div>
+
+  <h2 class="sec">Executive summary</h2>
+  <div class="hero">
+    <div class="hc h-trad"><div class="hl">Traditional cost</div><div class="hv" id="hTrad">—</div><div class="hd" id="hTradH">—</div></div>
+    <div class="hc h-pod"><div class="hl">Podium total cost</div><div class="hv" id="hPod">—</div><div class="hd">incl. REQ + contingency + admin</div></div>
+    <div class="hc h-sav"><div class="hl">Savings</div><div class="hv" id="hSav">—</div><div class="hd" id="hSavPct">—</div></div>
+    <div class="hc h-hrs"><div class="hl">Podium hours</div><div class="hv" id="hHrs">—</div><div class="hd">base, before overheads</div></div>
+  </div>
+
+  <div class="card">
+    <ul class="rules">
+      <li><strong>Totals (computed at the default configuration, blended rate 150 USD/hr, a template default and not a Wrenchwell rate):</strong> traditional <strong>8,532 hrs</strong> (of which 7,419 build + 1,113 requirements gathering) vs Podium <strong>1,572 hrs</strong> (1,310 base + 131 contingency + 131 meetings/admin), a reduction of <strong>82%</strong> (6,960 hrs). These are hours from <em>uncalibrated</em> baselines. The reduction is below 90% because requirements gathering is carried at 50%, overheads load the Podium side, and the 1-hour floor lifts every small line (many Micro_Service, Document and Database lines sit at the floor).</li>
+      <li><strong>Counts (reliable):</strong> 339 components in the inventory; 323 priced lines; 16 excluded and listed by name (15 module-scaffold container rows and 1 Should-follow row); 7 derived requirements-gathering lines (one per stream, not components).</li>
+      <li><strong>Shape of the work:</strong> by traditional hours the largest types are UI (51 lines, 2,160 trad hrs), Application_Component (32 lines, 1,280 trad hrs), Business_Rule (39 lines, 936 trad hrs), Batch (19 lines, 820 trad hrs), Demo_Test_Script (25 lines, 520 trad hrs). By stream: Frontend 2,386 hrs (32%), Backend services 1,738 hrs (23%), Delivery and operations 1,100 hrs (15%), Backend platform 1,040 hrs (14%), Quality 520 hrs (7%), Data layer 361 hrs (5%), Integration and runtime 274 hrs (4%) (shares of build hours, before requirements).</li>
+      <li><strong>Confidence:</strong> high for counts and relative sizing, low for absolute hours. 59 lines (1,460 traditional hrs, 20% of build) are priced with a stand-in type because the catalog has no matching type; 84 lines in all (24% of build hours) carry a judgment label.</li>
+      <li><strong>Top assumptions by impact:</strong> (1) the uncalibrated baselines and the &times;0.10 factor; (2) the type-gap rows priced as stand-ins; (3) logical entities are not priced here and resource-group rows are priced as elementary services. Ranked and explained under Basis and assumptions.</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">Itemized estimate</h2>
+  <table class="est">
+    <thead><tr>
+      <th style="width:27%">Phase / Stream / Group / Work item</th>
+      <th style="width:10%">Catalog type</th>
+      <th style="width:7%">Difficulty</th>
+      <th style="width:20%">Basis</th>
+      <th style="width:6%;text-align:right">Trad hrs</th>
+      <th style="width:6%;text-align:right">Podium hrs</th>
+      <th style="width:12%;text-align:right">Trad cost</th>
+      <th style="width:12%;text-align:right">Podium cost</th>
+    </tr></thead>
+    <tbody id="body"></tbody>
+  </table>
+
+  <h2 class="sec">Reconciliation — mandatory</h2>
+  <div class="card">
+    <table class="est" style="border:none">
+      <tbody>
+        <tr><td>Components in inventory</td><td class="n" id="rInv">339</td></tr>
+        <tr><td>Included lines (component lines in the itemized estimate)</td><td class="n" id="rLines">—</td></tr>
+        <tr><td>Excluded, listed by name below</td><td class="n">16 (15 container rows + 1 deferral)</td></tr>
+        <tr><td>Included + excluded</td><td class="n">323 + 16 = 339</td></tr>
+        <tr><td><strong>Unmatched: component with no line and no exclusion</strong></td><td class="n"><strong>0</strong></td></tr>
+        <tr><td><strong>Unmatched: line with no component</strong></td><td class="n"><strong>0</strong></td></tr>
+        <tr><td>Derived lines that are not components</td><td class="n">7 requirements-gathering lines (one per stream), 2 overhead lines</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:10px;font-size:12px;color:var(--sec)">Checked in both directions by <code>wrenchwell_estimate_gen.py</code> (assertions: the 323 included IDs and the 16 excluded IDs are disjoint, and their union equals C-001..C-339; every line carries a component ID). Every included row maps to exactly one catalog type. No roll-up container type (Application, Module, Portal) is used; this estimate is itemized, not a SWAG.</p>
+    <h3 style="font-size:13px;margin:14px 0 6px">Excluded rows, by name</h3>
+    <table class="est"><thead><tr><th style="width:8%">ID</th><th style="width:52%">Component</th><th>Reason</th></tr></thead><tbody><tr><td>C-007</td><td>Wrenchwell.Modules.Tenancy (organization, sites, pack switches, org context resolution, tenant status)</td><td>excluded: container rows</td></tr><tr><td>C-008</td><td>Wrenchwell.Modules.Identity (accounts, credentials, sessions, MFA, API keys, OIDC federation, badge sign-in)</td><td>excluded: container rows</td></tr><tr><td>C-009</td><td>Wrenchwell.Modules.Access (roles, permissions, delegation, teams, qualifications, security events)</td><td>excluded: container rows</td></tr><tr><td>C-010</td><td>Wrenchwell.Modules.Audit (IAuditWriter, chain, verify, seal, query, export)</td><td>excluded: container rows</td></tr><tr><td>C-011</td><td>Wrenchwell.Modules.Retention (policies, retain_until stamping, legal hold, purge records, guard views)</td><td>excluded: container rows</td></tr><tr><td>C-012</td><td>Wrenchwell.Modules.Rules (rule sets and values, as-of lookup, pack loader, pack switches read side)</td><td>excluded: container rows</td></tr><tr><td>C-013</td><td>Wrenchwell.Modules.Notifications (templates, preferences, outbox, channels, delivery log)</td><td>excluded: container rows</td></tr><tr><td>C-014</td><td>Wrenchwell.Modules.Imports (batch staging, dry run, commit, undo, error file; importer plug-ins)</td><td>excluded: container rows</td></tr><tr><td>C-015</td><td>Wrenchwell.Modules.Files (IFileStore, local implementation, metadata, revisions, limits)</td><td>excluded: container rows</td></tr><tr><td>C-016</td><td>Wrenchwell.Modules.Assets (locations, closure, assets, classes, status, meters, documents, warranties, transfers, BOM, t</td><td>excluded: container rows</td></tr><tr><td>C-017</td><td>Wrenchwell.Modules.Labels (short codes, QR and Code 128 generation, label layouts, print HTML)</td><td>excluded: container rows</td></tr><tr><td>C-018</td><td>Wrenchwell.Modules.Config (configurable lists, custom fields, numbering, calendars, branding, tenant settings)</td><td>excluded: container rows</td></tr><tr><td>C-019</td><td>Wrenchwell.Modules.Exports (record export with audit, full tenant export, manifests, data dictionary)</td><td>excluded: container rows</td></tr><tr><td>C-020</td><td>Wrenchwell.Modules.Operations (job monitor, about, diagnostic bundle, limits and fairness)</td><td>excluded: container rows</td></tr><tr><td>C-021</td><td>Wrenchwell.Modules.Platform (tenant registry, operator accounts, provisioning, offboarding, platform ledger)</td><td>excluded: container rows</td></tr><tr><td>C-048</td><td>Web app manifest and service worker caching the app shell and last-viewed assets read-only (as of hh:mm)</td><td>excluded: deferral — tagged [FOLLOW] in the inventory (architecture Should-follow, not an S1 item; Product Architecture section 6 "Offline writes" read-only cache is "a follow-on, not a promise")</td></tr></tbody></table>
+    <p style="margin-top:10px;font-size:12px;color:var(--sec)"><strong>Note on the exclusion of C-048.</strong> The Orchestrator ruling named C-029 as the row tagged FOLLOW. In the inventory, C-029 is CSRF protection (no FOLLOW tag, traced to PLT-13 and PLT-21), and the row actually tagged <code>[FOLLOW]</code> is C-048 (web app manifest and service worker). The ruling's stated reason (a FOLLOW-tagged row that is not an S1 item) was applied to C-048, and C-029 is priced as an included line. If the intent was to drop C-029, the effect is 40 traditional hours and the reconciliation becomes 322 + 17.</p>
+    <p style="margin-top:6px;font-size:12px;color:var(--sec)"><strong>Deferrals from the Product Architecture (section 6), restated so the exclusions travel with the number:</strong> SAML 2.0 sign-on; push notifications; offline writes; PDF generation; SMS; AI features; packs (Safety, Food, Regulated records, Fleet, HVAC and refrigerant, Healthcare content); S2 requests and work orders; S3 preventive maintenance and inspections; S4 parts and purchasing; S5 reports, dashboards and interfaces; S6 mobile app; PLT-48 support access; PLT-50 operator monitoring; PLT-52 usage metering; PLT-08 sample data and demo mode; PLT-33 and PLT-35. None has an inventory row except the passkey sign-in Should-follow, which is part of row C-129 and cannot be separated (it stays priced).</p>
+  </div>
+  <div class="note red">
+    <strong>Unmatched must be 0 both ways, or this estimate does not pass Gate 1.</strong> No line item without a component; no component without a line item. The block above is the proof the estimate covers the architecture and nothing else.
+  </div>
+
+  <h2 class="sec">Basis and assumptions — mandatory</h2>
+  <div class="card">
+    <ul class="rules">
+      <li><strong>Coverage:</strong> in: the 323 priced components of slice S1 (Foundation) from the Technical Architecture component inventory, the only scope input. Out: 15 module-scaffold rows (C-007 to C-021, excluded to avoid double counting, since their API groups, rules, jobs, screens and tables are separate rows), C-048 (FOLLOW), and every Product Architecture deferral listed in the reconciliation block. Logical entities are not priced here: the inventory states they are priced from the Logical Data Model, which is not an input to this estimate, so migration sets stand in via Database lines. No inherited platform (greenfield: zero inherited lines). No AI features (deferred), so no &divide;2 lines. One UI language (English), so no localization uplift. No target number, budget or deadline was an input.</li>
+      <li><strong>Top assumptions by impact (ranked):</strong>
+        <ol style="padding-left:18px">
+          <li><strong>The baselines and the &times;0.10 factor are uncalibrated.</strong> Every figure scales linearly with them; the catalog has no calibration date and no sample size, and the &times;0.10 factor is the methodology's claim, not a measurement of Wrenchwell. A change of the factor to 0.15 would move the Podium base by about 50% (Podium hours are roughly proportional to the factor). Highest impact because it touches every line.</li>
+          <li><strong>59 lines (1,460 traditional hrs, 20% of build hours) use a stand-in type</strong> (test suites as Demo_Test_Script, scripts as Batch, migration sets as Database), with tiers set by judgment because the catalog has no countable basis for them. Test suites in particular are likely under-priced relative to UI lines (the assets suite covering 25 S1 items carries a Complex Demo_Test_Script baseline of 40 hrs), while Batch Simple at 40 hrs is likely over-priced for small scripts. Direction of the error is therefore mixed and cannot be signed without calibration.</li>
+          <li><strong>Scope-fit of two large groups:</strong> logical entities from the LDM are not priced (migration sets at a flat 10 hrs each stand for roughly 90 tables), and 41 API resource groups of up to 14 endpoints each are priced as elementary Micro_Service (8 to 16 hrs), against UI screens at 20 to 80 hrs. This probably skews relative sizing toward the front end and understates the data and API layers.</li>
+        </ol></li>
+      <li><strong>Confidence:</strong> <strong>High</strong> for component counts by type and for relative sizing between types where the catalog types fit; <strong>Low</strong> for absolute hours and cost. What would raise it: (a) run-ledger actuals for this organization and stack to calibrate Application_Component, Micro_Service, UI, Business_Rule, Document and Batch baselines; (b) adding the four proposed catalog types with countable bases; (c) pricing the Logical Data Model entities as Entity lines; (d) a decision on whether the hosted-operations documents (runbooks, 5 rows) belong in the first build; (e) step or case counts for the 24 test-suite rows from the SME test plans.</li>
+      <li><strong>Basis per line:</strong> every line carries one of three labels in the Basis column: <em>catalog</em> (tier read from a countable basis in the inventory notes, or the catalog's single Default tier), <em>inventory-stated tier</em> (the inventory note names the tier), or <em>judgment</em> (shown with a tag; used where the catalog has no countable basis or the type is a stand-in). 84 of 323 lines carry the judgment label (24% of build hours). Where the catalog gives a tier by composition rather than by count (Micro_Service, UI, Report), the composition read from the inventory is quoted in the Basis column. No comparable delivered work was available.</li>
+      <li><strong>Baseline provenance:</strong> Podium2_Standard_Costs_Catalog.html version 1.1, ported from Podium v1 with hours unchanged except two proposed types; owner and date are blank placeholders ([ORG], [YYYY-MM-DD]); last calibrated against actuals: never; sample size: 0 runs.</li>
+      <li><strong>Mapping decisions worth reading:</strong> C-046 (theme and design tokens) is remapped from the inventory's UI_Component to UI_Shell, whose definition names theming; C-083 (seed data, OneTimeDataLoad) has a catalog baseline of 0 hrs although it covers 5,000 and 50,000 asset generators, so it contributes 1 Podium hour (the engine floor) and 0 traditional hours; Document is priced at 8 hrs even for guides and runbooks; C-129 includes passkey registration (a Should-follow) because it is not separable.</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">Component counts by type and relative sizing (Standard 8.7)</h2>
+  <div class="card">
+    <table class="est"><thead><tr><th>Catalog type (as mapped)</th><th style="text-align:right">Lines</th><th style="text-align:right">Trad hrs</th><th style="text-align:right">Share of build</th><th style="text-align:right">Podium hrs (lines)</th></tr></thead><tbody><tr><td>UI</td><td class="n">51</td><td class="n">2,160</td><td class="n">29.1%</td><td class="n">216</td></tr><tr><td>Application_Component</td><td class="n">32</td><td class="n">1,280</td><td class="n">17.3%</td><td class="n">128</td></tr><tr><td>Business_Rule</td><td class="n">39</td><td class="n">936</td><td class="n">12.6%</td><td class="n">78</td></tr><tr><td>Batch</td><td class="n">19</td><td class="n">820</td><td class="n">11.1%</td><td class="n">82</td></tr><tr><td>Demo_Test_Script</td><td class="n">25</td><td class="n">520</td><td class="n">7.0%</td><td class="n">54</td></tr><tr><td>Micro_Service</td><td class="n">41</td><td class="n">506</td><td class="n">6.8%</td><td class="n">47</td></tr><tr><td>Background_Process</td><td class="n">17</td><td class="n">272</td><td class="n">3.7%</td><td class="n">34</td></tr><tr><td>Document</td><td class="n">33</td><td class="n">264</td><td class="n">3.6%</td><td class="n">33</td></tr><tr><td>Database</td><td class="n">16</td><td class="n">160</td><td class="n">2.2%</td><td class="n">16</td></tr><tr><td>Reference_Data</td><td class="n">8</td><td class="n">108</td><td class="n">1.5%</td><td class="n">11</td></tr><tr><td>UI_Shell</td><td class="n">4</td><td class="n">96</td><td class="n">1.3%</td><td class="n">8</td></tr><tr><td>Database_Trigger</td><td class="n">4</td><td class="n">64</td><td class="n">0.9%</td><td class="n">8</td></tr><tr><td>System</td><td class="n">10</td><td class="n">64</td><td class="n">0.9%</td><td class="n">10</td></tr><tr><td>External_Resource</td><td class="n">1</td><td class="n">40</td><td class="n">0.5%</td><td class="n">4</td></tr><tr><td>UI_Component</td><td class="n">6</td><td class="n">26</td><td class="n">0.4%</td><td class="n">6</td></tr><tr><td>External_API</td><td class="n">1</td><td class="n">24</td><td class="n">0.3%</td><td class="n">2</td></tr><tr><td>Workflow</td><td class="n">6</td><td class="n">24</td><td class="n">0.3%</td><td class="n">6</td></tr><tr><td>Report</td><td class="n">2</td><td class="n">24</td><td class="n">0.3%</td><td class="n">3</td></tr><tr><td>View</td><td class="n">4</td><td class="n">18</td><td class="n">0.2%</td><td class="n">4</td></tr><tr><td>Security_Repository</td><td class="n">1</td><td class="n">8</td><td class="n">0.1%</td><td class="n">1</td></tr><tr><td>Security_Roles</td><td class="n">1</td><td class="n">3</td><td class="n">0.0%</td><td class="n">1</td></tr><tr><td>Network_Component</td><td class="n">1</td><td class="n">2</td><td class="n">0.0%</td><td class="n">1</td></tr><tr><td>OneTimeDataLoad</td><td class="n">1</td><td class="n">0</td><td class="n">0.0%</td><td class="n">1</td></tr>
+    <tr class="tot"><td>Total (323 component lines)</td><td class="n">323</td><td class="n">7,419</td><td class="n">100%</td><td class="n">754</td></tr></tbody></table>
+    <p style="margin:10px 0 6px;font-size:12px;color:var(--sec)">Counts are exact. Hours are from uncalibrated baselines: use them to see which parts dominate, not to commit a schedule. Counts by stream:</p>
+    <table class="est"><thead><tr><th>Phase</th><th>Stream</th><th style="text-align:right">Lines</th><th style="text-align:right">Build trad hrs</th><th style="text-align:right">Share</th><th style="text-align:right">REQ trad hrs</th><th style="text-align:right">REQ Podium hrs</th></tr></thead><tbody><tr><td>Phase 1 - Platform foundation</td><td>Backend platform</td><td class="n">26</td><td class="n">1,040</td><td class="n">14.0%</td><td class="n">156</td><td class="n">78</td></tr><tr><td>Phase 1 - Platform foundation</td><td>Data layer</td><td class="n">35</td><td class="n">361</td><td class="n">4.9%</td><td class="n">54</td><td class="n">27</td></tr><tr><td>Phase 1 - Platform foundation</td><td>Integration and runtime</td><td class="n">14</td><td class="n">274</td><td class="n">3.7%</td><td class="n">41</td><td class="n">21</td></tr><tr><td>Phase 2 - Feature build</td><td>Backend services</td><td class="n">103</td><td class="n">1,738</td><td class="n">23.4%</td><td class="n">261</td><td class="n">130</td></tr><tr><td>Phase 2 - Feature build</td><td>Frontend</td><td class="n">65</td><td class="n">2,386</td><td class="n">32.2%</td><td class="n">358</td><td class="n">179</td></tr><tr><td>Phase 3 - Delivery and assurance</td><td>Delivery and operations</td><td class="n">55</td><td class="n">1,100</td><td class="n">14.8%</td><td class="n">165</td><td class="n">82</td></tr><tr><td>Phase 3 - Delivery and assurance</td><td>Quality</td><td class="n">25</td><td class="n">520</td><td class="n">7.0%</td><td class="n">78</td><td class="n">39</td></tr></tbody></table>
+  </div>
+
+  <h2 class="sec">Catalog gaps and proposed additions (Standard 8.2 step 1)</h2>
+  <div class="card">
+    <table class="est"><thead><tr><th>Proposed catalog type</th><th>Definition</th><th>Proposed difficulty basis (countable)</th><th>Baseline</th><th>Inventory rows priced with a stand-in</th></tr></thead><tbody>
+    <tr><td>Test_Suite</td><td>An automated test suite (unit, integration, structural or end-to-end) covering one subject area</td><td>Simple: up to 10 test cases; Moderate: 11-40; Difficult: 41-100; Complex: more than 100 cases or more than one role or environment</td><td>TBD, not yet calibrated</td><td>C-316 to C-339 (24 rows, stand-in Demo_Test_Script)</td></tr>
+    <tr><td>Ops_Script</td><td>An installer, CLI command or operational script (shell or PowerShell) with documented exit codes</td><td>Simple: 1 external tool, no branching on state; Moderate: 2-3 tools or state checks; Difficult: 4+ tools or rollback handling; Complex: interrupted-step recovery</td><td>TBD, not yet calibrated</td><td>C-264 to C-282 (19 rows, stand-in Batch)</td></tr>
+    <tr><td>Migration_Set</td><td>A numbered database migration set creating a related group of tables, indexes, grants and constraints</td><td>Simple: 1-5 tables; Moderate: 6-10; Difficult: 11-15; Complex: 16+ tables or generated policy sets</td><td>TBD, not yet calibrated</td><td>C-049 to C-064 (16 rows, stand-in Database)</td></tr>
+    <tr><td>API_Resource_Group (fit concern)</td><td>A REST resource group with its endpoints, validation and authorization</td><td>Simple: 1-3 endpoints; Moderate: 4-6; Difficult: 7-10; Complex: 11+</td><td>TBD, not yet calibrated</td><td>C-084 to C-124 (41 rows, stand-in Micro_Service, which the catalog defines as "elementary business functionality")</td></tr>
+    </tbody></table>
+    <p style="margin:6px 0 0;font-size:12px;color:var(--sec)">Per Standard 8.2 step 1 these are proposals for the next catalog revision. The catalog file was not edited. Baselines are TBD because inventing hours would breach Standard 8.7; until calibrated, the rows are priced with the stand-in type and labelled <em>judgment</em> in the Basis column.</p>
+  </div>
+  <div class="note">
+    <strong>Uncalibrated baselines?</strong> Report component counts by type and relative sizing — both fully reliable, since they come from the inventory — and say plainly that absolute effort is uncalibrated. <strong>Never invent a baseline to make the output look finished:</strong> the invented total is the one that gets committed to.
+  </div>
+
+  <h2 class="sec">The engine — how these numbers are produced</h2>
+  <div class="card">
+    <ul class="rules">
+      <li><strong>Formula as run for this estimate.</strong> Podium line hrs = <code>max(1, round(trad &times; 0.10))</code>; REQ per stream = <code>0.15 &times; build trad &times; (stream build trad / total build trad)</code>, carried at <code>round(&times; 0.50)</code> with a 1-hour floor; Podium total = (line hrs + REQ hrs) &times; <code>(1 + 0.10 + 0.10)</code>; traditional total = build + REQ traditional, no overheads. Traditional hours are the only typed numbers (catalog baselines). The page recomputes everything from them, and the independent script <code><USER_HOME>\.claude\jobs\20c1198d\tmp\wrenchwell_estimate_gen.py</code> produced the same totals. Changing any configuration field above recomputes the table.</li>
+      <li><strong>Two-divisor reduction.</strong> Standard work = Traditional <code>× 0.10</code> (90% reduction — the Podium 2 Level 4 default). AI features = Traditional <code>÷ 2</code> (50%), set per line with the <code>ai</code> flag. AI work compresses less because model wiring, evaluation and agentic flow remain human-paced.</li>
+      <li><strong>Requirements gathering = 15%</strong> of total build traditional hours (AI and standard combined), distributed proportionally per stream as its first group, carried at <strong>50%</strong> reduction — human-led work Claude assists but cannot fully compress. REQ completes before dev begins in that stream.</li>
+      <li><strong>Overheads:</strong> 10% contingency + 10% meetings/admin, <strong>on the Podium total only</strong> — never on traditional, which would flatter the comparison.</li>
+      <li><strong>One-hour floor.</strong> A buildable line item never costs less than 1 hour, even at 90% reduction.</li>
+      <li><strong>Inherited platform components render at 0 hrs</strong> — and stay visible as lines, so what was inherited is legible rather than absent.</li>
+      <li><strong>Localization:</strong> each additional UI language adds ~15–25% to UI-classed work.</li>
+    </ul>
+  </div>
+  <div class="note red">
+    <strong>⚠ Container-exclusion rule.</strong> Never use the <strong>Application</strong>, <strong>Module</strong> or <strong>Portal</strong> roll-up types when a detailed decomposition exists — they double-count. A roll-up is a SWAG, and any estimate using one is labelled <span class="tag t-swag">SWAG</span> rather than presented as itemized.
+  </div>
+  <div class="note grn">
+    <strong>The reduction factors are the methodology's claim about itself.</strong> ×0.10 for standard work is the Level 4 default, not a measurement of this product. Check it against the run ledger's actuals as runs complete, and change it here when the evidence says so — a factor nobody re-checks is a marketing number, not an estimate.
+  </div>
+
+</div>
+
+<div class="foot" id="foot">
+  Wrenchwell_Effort_Estimate_v1.html · generated from Wrenchwell_Technical_Architecture_v1.html section 27 by wrenchwell_estimate_gen.py · Podium 2 Level 4 engine
+</div>
+
+<script>
+// ── Level 4 reduction engine ────────────────────────────────────────────────
+// Traditional hours come from the catalog. Podium hours are ALWAYS computed.
+const F = () => ({
+  rate: +document.getElementById('rate').value || 0,
+  cur:  document.getElementById('cur').value || 'USD',
+  std:  +document.getElementById('fStd').value,   // 0.10 — Level 4 standard
+  ai:   +document.getElementById('fAi').value,    // 0.50 — AI features
+  req:  +document.getElementById('fReq').value,   // 0.15 of build trad hrs
+  con:  +document.getElementById('fCon').value,
+  adm:  +document.getElementById('fAdm').value,
+  lang: +document.getElementById('langs').value || 0
+});
+
+// ── Estimate data ───────────────────────────────────────────────────────────
+// One entry per component-inventory row. th = TRADITIONAL hours from the catalog.
+//   type  — catalog work-item type          diff — Simple|Moderate|Difficult|Complex|Default
+//   ai:true — AI feature (÷2)               inherited:true — renders at 0 hrs
+//   ui:true — UI-classed, receives the localization uplift
+const DATA = [
+ { phase:"Phase 1 - Platform foundation", streams:[
+  { stream:"Backend platform", groups:[
+   { group:"A. Hosts and shared libraries", items:[
+    { id:"C-001", label:"Wrenchwell.Api host (port 5400): composition root, middleware pipeline, route groups /api/v1 and /api/v1/op...", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-002", label:"Wrenchwell.Worker host (port 5401): job host, outbox dispatchers, scheduled jobs, health-only HTTP surface", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-003", label:"Wrenchwell.Tools (CLI and migrate entrypoint, shipped in the tools image)", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-004", label:"Wrenchwell.SharedKernel (UUIDv7, Result, clock, problem types, paging types, constants)", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-005", label:"Wrenchwell.Data (AppDbContext as ww_app, PlatformDbContext as ww_operator, interceptors, unit of work)", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-006", label:"Wrenchwell.Packs.Contracts (extension-point interfaces and RuleContext types, semver contract)", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+   ]},
+   { group:"B. Cross-cutting components (backend)", items:[
+    { id:"C-022", label:"Tenant context: OrgContext, request resolver, connection/transaction interceptor issuing set_config('app.or...", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-023", label:"RLS policy generator and FORCE-RLS catalog guard (used by migrations and by the CI test)", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-024", label:"EF conventions: org_id global query filter, audit columns, row_version, UUIDv7 key, bounded text lengths", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-025", label:"Audit-column and device/server time interceptor (created/updated by/at, client_time, device_id)", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-026", label:"Idempotency-Key middleware and store (24 h per org, response replay)", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-027", label:"Problem+json exception mapping and error catalogue (RFC 9457, urn:wrenchwell:problem:*)", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-028", label:"Authentication handlers: cookie session, API key bearer, badge token, OIDC callback", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-029", label:"CSRF protection (antiforgery token header for unsafe methods on cookie schemes)", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-030", label:"RequirePermission policy provider and endpoint metadata scanner", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-031", label:"Rate limiter (per IP, user, key, org) and lockout counters", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-032", label:"Structured JSON logging with secret and personal-data redaction filter and request scope (request_id, org_i...", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-033", label:"Configuration and secret provider (layered files, env, *_FILE secrets; no default connection string)", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-034", label:"Encryption service over ASP.NET Core Data Protection (SMTP password, TOTP secrets, OIDC client secret); key...", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-035", label:"Egress guard: single named-HttpClient factory with configured-host allow-list; startup without DNS", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-036", label:"Health endpoints /health/live and /health/ready (API and Worker)", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-037", label:"Job framework: scheduler, per-org iteration, heartbeat, retry/backoff, job_run recording, fairness queue", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-038", label:"In-process domain event dispatcher (module events, outbox publisher, same-transaction handlers)", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-039", label:"List query kit: keyset and offset paging, sort, filter, FTS (tsvector) helpers", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-040", label:"OpenAPI document generation and examples (Microsoft.AspNetCore.OpenApi)", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-041", label:"Time service: UTC clock, site time zone resolution, business-calendar lookup", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+   ]},
+  ]},
+  { stream:"Data layer", groups:[
+   { group:"C. Migration sets, database objects, reference data and seeds", items:[
+    { id:"C-049", label:"Migration set 01: roles and schemas bootstrap (ww_owner, ww_app, ww_operator; schemas app, audit, platform,...", type:"Database", diff:"Default", th:10, basis:"judgment: type gap (Migration_Set); priced as Database default, table count in inventory note not used for hours" },
+    { id:"C-050", label:"Migration set 02: platform schema (organization registry, operator accounts, platform ledger, provisioning...", type:"Database", diff:"Default", th:10, basis:"judgment: type gap (Migration_Set); priced as Database default, table count in inventory note not used for hours" },
+    { id:"C-051", label:"Migration set 03: identity and access (users, credentials, sessions, MFA factors, recovery codes, API keys,...", type:"Database", diff:"Default", th:10, basis:"judgment: type gap (Migration_Set); priced as Database default, table count in inventory note not used for hours" },
+    { id:"C-052", label:"Migration set 04: audit schema (monthly-partitioned audit_event, seal, grants, 24 months of partitions)", type:"Database", diff:"Default", th:10, basis:"judgment: type gap (Migration_Set); priced as Database default, table count in inventory note not used for hours" },
+    { id:"C-053", label:"Migration set 05: retention (policy, rule-version link, legal_hold, purge_run, purge_record, retain_until c...", type:"Database", diff:"Default", th:10, basis:"judgment: type gap (Migration_Set); priced as Database default, table count in inventory note not used for hours" },
+    { id:"C-054", label:"Migration set 06: rules and packs (rule_set, rule_value, pack_registry, pack_switch)", type:"Database", diff:"Default", th:10, basis:"judgment: type gap (Migration_Set); priced as Database default, table count in inventory note not used for hours" },
+    { id:"C-055", label:"Migration set 07: configuration (lists, list items, custom field definitions and values, numbering sequence...", type:"Database", diff:"Default", th:10, basis:"judgment: type gap (Migration_Set); priced as Database default, table count in inventory note not used for hours" },
+    { id:"C-056", label:"Migration set 08: locations (location, closure table, move log)", type:"Database", diff:"Default", th:10, basis:"judgment: type gap (Migration_Set); priced as Database default, table count in inventory note not used for hours" },
+    { id:"C-057", label:"Migration set 09: assets core (asset, tag history, asset_class, criticality level, pack flag link, status e...", type:"Database", diff:"Default", th:10, basis:"judgment: type gap (Migration_Set); priced as Database default, table count in inventory note not used for hours" },
+    { id:"C-058", label:"Migration set 10: meters (meter, epoch, append-only meter_reading, correction link)", type:"Database", diff:"Default", th:10, basis:"judgment: type gap (Migration_Set); priced as Database default, table count in inventory note not used for hours" },
+    { id:"C-059", label:"Migration set 11: files and documents (file_object, document, document_revision)", type:"Database", diff:"Default", th:10, basis:"judgment: type gap (Migration_Set); priced as Database default, table count in inventory note not used for hours" },
+    { id:"C-060", label:"Migration set 12: notifications (template, preference, in_app_message, outbox, delivery_log, dead_letter)", type:"Database", diff:"Default", th:10, basis:"judgment: type gap (Migration_Set); priced as Database default, table count in inventory note not used for hours" },
+    { id:"C-061", label:"Migration set 13: imports (import_batch, staging_row, error_row, external_key map)", type:"Database", diff:"Default", th:10, basis:"judgment: type gap (Migration_Set); priced as Database default, table count in inventory note not used for hours" },
+    { id:"C-062", label:"Migration set 14: operations (job_run, job_heartbeat, idempotency_key, export_manifest)", type:"Database", diff:"Default", th:10, basis:"judgment: type gap (Migration_Set); priced as Database default, table count in inventory note not used for hours" },
+    { id:"C-063", label:"Migration set 15: RLS policies, FORCE ROW LEVEL SECURITY and grant matrix for every tenant table", type:"Database", diff:"Default", th:10, basis:"judgment: type gap (Migration_Set); priced as Database default, table count in inventory note not used for hours" },
+    { id:"C-064", label:"Migration set 16: full-text search (generated tsvector columns, GIN indexes)", type:"Database", diff:"Default", th:10, basis:"judgment: type gap (Migration_Set); priced as Database default, table count in inventory note not used for hours" },
+    { id:"C-065", label:"Audit immutability trigger (raise on UPDATE, DELETE, TRUNCATE) on audit_event and seal", type:"Database_Trigger", diff:"Default", th:16, basis:"catalog default (<100 lines)" },
+    { id:"C-066", label:"Retention delete-guard trigger on governed tables (consults guard view and purge token)", type:"Database_Trigger", diff:"Default", th:16, basis:"catalog default (<100 lines)" },
+    { id:"C-067", label:"No-hard-delete guard trigger on users and assets", type:"Database_Trigger", diff:"Default", th:16, basis:"catalog default (<100 lines)" },
+    { id:"C-068", label:"Meter reading append-only trigger (corrections are superseding rows)", type:"Database_Trigger", diff:"Default", th:16, basis:"catalog default (<100 lines)" },
+    { id:"C-069", label:"View retention.v_governed_records (retain_until, hold, eligibility)", type:"View", diff:"Difficult", th:8, basis:"catalog: 12 governed record types read = Difficult (8 entities) band; judgment on entity count" },
+    { id:"C-070", label:"View platform.org_directory (id, slug, status only; the only all-org read the app role has)", type:"View", diff:"Simple", th:2, basis:"catalog: 1 table (id, slug, status) = Simple" },
+    { id:"C-071", label:"Views reporting.dq_generic_assets and reporting.dq_duplicate_serials (data-quality hooks)", type:"View", diff:"Moderate", th:4, basis:"catalog: 2 views over simple entities (2 x Simple = 4 hrs = Moderate)" },
+    { id:"C-072", label:"View asset_downtime (derived from status events and effective times)", type:"View", diff:"Moderate", th:4, basis:"catalog: 3 entities (status event, asset, downtime rate) = Moderate" },
+    { id:"C-073", label:"Reference data: location node types (site, building, floor/area, room; licensee editable)", type:"Reference_Data", diff:"Simple", th:12, basis:"judgment: field count not stated; assumed up to 3 (code, label, sort)" },
+    { id:"C-074", label:"Reference data: criticality scale with consequence text (default A, B, C)", type:"Reference_Data", diff:"Moderate", th:16, basis:"judgment: field count not stated; level, name, consequence text, sort = 4" },
+    { id:"C-075", label:"Reference data: reason codes (out of service, retire, transfer, correction, hold, purge)", type:"Reference_Data", diff:"Moderate", th:16, basis:"judgment: field count not stated; code, name, applies-to, needs-note, active = 5" },
+    { id:"C-076", label:"Reference data: pack flag codes (process-critical, life-safety, food-contact, pack-registered)", type:"Reference_Data", diff:"Simple", th:12, basis:"judgment: field count not stated; code, name, active = 3" },
+    { id:"C-077", label:"Reference data: document types and revision reasons", type:"Reference_Data", diff:"Simple", th:12, basis:"catalog: 3 fields (stated in inventory)" },
+    { id:"C-078", label:"Reference data: qualification types", type:"Reference_Data", diff:"Simple", th:12, basis:"catalog: 3 fields (code, name, requires expiry)" },
+    { id:"C-079", label:"Reference data: statuses, priorities, work-order types, categories (list definitions held for S2; only the...", type:"Reference_Data", diff:"Simple", th:12, basis:"judgment: four list definitions, engine built elsewhere (C-018/C-095); seeded empty" },
+    { id:"C-080", label:"Security_Roles: baseline role set and permission grants (org admin, site manager, planner, supervisor, tech...", type:"Security_Roles", diff:"Difficult", th:3, basis:"catalog: about 11 roles = Difficult (11-15)" },
+    { id:"C-081", label:"Security_Repository: identity store (users, credentials, sessions) on ASP.NET Core Identity stores keyed by...", type:"Security_Repository", diff:"Simple", th:8, basis:"catalog: basic standard schema, no custom attributes stated" },
+    { id:"C-082", label:"Retention defaults seed: 12 S1 record types (audit rows, users and roles, qualifications, assets and status...", type:"Reference_Data", diff:"Moderate", th:16, basis:"judgment: field count not stated; record type, period, citation, trigger, active = 5" },
+    { id:"C-083", label:"Environment seed: dev/test data (two orgs, users, 5 000 assets) and the volume seed (50 000 assets)", type:"OneTimeDataLoad", diff:"Default", th:0, basis:"catalog default (0 trad hrs); note: seed generators are real work the catalog prices at 0" },
+   ]},
+  ]},
+  { stream:"Integration and runtime", groups:[
+   { group:"H. Integrations, infrastructure and runtime components", items:[
+    { id:"C-246", label:"SMTP integration: licensee mail server via MailKit (STARTTLS or implicit TLS, auth, test-send, per-org sett...", type:"External_Resource", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-247", label:"OIDC federation: Microsoft.AspNetCore.Authentication.OpenIdConnect against the licensee's IdP (discovery, a...", type:"External_API", diff:"Moderate", th:24, basis:"catalog: 4 methods = Moderate (4-6), stated" },
+    { id:"C-248", label:"IExternalLoginProvider abstraction and claim mapping to local users (just-in-time off by default)", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-249", label:"IFileStore local filesystem implementation (data volume path, sha256, atomic write, quota hook, AV-hook int...", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-250", label:"File store volume (documents, branding, import uploads, exports)", type:"System", diff:"Simple", th:4, basis:"judgment: no countable basis (a volume)" },
+    { id:"C-251", label:"Label rendering: QRCoder QR (EC level M or Q) and Code 128 generation, print layouts as data", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-252", label:"PostgreSQL 18 server (container wrenchwell-pg18 in dev; postgres:18 service in licensee compose)", type:"System", diff:"Moderate", th:8, basis:"judgment: no countable basis (database server, dev container and compose service)" },
+    { id:"C-253", label:"Reverse proxy and TLS termination (nginx in the web image: TLS, static SPA, /api proxy, security headers)", type:"Network_Component", diff:"Simple", th:2, basis:"catalog: 1 component = Simple" },
+    { id:"C-254", label:"Docker image: api", type:"System", diff:"Moderate", th:8, basis:"judgment: no countable basis (hardened multi-stage image)" },
+    { id:"C-255", label:"Docker image: worker", type:"System", diff:"Simple", th:4, basis:"judgment: no countable basis (same base as api)" },
+    { id:"C-256", label:"Docker image: web (nginx + built SPA + local decoder wasm + icon font)", type:"System", diff:"Moderate", th:8, basis:"judgment: no countable basis (nginx + SPA + wasm + font)" },
+    { id:"C-257", label:"Docker image: tools (migrate, CLI, pg_dump/pg_restore 18 client)", type:"System", diff:"Moderate", th:8, basis:"judgment: no countable basis (migrate, CLI, pg client)" },
+    { id:"C-258", label:"Network and volume definition: internal-only service network, data, files, keys, packs and backup volumes", type:"System", diff:"Moderate", th:8, basis:"judgment: no countable basis (network + 6 volumes)" },
+    { id:"C-259", label:"Pack folder mount and loader wiring (read-only volume, AssemblyLoadContext)", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+   ]},
+  ]},
+ ]},
+ { phase:"Phase 2 - Feature build", streams:[
+  { stream:"Backend services", groups:[
+   { group:"D. API resource groups", items:[
+    { id:"C-084", label:"auth: sign-in, sign-out, session, MFA challenge/enrol/recovery, password, invitation accept, OIDC callback,...", type:"Micro_Service", diff:"Complex", th:16, basis:"catalog: tier from functional composition in inventory (CRUD + logic + validations + transformations (about 14 endpoints, MFA, OIDC claims)); judgment on endpoint-level detail" },
+    { id:"C-085", label:"users: invite, list, detail, role assignment, site scope, deactivate/reactivate, MFA reset, session revoke", type:"Micro_Service", diff:"Difficult", th:14, basis:"catalog: tier from functional composition in inventory (CRUD + logic + validations (about 10 endpoints)); judgment on endpoint-level detail" },
+    { id:"C-086", label:"roles and permissions: catalog, custom roles, grants", type:"Micro_Service", diff:"Moderate", th:12, basis:"catalog: tier from functional composition in inventory (CRUD + simple logic (catalog read + custom roles)); judgment on endpoint-level detail" },
+    { id:"C-087", label:"teams: groups and membership", type:"Micro_Service", diff:"Simple", th:8, basis:"catalog: tier from functional composition in inventory (CRUD (stated)); judgment on endpoint-level detail" },
+    { id:"C-088", label:"qualifications: types, person qualification records", type:"Micro_Service", diff:"Moderate", th:12, basis:"catalog: tier from functional composition in inventory (CRUD + simple logic (expiry computed)); judgment on endpoint-level detail" },
+    { id:"C-089", label:"delegations: create, end, list", type:"Micro_Service", diff:"Moderate", th:12, basis:"catalog: tier from functional composition in inventory (CRUD + simple logic (logged)); judgment on endpoint-level detail" },
+    { id:"C-090", label:"service accounts and API keys: create (shown once), scopes, expire, revoke", type:"Micro_Service", diff:"Difficult", th:14, basis:"catalog: tier from functional composition in inventory (CRUD + logic + validations (about 6 endpoints, show once, scopes, expiry)); judgment on endpoint-level detail" },
+    { id:"C-091", label:"security settings and security events: session timeout, IP allow-list, password policy, event feed", type:"Micro_Service", diff:"Moderate", th:12, basis:"catalog: tier from functional composition in inventory (CRUD + simple logic (read events, update settings)); judgment on endpoint-level detail" },
+    { id:"C-092", label:"organizations and sites: org profile, sites, calendars, time zones", type:"Micro_Service", diff:"Moderate", th:12, basis:"catalog: tier from functional composition in inventory (CRUD + simple logic (calendars, time zones)); judgment on endpoint-level detail" },
+    { id:"C-093", label:"pack switches: per org and per site", type:"Micro_Service", diff:"Simple", th:8, basis:"catalog: tier from functional composition in inventory (CRUD (read/update; audit is cross-cutting C-010)); judgment on endpoint-level detail" },
+    { id:"C-094", label:"tenant settings: branding, mail settings (+ test send), SSO settings, notification settings", type:"Micro_Service", diff:"Difficult", th:14, basis:"catalog: tier from functional composition in inventory (CRUD + logic + validations (four settings areas, test send, write-only secrets)); judgment on endpoint-level detail" },
+    { id:"C-095", label:"configurable lists, custom fields, numbering", type:"Micro_Service", diff:"Difficult", th:14, basis:"catalog: tier from functional composition in inventory (CRUD + logic + validations (3 sub-resources)); judgment on endpoint-level detail" },
+    { id:"C-096", label:"locations: tree read, node CRUD, move subtree, subtree/roll-up query", type:"Micro_Service", diff:"Difficult", th:14, basis:"catalog: tier from functional composition in inventory (CRUD + logic + validations (tree, audited move, roll-up)); judgment on endpoint-level detail" },
+    { id:"C-097", label:"assets: CRUD, search, filters, tag change, retire/dispose, equipment tree, code resolve (scan)", type:"Micro_Service", diff:"Complex", th:16, basis:"catalog: tier from functional composition in inventory (CRUD + logic + validations + transformations (about 14 endpoints, search, code resolve)); judgment on endpoint-level detail" },
+    { id:"C-098", label:"asset classes: CRUD with defaults, naming convention, criticality, downtime rate", type:"Micro_Service", diff:"Moderate", th:12, basis:"catalog: tier from functional composition in inventory (CRUD + simple logic (defaults, naming)); judgment on endpoint-level detail" },
+    { id:"C-099", label:"asset status events and downtime", type:"Micro_Service", diff:"Moderate", th:12, basis:"catalog: tier from functional composition in inventory (CRUD + simple logic (append + derived read)); judgment on endpoint-level detail" },
+    { id:"C-100", label:"asset safety, criticality and pack flags (attributes on assets with access restriction)", type:"Micro_Service", diff:"Moderate", th:12, basis:"catalog: tier from functional composition in inventory (CRUD + simple logic (separate permission)); judgment on endpoint-level detail" },
+    { id:"C-101", label:"asset transfers: request, approve, reject, history", type:"Micro_Service", diff:"Difficult", th:14, basis:"catalog: tier from functional composition in inventory (CRUD + logic + validations (state machine)); judgment on endpoint-level detail" },
+    { id:"C-102", label:"asset finance and warranties", type:"Micro_Service", diff:"Simple", th:8, basis:"catalog: tier from functional composition in inventory (CRUD (stated)); judgment on endpoint-level detail" },
+    { id:"C-103", label:"asset BOM lines (read-only display in S1, write for placeholders)", type:"Micro_Service", diff:"Simple", th:8, basis:"catalog: tier from functional composition in inventory (CRUD (read-only display, placeholder write)); judgment on endpoint-level detail" },
+    { id:"C-104", label:"meters and meter readings: meter CRUD, single and batch readings, corrections", type:"Micro_Service", diff:"Difficult", th:14, basis:"catalog: tier from functional composition in inventory (CRUD + logic + validations (single and batch ingest, corrections)); judgment on endpoint-level detail" },
+    { id:"C-105", label:"asset documents and revisions: upload, list, download, revise", type:"Micro_Service", diff:"Difficult", th:14, basis:"catalog: tier from functional composition in inventory (CRUD + logic + validations (multipart, streaming download, revisions)); judgment on endpoint-level detail" },
+    { id:"C-106", label:"asset timeline (query only; aggregates registered ITimelineSource)", type:"Micro_Service", diff:"Moderate", th:12, basis:"catalog: tier from functional composition in inventory (simple logic (1 paged endpoint aggregating sources)); judgment on endpoint-level detail" },
+    { id:"C-107", label:"cost of ownership and downtime valuation (S1 returns assets' own cost fields and valuation from rates; late...", type:"Micro_Service", diff:"Moderate", th:12, basis:"catalog: tier from functional composition in inventory (simple logic (2 endpoints)); judgment on endpoint-level detail" },
+    { id:"C-108", label:"labels: generate sheet or single label HTML, reprint log, test-print page", type:"Micro_Service", diff:"Moderate", th:12, basis:"catalog: tier from functional composition in inventory (CRUD + simple logic (generate, reprint log)); judgment on endpoint-level detail" },
+    { id:"C-109", label:"imports: templates, upload, dry run, commit, undo, error file, history", type:"Micro_Service", diff:"Complex", th:16, basis:"catalog: tier from functional composition in inventory (CRUD + logic + validations + transformations (about 9 endpoints, dry run, undo, error file)); judgment on endpoint-level detail" },
+    { id:"C-110", label:"files: upload, metadata, download (used by documents, branding, imports)", type:"Micro_Service", diff:"Moderate", th:12, basis:"catalog: tier from functional composition in inventory (CRUD + simple logic (allow-list, limits)); judgment on endpoint-level detail" },
+    { id:"C-111", label:"audit: query, entity trail, verify chain, export", type:"Micro_Service", diff:"Moderate", th:12, basis:"catalog: tier from functional composition in inventory (simple logic (read-only query, trail, verify, export)); judgment on endpoint-level detail" },
+    { id:"C-112", label:"retention: policies, record-type catalog, legal holds, eligibility, purge dry run/approve/run", type:"Micro_Service", diff:"Difficult", th:14, basis:"catalog: tier from functional composition in inventory (CRUD + logic + validations (about 10 endpoints, dry run, approve, run)); judgment on endpoint-level detail" },
+    { id:"C-113", label:"exports: record export with audit, full tenant export request/status/download", type:"Micro_Service", diff:"Complex", th:16, basis:"catalog: tier from functional composition in inventory (CRUD + logic + validations + transformations (async tenant export)); judgment on endpoint-level detail" },
+    { id:"C-114", label:"notifications: in-app inbox, preferences, quiet hours, templates, delivery log, dead letters", type:"Micro_Service", diff:"Moderate", th:12, basis:"catalog: tier from functional composition in inventory (CRUD + simple logic (CRUD + read)); judgment on endpoint-level detail" },
+    { id:"C-115", label:"rules and packs: rule sets, values as-of, citation, pack registry, pack content import", type:"Micro_Service", diff:"Complex", th:16, basis:"catalog: tier from functional composition in inventory (CRUD + logic + validations + transformations (versioned values, pack content import)); judgment on endpoint-level detail" },
+    { id:"C-116", label:"jobs: monitor list, runs, retry, acknowledge alerts", type:"Micro_Service", diff:"Moderate", th:12, basis:"catalog: tier from functional composition in inventory (CRUD + simple logic (monitor, retry, acknowledge)); judgment on endpoint-level detail" },
+    { id:"C-117", label:"about and diagnostics: version, licensee, build, diagnostic bundle", type:"Micro_Service", diff:"Moderate", th:12, basis:"catalog: tier from functional composition in inventory (simple logic (bundle generated on demand)); judgment on endpoint-level detail" },
+    { id:"C-118", label:"data dictionary and schema documentation download", type:"Micro_Service", diff:"Simple", th:8, basis:"catalog: tier from functional composition in inventory (read (generated from model)); judgment on endpoint-level detail" },
+    { id:"C-119", label:"data quality: generic-asset and duplicate-serial lists", type:"Micro_Service", diff:"Simple", th:8, basis:"catalog: tier from functional composition in inventory (read (2 lists over views)); judgment on endpoint-level detail" },
+    { id:"C-120", label:"tenant usage and limits (tenant admin read side)", type:"Micro_Service", diff:"Simple", th:8, basis:"catalog: tier from functional composition in inventory (read (stated)); judgment on endpoint-level detail" },
+    { id:"C-121", label:"operator: tenants (create, suspend, resume, status), operator users, limits", type:"Micro_Service", diff:"Difficult", th:14, basis:"catalog: tier from functional composition in inventory (CRUD + logic + validations (tenant lifecycle, separate auth scheme)); judgment on endpoint-level detail" },
+    { id:"C-122", label:"operator: provisioning templates and requests", type:"Micro_Service", diff:"Difficult", th:14, basis:"catalog: tier from functional composition in inventory (CRUD + logic + validations (CRUD + execute)); judgment on endpoint-level detail" },
+    { id:"C-123", label:"operator: offboarding and tenant backup/restore/export orchestration", type:"Micro_Service", diff:"Complex", th:16, basis:"catalog: tier from functional composition in inventory (CRUD + logic + validations + transformations (orchestrates export/backup/restore jobs)); judgment on endpoint-level detail" },
+    { id:"C-124", label:"health and version (anonymous): live, ready, version", type:"Micro_Service", diff:"Simple", th:8, basis:"catalog: tier from functional composition in inventory (read (3 endpoints, stated)); judgment on endpoint-level detail" },
+   ]},
+   { group:"F. Background jobs", items:[
+    { id:"C-184", label:"Notification outbox dispatcher (SMTP send with retry/backoff)", type:"Background_Process", diff:"Default", th:16, basis:"catalog default (type has a single tier)" },
+    { id:"C-185", label:"Notification failure and dead-letter alert", type:"Background_Process", diff:"Default", th:16, basis:"catalog default (type has a single tier)" },
+    { id:"C-186", label:"Audit chain verification (nightly, per org)", type:"Background_Process", diff:"Default", th:16, basis:"catalog default (type has a single tier)" },
+    { id:"C-187", label:"Audit daily seal of chain head", type:"Background_Process", diff:"Default", th:16, basis:"catalog default (type has a single tier)" },
+    { id:"C-188", label:"Audit partition maintainer (create future monthly partitions)", type:"Background_Process", diff:"Default", th:16, basis:"catalog default (type has a single tier)" },
+    { id:"C-189", label:"Retention eligibility marker (marks 'eligible, kept')", type:"Background_Process", diff:"Default", th:16, basis:"catalog default (type has a single tier)" },
+    { id:"C-190", label:"Purge run executor (approved policy only; writes purge record)", type:"Background_Process", diff:"Default", th:16, basis:"catalog default (type has a single tier)" },
+    { id:"C-191", label:"Import commit executor (large files)", type:"Background_Process", diff:"Default", th:16, basis:"catalog default (type has a single tier)" },
+    { id:"C-192", label:"Warranty expiry alert", type:"Background_Process", diff:"Default", th:16, basis:"catalog default (type has a single tier)" },
+    { id:"C-193", label:"Qualification expiry alert", type:"Background_Process", diff:"Default", th:16, basis:"catalog default (type has a single tier)" },
+    { id:"C-194", label:"API key expiry notifier", type:"Background_Process", diff:"Default", th:16, basis:"catalog default (type has a single tier)" },
+    { id:"C-195", label:"Idempotency-key and expired-session cleanup", type:"Background_Process", diff:"Default", th:16, basis:"catalog default (type has a single tier)" },
+    { id:"C-196", label:"Tenant provisioning executor", type:"Background_Process", diff:"Default", th:16, basis:"catalog default (type has a single tier)" },
+    { id:"C-197", label:"Tenant export and backup executor", type:"Background_Process", diff:"Default", th:16, basis:"catalog default (type has a single tier)" },
+    { id:"C-198", label:"Tenant usage metering refresher", type:"Background_Process", diff:"Default", th:16, basis:"catalog default (type has a single tier)" },
+    { id:"C-199", label:"Hierarchy integrity checker (closure vs adjacency)", type:"Background_Process", diff:"Default", th:16, basis:"catalog default (type has a single tier)" },
+    { id:"C-200", label:"Stuck-job and heartbeat monitor", type:"Background_Process", diff:"Default", th:16, basis:"catalog default (type has a single tier)" },
+   ]},
+   { group:"G. Business rules", items:[
+    { id:"C-201", label:"Asset tag normalization and uniqueness among non-retired assets; tag history; serial warn-only", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-202", label:"Permanent short code generation (human-readable, no O/0/I/1/L) and resolve", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-203", label:"Naming convention and duplicate warning engine (per asset class)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-204", label:"Generic catch-all asset gate (admin only, flagged for data quality)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-205", label:"Location hierarchy invariants and subtree move (cycle reject, closure maintenance, one audit event)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-206", label:"Equipment hierarchy invariants (parent cycle, parent-location warning, retire blocked by active children)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-207", label:"Roll-up resolution via closure (descendant sets for reporting and history)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-208", label:"Status transition and downtime derivation (effective times, reasons, back-dating needs reason)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-209", label:"Retire and dispose lifecycle (never delete, PM-suspension hook, disposed terminal, reactivation by reason)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-210", label:"Transfer rules (approval step, no self-approval, history, location_id_at_time)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-211", label:"Criticality, safety-critical and pack-flag validation", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-212", label:"Asset access restriction (named roles may edit selected assets; site and role scoping)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-213", label:"Meter reading validation (decrease flagged, future observed_at rejected, idempotent, epoch on replacement,...", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-214", label:"Warranty validation and alert window", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-215", label:"Cost-of-ownership aggregation contract (labor, parts, other from later modules)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-216", label:"Downtime valuation (rate precedence asset over class, per hour entered by customer)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-217", label:"Password policy (length, breached/common list offline, history, aging configurable)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-218", label:"Lockout policy (progressive delay, admin alert, last-admin protection, break-glass)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-219", label:"Session policy (idle and absolute timeout, revoke on deactivation/role change, IP allow-list)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-220", label:"Permission evaluation (action by site scope, role effective dating, delegation window)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-221", label:"Separation of duty (no self-grant, last administrator protected, creator-cannot-approve option)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-222", label:"User lifecycle (invite, deactivate, reactivate; never delete; history keyed by user_id)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-223", label:"Qualification evaluation (expiry computed, warn at assignment, override logged)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-224", label:"API key scope, expiry and revocation (hash storage, header only, cache TTL stated)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-225", label:"Badge token and PIN policy (opaque revocable token, PIN rate limit, weak-PIN reject, MFA exemption scoped t...", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-226", label:"Audit canonicalization and chain append (per-org sequence, SHA-256, advisory lock, redaction)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-227", label:"Retain-until stamping (longest rule wins, never shrinks) and eligibility evaluation", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-228", label:"Legal hold evaluation (scope, release needs permission and reason)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-229", label:"Purge eligibility and approval gate", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-230", label:"Rule as-of lookup returning value and citation", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-231", label:"Pack switch resolution (site overrides org, dependency checks)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-232", label:"Tenant limits and quota enforcement (rate, storage, job-queue share)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-233", label:"Numbering allocation per org and list (configurable format)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-234", label:"Notification preference, quiet-hours and emergency-override evaluation", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-235", label:"Import validation, duplicate detection and external_key idempotency", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-236", label:"Export scoping and manifest (fields, audit trail, file hashes, retention status, chain result)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-237", label:"Tenant status gate (suspended = sign-in refused, jobs paused, data intact)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-238", label:"Site business-calendar and time-zone resolution", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+    { id:"C-239", label:"Licence non-enforcement guarantee (no licence check code path exists)", type:"Business_Rule", diff:"Default", th:24, basis:"catalog default (type has a single tier)" },
+   ]},
+   { group:"G. Workflows", items:[
+    { id:"C-240", label:"Workflow: asset transfer approval", type:"Workflow", diff:"Simple", th:4, basis:"catalog: 3 activities = Simple (1-5)" },
+    { id:"C-241", label:"Workflow: purge approval (propose, dry run, approve, run)", type:"Workflow", diff:"Simple", th:4, basis:"catalog: 4 activities = Simple (1-5)" },
+    { id:"C-242", label:"Workflow: tenant provisioning (create, configure, first admin, activate)", type:"Workflow", diff:"Simple", th:4, basis:"catalog: 4 activities = Simple (1-5)" },
+    { id:"C-243", label:"Workflow: tenant offboarding (export, deliver, keep or purge by policy)", type:"Workflow", diff:"Simple", th:4, basis:"catalog: 4 activities = Simple (1-5)" },
+    { id:"C-244", label:"Workflow: user invitation and onboarding (invite, accept, MFA enrol)", type:"Workflow", diff:"Simple", th:4, basis:"catalog: 3 activities = Simple (1-5)" },
+    { id:"C-245", label:"Workflow: import lifecycle (stage, dry run, commit, undo)", type:"Workflow", diff:"Simple", th:4, basis:"catalog: 4 activities = Simple (1-5)" },
+   ]},
+  ]},
+  { stream:"Frontend", groups:[
+   { group:"B. Cross-cutting components (frontend libraries)", items:[
+    { id:"C-042", label:"Angular ww-core library: typed API client, HTTP interceptors (CSRF, idempotency, problem+json), auth and pe...", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-043", label:"Angular ww-ui library: reusable grid wrapper with preference service (C1/C2), confirm-action (C3), empty/lo...", type:"Application_Component", diff:"Default", th:40, basis:"catalog default (type has a single tier)" },
+    { id:"C-044", label:"Session-timeout component (warn, extend, preserve work) and idle tracker", type:"UI_Component", diff:"Moderate", th:4, basis:"judgment: no countable basis (3 actions: warn, extend, preserve)", ui:true },
+    { id:"C-045", label:"QR/barcode scan component (getUserMedia, BarcodeDetector, zxing-wasm fallback served locally, typed-code fa...", type:"UI_Component", diff:"Difficult", th:8, basis:"inventory-stated tier (Difficult); judgment: no countable basis", ui:true },
+    { id:"C-046", label:"Theme and design tokens (--ww-* CSS variables, Material theme mapping, print stylesheet)", type:"UI_Shell", diff:"Default", th:24, basis:"remapped from inventory UI_Component: UI_Shell definition names theming/design tokens; catalog default", ui:true },
+    { id:"C-047", label:"i18n resource files and string extraction convention (English only)", type:"UI_Component", diff:"Simple", th:2, basis:"judgment: no countable basis (resource files only)", ui:true },
+   ]},
+   { group:"E. Shells", items:[
+    { id:"C-125", label:"Staff app shell: header, role-aware nav, org/site switcher, notification bell, timeout warning, skip link", type:"UI_Shell", diff:"Default", th:24, basis:"catalog default (type has a single tier)", ui:true },
+    { id:"C-126", label:"Requester portal shell (layout, branding, sign-in routing; content arrives in S2)", type:"UI_Shell", diff:"Default", th:24, basis:"catalog default (type has a single tier)", ui:true },
+    { id:"C-127", label:"Operator console shell (separate route area, separate guard and sign-in)", type:"UI_Shell", diff:"Default", th:24, basis:"catalog default (type has a single tier)", ui:true },
+   ]},
+   { group:"E. Staff screens", items:[
+    { id:"C-128", label:"Sign-in (org code, password, MFA challenge, OIDC button, lockout messages)", type:"UI", diff:"Moderate", th:40, basis:"inventory-stated tier (Moderate)", ui:true },
+    { id:"C-129", label:"MFA enrolment, recovery codes, passkey registration", type:"UI", diff:"Moderate", th:40, basis:"judgment: 3 sections (MFA, recovery codes, passkey); passkey part is Should-follow, not separable", ui:true },
+    { id:"C-130", label:"Password change, reset, invitation accept", type:"UI", diff:"Moderate", th:40, basis:"catalog: 3 small forms", ui:true },
+    { id:"C-131", label:"Operator/driver badge QR + PIN sign-in and constrained home", type:"UI", diff:"Moderate", th:40, basis:"judgment: sign-in plus constrained home, phone-first", ui:true },
+    { id:"C-132", label:"My profile and notification preferences (quiet hours, channels), my sessions", type:"UI", diff:"Moderate", th:40, basis:"judgment: one screen, 3 groups (profile, preferences, sessions)", ui:true },
+    { id:"C-133", label:"Notification inbox (in-app list, mark read)", type:"UI", diff:"Simple", th:20, basis:"catalog: list + detail CRUD-style screen", ui:true },
+    { id:"C-134", label:"Location tree (browse, add, edit, move subtree, remember-last-location)", type:"UI", diff:"Difficult", th:60, basis:"inventory-stated tier (Difficult)", ui:true },
+    { id:"C-135", label:"Asset browser (location-first, search, filters, retired filter, scan entry)", type:"UI", diff:"Difficult", th:60, basis:"inventory-stated tier (Difficult)", ui:true },
+    { id:"C-136", label:"Asset detail (overview, identity, tag change, class, criticality, safety, pack flags, finance, access)", type:"UI", diff:"Complex", th:80, basis:"catalog: multi-tab aggregate root (tab host with individual queries per tab)", ui:true },
+    { id:"C-137", label:"Asset create/edit form with duplicate warnings and naming convention hints", type:"UI", diff:"Difficult", th:60, basis:"catalog: about 25 fields, multiple sections, duplicate-warning computation", ui:true },
+    { id:"C-138", label:"Asset detail tab: equipment tree (parent/child, roll-up view)", type:"UI", diff:"Moderate", th:40, basis:"catalog: tree/grid with roll-up view, no sub-select computation", ui:true },
+    { id:"C-139", label:"Asset detail tab: status history and downtime", type:"UI", diff:"Moderate", th:40, basis:"catalog: event list grid", ui:true },
+    { id:"C-140", label:"Asset status change / retire dialog (reason, effective_at, blocked-by-children explanation)", type:"UI_Component", diff:"Moderate", th:4, basis:"judgment: no countable basis (dialog with reason, date, explanation)", ui:true },
+    { id:"C-141", label:"Asset detail tab: meters and readings (add reading, flagged decreases, corrections)", type:"UI", diff:"Moderate", th:40, basis:"catalog: grid + entry form", ui:true },
+    { id:"C-142", label:"Asset detail tab: documents and revisions", type:"UI", diff:"Moderate", th:40, basis:"catalog: upload, revise, view grid", ui:true },
+    { id:"C-143", label:"Asset detail tab: warranties", type:"UI", diff:"Simple", th:20, basis:"catalog: CRUD (stated)", ui:true },
+    { id:"C-144", label:"Asset detail tab: bill of materials (read-only list; 'none yet' until S4)", type:"UI", diff:"Simple", th:20, basis:"catalog: read-only list", ui:true },
+    { id:"C-145", label:"Asset detail tab: timeline", type:"UI", diff:"Moderate", th:40, basis:"catalog: paged feed with filters", ui:true },
+    { id:"C-146", label:"Asset detail tab: cost of ownership and downtime valuation", type:"UI", diff:"Moderate", th:40, basis:"judgment: two computed panels with empty states", ui:true },
+    { id:"C-147", label:"Asset transfer request and approval screen", type:"UI", diff:"Moderate", th:40, basis:"catalog: list + decision dialog", ui:true },
+    { id:"C-148", label:"Asset class maintenance (list and detail)", type:"UI", diff:"Moderate", th:40, basis:"catalog: list and detail", ui:true },
+    { id:"C-149", label:"Label print screen (select by asset or location, sheet and label-printer formats, test print)", type:"UI", diff:"Difficult", th:60, basis:"judgment: selection, two print formats, exact-mm print CSS, test print", ui:true },
+    { id:"C-150", label:"Import wizard (template, upload, dry run results, commit, undo, error file)", type:"UI", diff:"Difficult", th:60, basis:"inventory-stated tier (Difficult)", ui:true },
+    { id:"C-151", label:"Data-quality report (generic assets, duplicate serials)", type:"Report", diff:"Moderate", th:16, basis:"catalog: 2 tabular components (1-3 band)", ui:true },
+    { id:"C-152", label:"Users list and user detail (roles, site scope, qualifications, MFA reset, deactivate, sessions)", type:"UI", diff:"Complex", th:80, basis:"catalog: multi-section aggregate root (roles, scope, qualifications, MFA reset, sessions)", ui:true },
+    { id:"C-153", label:"Invite user dialog", type:"UI_Component", diff:"Moderate", th:4, basis:"judgment: no countable basis (dialog form)", ui:true },
+    { id:"C-154", label:"Roles and permissions editor", type:"UI", diff:"Difficult", th:60, basis:"catalog: permission matrix (actions by scope) with computation", ui:true },
+    { id:"C-155", label:"Teams and groups", type:"UI", diff:"Moderate", th:40, basis:"catalog: list + membership", ui:true },
+    { id:"C-156", label:"Delegations", type:"UI", diff:"Simple", th:20, basis:"catalog: list + create dialog (CRUD)", ui:true },
+    { id:"C-157", label:"Organization and sites settings (profile, sites, calendars, time zones)", type:"UI", diff:"Moderate", th:40, basis:"catalog: profile + site detail form", ui:true },
+    { id:"C-158", label:"Pack switches", type:"UI", diff:"Moderate", th:40, basis:"catalog: toggle matrix org vs site", ui:true },
+    { id:"C-159", label:"Configurable lists, custom fields and numbering", type:"UI", diff:"Difficult", th:60, basis:"catalog: 3 tabs (lists, custom fields, numbering)", ui:true },
+    { id:"C-160", label:"Branding settings", type:"UI", diff:"Simple", th:20, basis:"catalog: single form (logo, name)", ui:true },
+    { id:"C-161", label:"Mail settings with test send", type:"UI", diff:"Moderate", th:40, basis:"catalog: form + test send call", ui:true },
+    { id:"C-162", label:"SSO settings (OIDC) with test sign-in", type:"UI", diff:"Moderate", th:40, basis:"catalog: form + test sign-in call", ui:true },
+    { id:"C-163", label:"Security settings (session timeout, IP allow-list, password policy, lockout)", type:"UI", diff:"Simple", th:20, basis:"catalog: single form", ui:true },
+    { id:"C-164", label:"Service accounts and API keys", type:"UI", diff:"Moderate", th:40, basis:"catalog: grid + create (key shown once)", ui:true },
+    { id:"C-165", label:"Notification templates and delivery log", type:"UI", diff:"Difficult", th:60, basis:"catalog: template editor + log grid, two sections", ui:true },
+    { id:"C-166", label:"Audit log viewer (filter, entity trail, verify chain, export)", type:"UI", diff:"Difficult", th:60, basis:"inventory-stated tier (Difficult)", ui:true },
+    { id:"C-167", label:"Security events report (failed sign-in, denied, admin changes)", type:"Report", diff:"Simple", th:8, basis:"catalog: simple tabular report (stated Tabular)", ui:true },
+    { id:"C-168", label:"Retention policies and legal holds", type:"UI", diff:"Moderate", th:40, basis:"catalog: 2 tabs", ui:true },
+    { id:"C-169", label:"Purge (dry run, approval, run, purge records)", type:"UI", diff:"Difficult", th:60, basis:"catalog: multi-step (dry run, approval, run, records)", ui:true },
+    { id:"C-170", label:"Export center (record export with audit, full tenant export)", type:"UI", diff:"Moderate", th:40, basis:"catalog: request list + async status", ui:true },
+    { id:"C-171", label:"Rule and pack data viewer (value, unit, version, citation, effective dates; pack content import)", type:"UI", diff:"Moderate", th:40, basis:"catalog: read-mostly viewer + import", ui:true },
+    { id:"C-172", label:"Job monitor", type:"UI", diff:"Moderate", th:40, basis:"catalog: grid + alerts", ui:true },
+    { id:"C-173", label:"About and diagnostics", type:"UI", diff:"Simple", th:20, basis:"catalog: read-only display + download", ui:true },
+    { id:"C-174", label:"Usage and limits (tenant admin)", type:"UI", diff:"Simple", th:20, basis:"catalog: read (stated)", ui:true },
+   ]},
+   { group:"E. Operator console and shared states", items:[
+    { id:"C-175", label:"Operator: tenant list and detail (create, suspend, resume, configuration summary)", type:"UI", diff:"Moderate", th:40, basis:"catalog: list and detail with actions", ui:true },
+    { id:"C-176", label:"Operator: provisioning from template (wizard)", type:"UI", diff:"Difficult", th:60, basis:"catalog: 4-step wizard", ui:true },
+    { id:"C-177", label:"Operator: provisioning template maintenance", type:"UI", diff:"Simple", th:20, basis:"catalog: CRUD (stated)", ui:true },
+    { id:"C-178", label:"Operator: limits and usage per tenant", type:"UI", diff:"Simple", th:20, basis:"catalog: counters only", ui:true },
+    { id:"C-179", label:"Operator: offboarding workflow", type:"UI", diff:"Difficult", th:60, basis:"catalog: multi-step workflow with decision", ui:true },
+    { id:"C-180", label:"Operator: tenant backup, restore and export console", type:"UI", diff:"Moderate", th:40, basis:"catalog: triggers jobs and shows status", ui:true },
+    { id:"C-181", label:"Operator: operator users and sign-in", type:"UI", diff:"Moderate", th:40, basis:"catalog: users + sign-in with MFA", ui:true },
+    { id:"C-182", label:"Operator: platform health and job overview", type:"UI", diff:"Moderate", th:40, basis:"catalog: platform-level grids", ui:true },
+    { id:"C-183", label:"Error and state pages (404, forbidden, tenant suspended, session ended, scan unavailable)", type:"UI_Component", diff:"Moderate", th:4, basis:"judgment: no countable basis (5 small state pages)", ui:true },
+   ]},
+  ]},
+ ]},
+ { phase:"Phase 3 - Delivery and assurance", streams:[
+  { stream:"Delivery and operations", groups:[
+   { group:"I. Scripts, installer and CLI commands", items:[
+    { id:"C-260", label:"compose.yml (postgres, migrate, api, worker, web) with healthchecks and restart policy", type:"System", diff:"Moderate", th:8, basis:"judgment: no countable basis (5 services with healthchecks)" },
+    { id:"C-261", label:"compose.egress-test.yml (network internal: true, DNS sinkhole) for the PLT-04 test", type:"System", diff:"Simple", th:4, basis:"judgment: no countable basis (test-only file)" },
+    { id:"C-262", label:"compose.override.example.yml (external TLS terminator, external PostgreSQL)", type:"System", diff:"Simple", th:4, basis:"judgment: no countable basis (example file)" },
+    { id:"C-263", label:"env.example (all settings with comments; no .env file is committed)", type:"Document", diff:"Default", th:8, basis:"catalog default (type has a single tier)" },
+    { id:"C-264", label:"Install wrapper ww.sh and ww.ps1 (thin: calls the tools image)", type:"Batch", diff:"Simple", th:40, basis:"judgment: type gap (Ops_Script); priced as Batch, tier not derivable from entity count; Simple used" },
+    { id:"C-265", label:"CLI: preflight (ports, disk, DB version, clock/NTP warning, TLS cert, SMTP test)", type:"Batch", diff:"Simple", th:40, basis:"judgment: type gap (Ops_Script); priced as Batch, tier not derivable from entity count; Simple used" },
+    { id:"C-266", label:"CLI: bootstrap-admin (one-time token printed locally, first org admin)", type:"Batch", diff:"Simple", th:40, basis:"judgment: type gap (Ops_Script); priced as Batch, tier not derivable from entity count; Simple used" },
+    { id:"C-267", label:"CLI: migrate (apply additive migrations as ww_owner; reports version)", type:"Batch", diff:"Simple", th:40, basis:"judgment: type gap (Ops_Script); priced as Batch, tier not derivable from entity count; Simple used" },
+    { id:"C-268", label:"CLI: backup (pg_dump custom format + file store snapshot + manifest with checksums)", type:"Batch", diff:"Simple", th:40, basis:"judgment: type gap (Ops_Script); priced as Batch, tier not derivable from entity count; Simple used" },
+    { id:"C-269", label:"CLI: restore (verifies checksums and version, restores into clean environment)", type:"Batch", diff:"Simple", th:40, basis:"judgment: type gap (Ops_Script); priced as Batch, tier not derivable from entity count; Simple used" },
+    { id:"C-270", label:"CLI: upgrade (preflight, maintenance mode, automatic backup, migrate, health check)", type:"Batch", diff:"Simple", th:40, basis:"judgment: type gap (Ops_Script); priced as Batch, tier not derivable from entity count; Simple used" },
+    { id:"C-271", label:"CLI: rollback (restore pre-upgrade backup and previous image tag)", type:"Batch", diff:"Simple", th:40, basis:"judgment: type gap (Ops_Script); priced as Batch, tier not derivable from entity count; Simple used" },
+    { id:"C-272", label:"CLI: tenant-export (org-scoped COPY set, files, audit chain, manifest)", type:"Batch", diff:"Moderate", th:60, basis:"judgment: type gap (Ops_Script); priced as Batch, tier not derivable from entity count; 4 to 8 entity groups stated, 6-entity band used" },
+    { id:"C-273", label:"CLI: tenant-import / tenant-restore (maintenance state, atomic, chain verified, ledger entry)", type:"Batch", diff:"Moderate", th:60, basis:"judgment: type gap (Ops_Script); priced as Batch, tier not derivable from entity count; mirrors C-272" },
+    { id:"C-274", label:"CLI: audit-verify (recompute chain, compare seals)", type:"Batch", diff:"Simple", th:40, basis:"judgment: type gap (Ops_Script); priced as Batch, tier not derivable from entity count; Simple used" },
+    { id:"C-275", label:"CLI: pack-validate (manifest, hashes, contract version)", type:"Batch", diff:"Simple", th:40, basis:"judgment: type gap (Ops_Script); priced as Batch, tier not derivable from entity count; Simple used" },
+    { id:"C-276", label:"CLI: data-dictionary generator (from EF model and DB catalog)", type:"Batch", diff:"Simple", th:40, basis:"judgment: type gap (Ops_Script); priced as Batch, tier not derivable from entity count; Simple used" },
+    { id:"C-277", label:"Dev scripts: db-reset (one command, verified), dev-up, seed (PowerShell 5.1)", type:"Batch", diff:"Moderate", th:60, basis:"judgment: type gap (Ops_Script); priced as Batch, tier not derivable from entity count; three scripts in one row" },
+    { id:"C-278", label:"Dev script: test-all (backend, frontend, e2e, reconcile by project count)", type:"Batch", diff:"Simple", th:40, basis:"judgment: type gap (Ops_Script); priced as Batch, tier not derivable from entity count; Simple used" },
+    { id:"C-279", label:"Dependency and vulnerability scan script (dotnet list package --vulnerable --include-transitive; npm audit...", type:"Batch", diff:"Simple", th:40, basis:"judgment: type gap (Ops_Script); priced as Batch, tier not derivable from entity count; Simple used" },
+    { id:"C-280", label:"Build-output external URL scan script", type:"Batch", diff:"Simple", th:40, basis:"judgment: type gap (Ops_Script); priced as Batch, tier not derivable from entity count; Simple used" },
+    { id:"C-281", label:"Self-signed certificate generator (installer option)", type:"Batch", diff:"Simple", th:40, basis:"judgment: type gap (Ops_Script); priced as Batch, tier not derivable from entity count; Simple used" },
+    { id:"C-282", label:"Release checklist script (restore test, upgrade test, egress test, scan, versions)", type:"Batch", diff:"Simple", th:40, basis:"judgment: type gap (Ops_Script); priced as Batch, tier not derivable from entity count; Simple used" },
+   ]},
+   { group:"J. Documents and templates", items:[
+    { id:"C-283", label:"Install guide for licensee IT (requirements, TLS, ports, preflight, first run)", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-284", label:"Upgrade and rollback procedure", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-285", label:"Backup and restore procedure with restore-test record", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-286", label:"Break-glass and last-administrator recovery procedure", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-287", label:"Security documentation pack (data flows, ports, encryption, dependency list, supported environments, audit...", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-288", label:"Dependency and licence register (with [U] items resolved at adoption)", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-289", label:"Data dictionary and schema documentation (generated)", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-290", label:"Hosted operations runbook: upgrade", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-291", label:"Hosted operations runbook: incident", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-292", label:"Hosted operations runbook: restore (whole instance and per tenant)", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-293", label:"Hosted operations runbook: offboarding", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-294", label:"Hosted operations runbook: security (access, secrets, key rotation)", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-295", label:"Administrator guide (users, roles, packs, lists, retention, holds, exports)", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-296", label:"Operator console guide (provisioning, suspension, limits, offboarding)", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-297", label:"API reference guide and conventions (generated OpenAPI plus narrative)", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-298", label:"Import templates and field guide: locations, assets (CSV template documents)", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-299", label:"Import template and field guide: meter readings (CSV)", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-300", label:"Label formats and printer guide (sheet templates, label sizes, test print)", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-301", label:"Browser and device scan matrix (documented verification record)", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-302", label:"Email template: user invitation", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-303", label:"Email template: password reset", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-304", label:"Email template: lockout alert to administrators", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-305", label:"Email template: MFA reset notice", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-306", label:"Email template: warranty expiry alert", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-307", label:"Email template: qualification expiry alert", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-308", label:"Email template: API key expiry notice", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-309", label:"Email template: transfer approval request and decision", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-310", label:"Email template: job failure and dead-letter alert", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-311", label:"Email template: import completed or failed", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-312", label:"Email template: SMTP test message", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-313", label:"Email template: tenant provisioning welcome and first-admin invitation", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+    { id:"C-314", label:"Print-ready HTML templates: record export (readable form with audit trail) and diagnostic report", type:"Document", diff:"Default", th:8, basis:"catalog default (8 hrs per document)" },
+   ]},
+  ]},
+  { stream:"Quality", groups:[
+   { group:"J. Narrated demo script", items:[
+    { id:"C-315", label:"Narrated demo script for the foundation (sign in, users and roles, tree, assets, label and scan, import, au...", type:"Demo_Test_Script", diff:"Complex", th:40, basis:"catalog: 51+ steps and more than one role signed in (stated) = Complex" },
+   ]},
+   { group:"K. Test suites", items:[
+    { id:"C-316", label:"Isolation suite: cross-org read, write, export and API tests with failing negative control", type:"Demo_Test_Script", diff:"Moderate", th:16, basis:"judgment: type gap (Test_Suite); step count not stated, 5 enumerated scenarios x 5 steps assumed" },
+    { id:"C-317", label:"Structural tests: module boundaries, FORCE-RLS guard on every tenant table, endpoint permission metadata, n...", type:"Demo_Test_Script", diff:"Difficult", th:24, basis:"judgment: type gap (Test_Suite); step count not stated, 7 enumerated scenarios x 5 steps assumed" },
+    { id:"C-318", label:"Audit suite: app role cannot update, delete or truncate; same-transaction rollback; chain verify; tamper de...", type:"Demo_Test_Script", diff:"Difficult", th:24, basis:"judgment: type gap (Test_Suite); step count not stated, 6 enumerated scenarios x 5 steps assumed" },
+    { id:"C-319", label:"Retention suite: no delete inside retention by user, admin, import or cascade; hold; retain_until never shr...", type:"Demo_Test_Script", diff:"Difficult", th:24, basis:"judgment: type gap (Test_Suite); step count not stated, 6 enumerated scenarios x 5 steps assumed" },
+    { id:"C-320", label:"Identity and authorization suite: MFA, lockout, recovery, sessions, API keys, badge/PIN, permission evaluat...", type:"Demo_Test_Script", diff:"Difficult", th:24, basis:"judgment: type gap (Test_Suite); step count not stated, 9 enumerated scenarios x 5 steps assumed" },
+    { id:"C-321", label:"Platform and operator suite: operator cannot read tenant data, suspend, provisioning, limits, offboarding,...", type:"Demo_Test_Script", diff:"Difficult", th:24, basis:"judgment: type gap (Test_Suite); step count not stated, 6 enumerated scenarios x 5 steps assumed" },
+    { id:"C-322", label:"Assets domain suite: hierarchy, tags, status, retire, transfer, meters, warranties, BOM, timeline, cost and...", type:"Demo_Test_Script", diff:"Complex", th:40, basis:"judgment: type gap (Test_Suite); step count not stated, 11 enumerated scenarios x 5 steps assumed" },
+    { id:"C-323", label:"Import suite: dry run equals commit, idempotent external_key, undo, error file, reading import", type:"Demo_Test_Script", diff:"Moderate", th:16, basis:"judgment: type gap (Test_Suite); step count not stated, 5 enumerated scenarios x 5 steps assumed" },
+    { id:"C-324", label:"Notification suite: outbox, retry, dead letter, quiet hours, templates, SMTP stub", type:"Demo_Test_Script", diff:"Moderate", th:16, basis:"judgment: type gap (Test_Suite); step count not stated, 5 enumerated scenarios x 5 steps assumed" },
+    { id:"C-325", label:"Rules and packs suite: as-of lookup with citation, pack load and reject, extension-point contract version", type:"Demo_Test_Script", diff:"Moderate", th:16, basis:"judgment: type gap (Test_Suite); step count not stated, 3 enumerated scenarios x 5 steps assumed" },
+    { id:"C-326", label:"API contract suite: problem+json, idempotency, pagination, 404 for cross-org, no secrets in errors, OpenAPI...", type:"Demo_Test_Script", diff:"Difficult", th:24, basis:"judgment: type gap (Test_Suite); step count not stated, 6 enumerated scenarios x 5 steps assumed" },
+    { id:"C-327", label:"Migration suite: additive-only check, upgrade interrupted at each step, rollback via restore", type:"Demo_Test_Script", diff:"Moderate", th:16, basis:"judgment: type gap (Test_Suite); step count not stated, 3 enumerated scenarios x 5 steps assumed" },
+    { id:"C-328", label:"Backup and restore suite: restore into clean environment, login works, checksum failure, tenant export/impo...", type:"Demo_Test_Script", diff:"Moderate", th:16, basis:"judgment: type gap (Test_Suite); step count not stated, 4 enumerated scenarios x 5 steps assumed" },
+    { id:"C-329", label:"Egress suite: start with no DNS, egress-deny compose network, DNS sinkhole assertion, static URL scan, pack...", type:"Demo_Test_Script", diff:"Difficult", th:24, basis:"judgment: type gap (Test_Suite); step count not stated, 8 enumerated scenarios x 5 steps assumed" },
+    { id:"C-330", label:"Logging and secrets suite: redaction of known secrets across logs, URLs and errors; encryption at rest of s...", type:"Demo_Test_Script", diff:"Simple", th:8, basis:"judgment: type gap (Test_Suite); step count not stated, 2 enumerated scenarios x 5 steps assumed" },
+    { id:"C-331", label:"Volume and performance suite: 50 000 assets, 5 000 locations, 2 000 000 audit rows, paging and search latency", type:"Demo_Test_Script", diff:"Moderate", th:16, basis:"judgment: type gap (Test_Suite); step count not stated, 4 enumerated scenarios x 5 steps assumed" },
+    { id:"C-332", label:"Frontend unit suites (ww-core, ww-ui, staff, operator, portal shell) via ng test headless", type:"Demo_Test_Script", diff:"Moderate", th:16, basis:"judgment: type gap (Test_Suite); step count not stated, 5 enumerated scenarios x 5 steps assumed" },
+    { id:"C-333", label:"Playwright E2E: sign-in, MFA, users and roles, session timeout", type:"Demo_Test_Script", diff:"Moderate", th:16, basis:"judgment: type gap (Test_Suite); step count not stated, 4 enumerated scenarios x 5 steps assumed" },
+    { id:"C-334", label:"Playwright E2E: location tree, asset create, equipment tree, status and retire, transfer", type:"Demo_Test_Script", diff:"Moderate", th:16, basis:"judgment: type gap (Test_Suite); step count not stated, 5 enumerated scenarios x 5 steps assumed" },
+    { id:"C-335", label:"Playwright E2E: CSV import dry run and commit, meter readings, documents, warranty", type:"Demo_Test_Script", diff:"Moderate", th:16, basis:"judgment: type gap (Test_Suite); step count not stated, 4 enumerated scenarios x 5 steps assumed" },
+    { id:"C-336", label:"Playwright E2E: label print and scan (fake camera stream, typed-code fallback)", type:"Demo_Test_Script", diff:"Simple", th:8, basis:"judgment: type gap (Test_Suite); step count not stated, 2 enumerated scenarios x 5 steps assumed" },
+    { id:"C-337", label:"Playwright E2E: audit viewer, retention, legal hold, export, job monitor, about", type:"Demo_Test_Script", diff:"Complex", th:40, basis:"catalog: more than one role signed in (stated: two roles) = Complex; type gap (Test_Suite)" },
+    { id:"C-338", label:"Playwright E2E: operator console (tenants, provisioning, suspension, offboarding)", type:"Demo_Test_Script", diff:"Moderate", th:16, basis:"judgment: type gap (Test_Suite); step count not stated, 4 enumerated scenarios x 5 steps assumed" },
+    { id:"C-339", label:"Playwright E2E: admin settings (packs, lists, branding, mail test send, SSO, API keys)", type:"Demo_Test_Script", diff:"Difficult", th:24, basis:"judgment: type gap (Test_Suite); step count not stated, 6 enumerated scenarios x 5 steps assumed" },
+   ]},
+  ]},
+ ]},
+];
+
+const money = (n,c) => c+' '+Math.round(n).toLocaleString();
+const hrs   = n => Math.round(n).toLocaleString();
+
+function podiumHours(it, f){
+  if (it.inherited) return 0;
+  const factor = it.ai ? f.ai : f.std;
+  return Math.max(1, Math.round(it.th * factor));   // one-hour floor
+}
+
+function render(){
+  const f = F();
+  const body = document.getElementById('body');
+  body.innerHTML = '';
+  let tradTotal = 0, podTotal = 0, lines = 0, reqLines = 0;
+
+  // Pass 1 — build hours, for the REQ base
+  let buildTrad = 0;
+  DATA.forEach(p => p.streams.forEach(s => s.groups.forEach(g => g.items.forEach(it => {
+    if (!it.inherited) buildTrad += it.th;
+  }))));
+  const reqTradTotal = buildTrad * f.req;
+  const cell = (r, i) => r.cells[i];
+  const setSub = (row, tr, po) => {
+    row.innerHTML = row.innerHTML.replace(/<td colspan="\d+"><\/td>$/, '') ;
+  };
+
+  DATA.forEach(p => {
+    const pr = body.insertRow(); pr.className = 'phase';
+    let pT = 0, pP = 0;
+
+    p.streams.forEach(s => {
+      let sTrad = 0;
+      s.groups.forEach(g => g.items.forEach(it => { if(!it.inherited) sTrad += it.th; }));
+      const reqTrad = buildTrad ? reqTradTotal * (sTrad / buildTrad) : 0;
+      const reqPod  = reqTrad ? Math.max(1, Math.round(reqTrad * f.ai)) : 0; // REQ at 50%
+      let sT = 0, sP = 0;
+
+      const sr = body.insertRow(); sr.className = 'stream';
+
+      if (reqTrad > 0){
+        const rr = body.insertRow(); rr.className = 'item';
+        rr.innerHTML = `<td>Requirements gathering <span class="tag t-req">REQ 15% · 50%</span></td>`
+          + `<td>—</td><td>—</td><td>derived: 15% of this stream's build trad hrs, carried at 50%</td><td class="n">${hrs(reqTrad)}</td><td class="n">${hrs(reqPod)}</td>`
+          + `<td class="n">${money(reqTrad*f.rate,f.cur)}</td><td class="n">${money(reqPod*f.rate,f.cur)}</td>`;
+        tradTotal += reqTrad; podTotal += reqPod; reqLines++;
+        sT += reqTrad; sP += reqPod;
+      }
+
+      s.groups.forEach(g => {
+        const gr = body.insertRow(); gr.className = 'group';
+        let gT = 0, gP = 0;
+
+        g.items.forEach(it => {
+          let th = it.th;
+          if (it.ui && f.lang > 0) th = Math.round(th * (1 + 0.20 * f.lang)); // localization uplift
+          const ph = podiumHours({...it, th}, f);
+          const tags = (it.ai ? '<span class="tag t-ai">AI ÷2</span>' : '')
+                     + (it.inherited ? '<span class="tag t-swag">inherited · 0 hrs</span>' : '')
+                     + (it.basis.startsWith('judgment') ? '<span class="tag t-req">judgment</span>' : '');
+          const r = body.insertRow(); r.className = 'item';
+          r.innerHTML = `<td>${it.id} ${it.label}${tags}</td><td>${it.type}</td><td>${it.diff}</td><td>${it.basis}</td>`
+            + `<td class="n">${hrs(it.inherited?0:th)}</td><td class="n">${hrs(ph)}</td>`
+            + `<td class="n">${money((it.inherited?0:th)*f.rate,f.cur)}</td>`
+            + `<td class="n">${money(ph*f.rate,f.cur)}</td>`;
+          if (!it.inherited){ tradTotal += th; podTotal += ph; gT += th; gP += ph; }
+          lines++;
+        });
+        gr.innerHTML = `<td>${g.group} <span style="color:var(--muted);font-weight:400">(${g.items.length} lines)</span></td><td></td><td></td><td></td>`
+          + `<td class="n">${hrs(gT)}</td><td class="n">${hrs(gP)}</td><td class="n">${money(gT*f.rate,f.cur)}</td><td class="n">${money(gP*f.rate,f.cur)}</td>`;
+        sT += gT; sP += gP;
+      });
+      sr.innerHTML = `<td>${s.stream}</td><td></td><td></td><td>subtotal incl. REQ</td>`
+        + `<td class="n">${hrs(sT)}</td><td class="n">${hrs(sP)}</td><td class="n">${money(sT*f.rate,f.cur)}</td><td class="n">${money(sP*f.rate,f.cur)}</td>`;
+      pT += sT; pP += sP;
+    });
+    pr.innerHTML = `<td>${p.phase}</td><td></td><td></td><td>subtotal incl. REQ</td>`
+      + `<td class="n">${hrs(pT)}</td><td class="n">${hrs(pP)}</td><td class="n">${money(pT*f.rate,f.cur)}</td><td class="n">${money(pP*f.rate,f.cur)}</td>`;
+  });
+
+  const cont  = podTotal * f.con;
+  const admin = podTotal * f.adm;
+  const podFinal = podTotal + cont + admin;
+
+  [['+ '+Math.round(f.con*100)+'% contingency (Podium only)', cont],
+   ['+ '+Math.round(f.adm*100)+'% meetings / admin (Podium only)', admin]
+  ].forEach(([lbl,v]) => {
+    const r = body.insertRow(); r.className='item';
+    r.innerHTML = `<td>${lbl}</td><td>—</td><td>—</td><td>—</td><td class="n">—</td>`
+      + `<td class="n">${hrs(v)}</td><td class="n">—</td><td class="n">${money(v*f.rate,f.cur)}</td>`;
+  });
+
+  const tr = body.insertRow(); tr.className='tot';
+  tr.innerHTML = `<td>TOTAL</td><td></td><td></td><td></td><td class="n">${hrs(tradTotal)}</td>`
+    + `<td class="n">${hrs(podFinal)}</td><td class="n">${money(tradTotal*f.rate,f.cur)}</td>`
+    + `<td class="n">${money(podFinal*f.rate,f.cur)}</td>`;
+
+  document.getElementById('hTrad').textContent  = money(tradTotal*f.rate, f.cur);
+  document.getElementById('hTradH').textContent = hrs(tradTotal)+' traditional hours';
+  document.getElementById('hPod').textContent   = money(podFinal*f.rate, f.cur);
+  document.getElementById('hHrs').textContent   = hrs(podTotal);
+  const sav = (tradTotal - podFinal) * f.rate;
+  document.getElementById('hSav').textContent   = money(sav, f.cur);
+  document.getElementById('hSavPct').textContent = tradTotal
+    ? Math.round(((tradTotal - podFinal)/tradTotal)*100)+'% reduction vs traditional' : '—';
+  document.getElementById('rLines').textContent = lines + ' component lines (+ ' + reqLines + ' derived REQ lines, not components)';
+  window.__est = {tradTotal, podTotal, podFinal, lines, reqLines};
+}
+
+document.querySelectorAll('input').forEach(el => el.addEventListener('input', render));
+render();
+</script>
+
+</body>
+</html>

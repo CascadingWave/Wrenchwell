@@ -1,0 +1,116 @@
+{
+  "pack": { "code": "__PACK__", "name": "QA pack record extensions (__PACK__)", "version": "1.0.0", "umbrella": "safety" },
+  "content": {
+    "version": "1",
+    "citation": "starter structure",
+    "effectiveFrom": "2027-01-01",
+    "releasedOn": "2027-01-01",
+    "summary": "QA integration fixture: links, entries, new field kinds, required at certify, lock on signing, approve verb, template restriction, incident warning",
+    "signature_meanings": [ { "code": "decided", "label": "Decided" }, { "code": "reviewed", "label": "Reviewed" } ],
+    "record_types": [
+      {
+        "code": "__RT__", "name": "Exception claim (QA __PACK__)", "module": "records", "table": "app.pack_record", "event": "closed",
+        "purge": false, "regulated": true, "pack_code": "__PACK__", "signature_level": "simple",
+        "status_list": [ { "code": "open", "label": "Open", "closing": false }, { "code": "reviewed", "label": "Reviewed", "closing": false },
+                         { "code": "closed", "label": "Closed", "closing": true } ],
+        "retention": "none stated"
+      },
+      {
+        "code": "__PACK___incident", "name": "Incident (QA fixture for the R6 safety_incident, __PACK__)", "module": "records", "table": "app.pack_record", "event": "closed",
+        "purge": false, "regulated": false, "pack_code": "__PACK__", "signature_level": "simple",
+        "status_list": [ { "code": "open", "label": "Open", "closing": false }, { "code": "closed", "label": "Closed", "closing": true } ],
+        "retention": "none stated"
+      },
+      {
+        "code": "__PACK___restricted", "name": "Template-restricted record (QA __PACK__)", "module": "records", "table": "app.pack_record", "event": "closed",
+        "purge": false, "regulated": false, "pack_code": "__PACK__", "signature_level": "simple",
+        "status_list": [ { "code": "open", "label": "Open", "closing": false }, { "code": "closed", "label": "Closed", "closing": true } ],
+        "retention": "none stated"
+      },
+      {
+        "code": "__PACK___coordinated", "name": "Coordinator-only record (QA __PACK__)", "module": "records", "table": "app.pack_record", "event": "closed",
+        "purge": false, "regulated": false, "pack_code": "__PACK__", "signature_level": "simple",
+        "status_list": [ { "code": "open", "label": "Open", "closing": false }, { "code": "closed", "label": "Closed", "closing": true } ],
+        "retention": "none stated"
+      }
+    ],
+    "record_layouts": [
+      {
+        "record_type_code": "__RT__", "layout_version": 1, "citation": "none stated",
+        "fields": [
+          { "code": "summary", "label": "Summary", "kind": "text", "required": true, "max_length": 200 },
+          { "code": "c1", "label": "Condition 1 (wording supplied by the licensee or counsel)", "kind": "bool", "required_at": "certify" },
+          { "code": "c2", "label": "Condition 2 (wording supplied by the licensee or counsel)", "kind": "bool", "required_at": "certify" },
+          { "code": "decider", "label": "Decided by", "kind": "user_ref", "required_at": "certify" },
+          { "code": "reviewer", "label": "Reviewed by", "kind": "user_ref", "required_at": "certify" },
+          { "code": "observed_at", "label": "Observed at", "kind": "datetime" },
+          { "code": "manual", "label": "Manual", "kind": "document_ref" },
+          { "code": "equipment", "label": "Equipment", "kind": "asset_ref" },
+          { "code": "withdrawn", "label": "Withdrawn", "kind": "bool" }
+        ],
+        "entry_kinds": [
+          {
+            "code": "point", "label": "Isolation point",
+            "fields": [
+              { "code": "code", "label": "Point code", "kind": "text", "required": true, "max_length": 40 },
+              { "code": "energy_type", "label": "Energy type", "kind": "choice", "choices": [ "electrical", "pneumatic", "hydraulic" ] }
+            ],
+            "statuses": [ { "code": "active", "closing": false, "transitions": [ "withdrawn" ] }, { "code": "withdrawn", "closing": true, "transitions": [] } ],
+            "unique_field": "code",
+            "post_lock": false
+          },
+          {
+            "code": "follow_up", "label": "Follow-up note",
+            "fields": [ { "code": "note", "label": "Note", "kind": "text", "required": true, "max_length": 200 } ],
+            "statuses": [ { "code": "active", "closing": false, "transitions": [ "withdrawn" ] }, { "code": "withdrawn", "closing": true, "transitions": [] } ],
+            "post_lock": true
+          }
+        ],
+        "statuses": [
+          { "code": "open", "label": "Open", "closing": false, "requires_verb": null },
+          { "code": "reviewed", "label": "Reviewed", "closing": false, "requires_verb": "approve" },
+          { "code": "closed", "label": "Closed", "closing": true, "requires_verb": null }
+        ],
+        "lock_on_signing": true,
+        "slot_signers": { "1": "decider", "2": "reviewer" },
+        "warning_rules": [
+          { "code": "incident_on_asset", "record_type": "__PACK___incident", "match": { "incident_type": "unexpected_energization" }, "scope": "same_asset" }
+        ]
+      },
+      {
+        "record_type_code": "__PACK___incident", "layout_version": 1, "citation": "none stated",
+        "fields": [
+          { "code": "incident_type", "label": "Incident type", "kind": "choice", "required": true, "choices": [ "unexpected_energization", "near_miss" ] },
+          { "code": "occurred_on", "label": "Occurred on", "kind": "date", "required": true },
+          { "code": "details", "label": "Details", "kind": "text", "max_length": 200 }
+        ],
+        "statuses": [ { "code": "open", "label": "Open", "closing": false, "requires_verb": null }, { "code": "closed", "label": "Closed", "closing": true, "requires_verb": null } ]
+      },
+      {
+        "record_type_code": "__PACK___restricted", "layout_version": 1, "citation": "none stated",
+        "fields": [ { "code": "note", "label": "Note", "kind": "text", "required": true, "max_length": 200 } ],
+        "entry_kinds": [
+          {
+            "code": "device", "label": "Applied device",
+            "fields": [ { "code": "tag", "label": "Tag", "kind": "text", "required": true, "max_length": 40 } ],
+            "statuses": [ { "code": "active", "closing": false, "transitions": [ "withdrawn" ] }, { "code": "withdrawn", "closing": true, "transitions": [] } ],
+            "unique_field": "tag",
+            "post_lock": false
+          }
+        ],
+        "statuses": [ { "code": "open", "label": "Open", "closing": false, "requires_verb": null }, { "code": "closed", "label": "Closed", "closing": true, "requires_verb": null } ],
+        "restrict_to_templates": [ "authorized_employee" ]
+      },
+      {
+        "record_type_code": "__PACK___coordinated", "layout_version": 1, "citation": "none stated",
+        "fields": [ { "code": "note", "label": "Note", "kind": "text", "required": true, "max_length": 200 } ],
+        "statuses": [ { "code": "open", "label": "Open", "closing": false, "requires_verb": null }, { "code": "closed", "label": "Closed", "closing": true, "requires_verb": null } ],
+        "restrict_to_templates": [ "safety_coordinator" ]
+      }
+    ],
+    "signature_slot_rules": [
+      { "record_type": "__RT__", "slot_no": 1, "label": "Decided by", "meaning": "decided", "signer_role": "completer", "required": true, "signer_mode": "single", "excluded_sets": [] },
+      { "record_type": "__RT__", "slot_no": 2, "label": "Reviewed by", "meaning": "reviewed", "signer_role": "verifier", "required": true, "signer_mode": "single", "excluded_sets": [ "earlier_signer" ] }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!-- ROUTE: /account/mfa/enrol -->
+<!-- SCREEN: SCR-IDN-015 scr-idn-mfa-enrol | kind: flow | roles: ANY (own); required on first sign-in -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up multi-factor sign-in - Wrenchwell mockup scr-idn-mfa-enrol</title>
+<link rel="stylesheet" href="assets/mockups.css">
+<link rel="stylesheet" href="assets/wizard.css">
+</head>
+<body data-screen="scr-idn-mfa-enrol" data-screen-no="SCR-IDN-015" data-module="idn" data-route="/account/mfa/enrol" data-kind="flow">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-bare">
+<header class="ww-top">
+  <a class="ww-brandname" href="#main">Wrenchwell</a>
+  <span class="ww-spacer"></span>
+</header>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-idn-mfa-enrol (SCR-IDN-015)</span>
+  <span><b>Viewing as:</b> Any signed-in user (ANY), own account</span>
+  <span><b>Route:</b> <code>/account/mfa/enrol</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-idn-account.html">My account</a></li><li aria-current="page">Set up multi-factor sign-in</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Set up multi-factor sign-in</h1><p class="ww-sub">Required on first sign-in. Also reached from My account.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default (scan and verify)</a><a href="#s-loading">Loading</a><a href="#s-codes">Verified: recovery codes</a><a href="#s-factors">Factors and Remove factor</a><a href="#s-validation">Validation</a><a href="#s-error">Error (generic)</a><a href="#s-lockedout">Locked out</a><a href="#s-unavailable">Unavailable</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: default (scan and verify)">
+<div class="ww-state-title">State: default (scan and verify)</div>
+<nav class="wz-steps" aria-label="Account setup steps"><p class="wz-phoneline"><button type="button" aria-expanded="false" aria-controls="sl-idn4">Step 2 of 3: Enrol MFA<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></p><ol class="wz-steplist" id="sl-idn4"><li class="wz-step is-done"><span class="wz-step-in"><span class="wz-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="wz-line1"><span class="wz-num">1</span><span class="wz-label">Set name and password</span></span><span class="wz-word">Done</span></span></li><li class="wz-step is-current" aria-current="step"><span class="wz-step-in"><span class="wz-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="wz-fill" cx="12" cy="12" r="5"/></svg></span><span class="wz-line1"><span class="wz-num">2</span><span class="wz-label">Enrol MFA</span></span><span class="wz-word">Current</span></span></li><li class="wz-step is-upcoming"><span class="wz-step-in"><span class="wz-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/></svg></span><span class="wz-line1"><span class="wz-num">3</span><span class="wz-label">Save recovery codes</span></span><span class="wz-word">Upcoming</span></span></li></ol></nav><div class="ww-card"><h2>Set up multi-factor sign-in</h2><div class="ww-actions"><a class="ww-btn" href="#s-default">Show setup QR code</a></div><div class="ww-card"><p><b>Setup QR code</b> (placeholder block; no real secret)</p><div class="ww-viewfinder" role="img" aria-label="Placeholder for the setup QR code">QR placeholder</div><p class="ww-hint">Manual key: <code class="ww-mono">[placeholder: setup key shown here at enrolment]</code></p></div><form class="ww-form" onsubmit="return false"><div class="ww-field"><label for="vc">Verification code <span class="ww-req">(required)</span></label><input class="ww-input" id="vc" type="text" value="" aria-describedby="vc-h"><span class="ww-hint" id="vc-h">6-digit code from your authenticator app.</span></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Verify code</button><a class="ww-btn" href="scr-idn-account.html">Cancel</a></div></form><p class="ww-hint">Passkey: <button class="ww-btn ww-btn-sm" disabled>Add passkey</button> Not available in this version.</p></div>
+</section>
+<section class="ww-state" id="s-loading" aria-label="State: loading">
+<div class="ww-state-title">State: loading</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading setup...</div></div>
+</section>
+<section class="ww-state" id="s-codes" aria-label="State: verified: recovery codes">
+<div class="ww-state-title">State: verified: recovery codes</div>
+<nav class="wz-steps" aria-label="Account setup steps"><p class="wz-phoneline"><button type="button" aria-expanded="false" aria-controls="sl-idn6">Step 3 of 3: Save recovery codes<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></p><ol class="wz-steplist" id="sl-idn6"><li class="wz-step is-done"><span class="wz-step-in"><span class="wz-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="wz-line1"><span class="wz-num">1</span><span class="wz-label">Set name and password</span></span><span class="wz-word">Done</span></span></li><li class="wz-step is-done"><span class="wz-step-in"><span class="wz-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="wz-line1"><span class="wz-num">2</span><span class="wz-label">Enrol MFA</span></span><span class="wz-word">Done</span></span></li><li class="wz-step is-current" aria-current="step"><span class="wz-step-in"><span class="wz-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="wz-fill" cx="12" cy="12" r="5"/></svg></span><span class="wz-line1"><span class="wz-num">3</span><span class="wz-label">Save recovery codes</span></span><span class="wz-word">Current</span></span></li></ol></nav><div class="ww-banner ww-banner--success" role="status"><span class="ww-banner-ico" aria-hidden="true">&#10003;</span><div><h2>Authenticator verified</h2><p>The factor is active.</p></div></div><div class="ww-card"><h2>Show recovery codes</h2><div class="ww-card"><p>Recovery codes (shown once; placeholders):</p><ul class="ww-mono"><li>[code 1 of 10]</li><li>[code 2 of 10]</li><li>[code 3 of 10]</li><li>...</li></ul><div class="ww-actions"><a class="ww-btn" href="#s-codes">Download recovery codes</a><a class="ww-btn ww-btn--primary" href="#s-default">I have saved them</a></div><p class="ww-hint">Each code works once. They cannot be shown again.</p></div></div>
+</section>
+<section class="ww-state" id="s-factors" aria-label="State: factors and remove factor">
+<div class="ww-state-title">State: factors and remove factor</div>
+<div class="ww-card"><h2>Your factors</h2><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Factors</caption><thead><tr><th scope="col" aria-sort="ascending"><button type="button">Factor <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Status <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col">Actions</th></tr></thead><tbody><tr><td>Authenticator app (Pixel phone)</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></td><td><span><button class="ww-btn" type="button" disabled aria-disabled="true">Remove factor</button><span class="ww-btn-why">Blocked: this is your only second factor.</span></span></td></tr></tbody></table></div></div><div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#8505;</span><div><h2>Removal is blocked</h2><p>You cannot remove your only second factor. Add another first.</p></div></div>
+</section>
+<section class="ww-state" id="s-validation" aria-label="State: validation">
+<div class="ww-state-title">State: validation</div>
+<nav class="wz-steps" aria-label="Account setup steps"><p class="wz-phoneline"><button type="button" aria-expanded="false" aria-controls="sl-idn5">Step 2 of 3: Enrol MFA<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></p><ol class="wz-steplist" id="sl-idn5"><li class="wz-step is-done"><span class="wz-step-in"><span class="wz-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="wz-line1"><span class="wz-num">1</span><span class="wz-label">Set name and password</span></span><span class="wz-word">Done</span></span></li><li class="wz-step is-attention" aria-current="step"><span class="wz-step-in"><span class="wz-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5L21.5 20h-19z"/><path d="M12 10v4.5"/><path d="M12 17.2v.3"/></svg></span><span class="wz-line1"><span class="wz-num">2</span><span class="wz-label">Enrol MFA</span></span><span class="wz-word">Needs attention</span></span></li><li class="wz-step is-upcoming"><span class="wz-step-in"><span class="wz-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/></svg></span><span class="wz-line1"><span class="wz-num">3</span><span class="wz-label">Save recovery codes</span></span><span class="wz-word">Upcoming</span></span></li></ol></nav><div class="ww-card"><h2>Set up multi-factor sign-in</h2><form class="ww-form" onsubmit="return false"><div class="ww-field is-invalid"><label for="vc">Verification code <span class="ww-req">(required)</span></label><input class="ww-input" id="vc" type="text" value="12" aria-invalid="true" aria-describedby="vc-e"><span class="ww-error" id="vc-e">Enter the 6-digit code. If it keeps failing, check that your device clock is correct.</span></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Verify code</button></div></form></div>
+</section>
+<section class="ww-state" id="s-error" aria-label="State: error (generic)">
+<div class="ww-state-title">State: error (generic)</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The code was not accepted</h2><p>Nothing was changed. Reference: ERR-7F3A.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+</section>
+<section class="ww-state" id="s-lockedout" aria-label="State: locked out">
+<div class="ww-state-title">State: locked out</div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span><div><h2>Too many wrong codes</h2><p>Try again after 2026-10-30 09:45 CDT (Value set by rule data (see Functional Spec)).</p></div></div>
+</section>
+<section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+<div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Multi-factor setup is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly or contact your administrator.</p></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+<script>/* mockup-only: phone step list toggle (same behaviour as scr-wiz-first-time-setup) */document.addEventListener("click",function(e){var t=e.target.closest(".wz-phoneline button");if(t){var n=t.closest(".wz-steps");var o=n.classList.toggle("is-open");t.setAttribute("aria-expanded",o?"true":"false");}});</script>
+</body>
+</html>

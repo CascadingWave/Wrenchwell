@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- ROUTE: /my-work -->
+<!-- SCREEN: scr-wom-my-work | kind: list (phone first, 320 px) | requirements: WOM-16 WOM-37 MOB-02 MOB-24 MOB-26 | roles: TEC V (own); SUP V | permission: work_orders.view (own and unassigned at my sites) | Run 3 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My work - Wrenchwell mockup scr-wom-my-work</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-wom-my-work" data-module="wom" data-route="/my-work" data-kind="list-phone">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-bare ww-phone">
+<header class="ww-top"><a class="ww-brandname" href="scr-wom-my-work.html">Wrenchwell</a><span class="ww-spacer"></span><span class="ww-user">Tess Technician</span></header>
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-wom-my-work - Run 3 (320 px first)</span>
+  <span><b>Viewing as:</b> Technician (TEC)</span>
+  <span><b>Route:</b> <code>/my-work</code></span>
+  <span><b>Permission:</b> <code>work_orders.view</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic.</span>
+</div>
+<div class="ww-pagehead"><div><h1>My work</h1><p class="ww-sub">Work assigned to you, then open work at Northgate Plant. Tap a work order to start.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default</a><a href="#s-loading">Loading</a><a href="#s-empty">Empty</a><a href="#s-qual">Qualification warning</a><a href="#s-denied">Denied</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a></div>
+
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: default">
+<div class="ww-state-title">State: default</div>
+<form class="ww-form" role="search" aria-label="Find my work" data-ww-form="wom-my-work-filter" onsubmit="return false">
+<div class="ww-field"><label for="mw-q">Search <span class="ww-req">(optional)</span></label><input class="ww-input" id="mw-q" type="search" placeholder="Number, title or asset"></div>
+<div class="ww-seg" role="group" aria-label="Show"><label><input type="radio" name="mw-show" checked>Mine</label><label><input type="radio" name="mw-show">Unassigned</label><label><input type="radio" name="mw-show">All</label></div>
+</form>
+<h2>Today</h2>
+<div class="ww-card"><p><a class="ww-rec" href="scr-wom-execute.html">WO-2026-000412</a> <span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>In progress</span></p>
+<p>Replace seal on transfer pump 2</p><p class="ww-muted">AST-000142 - Northgate / Line 1 - Urgent - due today <span class="ww-chip ww-chip--danger">Overdue 1 day</span> <span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Safety</span></p>
+<div class="ww-actions"><a class="ww-btn ww-btn--primary" href="scr-wom-execute.html">Continue</a></div></div>
+<div class="ww-card"><p><a class="ww-rec" href="scr-wom-execute.html">WO-2026-000409</a> <span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg>Scheduled</span></p>
+<p>Monthly lubrication, press 4</p><p class="ww-muted">AST-000099 - Northgate / Line 2 - Normal - due 2026-11-04</p>
+<div class="ww-actions"><a class="ww-btn ww-btn--primary" href="scr-wom-execute.html">Start</a></div></div>
+<h2>Later this week</h2>
+<div class="ww-card"><p><a class="ww-rec" href="scr-wom-detail.html">WO-2026-000408</a> <span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>On hold</span></p>
+<p>Coolant pump A vibration check</p><p class="ww-muted">Waiting for parts. Not startable.</p></div>
+<p class="ww-asof">Showing 3 of 3. Times in America/Chicago.</p>
+</section>
+
+<section class="ww-state" id="s-loading" aria-label="State: loading">
+<div class="ww-state-title">State: loading</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading your work...</div></div>
+</section>
+
+<section class="ww-state" id="s-empty" aria-label="State: empty">
+<div class="ww-state-title">State: empty</div>
+<div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><h2>Nothing assigned to you</h2><p>You are all caught up. Open work with no assignee is under Unassigned.</p><div class="ww-actions" style="justify-content:center"><button class="ww-btn" type="button">Show unassigned</button></div></div>
+</section>
+
+<section class="ww-state" id="s-qual" aria-label="State: qualification warning">
+<div class="ww-state-title">State: qualification warning on an assigned work order</div>
+<div class="ww-card"><p><a class="ww-rec" href="scr-wom-execute.html#s-qual">WO-2026-000405</a> <span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Check qualification</span></p>
+<p>Pressure relief valve test, boiler 1</p>
+<div class="ww-banner ww-banner--hold" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9650;</span><div><h2>Your pressure-equipment qualification expires 2026-11-01</h2><p>It was current when this was assigned. Ask your supervisor before starting.</p></div></div></div>
+</section>
+
+<section class="ww-state" id="s-denied" aria-label="State: denied">
+<div class="ww-state-title">State: permission denied</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You cannot see work orders</h2><p>Your role does not include <code>work_orders.view</code>. Ask an administrator.</p></div></div>
+</section>
+
+<section class="ww-state" id="s-error" aria-label="State: error">
+<div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Your work could not be loaded</h2><p>Check your connection. Nothing was changed. Reference: ERR-6A52.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+</section>
+
+<section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+<div class="ww-state-title">State: unavailable (slow or lost connection; screen kept)</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Connection lost</h2><p>The list below is the last one loaded at 09:12 and may be out of date. Changes need a connection; nothing you typed is lost. Retrying.</p></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

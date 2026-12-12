@@ -1,0 +1,18 @@
+# Wrenchwell CI: THE one ordered step list (C-10, decision D11). Read by scripts/ci/run-steps.sh from both the workflow
+# (.github/workflows/ci.yml, manual dispatch only) and scripts/dev/ci-local (.sh and .ps1). Format: id | description | command
+# The environment provides the run-scoped database settings (WW_Db__*, a database named by the caller, never a default),
+# WW_Files__Root, WW_DataProtection__KeyPath and CI_OUT (a folder for step outputs). No step runs E2E (manual only).
+restore | restore backend packages | dotnet restore backend/Wrenchwell.sln
+build-backend | build the backend (warnings are errors) | dotnet build backend/Wrenchwell.sln --no-restore -nodeReuse:false
+test-unit | backend unit tests | dotnet test backend/tests/Wrenchwell.Tests.Unit --no-build --logger "trx;LogFileName=unit.trx" --results-directory "$CI_OUT"
+test-structural | backend structural tests (FORCE RLS guard, migration lock, no egress or licence check) | dotnet test backend/tests/Wrenchwell.Tests.Structural --no-build --logger "trx;LogFileName=structural.trx" --results-directory "$CI_OUT"
+test-integration | backend integration tests except the isolation classes | dotnet test backend/tests/Wrenchwell.Tests.Integration --no-build --filter "FullyQualifiedName!~Isolation" --logger "trx;LogFileName=integration.trx" --results-directory "$CI_OUT"
+test-isolation | tenant isolation suite (PLT-10 AC5) | dotnet test backend/tests/Wrenchwell.Tests.Integration --no-build --filter "FullyQualifiedName~Isolation" --logger "trx;LogFileName=isolation.trx" --results-directory "$CI_OUT"
+isolation-negative-controls | the negative controls NC1 and NC2 ran and passed in the isolation result | bash scripts/ci/check-negative-controls.sh "$CI_OUT/isolation.trx" NC1 NC2
+frontend-install | install frontend packages from the lockfile | cd frontend && npm ci --no-audit --no-fund
+frontend-build | production build of the frontend | cd frontend && npx ng build
+frontend-test | frontend unit tests (headless) | cd frontend && npx ng test --watch=false
+release-scan-harness | release scan harness (fail closed, CR5-CR7) | bash scripts/ops/tests/release-scan.test.sh
+release-gate-harness | release gate harness (C-08) | bash scripts/ops/tests/release-gate.test.sh
+newer-backup-refusal | a backup from a newer release is refused (C-09 AC3, no database) | bash scripts/ops/tests/newer-backup-refusal.test.sh
+egress-scan | no unreviewed outside address in the build output (PLT-04) | bash scripts/ops/egress-scan.sh --log "$CI_OUT/egress.log" --exclude '\.pdb$|\.exe$' --path backend/src/Wrenchwell.Api/bin --path backend/src/Wrenchwell.Worker/bin --path backend/src/Wrenchwell.Tools/bin --path frontend/dist

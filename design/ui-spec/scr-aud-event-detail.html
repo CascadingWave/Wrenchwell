@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- ROUTE: /audit/events/:id -->
+<!-- SCREEN: SCR-AUD-002 scr-aud-event-detail | edit-detail | ADM VX; AUD VX -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit event 4812 - Wrenchwell mockup scr-aud-event-detail</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-aud-event-detail" data-screen-no="SCR-AUD-002" data-module="aud" data-route="/audit/events/:id" data-kind="edit-detail">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Audit" data-group="admin"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-aud-event-detail (SCR-AUD-002)</span>
+    <span><b>Viewing as:</b> Administrator (ADM) (also AUD)</span>
+    <span><b>Route:</b> <code>/audit/events/:id</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-aud-event-list.html">Audit</a></li><li aria-current="page">Event 4812</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Audit event 4812</h1><p class="ww-sub">Read-only view of one audit event.</p></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="scr-aud-export-add.html">Export this record with audit trail</a></div>
+  </div>
+  <p class="ww-asof">Auditor (AUD): read only; no control on this screen can edit or delete an audit record.</p>
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong><a href="#s-default">default</a><a href="#s-notfound">not found</a><a href="#s-locked">locked</a><a href="#s-conflict">conflict</a><a href="#s-unavailable">unavailable</a>
+  </div>
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+      <div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span><div><h2>Read only</h2><p>This is a view of a record the application cannot change. No field is editable.</p></div></div><div class="ww-actions" style="margin-bottom:12px"><a class="ww-btn" href="#">Previous event</a><button class="ww-btn" type="button" disabled aria-disabled="true">Next event</button><span class="ww-btn-why">This is the latest event.</span><a class="ww-btn" href="scr-ast-asset-detail.html">Open record</a></div><div class="ww-card"><h2>Event</h2><dl class="ww-kv"><dt>Sequence number (in Organization)</dt><dd>4812</dd><dt>Organization</dt><dd>Example Manufacturing Org</dd><dt>Site</dt><dd>Northgate Plant (NG1)</dd><dt>Actor</dt><dd>USR-0003</dd><dt>Actor kind</dt><dd>user (other kinds: service account, system job, operator, AI)</dd><dt>Actor name and role at the time</dt><dd>Ada Admin, Administrator (name as it was at the time)</dd><dt>Occurred at (server clock)</dt><dd>2026-10-30 08:14:07 CDT</dd><dt>Occurred at (device clock)</dt><dd>2026-10-30 08:14:05 CDT; device DEV-0042; offset -2 s</dd><dt>Synced at</dt><dd>2026-10-30 08:14:07 CDT</dd><dt>Action</dt><dd>status change</dd><dt>Entity type and identifier</dt><dd>Asset / <a class="ww-rec" href="scr-ast-asset-detail.html">AST-000142</a></dd><dt>Field name</dt><dd>Status</dd><dt>Old value</dt><dd>In service</dd><dt>New value</dt><dd>Out of service</dd><dt>Reason</dt><dd>Pump seized; removed from line</dd><dt>Request identifier</dt><dd>REQ-7d21a</dd><dt>Client operation key</dt><dd>OP-33f9</dd><dt>Session identifier</dt><dd>SES-91bc</dd><dt>Source address</dt><dd>203.0.113.24</dd><dt>Source</dt><dd>UI</dd></dl></div><div class="ww-grid2" style="margin-top:16px"><div class="ww-card"><h2>Chain</h2><dl class="ww-kv"><dt>Previous hash</dt><dd>a41f09c2...77d0 (event 4811)</dd><dt>Own hash</dt><dd>9f3ac158...c1e2</dd><dt>Chain position</dt><dd>4812 of 4812 (head)</dd></dl><p><a class="ww-btn" href="#s-default">Show chain hash</a></p></div><div class="ww-card"><h2>Reserved: AI provenance</h2><dl class="ww-kv"><dt>Origin</dt><dd>human (AI fields empty in this release)</dd><dt>Model and version</dt><dd>&mdash;</dd><dt>Suggestion reference</dt><dd>&mdash;</dd><dt>Approving user</dt><dd>&mdash;</dd><dt>Approved at</dt><dd>&mdash;</dd></dl></div><div class="ww-card"><h2>Reserved: signature</h2><dl class="ww-kv"><dt>Signer</dt><dd>&mdash;</dd><dt>Meaning</dt><dd>&mdash;</dd><dt>Signed at</dt><dd>&mdash;</dd><dt>Record-version hash</dt><dd>&mdash;</dd></dl></div></div>
+    </section>
+
+    <section class="ww-state" id="s-notfound" aria-label="State: not found">
+      <div class="ww-state-title">State: not found</div>
+      <div class="ww-empty"><h2>This record does not exist or was removed</h2><p>It may belong to another organization or never have existed. No further detail is given.</p><a class="ww-btn" href="#s-default">Back to the list</a></div>
+    </section>
+
+    <section class="ww-state" id="s-locked" aria-label="State: locked">
+      <div class="ww-state-title">State: locked</div>
+      <div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span><div><h2>Locked: append-only</h2><p>Audit events cannot be edited, corrected or deleted by any user, including administrators. Corrections are new events.</p></div></div><div class="ww-card"><h2>Event 4812</h2><dl class="ww-kv"><dt>Action</dt><dd>status change</dd><dt>Entity</dt><dd>Asset AST-000142</dd><dt>Editable fields</dt><dd>None</dd></dl></div>
+    </section>
+
+    <section class="ww-state" id="s-conflict" aria-label="State: conflict">
+      <div class="ww-state-title">State: conflict</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The related record changed</h2><p>Asset AST-000142 was changed by Pat Planner on 2026-10-30 at 08:31 CDT after you opened this event. The event itself is unchanged; reload to see the newer events.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Reload</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable</div>
+      <div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Audit event is unavailable</h2><p>The audit source did not respond. Nothing is shown as zero or empty because it cannot be confirmed.</p></div></div>
+    </section>
+
+  </div>
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

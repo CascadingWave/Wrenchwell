@@ -1,0 +1,78 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- run through VSTest (xunit.runner.visualstudio) so that `dotnet test on the solution` works on the .NET 10 SDK -->
+    <UseMicrosoftTestingPlatformRunner>false</UseMicrosoftTestingPlatformRunner>
+    <IsTestingPlatformApplication>false</IsTestingPlatformApplication>
+    <!-- xUnit1051 (pass TestContext cancellation token) is a responsiveness hint, not a correctness rule -->
+    <NoWarn>$(NoWarn);xUnit1051</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <ProjectReference Include="../../src/Wrenchwell.SharedKernel/Wrenchwell.SharedKernel.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Calculations/Wrenchwell.Modules.Calculations.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Calculations.Contracts/Wrenchwell.Modules.Calculations.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Data/Wrenchwell.Data.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Packs.Contracts/Wrenchwell.Packs.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Audit/Wrenchwell.Modules.Audit.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Audit.Contracts/Wrenchwell.Modules.Audit.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Access/Wrenchwell.Modules.Access.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Access.Contracts/Wrenchwell.Modules.Access.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Identity/Wrenchwell.Modules.Identity.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Identity.Contracts/Wrenchwell.Modules.Identity.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Mobile/Wrenchwell.Modules.Mobile.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Tenancy/Wrenchwell.Modules.Tenancy.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Tenancy.Contracts/Wrenchwell.Modules.Tenancy.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Hosting/Wrenchwell.Hosting.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Scheduling/Wrenchwell.Modules.Scheduling.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Scheduling.Contracts/Wrenchwell.Modules.Scheduling.Contracts.csproj" />
+      <ProjectReference Include="../../src/Wrenchwell.Modules.Retention/Wrenchwell.Modules.Retention.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Retention.Contracts/Wrenchwell.Modules.Retention.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Rules/Wrenchwell.Modules.Rules.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Rules.Contracts/Wrenchwell.Modules.Rules.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Exports/Wrenchwell.Modules.Exports.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Exports.Contracts/Wrenchwell.Modules.Exports.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Files/Wrenchwell.Modules.Files.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Files.Contracts/Wrenchwell.Modules.Files.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Notifications/Wrenchwell.Modules.Notifications.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Notifications.Contracts/Wrenchwell.Modules.Notifications.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Operations/Wrenchwell.Modules.Operations.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Operations.Contracts/Wrenchwell.Modules.Operations.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Assets/Wrenchwell.Modules.Assets.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Assets.Contracts/Wrenchwell.Modules.Assets.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Labels/Wrenchwell.Modules.Labels.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Labels.Contracts/Wrenchwell.Modules.Labels.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Work.Contracts/Wrenchwell.Modules.Work.Contracts.csproj" />
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Work/Wrenchwell.Modules.Work.csproj" />
+    <!-- Run 5 R1a (INV-01-AC6, CO-1-AC5): StockMath and InventoryEvents; the project is created by the Developer in R1a -->
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Inventory.Contracts/Wrenchwell.Modules.Inventory.Contracts.csproj" />
+    <!-- Run 6 R1a: the reporting registries (ReportingEvents, ReportingErrors, ReportingEntityTypes) -->
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Reporting.Contracts/Wrenchwell.Modules.Reporting.Contracts.csproj" />
+    <!-- Run 14 R1 (QA H5, REF-03, REF-07, REF-09): the pure refrigerant helpers (RefrigerantQuantity, ApplianceAdvisoryRules, ApplianceCompletenessRules, ProvisionalClockStates) -->
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Refrigerant/Wrenchwell.Modules.Refrigerant.csproj" />
+    <!-- Run 16 R1 (QA, INV-14a): FifoMath lives in the Inventory module; Run16FifoMathTests loads it by name (the reference copies the assembly) -->
+    <ProjectReference Include="../../src/Wrenchwell.Modules.Inventory/Wrenchwell.Modules.Inventory.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Run 15 K (FX15-13): the RFH3 decision counter's classifier, shared with the integration test that counts with it -->
+    <Compile Include="../Wrenchwell.Tests.Integration/Run12/RFH3CommandClassifier.cs" Link="Run15/RFH3CommandClassifier.cs" />
+    <!-- Run 18 R2 (F1964): the in-process FAKE Azure Blob and S3 endpoints, shared with the integration tests that use them -->
+    <Compile Include="../Wrenchwell.Tests.Integration/Run18/Run18RoundR2Fakes.cs" Link="Run18/Run18RoundR2Fakes.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Run 4 R1a, PEN-01-AC1: the ComputeDue table is data read by ClockComputeDueTests (a changed row changes the result, no code change) -->
+    <Content Include="Run4/Data/clock_due_cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Run 4 R2, PMS-02/03/07/15: the PmCalendar due table is data read by PmCalendarTests -->
+    <Content Include="Run4/Data/pm_due_cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Run 9 R1a, PEN-06-AC1 / PEN-08-AC4 / PEN-09: golden vectors per calculation version, read by Run9/CalculationGoldenVectorTests -->
+    <Content Include="Run9/Data/calc_*_v*.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Run 9 R1b, PEN-02/03/04 (D31): hour, minimum-wait and pause tables read by Run9/ClockInstantMathTests -->
+    <Content Include="Run9/Data/clock_*_cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Run 12 R1b (SAF-14, SAF-15): QA fixture pack files read by Run12/PackManifestValidatorTests (fixtures, never shipped content) -->
+    <Content Include="Run12/Data/*.pack.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="common-passwords.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Fido2" />
+    <PackageReference Include="ITfoxtec.Identity.Saml2" />
+    <PackageReference Include="QRCoder" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../Wrenchwell.SharedKernel/Wrenchwell.SharedKernel.csproj" />
+    <ProjectReference Include="../Wrenchwell.Data/Wrenchwell.Data.csproj" />
+    <ProjectReference Include="../Wrenchwell.Packs.Contracts/Wrenchwell.Packs.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Identity.Contracts/Wrenchwell.Modules.Identity.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Audit.Contracts/Wrenchwell.Modules.Audit.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Access.Contracts/Wrenchwell.Modules.Access.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Tenancy.Contracts/Wrenchwell.Modules.Tenancy.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Retention.Contracts/Wrenchwell.Modules.Retention.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Config.Contracts/Wrenchwell.Modules.Config.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Notifications.Contracts/Wrenchwell.Modules.Notifications.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Operations.Contracts/Wrenchwell.Modules.Operations.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Labels.Contracts/Wrenchwell.Modules.Labels.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Files.Contracts/Wrenchwell.Modules.Files.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Mobile.Contracts/Wrenchwell.Modules.Mobile.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Imports.Contracts/Wrenchwell.Modules.Imports.Contracts.csproj" />
+    <!-- Run 12 R3 (SAF-31-AC2): the review task completion hook (IReviewTaskCompletedHook) writes the deviation retraining record -->
+    <ProjectReference Include="../Wrenchwell.Modules.Work.Contracts/Wrenchwell.Modules.Work.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Reporting.Contracts/Wrenchwell.Modules.Reporting.Contracts.csproj" />
+  </ItemGroup>
+</Project>

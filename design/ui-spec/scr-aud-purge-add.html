@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- ROUTE: /records/purge/new -->
+<!-- SCREEN: SCR-AUD-011 scr-aud-purge-add | add | ADM C -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New purge policy - Wrenchwell mockup scr-aud-purge-add</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-aud-purge-add" data-screen-no="SCR-AUD-011" data-module="aud" data-route="/records/purge/new" data-kind="add">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Records" data-group="admin"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-aud-purge-add (SCR-AUD-011)</span>
+    <span><b>Viewing as:</b> Administrator (ADM)</span>
+    <span><b>Route:</b> <code>/records/purge/new</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-aud-policy-list.html">Records</a></li><li aria-current="page">New purge policy</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>New purge policy</h1><p class="ww-sub">Saved as a draft only; preview and approval happen on the policy.</p></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="#">Save as draft</a></div>
+  </div>
+  <div class="mock-aid" role="group" aria-label="Main action variant"><b>Variant for Auditor (AUD):</b> the one main action, disabled, with the reason beside it.
+    <div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-main">Save as draft</button>
+      <p class="ww-why" id="why-main"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for your role. Ask an administrator to create a purge policy.</p></div></div>
+  <p class="ww-asof">Auditor (AUD): cannot reach this screen (permission denied state).</p>
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong><a href="#s-default">default</a><a href="#s-validation">validation</a><a href="#s-conflict">conflict</a><a href="#s-denied">permission denied</a><a href="#s-error">error</a><a href="#s-unsaved">unsaved changes</a><a href="#s-saved">saved (toast)</a>
+  </div>
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+      <form class="ww-form"><div class="ww-field"><label for="org">Organization</label><input class="ww-input" id="org" type="text" value="Example Manufacturing Org" readonly></div><div class="ww-field"><label for="rt">Record type <span class="ww-req">(required)</span></label><select class="ww-select" id="rt"><option>Select a record type</option><option selected>Import batches</option><option>Export manifests</option></select></div><div class="ww-field"><label for="cr">Criteria <span class="ww-req">(required)</span></label><textarea class="ww-textarea" id="cr">Eligible and kept, not held</textarea><span class="ww-hint">Cannot cover unexpired or held records.</span></div><div class="ww-field"><label for="stt">Status</label><input class="ww-input" id="stt" type="text" value="Draft (set on save)" readonly></div><div class="ww-formfoot"><a class="ww-btn ww-btn--primary" href="scr-aud-purge-detail.html">Save as draft</a><a class="ww-btn" href="scr-aud-purge-list.html">Cancel</a><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></div></form>
+    </section>
+
+    <section class="ww-state" id="s-validation" aria-label="State: validation">
+      <div class="ww-state-title">State: validation</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>2 fields need attention</h2><p>Fix the fields marked below.</p></div></div><form class="ww-form"><div class="ww-field"><label for="org">Organization</label><input class="ww-input" id="org" type="text" value="Example Manufacturing Org" readonly></div><div class="ww-field is-invalid"><label for="rt">Record type <span class="ww-req">(required)</span></label><select class="ww-select" id="rt"><option selected>Select a record type</option><option>Import batches</option><option>Export manifests</option></select><span class="ww-error" role="alert">Choose a record type.</span></div><div class="ww-field is-invalid"><label for="cr">Criteria <span class="ww-req">(required)</span></label><textarea class="ww-textarea" id="cr"></textarea><span class="ww-hint">Cannot cover unexpired or held records.</span><span class="ww-error" role="alert">Criteria are required.</span></div><div class="ww-field"><label for="stt">Status</label><input class="ww-input" id="stt" type="text" value="Draft (set on save)" readonly></div><div class="ww-formfoot"><a class="ww-btn ww-btn--primary" href="scr-aud-purge-detail.html">Save as draft</a><a class="ww-btn" href="scr-aud-purge-list.html">Cancel</a><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></div></form>
+    </section>
+
+    <section class="ww-state" id="s-conflict" aria-label="State: conflict">
+      <div class="ww-state-title">State: conflict</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>A purge policy for Import batches already exists</h2><p>PRG-0002 for Import batches was approved by Ada Admin on 2026-10-20. Open it instead or choose another record type.</p><div class="ww-actions"><a class="ww-btn" href="scr-aud-purge-detail.html">Open PRG-0002</a></div></div></div><form class="ww-form"><div class="ww-field"><label for="org">Organization</label><input class="ww-input" id="org" type="text" value="Example Manufacturing Org" readonly></div><div class="ww-field"><label for="rt">Record type <span class="ww-req">(required)</span></label><select class="ww-select" id="rt"><option>Select a record type</option><option selected>Import batches</option><option>Export manifests</option></select></div><div class="ww-field"><label for="cr">Criteria <span class="ww-req">(required)</span></label><textarea class="ww-textarea" id="cr">Eligible and kept, not held</textarea><span class="ww-hint">Cannot cover unexpired or held records.</span></div><div class="ww-field"><label for="stt">Status</label><input class="ww-input" id="stt" type="text" value="Draft (set on save)" readonly></div><div class="ww-formfoot"><a class="ww-btn ww-btn--primary" href="scr-aud-purge-detail.html">Save as draft</a><a class="ww-btn" href="scr-aud-purge-list.html">Cancel</a><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></div></form>
+    </section>
+
+    <section class="ww-state" id="s-denied" aria-label="State: permission denied">
+      <div class="ww-state-title">State: permission denied</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You do not have permission to create purge policies</h2><p>Ask an organization administrator. The attempt was logged.</p></div></div><form class="ww-form"><div class="ww-field"><label for="org">Organization</label><input class="ww-input" id="org" type="text" value="Example Manufacturing Org" readonly></div><div class="ww-field"><label for="rt">Record type <span class="ww-req">(required)</span></label><select class="ww-select" id="rt"><option>Select a record type</option><option selected>Import batches</option><option>Export manifests</option></select></div><div class="ww-field"><label for="cr">Criteria <span class="ww-req">(required)</span></label><textarea class="ww-textarea" id="cr">Eligible and kept, not held</textarea><span class="ww-hint">Cannot cover unexpired or held records.</span></div><div class="ww-field"><label for="stt">Status</label><input class="ww-input" id="stt" type="text" value="Draft (set on save)" readonly></div><div class="ww-formfoot"><button class="ww-btn" type="button" disabled aria-disabled="true">Save as draft</button><span class="ww-btn-why">You do not have permission to create purge policies.</span><a class="ww-btn" href="scr-aud-purge-list.html">Cancel</a><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></div></form>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The purge policy could not be saved</h2><p>Nothing was changed. Your entries are kept. Reference: ERR-A41C.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+    <section class="ww-state" id="s-unsaved" aria-label="State: unsaved changes">
+      <div class="ww-state-title">State: unsaved changes (leaving the form after editing)</div>
+      <p><span class="ww-dirty"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></p>
+      <div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-label="Leave this page? (sample)"><h2>Leave this page?</h2><p>Your changes will be lost.</p><div class="ww-dialog-actions"><button type="button" class="ww-btn ww-btn--primary">Keep editing</button><button type="button" class="ww-btn ww-btn--danger">Leave and discard</button></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-saved" aria-label="State: saved">
+      <div class="ww-state-title">State: saved (toast; no Undo because this action is not reversed from the toast)</div>
+      <div class="ww-toastregion is-static"><div class="ww-toast" role="status"><span>Purge policy PRG-0004 saved as a draft.</span></div></div>
+    </section>
+
+  </div>
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

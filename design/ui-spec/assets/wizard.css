@@ -1,0 +1,211 @@
+/* Wrenchwell wizard.css - wizard and status-tracker components for plain-HTML mockups.
+   Governed by Wrenchwell_UI_Standard_v2.md section 10 (Wizard standard, rules W1 to W9) and
+   sections 1 and 1b (tokens). Load AFTER assets/mockups.css:
+     <link rel="stylesheet" href="assets/mockups.css">
+     <link rel="stylesheet" href="assets/wizard.css">
+   Components:
+     .wz-steps     step indicator (10.2): number, label, state word, icon; aria-current="step";
+                   phone collapse to "Step 2 of 5: label" with an expandable list
+     .wz-bar       action bar (10.3): Cancel (secondary), Back, primary; phone bottom bar, 48px
+     .wz-errsum    error summary above the form after a failed Next (10.3)
+     .wz-summary   summary step with one Change link per step (10.6)
+     .wz-confirm   confirmation view after commit (10.6)
+     .wz-draft     list badge "Draft - step 3 of 5" with Resume (10.4)
+     .wz-tracker   read-only status tracker (10.8), same visual as the indicator, no navigation
+     .mock-aid     design aid shown only in mockups (9.9: never in the built app)
+   Icons are inline SVG in the HTML (24px grid, stroke, aria-hidden); this file loads nothing
+   from the network and uses no data URIs.
+   Status is never colour alone: every state has an icon AND a state word. */
+
+/* ---------- tokens: light (section 1) ---------- */
+:root{
+  --ww-font:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;
+  --ww-brand:#C7C4F0; --ww-brand-dark:#2A2970; --ww-brand-strong:#3F3D9E; --ww-tint:#F1F0FB; --ww-nav-active:#D9D6F6;
+  --ww-page:#FAFAFD; --ww-surface:#FFFFFF; --ww-sidebar:#E9E7F8; --ww-border:#DCDCE4; --ww-control-border:#6E6C9A;
+  --ww-ink:#1F1F2E; --ww-mid:#4B4B60; --ww-muted:#62627A;
+  --ww-success:#1E7A45; --ww-warning:#9A4F00; --ww-danger:#B3261E; --ww-info:#1F5FA8;
+  --ww-chip-success-fg:#14532D; --ww-chip-success-bg:#DDF3E4;
+  --ww-chip-warning-fg:#6B3A00; --ww-chip-warning-bg:#FFF0D1;
+  --ww-chip-danger-fg:#7A1712;  --ww-chip-danger-bg:#FBDDDA;
+  --ww-chip-info-fg:#17497F;    --ww-chip-info-bg:#DCEAFB;
+  --ww-chip-neutral-fg:#3C3C52; --ww-chip-neutral-bg:#ECECF3;
+  --ww-focus:#2A2970;
+  /* primary button: pastel fill with brand-dark text and visible control border (section 1) */
+  --wz-primary-bg:#C7C4F0; --wz-primary-fg:#2A2970; --wz-primary-hover:#D9D6F6;
+}
+
+/* ---------- tokens: dark (section 1b), same --ww-* names, swapped under .ww-dark ---------- */
+.ww-dark{
+  --ww-brand:#2C2766; --ww-brand-dark:#D4CFFF; --ww-brand-strong:#B9B2FF; --ww-tint:#241F52; --ww-nav-active:#34306F;
+  --ww-page:#141232; --ww-surface:#1B1840; --ww-sidebar:#1E1A46; --ww-border:#3A3578; --ww-control-border:#8C86C9;
+  --ww-ink:#EDEBFF; --ww-mid:#D2CEF5; --ww-muted:#B6B0E6;
+  --ww-success:#6FD39A; --ww-warning:#F2B65C; --ww-danger:#FF8A80; --ww-info:#8DB8FF;
+  --ww-chip-success-fg:#C9F3D8; --ww-chip-success-bg:#1E4D33;
+  --ww-chip-warning-fg:#FFEDA8; --ww-chip-warning-bg:#5A4A12;
+  --ww-chip-danger-fg:#FFD2CC;  --ww-chip-danger-bg:#5E2424;
+  --ww-chip-info-fg:#CFE2FF;    --ww-chip-info-bg:#1F3C6E;
+  --ww-chip-neutral-fg:#E3E1F5; --ww-chip-neutral-bg:#3A3758;
+  --ww-focus:#D4CFFF;
+  /* dark primary button: text #141232 on brand-strong #B9B2FF (9.36), section 1b */
+  --wz-primary-bg:#B9B2FF; --wz-primary-fg:#141232; --wz-primary-hover:#D4CFFF;
+  color-scheme:dark;
+}
+.ww-dark body,body.ww-dark{background:var(--ww-page);color:var(--ww-ink)}
+
+/* ---------- wizard frame (container for the phone collapse) ---------- */
+.wz-frame{container-type:inline-size;container-name:wz}
+.wz-frame.is-phone{max-width:375px;margin-inline:auto;border:1px dashed var(--ww-control-border);border-radius:var(--ww-r2,10px);padding:12px;background:var(--ww-page)}
+.wz-view[hidden]{display:none!important}
+.wz-steph{margin:0 0 12px;font-size:18px;color:var(--ww-brand-dark)}
+.wz-steph:focus{outline:2px solid var(--ww-focus);outline-offset:2px}
+.wz-steph .wz-stepof{display:block;font-size:14px;font-weight:500;color:var(--ww-mid)}
+
+/* ---------- step indicator (10.2) and status tracker (10.8): shared visual ---------- */
+.wz-steps,.wz-tracker{margin:0 0 16px}
+.wz-steplist{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.wz-step{flex:1 1 150px;min-width:0}
+.wz-step>.wz-step-in,.wz-step>button.wz-step-in{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;width:100%;min-height:56px;padding:8px 12px;border:1px solid var(--ww-border);border-radius:var(--ww-r1,6px);background:var(--ww-surface);color:var(--ww-ink);font-family:var(--ww-font);font-size:15px;line-height:1.3}
+.wz-step>button.wz-step-in{cursor:pointer}
+.wz-step>button.wz-step-in:hover{background:var(--ww-tint)}
+.wz-step>button.wz-step-in:focus-visible{outline:2px solid var(--ww-focus);outline-offset:2px}
+.wz-ico{grid-row:1/3;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%}
+.wz-ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wz-ico svg .wz-fill{fill:currentColor;stroke:none}
+.wz-line1{display:flex;gap:6px;align-items:baseline;min-width:0}
+.wz-num{font-weight:700}
+.wz-num::after{content:"."}
+.wz-label{font-weight:600;overflow-wrap:anywhere}
+.wz-word{font-size:13px;font-weight:600;justify-self:start;padding:0 8px;border-radius:10px}
+.wz-when{grid-column:2;font-size:13px;color:var(--ww-mid)}
+.wz-step.is-done .wz-ico,.wz-step.is-done .wz-word{background:var(--ww-chip-success-bg);color:var(--ww-chip-success-fg)}
+.wz-step.is-current>.wz-step-in{background:var(--ww-nav-active);color:var(--ww-brand-dark);border:2px solid var(--ww-brand-dark)}
+.wz-step.is-current .wz-ico{background:var(--ww-brand-dark);color:var(--ww-nav-active)}
+.wz-step.is-current .wz-word{background:var(--ww-surface);color:var(--ww-brand-dark);border:1px solid var(--ww-brand-dark)}
+.wz-step.is-current .wz-when{color:var(--ww-brand-dark)}
+.wz-step.is-upcoming>.wz-step-in{color:var(--ww-mid)}
+.wz-step.is-upcoming .wz-ico{color:var(--ww-control-border);border:0}
+.wz-step.is-upcoming .wz-word{color:var(--ww-mid);background:transparent;padding:0}
+.wz-step.is-attention>.wz-step-in{border:2px solid var(--ww-warning)}
+.wz-step.is-attention .wz-ico,.wz-step.is-attention .wz-word{background:var(--ww-chip-warning-bg);color:var(--ww-chip-warning-fg)}
+.wz-step.is-notneeded>.wz-step-in{color:var(--ww-mid);border-style:dashed}
+.wz-step.is-notneeded .wz-ico,.wz-step.is-notneeded .wz-word{background:var(--ww-chip-neutral-bg);color:var(--ww-chip-neutral-fg)}
+.wz-step.is-stopped>.wz-step-in{border:2px solid var(--ww-danger)}
+.wz-step.is-stopped .wz-ico,.wz-step.is-stopped .wz-word{background:var(--ww-chip-danger-bg);color:var(--ww-chip-danger-fg)}
+
+/* phone collapse: "Step 2 of 5: label" with an expandable list (button with aria-expanded) */
+.wz-phoneline{display:none}
+.wz-phoneline button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:8px 12px;border:2px solid var(--ww-brand-dark);border-radius:var(--ww-r1,6px);background:var(--ww-nav-active);color:var(--ww-brand-dark);font-family:var(--ww-font);font-weight:600;font-size:16px;cursor:pointer}
+.wz-phoneline button:focus-visible{outline:2px solid var(--ww-focus);outline-offset:2px}
+.wz-phoneline svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wz-phoneline button[aria-expanded="true"] svg{transform:rotate(180deg)}
+@container wz (max-width:480px){
+  .wz-steps .wz-phoneline{display:block}
+  .wz-steps .wz-steplist{display:none;flex-direction:column;margin-top:8px}
+  .wz-steps.is-open .wz-steplist{display:flex}
+  .wz-tracker .wz-steplist{flex-direction:column}
+  .wz-step{flex:1 1 auto}
+}
+@media (max-width:600px){
+  .wz-steps .wz-phoneline{display:block}
+  .wz-steps .wz-steplist{display:none;flex-direction:column;margin-top:8px}
+  .wz-steps.is-open .wz-steplist{display:flex}
+  .wz-tracker .wz-steplist{flex-direction:column}
+}
+
+/* ---------- action bar (10.3): Cancel, Back, primary ---------- */
+.wz-bar{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-top:16px;padding:12px 0;border-top:1px solid var(--ww-border)}
+.wz-bar .wz-bar-end{display:flex;flex-wrap:wrap;gap:8px;margin-inline-start:auto;align-items:flex-start}
+.wz-bar .ww-btn{min-height:44px}
+.wz-bar .wz-primary-wrap{display:flex;flex-direction:column;align-items:flex-end;max-width:36ch}
+.ww-btn--primary{background:var(--wz-primary-bg);color:var(--wz-primary-fg);border-color:var(--ww-control-border)}
+.ww-btn--primary:hover{background:var(--wz-primary-hover)}
+.ww-dark .ww-btn{background:var(--ww-surface);color:var(--ww-brand-dark);border-color:var(--ww-control-border)}
+.ww-dark .ww-btn--primary{background:var(--wz-primary-bg);color:var(--wz-primary-fg)}
+.ww-dark .ww-btn[disabled],.ww-dark .ww-btn[aria-disabled="true"]{background:var(--ww-tint);color:var(--ww-mid);border-color:var(--ww-border)}
+.wz-why{display:flex;gap:6px;align-items:flex-start;font-size:14px;color:var(--ww-mid);margin-top:4px;text-align:start}
+.wz-why svg{width:16px;height:16px;flex:none;margin-top:2px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@container wz (max-width:480px){
+  .wz-bar{position:sticky;bottom:0;z-index:5;background:var(--ww-surface);padding:8px;margin-inline:-12px;border-top:1px solid var(--ww-control-border)}
+  .wz-bar .ww-btn{min-height:48px;font-size:18px}
+  .wz-bar .wz-bar-end{margin-inline-start:0;flex:1 1 100%}
+  .wz-bar .wz-bar-end>*{flex:1 1 0}
+  .wz-bar .wz-primary-wrap{align-items:stretch;max-width:none}
+}
+@media (max-width:600px){
+  .wz-bar{position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--ww-surface);padding:8px;margin:0;border-top:1px solid var(--ww-control-border)}
+  .wz-bar .ww-btn{min-height:48px;font-size:18px}
+  .wz-bar .wz-bar-end{margin-inline-start:0;flex:1 1 100%}
+  .wz-bar .wz-bar-end>*{flex:1 1 0}
+  .wz-frame{padding-bottom:120px}
+}
+
+/* ---------- error summary after a failed Next (takes focus) ---------- */
+.wz-errsum{border:1px solid var(--ww-danger);border-inline-start-width:6px;border-radius:var(--ww-r1,6px);background:var(--ww-chip-danger-bg);color:var(--ww-chip-danger-fg);padding:12px 16px;margin-bottom:16px}
+.wz-errsum:focus{outline:2px solid var(--ww-focus);outline-offset:2px}
+.wz-errsum h3{color:inherit;margin:0 0 4px;font-size:16px;display:flex;gap:8px;align-items:center}
+.wz-errsum svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wz-errsum ul{margin:0;padding-inline-start:20px}
+.wz-errsum a{color:inherit;font-weight:600}
+
+/* ---------- summary step with Change links (10.6) ---------- */
+.wz-summary{display:grid;gap:12px;margin:0 0 16px}
+.wz-sumsec{background:var(--ww-surface);border:1px solid var(--ww-border);border-radius:var(--ww-r2,10px);padding:12px 16px}
+.wz-sumhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.wz-sumhead h3{margin:0;font-size:16px;color:var(--ww-brand-dark)}
+.wz-change{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 8px;color:var(--ww-brand-strong);font-weight:600}
+.wz-sumsec dl{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:4px 16px;margin:0}
+.wz-sumsec dt{color:var(--ww-mid);font-size:14px}
+.wz-sumsec dd{margin:0;color:var(--ww-ink);overflow-wrap:anywhere}
+.wz-sumsec.is-notneeded{border-style:dashed}
+.wz-willhappen{display:flex;gap:8px;align-items:flex-start;background:var(--ww-tint);border-inline-start:4px solid var(--ww-brand-strong);border-radius:var(--ww-r1,6px);padding:12px 16px;margin:0 0 8px;color:var(--ww-ink);max-width:110ch}
+.wz-willhappen svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--ww-brand-strong);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@container wz (max-width:480px){.wz-sumsec dl{grid-template-columns:1fr}}
+
+/* ---------- confirmation view after commit (10.6) ---------- */
+.wz-confirm{background:var(--ww-surface);border:1px solid var(--ww-border);border-inline-start:6px solid var(--ww-success);border-radius:var(--ww-r2,10px);padding:16px 20px;margin-bottom:16px}
+.wz-confirm h2{display:flex;gap:10px;align-items:center;margin:0 0 8px}
+.wz-confirm h2 .wz-ico{background:var(--ww-chip-success-bg);color:var(--ww-chip-success-fg)}
+.wz-confirm .wz-recno{font-size:20px;font-weight:700;color:var(--ww-brand-strong)}
+.wz-confirm h3{font-size:16px;margin:12px 0 4px}
+.wz-confirm ul{margin:0 0 12px;padding-inline-start:20px}
+
+/* ---------- list badge: Draft - step 3 of 5, with Resume (10.4) ---------- */
+.wz-draft{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:12px;font-size:13px;font-weight:600;white-space:nowrap;background:var(--ww-chip-neutral-bg);color:var(--ww-chip-neutral-fg)}
+.wz-draft svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wz-draftrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+
+/* ---------- status tracker (10.8): read-only, no navigation ---------- */
+.wz-tracker .wz-step>.wz-step-in{cursor:default}
+.wz-tracker-cap{font-size:14px;color:var(--ww-mid);margin:0 0 6px}
+
+/* ---------- dialog inside a mockup (uses mockups.css .ww-scrim/.ww-dialog) ---------- */
+.ww-dark .ww-dialog,.ww-dark .ww-card{background:var(--ww-surface);color:var(--ww-ink)}
+.ww-dark .ww-input,.ww-dark .ww-select,.ww-dark .ww-textarea{background:var(--ww-surface);color:var(--ww-ink);border-color:var(--ww-control-border)}
+
+/* ---------- design aid: mockups only, never in the built app (9.9) ---------- */
+.mock-aid{border:2px dashed var(--ww-control-border);border-radius:var(--ww-r1,6px);background:var(--ww-tint);color:var(--ww-ink);padding:8px 12px;margin:0 0 16px;font-size:14px}
+.mock-aid .mock-aid-title{font-weight:700;color:var(--ww-brand-dark);margin:0 0 4px}
+.mock-aid p{margin:0 0 4px}
+.mock-aid .mock-aid-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.mock-aid .mock-aid-bar button{font:inherit;font-size:14px;min-height:32px;padding:0 12px;border:1px solid var(--ww-control-border);border-radius:16px;background:var(--ww-surface);color:var(--ww-brand-dark);cursor:pointer}
+.mock-aid .mock-aid-bar button[aria-pressed="true"]{background:var(--ww-nav-active);font-weight:700;border-color:var(--ww-brand-dark)}
+.mock-aid .mock-aid-bar button:focus-visible{outline:2px solid var(--ww-focus);outline-offset:2px}
+.mock-aid-planned{display:flex;gap:8px;align-items:center;font-size:16px;font-weight:700;color:var(--ww-chip-info-fg);background:var(--ww-chip-info-bg);border:1px solid var(--ww-info);border-radius:var(--ww-r1,6px);padding:8px 12px;margin:0 0 8px}
+.mock-aid-planned svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+@media print{.mock-aid,.wz-bar,.wz-phoneline{display:none!important}}
+@media (prefers-reduced-motion:reduce){.wz-phoneline svg{transition:none}}
+
+/* ===== Contrast pairs used (all from Wrenchwell_UI_Standard_v2.md tables, section 1 and 1b) =====
+ Light: ink on white 16.23; mid on white 8.49, on page 8.15, on tint 7.52; brand-dark on nav-active 9.03;
+   nav-active dot on brand-dark circle 9.03 (non-text); brand-dark on white 12.73; brand-strong on white 8.85,
+   on tint 7.84; chip pairs success 7.82, warning 8.36, danger 8.40, neutral 9.11, info 7.49;
+   control-border on white 4.91 (upcoming icon, non-text); warning #9A4F00 on white 6.01 (attention border);
+   danger #B3261E on white 6.54 (stopped border, error summary border); success on white 5.35 (confirm bar);
+   primary button brand-dark on brand 7.63; focus ring #2A2970 on white 12.73.
+ Dark: ink on surface 14.33; mid on surface 11.10, page 11.95, tint 9.97; brand-dark on active 7.88;
+   brand-dark on surface 11.32; brand-strong on surface 8.69, tint 7.81; chip pairs success 7.99,
+   warning 7.40, danger 8.75, info 8.28, neutral 8.76; control-border on surface 5.09, page 5.48, tint 4.57;
+   warning on surface 9.29; danger on surface 7.35; success on surface 9.16; info on surface 8.34;
+   primary #141232 on #B9B2FF 9.36; focus ring #D4CFFF on surface 11.32.
+ No pairing outside those tables is used. */

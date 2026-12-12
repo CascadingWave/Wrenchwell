@@ -1,0 +1,26 @@
+# Wrenchwell gitleaks configuration (Run 20 triage, 2026-12-12).
+# Full tree (34 findings) and full history (48 findings) were reviewed: all are hashes, test fixtures, documentation
+# examples or the public Azure built-in role id; no real credential was found.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Reviewed false positives"
+paths = [
+  '''backend/tests/Wrenchwell\.Tests\.Structural/migrations\.lock\.json''',
+  '''backend/src/Wrenchwell\.Data/Seed/system-seed\.json''',
+  '''backend/src/Wrenchwell\.Hosting/KeyRingProtection\.cs''',
+  '''deploy/azure/modules/.*\.bicep''',
+  '''docs/requirements/entries/.*\.md''',
+  '''design/ui-spec/.*\.html''',
+  '''backend/tests/.*''',
+  '''mobile/src/.*/__tests__/.*''',
+  '''docs/prebuild/.*''',
+]
+regexes = [
+  '''4633458b-17de-408a-b874-0445c86b69e6''',
+  '''whsec_7F3C1A9E5D22B6048A1C9D3EQ4PLMN2X''',
+  '''AKIA[A-Z]{16}''',
+  '''AKIAIOSFODNN7EXAMPLE''',
+  '''tokSecret(Inv|Rst)1''',
+]

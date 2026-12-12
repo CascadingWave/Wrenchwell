@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wrenchwell menu icons sample</title>
+<style>
+:root{--ink:#1F1A5C;--head:#C9C3F0;--side:#ECE8F8;--active:#D9D3F5;--page:#F6F4FC;--line:#CFC9EC;--mut:#5A5590}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.4 "Segoe UI",system-ui,sans-serif;padding:24px 16px}
+h1{font-size:20px;margin:0 0 4px}p.lead{margin:0 0 20px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.col h2{font-size:15px;margin:0 0 8px;color:var(--mut);font-weight:600}
+.nav{width:250px;background:var(--side);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.brand{background:var(--head);padding:16px 14px;font-weight:700;font-size:18px}
+.nav ul{list-style:none;margin:0;padding:6px 0}
+.nav li a{display:flex;align-items:center;gap:11px;padding:10px 16px;color:var(--ink);text-decoration:none;font-weight:600}
+.nav li.sub a{padding:8px 16px 8px 26px;font-weight:400;font-size:14.5px}
+.nav li.on a{background:var(--active);font-weight:600;box-shadow:inset 4px 0 0 #6B5FD6}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sub .ic{width:18px;height:18px}
+.tint{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;flex:none}
+.t1{background:#D8E8FF}.t2{background:#FFE3C8}.t3{background:#D6F2E0}.t4{background:#F6D9EE}.t5{background:#FFF1B8}.t6{background:#E3DCFF}
+.no-ic a{padding-left:16px}
+.note{max-width:540px;font-size:14px;color:var(--mut);margin-top:6px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></symbol>
+<symbol id="wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 12.6 12.6 21a2.1 2.1 0 0 1-3-3L18 9.6"/><path d="M14.7 6.3L17 4l3 3-2.3 2.3"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+<symbol id="label" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9v6M10 9v6M13 9v6M17 9v6"/></symbol>
+<symbol id="scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M4 12h16"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14 3h-4l-.6 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2L10 21h4l.6-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/></symbol>
+<symbol id="admin" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5a3 3 0 0 1 0 6M18 14c2 .7 3 2.5 3 6"/></symbol>
+<symbol id="sites" viewBox="0 0 24 24"><path d="M3 21V9l6-4v16M9 21V12h6v9M15 21V8l6 3v10M2 21h20"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+</defs></svg>
+
+<h1>Menu icons: sample</h1>
+<p class="lead">Left: today's menu. Right: the same menu with icons. Soft tinted tiles on the main items; simple line icons on the sub-items.</p>
+
+<div class="row">
+<div class="col"><h2>Today</h2>
+<nav class="nav no-ic"><div class="brand">Wrenchwell</div><ul>
+<li><a href="#">Requests</a></li><li><a href="#">Work orders</a></li><li><a href="#">Assets</a></li>
+<li class="sub"><a href="#">Assets</a></li><li class="sub"><a href="#">Locations</a></li><li class="sub"><a href="#">Asset classes</a></li><li class="sub"><a href="#">Transfers</a></li><li class="sub"><a href="#">Data quality</a></li><li class="sub"><a href="#">Labels</a></li><li class="sub"><a href="#">Scan</a></li>
+<li class="sub on"><a href="#">Imports</a></li>
+<li><a href="#">Planned work</a></li><li><a href="#">Parts</a></li><li><a href="#">Reports</a></li><li><a href="#">Admin</a></li>
+<li class="sub"><a href="#">Users and roles</a></li><li class="sub"><a href="#">Sites and settings</a></li><li class="sub"><a href="#">Notification delivery</a></li><li class="sub"><a href="#">Background jobs</a></li>
+</ul></nav></div>
+
+<div class="col"><h2>With icons</h2>
+<nav class="nav"><div class="brand">Wrenchwell</div><ul>
+<li><a href="#"><span class="tint t1"><svg class="ic"><use href="#inbox"/></svg></span>Requests</a></li>
+<li><a href="#"><span class="tint t2"><svg class="ic"><use href="#wrench"/></svg></span>Work orders</a></li>
+<li><a href="#"><span class="tint t3"><svg class="ic"><use href="#box"/></svg></span>Assets</a></li>
+<li class="sub"><a href="#"><svg class="ic"><use href="#box"/></svg>Assets</a></li>
+<li class="sub"><a href="#"><svg class="ic"><use href="#pin"/></svg>Locations</a></li>
+<li class="sub"><a href="#"><svg class="ic"><use href="#tag"/></svg>Asset classes</a></li>
+<li class="sub"><a href="#"><svg class="ic"><use href="#swap"/></svg>Transfers</a></li>
+<li class="sub"><a href="#"><svg class="ic"><use href="#check"/></svg>Data quality</a></li>
+<li class="sub"><a href="#"><svg class="ic"><use href="#label"/></svg>Labels</a></li>
+<li class="sub"><a href="#"><svg class="ic"><use href="#scan"/></svg>Scan</a></li>
+<li class="sub on"><a href="#"><svg class="ic"><use href="#upload"/></svg>Imports</a></li>
+<li><a href="#"><span class="tint t4"><svg class="ic"><use href="#cal"/></svg></span>Planned work</a></li>
+<li><a href="#"><span class="tint t5"><svg class="ic"><use href="#gear"/></svg></span>Parts</a></li>
+<li><a href="#"><span class="tint t6"><svg class="ic"><use href="#chart"/></svg></span>Reports</a></li>
+<li><a href="#"><span class="tint t1"><svg class="ic"><use href="#admin"/></svg></span>Admin</a></li>
+<li class="sub"><a href="#"><svg class="ic"><use href="#users"/></svg>Users and roles</a></li>
+<li class="sub"><a href="#"><svg class="ic"><use href="#sites"/></svg>Sites and settings</a></li>
+<li class="sub"><a href="#"><svg class="ic"><use href="#bell"/></svg>Notification delivery</a></li>
+<li class="sub"><a href="#"><svg class="ic"><use href="#clock"/></svg>Background jobs</a></li>
+</ul></nav></div>
+</div>
+<p class="note">Pastel tiles with dark line icons. Icons here are hand-drawn placeholders; the real build would use one consistent icon set, with a text label always shown (icons never replace the words).</p>
+</body></html>

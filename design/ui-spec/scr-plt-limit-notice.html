@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- ROUTE: (banner on any route) -->
+<!-- SCREEN: SCR-PLT-016 scr-plt-limit-notice | kind: viewer (shared notice) | roles: ANY | Run 2 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limit and restore notices - Wrenchwell mockup scr-plt-limit-notice</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-plt-limit-notice" data-screen-no="SCR-PLT-016" data-module="plt" data-route="(banner on any route)" data-kind="viewer (shared notice)">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="" data-group=""></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-plt-limit-notice (SCR-PLT-016) - Run 2</span>
+  <span><b>Viewing as:</b> Any signed-in person</span>
+  <span><b>Route:</b> <code>(banner on any route)</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-plt-about.html">About</a></li><li aria-current="page">Limit and restore notices</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Limit and restore notices</h1><p class="ww-sub">Friendly 429 notice with the retry time, and the restored-form notice.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-limit">too many requests (429)</a><a href="#s-ready">retry ready</a><a href="#s-signin-limit">sign-in attempts</a><a href="#s-no-retry">no retry time given</a><a href="#s-restored">restored after timeout</a><a href="#s-restore-expired">nothing to restore</a><a href="#s-default">no notice</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-limit" aria-label="State: too many requests (429)">
+<div class="ww-state-title">State: too many requests (429)</div>
+<div class="ww-banner ww-banner--warning" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>You are going a little fast</h2><p>Too many requests came from your organization just now. Try again at 09:41:30 (in 30 seconds). Nothing you entered was lost.</p><div class="ww-actions"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-l">Try again</button><span class="ww-muted" role="status" aria-live="polite">Ready in 30 seconds</span></div></div></div><p class="ww-why" id="why-l"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Unavailable until 09:41:30.</p>
+</section>
+<section class="ww-state" id="s-ready" aria-label="State: retry ready">
+<div class="ww-state-title">State: retry ready</div>
+<div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#8505;</span><div><h2>You can try again now</h2><p>The wait is over.</p><div class="ww-actions"><button class="ww-btn ww-btn--primary" type="button">Try again</button></div></div></div>
+</section>
+<section class="ww-state" id="s-signin-limit" aria-label="State: sign-in attempts">
+<div class="ww-state-title">State: sign-in attempts</div>
+<div class="ww-banner ww-banner--warning" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Too many sign-in attempts from this network</h2><p>Wait until 09:46 CST, then try again. This applies to everyone on this network; your account is not locked.</p></div></div>
+</section>
+<section class="ww-state" id="s-no-retry" aria-label="State: no retry time given">
+<div class="ww-state-title">State: no retry time given</div>
+<div class="ww-banner ww-banner--warning" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Too many requests</h2><p>Wait a minute and try again. Nothing you entered was lost.</p></div></div>
+</section>
+<section class="ww-state" id="s-restored" aria-label="State: restored after timeout">
+<div class="ww-state-title">State: restored after timeout</div>
+<div class="ww-banner ww-banner--success" role="status"><span class="ww-banner-ico" aria-hidden="true">&#10004;</span><div><h2>We restored what you typed</h2><p>Your session timed out and you signed in again. The entries below came back from this browser. Passwords and codes are never saved. Check them, then save.</p><div class="ww-actions"><a class="ww-btn" href="#s-restored">Dismiss</a></div></div></div><div class="ww-card"><h2>Edit location Line 2</h2><form class="ww-form" data-ww-form="plt-restored-demo" aria-label="Edit location" onsubmit="return false"><div class="ww-field"><label for="rn">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="rn" type="text" value="Line 2 (north bay)"></div><div class="ww-field"><label for="rd">Description <span class="ww-muted">(optional)</span></label><textarea class="ww-input" id="rd" rows="5">Second packaging line, moved 2026-10</textarea></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Save</button><a class="ww-btn" href="#s-default">Discard what I typed</a></div></form></div>
+</section>
+<section class="ww-state" id="s-restore-expired" aria-label="State: nothing to restore">
+<div class="ww-state-title">State: nothing to restore</div>
+<div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#8505;</span><div><h2>We could not restore your entries</h2><p>They are kept for 30 minutes and that time has passed, or this is a different browser.</p></div></div>
+</section>
+<section class="ww-state" id="s-default" aria-label="State: no notice">
+<div class="ww-state-title">State: no notice</div>
+<p class="ww-muted">No notice is shown on a normal page.</p>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

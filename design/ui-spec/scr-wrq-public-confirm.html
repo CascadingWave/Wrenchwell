@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- ROUTE: /r/{linkToken}/sent and /confirm/{token} -->
+<!-- SCREEN: scr-wrq-public-confirm | kind: flow | roles: PUB (no account) | requirements: WRQ-02, WRQ-08, WRQ-09, WRQ-12 | permissions: none (public; confirmation token) | Run 3 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report received - Wrenchwell mockup scr-wrq-public-confirm</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-wrq-public-confirm" data-screen-no="SCR-WRQ-PUBLIC-CONFIRM" data-module="wrq" data-route="/r/{linkToken}/sent and /confirm/{token}" data-kind="flow">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-bare ww-phone">
+<header class="ww-top"><a class="ww-brandname" href="#main">Wrenchwell</a><span class="ww-spacer"></span></header>
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-wrq-public-confirm (SCR-WRQ-PUBLIC-CONFIRM) - Run 3</span>
+  <span><b>Viewing as:</b> Public (PUB), not signed in</span>
+  <span><b>Route:</b> <code>/r/{linkToken}/sent and /confirm/{token}</code></span>
+  <span><b>Permission:</b> <code>none (public; confirmation token)</code></span>
+  <span><b>Requirements:</b> WRQ-02, WRQ-08, WRQ-09, WRQ-12</span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-wrq-public-form.html">Report a problem</a></li><li aria-current="page">Report received</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Report received</h1><p class="ww-sub">Shown after sending, and when the email link is opened.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">sent, confirm your email</a><a href="#s-safety">safety concern sent</a><a href="#s-confirmed">email confirmed</a><a href="#s-held">held for approval</a><a href="#s-expired">confirmation link expired</a><a href="#s-ratelimit">too many notices</a><a href="#s-error">error</a><a href="#s-unavailable">unavailable</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: sent, confirm your email"><div class="ww-state-title">State: sent, confirm your email</div><div class="ww-banner ww-banner--success" role="status"><span class="ww-banner-ico" aria-hidden="true">&#10003;</span><div><h2>We have your report</h2><p>Reference <b class="ww-mono">REQ-7K3Q-92</b>. Keep it to check progress.</p></div></div><div class="ww-card"><h2>Confirm your email</h2><p>We sent a confirmation link to <b>a***@example.invalid</b>. Your report waits for a reviewer until you open it.</p><div class="ww-actions"><a class="ww-btn ww-btn--primary" href="scr-wrq-public-status.html">Check progress</a><button class="ww-btn" type="button">Send the link again</button></div><p class="ww-hint">Opening the link works in any browser; you do not need to sign in.</p></div></section>
+<section class="ww-state" id="s-safety" aria-label="State: safety concern sent"><div class="ww-state-title">State: safety concern sent</div><div class="ww-banner ww-banner--success" role="status"><span class="ww-banner-ico" aria-hidden="true">&#10003;</span><div><h2>Reviewers have been told now</h2><p>Your safety concern did not wait for email confirmation. Reference <b class="ww-mono">REQ-7K3Q-93</b>.</p></div></div><div class="ww-banner ww-banner--hold" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9650;</span><div><h2>If someone is in danger now</h2><p>Call your local emergency number. This page is not an emergency line.</p></div></div><div class="ww-actions"><a class="ww-btn ww-btn--primary" href="scr-wrq-public-status.html">Check progress</a></div></section>
+<section class="ww-state" id="s-confirmed" aria-label="State: email confirmed"><div class="ww-state-title">State: email confirmed</div><div class="ww-banner ww-banner--success" role="status"><span class="ww-banner-ico" aria-hidden="true">&#10003;</span><div><h2>Email confirmed</h2><p>Thank you. A reviewer will look at reference <b class="ww-mono">REQ-7K3Q-92</b>. We will email you when its status changes.</p></div></div><div class="ww-actions"><a class="ww-btn ww-btn--primary" href="scr-wrq-public-status.html">Check progress</a></div></section>
+<section class="ww-state" id="s-held" aria-label="State: held for approval"><div class="ww-state-title">State: held for approval</div><div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9432;</span><div><h2>Received and waiting for approval</h2><p>Reference <b class="ww-mono">REQ-7K3Q-94</b>. A reviewer checks reports from new contacts before they enter the queue. You do not need to do anything.</p></div></div></section>
+<section class="ww-state" id="s-expired" aria-label="State: confirmation link expired"><div class="ww-state-title">State: confirmation link expired</div><div class="ww-banner ww-banner--hold" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9650;</span><div><h2>This confirmation link has expired</h2><p>Ask for a new one. Your report was not lost.</p><div class="ww-actions"><button class="ww-btn ww-btn--primary" type="submit">Send a new confirmation link</button></div></div></div></section>
+<section class="ww-state" id="s-ratelimit" aria-label="State: too many notices"><div class="ww-state-title">State: too many notices</div><div class="ww-banner ww-banner--hold" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9650;</span><div><h2>Please wait before asking again</h2><p>We already sent the link a moment ago. Check your spam folder, or try again in 10 minutes.</p></div></div></section>
+<section class="ww-state" id="s-error" aria-label="State: error"><div class="ww-state-title">State: error</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>We could not confirm your email</h2><p>Your entries are still here. Nothing was lost. Reference: ERR-4C21.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div></section>
+<section class="ww-state" id="s-unavailable" aria-label="State: unavailable"><div class="ww-state-title">State: unavailable</div><div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Confirmation is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly.</p></div></div></section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

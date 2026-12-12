@@ -1,0 +1,5 @@
+# Terraform working files of the AWS kit (Run 18): local state and plans hold resource ids; never commit them
+terraform.tfstate
+terraform.tfstate.*
+.terraform/
+*.plan

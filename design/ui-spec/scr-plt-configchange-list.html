@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- ROUTE: /admin/config-changes -->
+<!-- SCREEN: SCR-PLT-005 scr-plt-configchange-list | kind: list-search | roles: ADM V; AUD V -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration change log - Wrenchwell mockup scr-plt-configchange-list</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-plt-configchange-list" data-screen-no="SCR-PLT-005" data-module="plt" data-route="/admin/config-changes" data-kind="list-search">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Sites and settings" data-group="admin"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-plt-configchange-list (SCR-PLT-005)</span>
+    <span><b>Viewing as:</b> Administrator (ADM) or Auditor (AUD), view only</span>
+    <span><b>Route:</b> <code>/admin/config-changes</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-plt-site-list.html">Admin</a></li><li aria-current="page">Configuration change log</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Configuration change log</h1><p class="ww-sub">Read-only log. Old and new values are on the linked audit event. <span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for this role</span></p></div>
+    <div class="ww-mainaction"></div>
+  </div>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default</a><a href="#s-loading">Loading</a><a href="#s-empty">Empty</a><a href="#s-noresults">No results</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a>
+  </div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+<form class="ww-filters" role="search" aria-label="Filter configuration changes"><div class="ww-field ww-search"><label for="q">Search <span class="ww-req">(optional)</span></label><input class="ww-input" id="q" type="search" value=""></div><div class="ww-field"><label for="it">Item type</label><select class="ww-select" id="it"><option>Any</option><option>List value</option><option>Custom field</option><option>Numbering sequence</option><option>Template</option><option>Setting</option></select></div><div class="ww-field"><label for="dr">Date range <span class="ww-req">(optional)</span></label><input class="ww-input" id="dr" value="2026-10-01 to 2026-10-30"></div><button class="ww-btn" type="button">Apply filters</button><div class="ww-savedfilters"><div class="ww-field"><label for="sf">Saved filters</label><select class="ww-select" id="sf"><option>None</option><option>My recent changes</option></select></div><button class="ww-btn" type="button">Save filter</button></div></form><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Configuration changes</caption><thead><tr><th scope="col" aria-sort="ascending"><button type="button">When <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Who <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Item type <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Summary <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Admin note <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col">Audit</th></tr></thead><tbody><tr><td><time datetime="2026-10-29T14:02-05:00" title="2026-10-29 14:02 CDT (America/Chicago)">3 days ago</time></td><td>Ada Admin (Administrator)</td><td>Numbering sequence</td><td>Work order prefix changed</td><td>Aligned with site codes</td><td><a class="ww-btn ww-btn-sm" href="scr-aud-event-detail.html">Open audit event</a></td></tr><tr><td><time datetime="2026-10-27T09:30-05:00" title="2026-10-27 09:30 CDT (America/Chicago)">5 days ago</time></td><td>Ada Admin (Administrator)</td><td>Setting</td><td>Idle timeout changed</td><td>Security review</td><td><a class="ww-btn ww-btn-sm" href="scr-aud-event-detail.html">Open audit event</a></td></tr><tr><td><time datetime="2026-10-20T16:11-05:00" title="2026-10-20 16:11 CDT (America/Chicago)">2026-10-20</time></td><td>Ada Admin (Administrator)</td><td>List value</td><td>Asset status value made inactive</td><td>Unused</td><td><a class="ww-btn ww-btn-sm" href="scr-aud-event-detail.html">Open audit event</a></td></tr></tbody></table><div class="ww-listfoot"><span>Showing 3 of 3 configuration changes</span><span>Times shown in America/Chicago</span><span class="ww-paginator"><span>Items per page: 25</span><span>1 - 3 of 3</span><button class="ww-btn ww-btn-sm" disabled>Previous</button><button class="ww-btn ww-btn-sm" disabled>Next</button></span></div></div>
+    </section>
+
+    <section class="ww-state" id="s-loading" aria-label="State: loading">
+      <div class="ww-state-title">State: loading</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading configuration changes...</div></div>
+    </section>
+
+    <section class="ww-state" id="s-empty" aria-label="State: empty">
+      <div class="ww-state-title">State: empty</div>
+<div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-sliders"/></svg><h2>No configuration changes yet</h2><p>Changes to lists, custom fields, numbering sequences, templates and settings will appear here.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="scr-plt-orgsettings-detail.html">Open organization settings</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-noresults" aria-label="State: no results">
+      <div class="ww-state-title">State: no results</div>
+<div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Search: zzz<button type="button" aria-label="Remove filter Search: zzz"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div><div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-filter"/></svg><h2>No configuration changes match these filters</h2><p>Try fewer filters or a different search.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="#s-default">Clear all filters</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>The configuration change log could not be loaded</h2><p>The request failed. Nothing was changed. Reference: ERR-7F3A.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span>
+  <div><h2>Configuration change log is unavailable</h2><p>The source did not respond. Counts and statuses are not shown because they cannot be confirmed. Try again shortly or contact your administrator. This is not an empty result.</p></div></div>
+    </section>
+
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

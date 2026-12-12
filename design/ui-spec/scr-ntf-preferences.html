@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- ROUTE: /account/notifications -->
+<!-- SCREEN: SCR-NTF-002 scr-ntf-preferences | kind: edit-detail | roles: ANY (own) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notification preferences - Wrenchwell mockup scr-ntf-preferences</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-ntf-preferences" data-screen-no="SCR-NTF-002" data-module="ntf" data-route="/account/notifications" data-kind="edit-detail">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="" data-group="admin"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-ntf-preferences (SCR-NTF-002)</span>
+    <span><b>Viewing as:</b> Planner (PLN); each user edits only their own</span>
+    <span><b>Route:</b> <code>/account/notifications</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-idn-account.html">Account</a></li><li aria-current="page">Notification preferences</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Notification preferences</h1><p class="ww-sub">Your own channels, quiet hours and digest.</p><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="#s-default">Save preferences</a></div>
+  </div>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default</a><a href="#s-loading">Loading</a><a href="#s-notfound">Not found</a><a href="#s-locked">Locked</a><a href="#s-conflict">Conflict</a><a href="#s-unavailable">Unavailable</a><a href="#s-error">Error</a>
+  <a href="#s-saved">Saved and unsaved guard</a></div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+<form class="ww-form ww-form--wide"><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Notification preferences by type</caption><thead><tr><th scope="col">Notification type</th><th scope="col">In-app</th><th scope="col">Email</th><th scope="col">Quiet hours (by day)</th></tr></thead><tbody><tr><td>Asset status</td><td><div class="ww-check"><input type="checkbox" id="a1" checked><label for="a1">In-app</label></div></td><td><div class="ww-check"><input type="checkbox" id="a2" checked><label for="a2">Email</label></div></td><td>Mon-Fri 22:00-06:00</td></tr><tr><td>Transfer approval</td><td><div class="ww-check"><input type="checkbox" id="b1" checked><label for="b1">In-app</label></div></td><td><div class="ww-check"><input type="checkbox" id="b2"><label for="b2">Email</label></div></td><td>Mon-Fri 22:00-06:00</td></tr><tr><td>Emergency</td><td><span class="ww-status ww-status--danger"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Always on</span></td><td><span class="ww-status ww-status--danger"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Always on</span></td><td>Overrides quiet hours</td></tr></tbody></table></div><div class="ww-grid2"><div class="ww-field"><label for="qh">Set quiet hours <span class="ww-req">(optional)</span></label><input class="ww-input" id="qh" type="text" value="Mon-Fri 22:00-06:00; Sat-Sun 22:00-08:00"><span class="ww-hint">Times in your site time zone (America/Chicago)</span></div><div class="ww-field"><label for="dg">Choose digest <span class="ww-req">(optional)</span></label><select class="ww-select" id="dg"><option selected>Immediate</option><option>Daily digest</option></select></div></div><p><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-dots"/></svg>Push: not available in this version</span> Emergency types override quiet hours and cannot be switched off. Preferences are stored on the server and follow you to any device.</p></form><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="button">Save preferences</button><a class="ww-btn" href="scr-ntf-inbox-list.html">Cancel</a></div>
+    </section>
+
+    <section class="ww-state" id="s-loading" aria-label="State: loading">
+      <div class="ww-state-title">State: loading</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading preferences...</div></div>
+    </section>
+
+    <section class="ww-state" id="s-notfound" aria-label="State: not found">
+      <div class="ww-state-title">State: not found</div>
+<div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg><h2>This record does not exist or was removed</h2><p>The preferences record was not found. It may have been removed, or you may not have access to it.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="#s-default">Back to list</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-locked" aria-label="State: locked">
+      <div class="ww-state-title">State: locked</div>
+<div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-s-locked">Save preferences</button><p class="ww-why" id="why-s-locked"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only while your account is locked or deactivated. Contact an administrator.</p></div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span>
+  <div><h2>Read only</h2><p>Preferences cannot be changed while your account is locked or deactivated. Contact an administrator.</p></div></div><form class="ww-form ww-form--wide"><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Notification preferences by type</caption><thead><tr><th scope="col">Notification type</th><th scope="col">In-app</th><th scope="col">Email</th><th scope="col">Quiet hours (by day)</th></tr></thead><tbody><tr><td>Asset status</td><td><div class="ww-check"><input type="checkbox" id="a1" checked disabled><label for="a1">In-app</label></div></td><td><div class="ww-check"><input type="checkbox" id="a2" checked disabled><label for="a2">Email</label></div></td><td>Mon-Fri 22:00-06:00</td></tr><tr><td>Transfer approval</td><td><div class="ww-check"><input type="checkbox" id="b1" checked disabled><label for="b1">In-app</label></div></td><td><div class="ww-check"><input type="checkbox" id="b2" disabled><label for="b2">Email</label></div></td><td>Mon-Fri 22:00-06:00</td></tr><tr><td>Emergency</td><td><span class="ww-status ww-status--danger"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Always on</span></td><td><span class="ww-status ww-status--danger"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Always on</span></td><td>Overrides quiet hours</td></tr></tbody></table></div><div class="ww-grid2"><div class="ww-field"><label for="qh">Set quiet hours <span class="ww-req">(optional)</span></label><input class="ww-input" id="qh" type="text" value="Mon-Fri 22:00-06:00; Sat-Sun 22:00-08:00" disabled><span class="ww-hint">Times in your site time zone (America/Chicago)</span></div><div class="ww-field"><label for="dg">Choose digest <span class="ww-req">(optional)</span></label><select class="ww-select" id="dg" disabled><option selected>Immediate</option><option>Daily digest</option></select></div></div><p><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-dots"/></svg>Push: not available in this version</span> Emergency types override quiet hours and cannot be switched off. Preferences are stored on the server and follow you to any device.</p></form><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="button" disabled>Save preferences</button><a class="ww-btn" href="scr-ntf-inbox-list.html">Cancel</a></div>
+    </section>
+
+    <section class="ww-state" id="s-conflict" aria-label="State: conflict">
+      <div class="ww-state-title">State: conflict</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>This record was changed by someone else</h2><p>You, on another device saved changes at <time datetime="2026-10-30T09:41-05:00" title="2026-10-30 09:41 CDT (America/Chicago)">2 days ago</time>. Your edits were not saved. Reload to see the current values, or overwrite after reviewing what changed.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Reload</a><a class="ww-btn ww-btn--danger" href="#s-default">Overwrite</a></div></div></div><form class="ww-form ww-form--wide"><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Notification preferences by type</caption><thead><tr><th scope="col">Notification type</th><th scope="col">In-app</th><th scope="col">Email</th><th scope="col">Quiet hours (by day)</th></tr></thead><tbody><tr><td>Asset status</td><td><div class="ww-check"><input type="checkbox" id="a1" checked><label for="a1">In-app</label></div></td><td><div class="ww-check"><input type="checkbox" id="a2" checked><label for="a2">Email</label></div></td><td>Mon-Fri 22:00-06:00</td></tr><tr><td>Transfer approval</td><td><div class="ww-check"><input type="checkbox" id="b1" checked><label for="b1">In-app</label></div></td><td><div class="ww-check"><input type="checkbox" id="b2"><label for="b2">Email</label></div></td><td>Mon-Fri 22:00-06:00</td></tr><tr><td>Emergency</td><td><span class="ww-status ww-status--danger"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Always on</span></td><td><span class="ww-status ww-status--danger"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Always on</span></td><td>Overrides quiet hours</td></tr></tbody></table></div><div class="ww-grid2"><div class="ww-field"><label for="qh">Set quiet hours <span class="ww-req">(optional)</span></label><input class="ww-input" id="qh" type="text" value="Mon-Fri 22:00-06:00; Sat-Sun 22:00-08:00"><span class="ww-hint">Times in your site time zone (America/Chicago)</span></div><div class="ww-field"><label for="dg">Choose digest <span class="ww-req">(optional)</span></label><select class="ww-select" id="dg"><option selected>Immediate</option><option>Daily digest</option></select></div></div><p><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-dots"/></svg>Push: not available in this version</span> Emergency types override quiet hours and cannot be switched off. Preferences are stored on the server and follow you to any device.</p></form><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="button">Save preferences</button><a class="ww-btn" href="scr-ntf-inbox-list.html">Cancel</a></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span>
+  <div><h2>Notification preferences is unavailable</h2><p>The source did not respond. Counts and statuses are not shown because they cannot be confirmed. Try again shortly or contact your administrator. This is not an empty result.</p></div></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>The notification preferences could not be loaded</h2><p>The request failed. Nothing was changed. Reference: ERR-7F3A.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+<section class="ww-state" id="s-saved" aria-label="State: saved and unsaved-changes guard">
+      <div class="ww-state-title">State: saved and unsaved-changes guard</div>
+<div class="mock-aid"><div class="ww-toastregion is-static" role="status"><div class="ww-toast"><span>Notification preferences saved.</span></div></div>
+<p><span class="ww-dirty"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></p>
+<div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-label="Leave this page? (sample)"><h2>Leave this page?</h2><p>Your changes will be lost.</p><div class="ww-dialog-actions"><button type="button" class="ww-btn ww-btn--primary">Keep editing</button><button type="button" class="ww-btn ww-btn--danger">Leave and discard</button></div></div></div>
+</div>
+    </section>
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

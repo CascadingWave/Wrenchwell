@@ -1,0 +1,44 @@
+{
+  "pack": { "code": "__PACK__", "name": "QA procedure kind with a revision floor (__PACK__)", "version": "1.0.0", "umbrella": "safety" },
+  "content": {
+    "version": "1",
+    "citation": "starter structure",
+    "effectiveFrom": "2027-01-01",
+    "releasedOn": "2027-01-01",
+    "summary": "QA integration fixture (SAF-19-AC5): a procedure document kind whose revision record type carries a 24-month floor",
+    "document_kinds": [
+      {
+        "code": "__PACK___procedure", "label": "QA controlled procedure", "controlled": true, "approval_required": true, "regulated": true,
+        "signature_meaning": "approved", "retention_record_type": "__PACK___revision", "header_record_type": "__PACK___header",
+        "retraining": { "task_title": "Retraining (QA)", "due_days": 30 },
+        "citation": "none stated"
+      }
+    ],
+    "record_types": [
+      {
+        "code": "__PACK___header", "name": "QA procedure header (__PACK__)", "module": "records", "table": "app.pack_record", "event": "closed",
+        "purge": false, "regulated": true, "pack_code": "__PACK__", "signature_level": "simple",
+        "status_list": [ { "code": "draft", "label": "Draft", "closing": false }, { "code": "approved", "label": "Approved", "closing": true } ],
+        "retention": "none stated"
+      },
+      {
+        "code": "__PACK___revision", "name": "QA procedure revision (__PACK__)", "module": "assets", "table": "app.document_revision", "event": "superseded",
+        "purge": false, "regulated": false,
+        "retention": { "period_value": 24, "period_unit": "month", "basis": "regulation", "citation": "none stated", "floor_value": 24, "floor_unit": "month",
+                       "effective_from": "2027-01-01", "anchor_kind": "own_event" }
+      }
+    ],
+    "record_layouts": [
+      {
+        "record_type_code": "__PACK___header", "layout_version": 1, "citation": "none stated",
+        "fields": [
+          { "code": "identifier", "label": "Procedure identifier", "kind": "text", "required": true, "max_length": 40 }
+        ],
+        "statuses": [
+          { "code": "draft", "label": "Draft", "closing": false, "requires_verb": null },
+          { "code": "approved", "label": "Approved", "closing": true, "requires_verb": "approve" }
+        ]
+      }
+    ]
+  }
+}

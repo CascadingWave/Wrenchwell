@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- ROUTE: /parts/purchase-orders/:id/print -->
+<!-- SCREEN: scr-po-print | kind: print | requirements: INV-24 | roles: ADM; STR; SUP; PLN; AUD | permission: purchasing.view | Run 5 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print view: PO-000012 - Wrenchwell mockup scr-po-print</title>
+<link rel="stylesheet" href="assets/mockups.css">
+<style>
+.pln-tz{font-size:12px;color:var(--ww-mid);border:1px solid var(--ww-border);border-radius:4px;padding:0 4px;margin-left:2px}
+.pln-board{display:grid;grid-template-columns:170px repeat(7,minmax(128px,1fr));border:1px solid var(--ww-border);border-radius:var(--ww-r2);overflow-x:auto;background:var(--ww-surface)}
+.pln-board>div{border-right:1px solid var(--ww-border);border-bottom:1px solid var(--ww-border);padding:6px;min-height:44px;font-size:14px}
+.pln-board .pln-h{background:var(--ww-surface-alt,#f3f2fb);font-weight:700;position:sticky;top:0}
+.pln-board .pln-off{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(120,120,160,.12) 6px 12px)}
+.pln-board .pln-who{font-weight:700}
+.pln-card{border:1px solid var(--ww-border);border-left:4px solid var(--ww-brand-strong,#4a47a3);border-radius:6px;padding:4px 6px;margin:4px 0;background:var(--ww-surface)}
+.pln-card .ww-btn{min-height:28px;padding:2px 8px;font-size:13px;margin-top:4px}
+.pln-cap{display:block;font-size:12px;color:var(--ww-mid)}
+.pln-daylist{display:none}
+.pln-frozen{background:rgba(120,120,160,.08)}
+@media (max-width:759px){.pln-board{display:none}.pln-daylist{display:block}}
+</style></head>
+<body data-screen="scr-po-print" data-module="po" data-route="/parts/purchase-orders/:id/print" data-kind="print">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Purchase orders" data-group="parts"></div><script src="assets/shell.js"></script>
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-po-print - Run 5</span>
+  <span><b>Viewing as:</b> Storeroom clerk (STR)</span>
+  <span><b>Route:</b> <code>/parts/purchase-orders/:id/print</code></span>
+  <span><b>Permission:</b> <code>purchasing.view</code></span>
+  <span><b>Requirements:</b> INV-24</span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-ven-list.html">Parts</a></li><li><a href="scr-po-list.html">Purchase orders</a></li><li><a href="scr-po-detail.html">PO-000012</a></li><li aria-current="page">Print view</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Print view: PO-000012</h1><p class="ww-sub">Print-ready order sheet. Wrenchwell does not send orders to vendors; record the send on the order.</p></div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="submit">Print</button><a class="ww-btn" href="scr-po-detail.html">Back to order</a></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default (print-ready)</a><a href="#s-draft">Draft watermark</a><a href="#s-cancelled">Cancelled order</a><a href="#s-denied">Denied</a><a href="#s-loading">Loading</a><a href="#s-unavailable">Unavailable</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: Default (print-ready)"><div class="ww-state-title">State: Default (print-ready)</div><p class="ww-hint ww-noprint">Use the browser print command. Menu, filters and mockup notes are hidden when printed.</p><article class="ww-card" aria-label="Purchase order PO-000012" style="background:#fff;color:#000"><h2 style="margin-top:0">Purchase order PO-000012 <span class="ww-muted" style="font-size:14px">Revision 2</span></h2><div class="ww-grid2"><div><p><b>Vendor</b><br>Delta Bearing &amp; Seal Supply<br>1200 Harbor Road, Suite 4<br>Houston TX 77002<br>Attn: Rhonda Pike, 555-0141</p></div><div><p><b>Ship to</b><br>Northgate Plant, Main storeroom<br>Order date 2026-11-03 (CT)<br>Expected 2026-11-14<br>Terms Net 30</p></div></div><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Order lines</caption><thead><tr><th scope="col">Line</th><th scope="col">Part no.</th><th scope="col">Vendor part no.</th><th scope="col">Description</th><th scope="col">Quantity</th><th scope="col">Unit</th><th scope="col">Unit price (USD)</th><th scope="col">Total (USD)</th></tr></thead><tbody><tr><td>1</td><td>SK-20</td><td>DBS-4471</td><td>Seal kit</td><td>10</td><td>Each</td><td>18.5000</td><td>185.00</td></tr><tr><td>2</td><td>BRG-6205</td><td>DB-6205-2RS</td><td>Bearing 6205</td><td>8</td><td>Each</td><td>6.4000</td><td>51.20</td></tr><tr><td>3</td><td>HH-12</td><td>GCH-HH12</td><td>Hydraulic hose 12 in</td><td>4</td><td>Each</td><td>5.3200</td><td>21.28</td></tr><tr><td></td><td></td><td></td><td>Tax</td><td></td><td></td><td></td><td>0.00</td></tr></tbody></table><div class="ww-listfoot"><span>Total 257.78 USD</span><span>Dates shown in the site time zone, America/Chicago (CT)</span><span class="ww-paginator"><span>Items per page: 25</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div></div><p>Requested by Sam Storeroom. Approved by Gwen Approver 2026-11-03. Reference work order WO-2026-000445.</p></article></section>
+<section class="ww-state" id="s-draft" aria-label="State: Draft watermark"><div class="ww-state-title">State: Draft watermark</div><div class="ww-banner ww-banner--hold" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9650;</span><div><h2>PO-000013 is a Draft</h2><p>The print view is marked DRAFT until the order is approved.</p></div></div><article data-draft="true" class="ww-card" aria-label="Purchase order PO-000013" style="background:#fff;color:#000"><h2 style="margin-top:0">Purchase order PO-000013 <span class="ww-muted" style="font-size:14px">Revision 0</span></h2><div class="ww-grid2"><div><p><b>Vendor</b><br>Delta Bearing &amp; Seal Supply<br>1200 Harbor Road, Suite 4<br>Houston TX 77002<br>Attn: Rhonda Pike, 555-0141</p></div><div><p><b>Ship to</b><br>Northgate Plant, Main storeroom<br>Order date 2026-11-03 (CT)<br>Expected 2026-11-14<br>Terms Net 30</p></div></div><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Order lines</caption><thead><tr><th scope="col">Line</th><th scope="col">Part no.</th><th scope="col">Vendor part no.</th><th scope="col">Description</th><th scope="col">Quantity</th><th scope="col">Unit</th><th scope="col">Unit price (USD)</th><th scope="col">Total (USD)</th></tr></thead><tbody><tr><td>1</td><td>SK-20</td><td>DBS-4471</td><td>Seal kit</td><td>10</td><td>Each</td><td>18.5000</td><td>185.00</td></tr><tr><td>2</td><td>BRG-6205</td><td>DB-6205-2RS</td><td>Bearing 6205</td><td>8</td><td>Each</td><td>6.4000</td><td>51.20</td></tr><tr><td>3</td><td>HH-12</td><td>GCH-HH12</td><td>Hydraulic hose 12 in</td><td>4</td><td>Each</td><td>5.3200</td><td>21.28</td></tr><tr><td></td><td></td><td></td><td>Tax</td><td></td><td></td><td></td><td>0.00</td></tr></tbody></table><div class="ww-listfoot"><span>Total 257.78 USD</span><span>Dates shown in the site time zone, America/Chicago (CT)</span><span class="ww-paginator"><span>Items per page: 25</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div></div><p>Requested by Sam Storeroom. Approved by Gwen Approver 2026-11-03. Reference work order WO-2026-000445.</p></article></section>
+<section class="ww-state" id="s-cancelled" aria-label="State: Cancelled order"><div class="ww-state-title">State: Cancelled order</div><div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>PO-000009 is Cancelled</h2><p>The print view shows CANCELLED across the sheet. Do not send it.</p></div></div></section>
+<section class="ww-state" id="s-denied" aria-label="State: Denied"><div class="ww-state-title">State: Denied</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You do not have access to this purchase order</h2><p>This needs the permission <code>purchasing.view</code>. Ask an administrator to grant it. Nothing was changed.</p></div></div></section>
+<section class="ww-state" id="s-loading" aria-label="State: Loading"><div class="ww-state-title">State: Loading</div><div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading the print view...</div></div></section>
+<section class="ww-state" id="s-unavailable" aria-label="State: Unavailable"><div class="ww-state-title">State: Unavailable</div><div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>The print view is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly.</p></div></div></section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Dates in the site time zone (Northgate Plant, America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

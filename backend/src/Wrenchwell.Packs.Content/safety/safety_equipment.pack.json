@@ -1,0 +1,625 @@
+{
+  "pack": {
+    "code": "safety_equipment",
+    "name": "Equipment and operators (powered trucks and overhead cranes)",
+    "version": "1.0.0",
+    "umbrella": "safety"
+  },
+  "content": {
+    "version": "3",
+    "citation": "Wrenchwell starter structure; each item names its own reference or none stated",
+    "effectiveFrom": "2026-11-16",
+    "releasedOn": "2026-11-18",
+    "summary": "Structure only: powered truck and overhead crane asset classes, the truck pre-use starter, crane tier templates and the return confirmation, PM definitions, operator, repairer and designated person requirements, the idle rule set, the certification and refresher records and the signature meaning its certification slot uses. No standards text ships.",
+    "asset_classes": [
+      {
+        "code": "powered_industrial_truck",
+        "name": "Powered industrial truck",
+        "portable": true,
+        "citation": "29 CFR 1910.178; counsel to confirm"
+      },
+      {
+        "code": "overhead_crane",
+        "name": "Overhead crane",
+        "idle_rule_set": "assets.idle_inspection",
+        "return_confirmation_template": "ww_safety.crane_return_confirmation",
+        "citation": "29 CFR 1910.179; counsel to confirm"
+      },
+      {
+        "code": "crane_hook",
+        "name": "Crane hook",
+        "identifier_required": true,
+        "citation": "29 CFR 1910.179(j)(2)(iii); counsel to confirm"
+      },
+      {
+        "code": "crane_chain",
+        "name": "Crane hoist chain",
+        "identifier_required": true,
+        "citation": "29 CFR 1910.179(j)(2)(iv); counsel to confirm"
+      }
+    ],
+    "checklist_templates": [
+      {
+        "code": "ww_safety.truck_preuse_starter",
+        "name": "Truck pre-use check (starter)",
+        "kind": "inspection",
+        "asset_class": "powered_industrial_truck",
+        "starter": true,
+        "starter_label": "starter, review by your safety person",
+        "citation": "29 CFR 1910.178(q)(7); counsel to confirm",
+        "steps": [
+          {
+            "code": "exhaust_sparks_or_flame",
+            "label": "Exhaust: sparks or flame",
+            "step_type": "check",
+            "required": true,
+            "skippable": false,
+            "on_fail": "out_of_service"
+          },
+          {
+            "code": "overheating",
+            "label": "Overheating",
+            "step_type": "check",
+            "required": true,
+            "skippable": false,
+            "on_fail": "out_of_service"
+          },
+          {
+            "code": "other_defect",
+            "label": "Other defect",
+            "step_type": "check",
+            "required": true,
+            "skippable": false,
+            "on_fail": "out_of_service"
+          }
+        ]
+      },
+      {
+        "code": "ww_safety.crane_initial",
+        "name": "Crane initial inspection (starter)",
+        "kind": "inspection",
+        "asset_class": "overhead_crane",
+        "starter": true,
+        "starter_label": "starter, review by your safety person",
+        "citation": "none stated",
+        "steps": [
+          {
+            "code": "item_1",
+            "label": "Item 1 (wording supplied by your safety person)",
+            "step_type": "check",
+            "required": true,
+            "skippable": false,
+            "on_fail": "follow_up"
+          },
+          {
+            "code": "item_2",
+            "label": "Item 2 (wording supplied by your safety person)",
+            "step_type": "check",
+            "required": true,
+            "skippable": false,
+            "on_fail": "follow_up"
+          }
+        ],
+        "inspection_tier": "initial"
+      },
+      {
+        "code": "ww_safety.crane_frequent",
+        "name": "Crane frequent inspection (starter)",
+        "kind": "inspection",
+        "asset_class": "overhead_crane",
+        "starter": true,
+        "starter_label": "starter, review by your safety person",
+        "citation": "none stated",
+        "steps": [
+          {
+            "code": "item_1",
+            "label": "Item 1 (wording supplied by your safety person)",
+            "step_type": "check",
+            "required": true,
+            "skippable": false,
+            "on_fail": "follow_up"
+          },
+          {
+            "code": "item_2",
+            "label": "Item 2 (wording supplied by your safety person)",
+            "step_type": "check",
+            "required": true,
+            "skippable": false,
+            "on_fail": "follow_up"
+          }
+        ],
+        "inspection_tier": "frequent"
+      },
+      {
+        "code": "ww_safety.crane_periodic",
+        "name": "Crane periodic inspection (starter)",
+        "kind": "inspection",
+        "asset_class": "overhead_crane",
+        "starter": true,
+        "starter_label": "starter, review by your safety person",
+        "citation": "none stated",
+        "steps": [
+          {
+            "code": "item_1",
+            "label": "Item 1 (wording supplied by your safety person)",
+            "step_type": "check",
+            "required": true,
+            "skippable": false,
+            "on_fail": "follow_up"
+          },
+          {
+            "code": "item_2",
+            "label": "Item 2 (wording supplied by your safety person)",
+            "step_type": "check",
+            "required": true,
+            "skippable": false,
+            "on_fail": "follow_up"
+          }
+        ],
+        "inspection_tier": "periodic"
+      },
+      {
+        "code": "ww_safety.crane_hook_monthly",
+        "name": "Crane hook monthly inspection (starter)",
+        "kind": "inspection",
+        "asset_class": "crane_hook",
+        "starter": true,
+        "starter_label": "starter, review by your safety person",
+        "citation": "none stated",
+        "steps": [
+          {
+            "code": "item_1",
+            "label": "Item 1 (wording supplied by your safety person)",
+            "step_type": "check",
+            "required": true,
+            "skippable": false,
+            "on_fail": "follow_up"
+          }
+        ]
+      },
+      {
+        "code": "ww_safety.crane_chain_monthly",
+        "name": "Crane hoist chain monthly inspection (starter)",
+        "kind": "inspection",
+        "asset_class": "crane_chain",
+        "starter": true,
+        "starter_label": "starter, review by your safety person",
+        "citation": "none stated",
+        "steps": [
+          {
+            "code": "item_1",
+            "label": "Item 1 (wording supplied by your safety person)",
+            "step_type": "check",
+            "required": true,
+            "skippable": false,
+            "on_fail": "follow_up"
+          }
+        ]
+      },
+      {
+        "code": "ww_safety.crane_return_confirmation",
+        "name": "Crane return to service confirmation (starter)",
+        "kind": "checklist",
+        "asset_class": "overhead_crane",
+        "auto_attach": true,
+        "starter": true,
+        "starter_label": "starter, review by your safety person",
+        "citation": "29 CFR 1910.179(l)(3)(iii); counsel to confirm",
+        "steps": [
+          {
+            "code": "guards_reinstalled",
+            "label": "Guards reinstalled",
+            "step_type": "check",
+            "required": true,
+            "skippable": false,
+            "on_fail": "none"
+          },
+          {
+            "code": "safety_devices_reactivated",
+            "label": "Safety devices reactivated",
+            "step_type": "check",
+            "required": true,
+            "skippable": false,
+            "on_fail": "none"
+          },
+          {
+            "code": "maintenance_equipment_removed",
+            "label": "Maintenance equipment removed",
+            "step_type": "check",
+            "required": true,
+            "skippable": false,
+            "on_fail": "none"
+          }
+        ]
+      }
+    ],
+    "pm_definitions": [
+      {
+        "code": "ww_safety.truck_preuse_per_shift",
+        "name": "Truck pre-use check per shift (starter)",
+        "kind": "inspection_preuse",
+        "asset_class": "powered_industrial_truck",
+        "checklist_template": "ww_safety.truck_preuse_starter",
+        "active": false,
+        "regulated": false,
+        "interval_value": 1,
+        "interval_unit": "days",
+        "starter": true,
+        "starter_label": "starter, review by your safety person",
+        "citation": "29 CFR 1910.178(q)(7); counsel to confirm"
+      },
+      {
+        "code": "ww_safety.crane_initial",
+        "name": "Crane initial inspection (starter)",
+        "kind": "inspection_periodic",
+        "asset_class": "overhead_crane",
+        "checklist_template": "ww_safety.crane_initial",
+        "active": true,
+        "regulated": false,
+        "event_codes": [
+          "asset_created",
+          "asset_altered"
+        ],
+        "starter": true,
+        "starter_label": "starter, review by your safety person",
+        "citation": "29 CFR 1910.179(j)(1)(i); counsel to confirm"
+      },
+      {
+        "code": "ww_safety.crane_standby_semiannual",
+        "name": "Crane standby inspection (starter)",
+        "kind": "inspection_periodic",
+        "asset_class": "overhead_crane",
+        "checklist_template": "ww_safety.crane_periodic",
+        "active": true,
+        "regulated": true,
+        "interval_value": 6,
+        "interval_unit": "months",
+        "hard_max_value": 6,
+        "hard_max_unit": "months",
+        "hard_max_action": "block",
+        "starter": true,
+        "starter_label": "starter, review by your safety person",
+        "citation": "29 CFR 1910.179(j)(3)(ii); counsel to confirm"
+      }
+    ],
+    "qualification_requirements": [
+      {
+        "code": "truck_operator_class",
+        "qualification_type": {
+          "code": "truck_operator",
+          "name": "Truck operator",
+          "max_validity_months": 36,
+          "max_validity_citation": "Operator evaluation interval as named in the requirement citation; counsel to confirm",
+          "expiry_warn_lead_days": 60
+        },
+        "subject_kind": "asset_class",
+        "subject_ref": "powered_industrial_truck",
+        "mode": "warn",
+        "check_at": [
+          "checkout"
+        ],
+        "citation": "29 CFR 1910.178(l)(4)(iii); counsel to confirm"
+      },
+      {
+        "code": "authorized_repairer_flagged_asset",
+        "qualification_type": {
+          "code": "authorized_repairer",
+          "name": "Authorized repairer"
+        },
+        "subject_kind": "asset_flag",
+        "subject_ref": "safety.authorized_repair_only",
+        "mode": "warn",
+        "check_at": [
+          "assignment"
+        ],
+        "citation": "none stated"
+      },
+      {
+        "code": "designated_person_crane",
+        "qualification_type": {
+          "code": "designated_person",
+          "name": "Designated person (cranes)"
+        },
+        "subject_kind": "asset_class",
+        "subject_ref": "overhead_crane",
+        "mode": "block",
+        "check_at": [
+          "signing"
+        ],
+        "citation": "29 CFR 1910.179(b)(8); counsel to confirm"
+      }
+    ],
+    "ruleSets": [
+      {
+        "name": "assets.idle_inspection",
+        "version": 1,
+        "citation": "29 CFR 1910.179(j)(2) and (j)(3) idle crane inspection; counsel to confirm",
+        "effectiveFrom": "2026-11-16",
+        "values": [
+          {
+            "key": "bands",
+            "kind": "json",
+            "value": [
+              {
+                "min_months": 1,
+                "below_months": 6,
+                "tiers": [
+                  "frequent"
+                ]
+              },
+              {
+                "min_months": 6,
+                "tiers": [
+                  "frequent",
+                  "periodic"
+                ]
+              }
+            ],
+            "citation": "29 CFR 1910.179(j)(2)(iii) and (iv); counsel to confirm; exactly the upper bound counts as the longer band"
+          },
+          {
+            "key": "refusal_text",
+            "kind": "text",
+            "value": "A {tiers} inspection must be recorded before this crane is returned to service",
+            "citation": "none stated"
+          }
+        ]
+      },
+      {
+        "name": "scheduling.pm_basis",
+        "version": 1,
+        "citation": "29 CFR 1910.119(j)(4)(ii) and (iii) inspection basis; counsel to confirm",
+        "effectiveFrom": "2026-11-16",
+        "values": [
+          {
+            "key": "flag_codes",
+            "kind": "json",
+            "value": [
+              "safety.process_critical"
+            ],
+            "citation": "none stated"
+          },
+          {
+            "key": "pm_kinds",
+            "kind": "json",
+            "value": [
+              "inspection_periodic",
+              "inspection_preuse"
+            ],
+            "citation": "none stated"
+          }
+        ]
+      }
+    ],
+    "record_types": [
+      {
+        "code": "crane_component_certification",
+        "name": "Crane hook or chain certification",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "safety_equipment",
+        "signature_level": "simple",
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "locked",
+            "label": "Certified",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "keep": true,
+          "anchor_event": "pack_record.closed",
+          "citation": "none stated; addenda follow the record; floor none stated"
+        }
+      },
+      {
+        "code": "truck_operator_refresher_trigger",
+        "name": "Truck operator refresher trigger",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": false,
+        "pack_code": "safety_equipment",
+        "signature_level": "simple",
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "keep": true,
+          "anchor_event": "pack_record.created",
+          "citation": "none stated; floor none stated"
+        }
+      }
+    ],
+    "record_layouts": [
+      {
+        "record_type_code": "crane_component_certification",
+        "layout_version": 1,
+        "citation": "none stated",
+        "fields": [
+          {
+            "code": "item_identifier",
+            "label": "Item identifier (serial number or tag)",
+            "kind": "text",
+            "max_length": 80,
+            "required_at": "certify",
+            "prefill_from": "asset.serial_number"
+          },
+          {
+            "code": "inspected_on",
+            "label": "Inspected on",
+            "kind": "date",
+            "required": true
+          },
+          {
+            "code": "result",
+            "label": "Result",
+            "kind": "choice",
+            "choices": [
+              "pass",
+              "fail"
+            ],
+            "required_at": "certify"
+          },
+          {
+            "code": "note",
+            "label": "Note",
+            "kind": "text",
+            "max_length": 1000
+          }
+        ],
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "locked",
+            "label": "Certified",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "lock_on_signing": true,
+        "starter": true,
+        "starter_label": "starter, review by your safety person"
+      },
+      {
+        "record_type_code": "truck_operator_refresher_trigger",
+        "layout_version": 1,
+        "citation": "none stated",
+        "fields": [
+          {
+            "code": "operator",
+            "label": "Operator",
+            "kind": "user_ref",
+            "required": true
+          },
+          {
+            "code": "trigger",
+            "label": "Trigger",
+            "kind": "choice",
+            "choices": [
+              "unsafe_operation",
+              "accident_or_near_miss",
+              "poor_evaluation",
+              "different_truck_type",
+              "workplace_condition_change"
+            ],
+            "required": true
+          },
+          {
+            "code": "truck",
+            "label": "Truck",
+            "kind": "asset_ref"
+          },
+          {
+            "code": "occurred_on",
+            "label": "Occurred on",
+            "kind": "date",
+            "required": true
+          },
+          {
+            "code": "note",
+            "label": "Note",
+            "kind": "text",
+            "max_length": 1000
+          }
+        ],
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "starter": true,
+        "starter_label": "starter, review by your safety person"
+      }
+    ],
+    "signature_meanings": [
+      { "code": "certified", "label": "Certified the inspection" }
+    ],
+    "signature_slot_rules": [
+      {
+        "record_type": "crane_component_certification",
+        "slot_no": 1,
+        "label": "Certified by",
+        "meaning": "certified",
+        "signer_role": "inspector",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": []
+      }
+    ],
+    "clock_templates": [
+      {
+        "code": "safety.truck_operator_refresher",
+        "name": "Truck operator refresher training and evaluation",
+        "regulated": false,
+        "unit": "days",
+        "value": 30,
+        "extension_max_count": 0,
+        "warn_lead_days": [
+          7
+        ],
+        "auto_suspend": false,
+        "schedule": "fixed",
+        "citation": "none stated",
+        "effective_from": "2026-11-16",
+        "starter": true,
+        "starter_label": "starter, review by your safety person"
+      }
+    ],
+    "review_task_templates": [
+      {
+        "code": "safety.truck_operator_refresher",
+        "name": "Truck operator refresher training and evaluation",
+        "clock_template_code": "safety.truck_operator_refresher",
+        "subject_kinds": [
+          "pack_record"
+        ],
+        "create_on_event_code": "pack_record_created",
+        "record_type": "truck_operator_refresher_trigger",
+        "renews_on_complete": false,
+        "assignee_role_template": "truck_operator_evaluator",
+        "on_complete_qualification": {
+          "qualification_type": "truck_operator",
+          "user_field": "operator",
+          "asset_field": "truck",
+          "scope_kind": "asset_class"
+        },
+        "citation": "29 CFR 1910.178(l)(4)(ii); counsel to confirm",
+        "starter": true,
+        "starter_label": "starter, review by your safety person"
+      }
+    ]
+  }
+}

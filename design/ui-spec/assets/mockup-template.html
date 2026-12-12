@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!-- ROUTE: /assets   (replace with the route from the registry; keep this comment as the first comment in the file) -->
+<!-- SCREEN: SCR-AST-006 scr-ast-asset-list | kind: list-search | roles: ADM VCEX; PLN VCEX; ... (copy the registry Role access cell) -->
+<!-- TEMPLATE (UI Standard v2, section 9): copy this file to ../<screen-id>.html, edit only the regions marked EDIT. Do not alter the shell line. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assets - Wrenchwell mockup scr-ast-asset-list</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<!-- body classes: staff shell = "ww-app"; operator console = "ww-app ww-operator" (shell line gets data-area="operator" data-group="console");
+     public/portal/phone = "ww-bare" (+ "ww-phone" for technician views): bare screens keep their own small header and do not use the shell line. -->
+<body data-screen="scr-ast-asset-list" data-screen-no="SCR-AST-006" data-module="ast" data-route="/assets" data-kind="list-search">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<!-- ===== SHELL (one line; drawn by assets/shell.js: menu, top bar with quick find, view options, bell, session band, toast, unsaved dialog) =====
+     EDIT only the two attributes: data-active = the active menu label exactly as in the menu; data-group = "assets" or "admin" (operator: "console").
+     Menu labels. assets: Assets, Locations, Asset classes, Transfers, Data quality, Labels, Scan, Imports.
+                 admin: Users and roles, Sites and settings, Notification delivery, Background jobs, Audit, Records.
+                 console (operator): Tenants, Operator accounts, Templates, Operations.
+     Optional: data-area="operator", data-user="Name (Role)", data-note="off". Full reference: the header of assets/shell.js. -->
+<div data-ww-shell data-active="Assets" data-group="assets"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <!-- EDIT: mockup meta panel (required: title, role, sample-data note). Design aid: never in the built app (rule 9.9). -->
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-ast-asset-list (SCR-AST-006)</span>
+    <span><b>Viewing as:</b> Planner (PLN)</span>
+    <span><b>Route:</b> <code>/assets</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <!-- EDIT: breadcrumb and page head. The main action sits top right in .ww-mainaction, one primary per view (rule 9.4).
+       Role cannot use it: <button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why">Add asset</button>
+                           <p class="ww-why" id="why"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for your role. Ask an administrator to add assets.</p> -->
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-ast-asset-list.html">Assets</a></li><li aria-current="page">Asset list</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Assets</h1><p class="ww-sub">Equipment and fixtures at the selected site.</p></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="scr-ast-asset-add.html">Add asset</a></div>
+  </div>
+
+  <!-- EDIT: state toggles (design aid). Every state in the registry "Key states" cell gets one link and one .ww-state section. Exactly one section carries is-default. -->
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default</a><a href="#s-loading">Loading</a><a href="#s-empty">Empty</a><a href="#s-noresults">No results</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a>
+  </div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+      <!-- Filters (rule 9.6): fields, then removable chips with Clear all, saved filters per person -->
+      <form class="ww-filters" role="search" aria-label="Filter assets">
+        <div class="ww-field ww-search"><label for="q">Search <span class="ww-req">(optional)</span></label><input class="ww-input" id="q" type="search" value="pump"></div>
+        <div class="ww-field"><label for="st">Status <span class="ww-req">(optional)</span></label><select class="ww-select" id="st"><option>Any</option><option>In service</option><option>Out of service</option></select></div>
+        <button class="ww-btn" type="button">Apply filters</button>
+        <div class="ww-savedfilters">
+          <div class="ww-field"><label for="sf">Saved filters</label><select class="ww-select" id="sf"><option>None</option><option>Pumps at Northgate</option></select></div>
+          <button class="ww-btn" type="button">Save filter</button>
+        </div>
+      </form>
+      <div class="ww-chipbar" role="group" aria-label="Applied filters">
+        <span class="ww-fchip">Search: pump<button type="button" aria-label="Remove filter Search: pump"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span>
+        <a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a>
+      </div>
+      <!-- Table (rule 9.3): sticky header in its own scroll container, sort buttons with aria-sort, status badge = icon + word,
+           friendly dates with the exact America/Chicago time in the title, row count and time-zone footer -->
+      <div class="ww-tablewrap ww-tablewrap--scroll">
+        <table class="ww-table">
+          <caption class="ww-sr">Assets</caption>
+          <thead><tr>
+            <th scope="col" aria-sort="ascending"><button type="button">Asset tag <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th>
+            <th scope="col" aria-sort="none"><button type="button">Name <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th>
+            <th scope="col">Class</th><th scope="col">Location</th><th scope="col">Status</th>
+            <th scope="col" aria-sort="none"><button type="button">Changed <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th>
+            <th scope="col" class="ww-r">Open WOs</th><th scope="col"><span class="ww-sr">Actions</span></th></tr></thead>
+          <tbody>
+            <tr><td><a class="ww-rec" href="scr-ast-asset-detail.html">AST-000142</a></td><td>Transfer pump 2</td><td>Pump</td><td>Northgate / Line 1</td>
+              <td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>In service</span></td>
+              <td><time datetime="2026-11-01T08:50-06:00" title="2026-11-01 08:50 CST (America/Chicago)">10 min ago</time></td><td class="ww-r ww-num">0</td>
+              <td><div class="ww-rowact"><a class="ww-btn ww-btn-sm" href="scr-ast-asset-detail.html">View</a></div></td></tr>
+            <tr><td><a class="ww-rec" href="scr-ast-asset-detail.html">AST-000143</a></td><td>Transfer pump 3</td><td>Pump</td><td>Northgate / Line 1</td>
+              <td><span class="ww-status ww-status--danger"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Out of service</span></td>
+              <td><time datetime="2026-10-30T08:55-05:00" title="2026-10-30 08:55 CDT (America/Chicago)">2 days ago</time></td><td class="ww-r ww-num">2</td>
+              <td><div class="ww-rowact"><a class="ww-btn ww-btn-sm" href="scr-ast-asset-detail.html">View</a></div></td></tr>
+            <tr><td><a class="ww-rec" href="scr-ast-asset-detail.html">AST-000150</a></td><td>Coolant pump A</td><td>Pump</td><td>Northgate / Line 2</td>
+              <td><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Inspection overdue</span></td>
+              <td><time datetime="2026-09-12T10:20-05:00" title="2026-09-12 10:20 CDT (America/Chicago)">2026-09-12</time></td><td class="ww-r ww-num">1</td>
+              <td><div class="ww-rowact"><a class="ww-btn ww-btn-sm" href="scr-ast-asset-detail.html">View</a></div></td></tr>
+          </tbody>
+        </table>
+        <div class="ww-listfoot"><span>Showing 3 of 134 assets (filtered)</span><span>Times shown in America/Chicago</span>
+          <span class="ww-paginator"><span>Items per page: 25</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div>
+      </div>
+    </section>
+
+    <section class="ww-state" id="s-loading" aria-label="State: loading">
+      <div class="ww-state-title">State: loading (the shell stays; only this pane loads)</div>
+      <div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading assets...</div></div>
+    </section>
+
+    <section class="ww-state" id="s-empty" aria-label="State: empty">
+      <div class="ww-state-title">State: empty (no records exist yet; the next step is the main action when allowed)</div>
+      <div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-box"/></svg><h2>No assets yet</h2><p>Add the first asset or import a list to get started.</p>
+        <div class="ww-actions" style="justify-content:center"><a class="ww-btn ww-btn--primary" href="scr-ast-asset-add.html">Add asset</a><a class="ww-btn" href="scr-ast-import-wizard.html">Import assets</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-noresults" aria-label="State: no results">
+      <div class="ww-state-title">State: no results (filters match nothing)</div>
+      <div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Search: zzz<button type="button" aria-label="Remove filter Search: zzz"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div>
+      <div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-filter"/></svg><h2>No assets match these filters</h2><p>Try fewer filters or a different search.</p><a class="ww-btn" href="#s-default">Clear all filters</a></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+        <div><h2>The asset list could not be loaded</h2><p>The request failed. Nothing was changed. Reference: ERR-7F3A.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable (a data source is down; never shown as zero or empty)</div>
+      <div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span>
+        <div><h2>Asset data is unavailable</h2><p>The asset service did not respond. Counts and statuses are not shown because they cannot be confirmed. Try again shortly or contact your administrator.</p></div></div>
+    </section>
+
+  </div>
+
+  <!-- Forms: after a save, a demo script may call WWShell.saved('Asset AST-000142 saved.') (toast, rule 9.10). Typing in <main> marks the page dirty,
+       and a tag <span class="ww-dirty" data-ww-dirty-tag hidden>Unsaved changes</span> shows while dirty. Undo only for reversible actions:
+       WWShell.toast('Removed ...', function () { /* restore */ }). Extra design aids use class="mock-aid" (rule 9.9). -->
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css; shell drawn by assets/shell.js). Times shown in America/Chicago.</p>
+</main>
+</div>
+</body>
+</html>

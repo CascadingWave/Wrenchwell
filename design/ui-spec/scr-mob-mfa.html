@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- ROUTE: /sign-in/mfa -->
+<!-- SCREEN: scr-mob-mfa | kind: public-flow | entries: MOB-19, PLT-13 | roles: TEC | permission: none (public) | data shown: Second sign-in step when the organization requires it. | Run 8 | ui_reviewed: auto -->
+<!-- PHONE: this IS the phone design, drawn at 390 x 844 CSS px (React Native on the Expo web target). One column, no 2-D scroll; body 16 px, critical actions 18 px; touch targets min 48 px (glove mode 56 px); sync state always visible in text. -->
+<!-- NOTES: Synthetic data only. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second step - Wrenchwell mockup scr-mob-mfa</title>
+<link rel="stylesheet" href="assets/mockups.css">
+<link rel="stylesheet" href="assets/mobile.css">
+</head>
+<body data-screen="scr-mob-mfa" data-module="mob" data-route="/sign-in/mfa" data-kind="public-flow">
+<a class="ww-skip" href="#main">Skip to content</a>
+<main class="mm-wrap" id="main" tabindex="-1">
+<div class="ww-meta" role="note"><span><b>Mockup:</b> scr-mob-mfa - Run 8</span><span><b>Viewing as:</b> TEC</span><span><b>Route:</b> <code>/sign-in/mfa</code></span><span><b>Permission:</b> <code>none (public)</code></span><span><b>Requirements:</b> MOB-19, PLT-13</span><span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span><a href="index.html">Index</a></div>
+<div class="ww-pagehead"><div><h1>Second step</h1><p class="ww-sub">Second sign-in step when the organization requires it.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s1">Enter code</a><a href="#s2">Wrong code</a></div>
+<div class="mm-frames">
+<section class="mm-state" id="s1" aria-label="State: Enter code"><p class="mm-cap"><b>State: Enter code.</b> Code from the authenticator; 6 digits; paste allowed.</p><div class="mm-phone" role="group" aria-label="Phone screen 390 by 844"><div class="mm-status"><span>7:42</span><span>LTE &#9646;&#9646;&#9646; 78%</span></div><div class="mm-head"><span style="width:12px"></span><h1>Second step</h1></div><div class="mm-body"><h2>Enter the 6-digit code</h2><div class="mm-field"><span class="mm-label">Code</span><div class="mm-input">4 8 2 &nbsp;9 1 _</div><div class="mm-hint">From your authenticator app.</div></div><div class="mm-hint">Needs a connection. Offline sign-in uses PIN or biometric instead.</div></div><div class="mm-bar"><button class="mm-btn mm-btn--primary" type="button">Verify</button></div></div></section>
+<section class="mm-state" id="s2" aria-label="State: Wrong code"><p class="mm-cap"><b>State: Wrong code.</b> </p><div class="mm-phone" role="group" aria-label="Phone screen 390 by 844"><div class="mm-status"><span>7:42</span><span>LTE &#9646;&#9646;&#9646; 78%</span></div><div class="mm-head"><span style="width:12px"></span><h1>Second step</h1></div><div class="mm-body"><div class="mm-field is-invalid"><span class="mm-label">Code</span><div class="mm-input">4 8 2 9 1 7</div><div class="mm-err" role="alert">That code is not right. 3 tries left.</div></div></div><div class="mm-bar"><button class="mm-btn mm-btn--primary" type="button">Verify</button></div></div></section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: React Native core components with StyleSheet (mockup is plain HTML styled by assets/mockups.css and assets/mobile.css). Touch targets 48 px, glove mode 56 px (MOB-15 usability baseline; WCAG N/A). Times in the site time zone (Northgate Plant, America/Chicago). ui_reviewed: auto.</p>
+</main>
+</body>
+</html>

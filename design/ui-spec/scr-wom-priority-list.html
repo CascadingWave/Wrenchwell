@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- ROUTE: /admin/work-order-priorities -->
+<!-- SCREEN: scr-wom-priority-list | kind: admin list with dialog | requirements: WOM-06 WOM-08 | roles: ADM CEX; PLN V; SUP V | permission: work_orders.administer | Run 3 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priorities - Wrenchwell mockup scr-wom-priority-list</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-wom-priority-list" data-module="wom" data-route="/admin/work-order-priorities" data-kind="admin-list">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Work orders" data-group="workorders"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-wom-priority-list - Run 3</span>
+  <span><b>Viewing as:</b> Administrator (ADM)</span>
+  <span><b>Route:</b> <code>/admin/work-order-priorities</code></span>
+  <span><b>Permission:</b> <code>work_orders.administer</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-wom-list.html">Work orders</a></li><li aria-current="page">Priorities</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Priorities</h1><p class="ww-sub">Each priority has a response target. The safety flag is separate and is not a priority.</p></div><div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="#s-dialog">Add priority</a></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default</a><a href="#s-empty">Empty</a><a href="#s-dialog">Add or edit dialog</a><a href="#s-validation">Validation</a><a href="#s-inuse">In use</a><a href="#s-readonly">Read only role</a><a href="#s-denied">Denied</a><a href="#s-error">Error</a></div>
+
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: default">
+<div class="ww-state-title">State: default (the four defaults)</div>
+<div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Priorities</caption><thead><tr><th scope="col" class="ww-r">Rank</th><th scope="col">Name</th><th scope="col" class="ww-r">Respond within (hours)</th><th scope="col" class="ww-r">Complete within (hours)</th><th scope="col">Status</th><th scope="col" class="ww-r">In use</th><th scope="col"><span class="ww-sr">Actions</span></th></tr></thead><tbody>
+<tr><td class="ww-r">1</td><td>Emergency</td><td class="ww-r">1</td><td class="ww-r">8</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></td><td class="ww-r">9</td><td><a class="ww-btn ww-btn-sm" href="#s-dialog">Edit</a></td></tr>
+<tr><td class="ww-r">2</td><td>Urgent</td><td class="ww-r">4</td><td class="ww-r">48</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></td><td class="ww-r">61</td><td><a class="ww-btn ww-btn-sm" href="#s-dialog">Edit</a></td></tr>
+<tr><td class="ww-r">3</td><td>Normal</td><td class="ww-r">24</td><td class="ww-r">168</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></td><td class="ww-r">702</td><td><a class="ww-btn ww-btn-sm" href="#s-dialog">Edit</a></td></tr>
+<tr><td class="ww-r">4</td><td>Low</td><td class="ww-r">72</td><td class="ww-r">720</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></td><td class="ww-r">192</td><td><a class="ww-btn ww-btn-sm" href="#s-dialog">Edit</a></td></tr>
+</tbody></table><div class="ww-listfoot"><span>Showing 4 of 4 priorities</span><span>Targets count clock hours in site time</span></div></div>
+</section>
+
+<section class="ww-state" id="s-empty" aria-label="State: empty">
+<div class="ww-state-title">State: empty</div>
+<div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg><h2>No priorities yet</h2><p>Work orders need a priority. Load the four defaults or add your own.</p><div class="ww-actions" style="justify-content:center"><button class="ww-btn ww-btn--primary" type="button">Load four defaults</button><a class="ww-btn" href="#s-dialog">Add priority</a></div></div>
+</section>
+
+<section class="ww-state" id="s-dialog" aria-label="State: dialog">
+<div class="ww-state-title">State: add or edit dialog</div>
+<div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-modal="true" aria-label="Edit priority"><h2>Edit priority: Urgent</h2>
+<form class="ww-form" data-ww-form="wom-priority" aria-label="Priority" onsubmit="return false">
+<div class="ww-field"><label for="p-n">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="p-n" type="text" value="Urgent"></div>
+<div class="ww-field"><label for="p-r">Rank <span class="ww-req">(required)</span></label><input class="ww-input" id="p-r" type="text" inputmode="numeric" value="2" aria-describedby="p-r-h"><span class="ww-hint" id="p-r-h">1 is most urgent. Lists sort by rank.</span></div>
+<div class="ww-field"><label for="p-a">Respond within, hours <span class="ww-req">(required)</span></label><input class="ww-input" id="p-a" type="text" inputmode="numeric" value="4"></div>
+<div class="ww-field"><label for="p-b">Complete within, hours <span class="ww-req">(required)</span></label><input class="ww-input" id="p-b" type="text" inputmode="numeric" value="48"></div></form>
+<div class="ww-dialog-actions"><button class="ww-btn" type="button">Cancel</button><button class="ww-btn ww-btn--primary" type="button">Save</button></div></div></div>
+</section>
+
+<section class="ww-state" id="s-validation" aria-label="State: validation">
+<div class="ww-state-title">State: validation</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Fix 2 fields before saving</h2><p>Respond within must be a whole number of hours above 0. Complete within cannot be less than respond within.</p></div></div>
+<form class="ww-form" data-ww-form="wom-priority" aria-label="Priority" onsubmit="return false"><div class="ww-field is-invalid"><label for="v-a">Respond within, hours <span class="ww-req">(required)</span></label><input class="ww-input" id="v-a" type="text" value="0" aria-invalid="true" aria-describedby="v-a-e"><span class="ww-error" id="v-a-e">Enter 1 or more.</span></div><div class="ww-field is-invalid"><label for="v-b">Complete within, hours <span class="ww-req">(required)</span></label><input class="ww-input" id="v-b" type="text" value="2" aria-invalid="true" aria-describedby="v-b-e"><span class="ww-error" id="v-b-e">Cannot be less than respond within.</span></div></form>
+</section>
+
+<section class="ww-state" id="s-inuse" aria-label="State: in use">
+<div class="ww-state-title">State: changing a target (existing work orders keep their set target)</div>
+<div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9432;</span><div><h2>New targets apply to new work orders only</h2><p>61 open work orders use Urgent. They keep the target they were created with.</p></div></div>
+</section>
+
+<section class="ww-state" id="s-readonly" aria-label="State: read only role">
+<div class="ww-state-title">State: read only role</div>
+<div class="ww-pagehead"><div><p><span class="ww-chip ww-chip--info">Read only for this role</span></p></div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="pr-why">Add priority</button><p class="ww-why" id="pr-why"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Needs <code>work_orders.administer</code>.</p></div></div>
+</section>
+
+<section class="ww-state" id="s-denied" aria-label="State: denied">
+<div class="ww-state-title">State: permission denied</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You cannot manage priorities</h2><p>Needs <code>work_orders.administer</code>.</p></div></div>
+</section>
+
+<section class="ww-state" id="s-error" aria-label="State: error">
+<div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The priority was not saved</h2><p>Your entries are still here. Reference: ERR-3B66.</p></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- ROUTE: /devices/conflicts -->
+<!-- SCREEN: scr-dev-conflicts | kind: list-search | entries: MOB-09, DE3 | roles: ADM | permission: work_orders.edit (planner, supervisor) | data shown: Same-field conflicts between a technician and the office, for the planner to resolve. | Run 8 | ui_reviewed: auto -->
+<!-- PHONE (320 px): one column; tables scroll sideways inside their own container with the first column kept; actions full width. -->
+<!-- NOTES: Synthetic data only. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sync conflicts - Wrenchwell mockup scr-dev-conflicts</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-dev-conflicts" data-module="dev" data-route="/devices/conflicts" data-kind="list-search">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Held entries" data-group="admin"></div><script src="assets/shell.js"></script>
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note"><span><b>Mockup:</b> scr-dev-conflicts - Run 8</span><span><b>Viewing as:</b> ADM</span><span><b>Route:</b> <code>/devices/conflicts</code></span><span><b>Permission:</b> <code>work_orders.edit (planner, supervisor)</code></span><span><b>Requirements:</b> MOB-09, DE3</span><span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span></div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-dev-list.html">Devices</a></li><li aria-current="page">Sync conflicts</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Sync conflicts</h1><p class="ww-sub">Same-field conflicts between a technician and the office, for the planner to resolve.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-1">Default</a><a href="#s-2">Resolve one</a><a href="#s-3">None open</a><a href="#s-4">Denied</a><a href="#s-5">Error</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-1" aria-label="State: Default"><div class="ww-state-title">State: Default</div><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Open conflicts</caption><thead><tr><th scope="col">Record</th><th scope="col">Field</th><th scope="col">Technician value</th><th scope="col">Office value</th><th scope="col">Waiting since</th><th scope="col"><span class="ww-sr">Action</span></th></tr></thead><tbody><tr><th scope="row">WO-001290</th><td>Priority</td><td>High (07:40, Tess)</td><td>Medium (07:52, Pat)</td><td>Today 07:52</td><td><button class="ww-btn ww-btn-sm" type="button">Resolve</button></td></tr><tr><th scope="row">WO-001296</th><td>Scheduled date</td><td>Fri 15 Nov (Jo)</td><td>Mon 18 Nov (Pat)</td><td>Yesterday</td><td><button class="ww-btn ww-btn-sm" type="button">Resolve</button></td></tr></tbody></table><div class="ww-listfoot"><span>2 of 2 conflicts</span><span>Technician-owned fields are never overwritten</span></div></div></section>
+<section class="ww-state" id="s-2" aria-label="State: Resolve one"><div class="ww-state-title">State: Resolve one</div><div class="ww-card"><h2>WO-001290 priority</h2><fieldset class="ww-fieldset"><legend>Keep</legend><label><input type="radio" name="c" checked> Technician value: High</label><br><label><input type="radio" name="c"> Office value: Medium</label></fieldset><div class="ww-field" style="margin-top:12px"><label for="cr">Reason (required)</label><input class="ww-input" id="cr"></div><div class="ww-actions"><button class="ww-btn ww-btn--primary" type="button">Resolve</button><button class="ww-btn" type="button">Cancel</button></div></div></section>
+<section class="ww-state" id="s-3" aria-label="State: None open"><div class="ww-state-title">State: None open</div><div class="ww-empty"><h2>No open conflicts</h2><p>Conflicts appear when the office and a technician change the same field.</p></div></section>
+<section class="ww-state" id="s-4" aria-label="State: Denied"><div class="ww-state-title">State: Denied</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You do not have access to conflicts</h2><p>This needs <code>work_orders.edit</code> at the site. Nothing was changed.</p></div></div></section>
+<section class="ww-state" id="s-5" aria-label="State: Error"><div class="ww-state-title">State: Error</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Conflicts could not be loaded</h2><p>Nothing was lost. Reference: ERR-8D17.</p></div></div></section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Dates in the site time zone (Northgate Plant, America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

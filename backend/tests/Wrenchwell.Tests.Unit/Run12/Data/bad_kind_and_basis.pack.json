@@ -1,0 +1,35 @@
+{
+  "pack": { "code": "qa_bad_kind", "name": "QA bad kind (unit fixture, SAF-14 AC3)", "version": "1.0.0" },
+  "content": {
+    "version": "1",
+    "citation": "starter structure",
+    "effectiveFrom": "2027-01-01",
+    "releasedOn": "2027-01-01",
+    "summary": "QA unit fixture: a money field and a retention without basis",
+    "record_types": [
+      {
+        "code": "qa_bad_kind_first", "name": "First (QA)", "module": "records", "table": "app.pack_record", "event": "closed", "purge": false, "regulated": false,
+        "status_list": [ { "code": "open", "label": "Open", "closing": false }, { "code": "closed", "label": "Closed", "closing": true } ],
+        "retention": { "period_value": 12, "period_unit": "month", "basis": "company_policy", "citation": "none stated" }
+      },
+      {
+        "code": "qa_bad_kind_second", "name": "Second (QA)", "module": "records", "table": "app.pack_record", "event": "closed", "purge": false, "regulated": false,
+        "status_list": [ { "code": "open", "label": "Open", "closing": false }, { "code": "closed", "label": "Closed", "closing": true } ],
+        "retention": { "period_value": 12, "period_unit": "month", "citation": "none stated" }
+      }
+    ],
+    "record_layouts": [
+      {
+        "record_type_code": "qa_bad_kind_first",
+        "layout_version": 1,
+        "citation": "none stated",
+        "fields": [
+          { "code": "summary", "label": "Summary", "kind": "text", "max_length": 200 },
+          { "code": "done_on", "label": "Done on", "kind": "date" },
+          { "code": "cost", "label": "Cost", "kind": "money" }
+        ],
+        "statuses": [ { "code": "open", "label": "Open", "closing": false }, { "code": "closed", "label": "Closed", "closing": true } ]
+      }
+    ]
+  }
+}

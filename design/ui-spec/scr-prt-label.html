@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- ROUTE: /parts/labels -->
+<!-- SCREEN: scr-prt-label | kind: print view | roles: ADM; STR; PLN; SUP; TEC | requirements: INV-08 INV-09 | permissions: inventory.view | Run 5 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part and bin labels - Wrenchwell mockup scr-prt-label</title>
+<link rel="stylesheet" href="assets/mockups.css">
+<style>.mk-phone{max-width:320px;margin:0 auto var(--ww-s4);border:2px solid var(--ww-control-border);border-radius:16px;padding:var(--ww-s3);background:var(--ww-page)}.mk-phone .ww-btn{min-height:48px;width:100%}.mk-phone .ww-form{max-width:none}.mk-phone h2{font-size:1.0625rem}.mk-q{font-variant-numeric:tabular-nums;text-align:end}.mk-neg{color:var(--ww-danger);font-weight:700}.mk-sub{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--ww-s3);margin-bottom:var(--ww-s4)}</style>
+</head>
+<body data-screen="scr-prt-label" data-screen-no="SCR-PRT-LABEL" data-module="prt" data-route="/parts/labels" data-kind="print view">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Parts" data-group="parts"></div><script src="assets/shell.js"></script>
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-prt-label - Run 5</span>
+  <span><b>Viewing as:</b> Storeroom clerk (STR)</span>
+  <span><b>Route:</b> <code>/parts/labels</code></span>
+  <span><b>Permission:</b> <code>inventory.view</code></span>
+  <span><b>Requirements:</b> INV-08 INV-09</span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-prt-list.html">Parts</a></li><li><a href="scr-prt-list.html">Parts</a></li><li aria-current="page">Labels</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Part and bin labels</h1><p class="ww-sub">Print view of QR labels for parts and bins.</p></div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="submit">Print</button></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default (6 labels)</a><a href="#s-none">Nothing selected</a><a href="#s-fmt">No label format</a><a href="#s-denied">Denied</a><a href="#s-error">Error</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: Default (6 labels)"><div class="ww-state-title">State: Default (6 labels)</div><div class="ww-card ww-noprint"><form class="ww-form" data-ww-form="label-options" aria-label="Label options" onsubmit="return false"><div class="ww-field"><label for="lb-fmt">Label format <span class="ww-req">(required)</span></label><select class="ww-select" id="lb-fmt"><option selected>Part and bin, 2 per row (A4)</option><option>Bin shelf strip 100 x 25 mm</option><option>Part tag 50 x 25 mm</option></select></div><div class="ww-field"><label for="lb-n">Copies of each label <span class="ww-req">(required)</span></label><input class="ww-input" id="lb-n" type="text" value="1"></div><fieldset class="ww-field"><legend>Labels for <span class="ww-req">(required)</span></legend><div class="ww-radio"><input type="radio" id="lb-k-0" name="lb-k" checked><label for="lb-k-0">Selected parts and their bins</label></div><div class="ww-radio"><input type="radio" id="lb-k-1" name="lb-k"><label for="lb-k-1">All bins in a storeroom</label></div></fieldset></form></div><p class="ww-hint ww-noprint">Print view: use the browser print command. Labels are black and white safe. Scanning a part label opens the part or issues it on a work order.</p><div class="ww-sheet"><div class="ww-label-tile"><div class="ww-qr" role="img" aria-label="QR code for SK-20"></div><div><div class="ww-lt-code">SK-20</div><div class="ww-lt-name">Bearing 6205-2RS</div><div class="ww-lt-name">Part label</div></div></div><div class="ww-label-tile"><div class="ww-qr" role="img" aria-label="QR code for HYD-46"></div><div><div class="ww-lt-code">HYD-46</div><div class="ww-lt-name">Hydraulic oil AW46 - HAZARD</div><div class="ww-lt-name">Part label</div></div></div><div class="ww-label-tile"><div class="ww-qr" role="img" aria-label="QR code for A-03-2"></div><div><div class="ww-lt-code">A-03-2</div><div class="ww-lt-name">Main storeroom</div><div class="ww-lt-name">Bin label</div></div></div><div class="ww-label-tile"><div class="ww-qr" role="img" aria-label="QR code for A-03-3"></div><div><div class="ww-lt-code">A-03-3</div><div class="ww-lt-name">Main storeroom</div><div class="ww-lt-name">Bin label</div></div></div><div class="ww-label-tile"><div class="ww-qr" role="img" aria-label="QR code for C-12-4"></div><div><div class="ww-lt-code">C-12-4</div><div class="ww-lt-name">Mechanical crib</div><div class="ww-lt-name">Bin label</div></div></div><div class="ww-label-tile"><div class="ww-qr" role="img" aria-label="QR code for FLT-118"></div><div><div class="ww-lt-code">FLT-118</div><div class="ww-lt-name">Filter element, hydraulic</div><div class="ww-lt-name">Part label</div></div></div></div></section>
+<section class="ww-state" id="s-none" aria-label="State: Nothing selected"><div class="ww-state-title">State: Nothing selected</div><div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-label"/></svg><h2>No labels to print</h2><p>Choose parts or a storeroom first.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="scr-prt-list.html">Back to parts</a></div></div></section>
+<section class="ww-state" id="s-fmt" aria-label="State: No label format"><div class="ww-state-title">State: No label format</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>No label format is set up</h2><p>An administrator adds a part label format under label formats. Nothing was printed.</p></div></div></section>
+<section class="ww-state" id="s-denied" aria-label="State: Denied"><div class="ww-state-title">State: Denied</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You do not have access to printing labels</h2><p>This needs the permission <code>inventory.view</code>. Ask an administrator to grant it. Nothing was changed.</p></div></div></section>
+<section class="ww-state" id="s-error" aria-label="State: Error"><div class="ww-state-title">State: Error</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Labels could not be prepared</h2><p>Your entries are still here. Nothing was lost. Reference: ERR-5D07.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div></section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

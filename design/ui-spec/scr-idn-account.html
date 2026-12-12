@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- ROUTE: /account -->
+<!-- SCREEN: SCR-IDN-017 scr-idn-account | kind: edit-detail | roles: ANY (own) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My account - Wrenchwell mockup scr-idn-account</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-idn-account" data-screen-no="SCR-IDN-017" data-module="idn" data-route="/account" data-kind="edit-detail">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="" data-group="admin"></div><script src="assets/shell.js"></script>
+
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-idn-account (SCR-IDN-017)</span>
+  <span><b>Viewing as:</b> Any signed-in user (ANY), Pat Planner</span>
+  <span><b>Route:</b> <code>/account</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-idn-account.html">My account</a></li><li aria-current="page">Account</li></ol></nav>
+<div class="ww-pagehead"><div><h1>My account</h1><p class="ww-sub">Your profile, password, multi-factor sign-in and sessions.</p></div><div class="ww-mainaction"><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span><button class="ww-btn ww-btn--primary" type="submit" form="mf">Save profile</button></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default</a><a href="#s-loading">Loading</a><a href="#s-notfound">Not found</a><a href="#s-locked">Locked (read only)</a><a href="#s-conflict">Conflict</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a><a href="#s-warning">Session timeout warning</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: default">
+<div class="ww-state-title">State: default</div>
+<nav class="ww-tabs" aria-label="Account sections"><a href="#t-p" aria-current="page">Profile</a><a href="#t-w">Password</a><a href="#t-m">Multi-factor</a><a href="#t-s">Sessions</a></nav><section class="ww-card" id="t-p" aria-labelledby="t-p-h"><h2 id="t-p-h">Profile</h2><form class="ww-form" id="mf" onsubmit="return false"><div class="ww-field"><label for="an">Full name <span class="ww-req">(required)</span></label><input class="ww-input" id="an" type="text" value="Pat Planner"></div><div class="ww-field"><label for="ae">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="ae" type="email" value="pat.planner@example.test" readonly></div><dl class="ww-kv"><dt>Roles</dt><dd>Planner/Scheduler</dd><dt>Sites</dt><dd>Northgate Plant (NG1)</dd><dt>Record version</dt><dd>v4 (checked on save)</dd></dl><a href="scr-ntf-preferences.html">Open my notification preferences</a><div class="ww-formfoot"></div></form></section><section class="ww-card" id="t-w" aria-labelledby="t-w-h"><h2 id="t-w-h">Password</h2><form class="ww-form" onsubmit="return false"><div class="ww-field"><label for="cur">Current password <span class="ww-req">(required)</span></label><input class="ww-input" id="cur" type="password" value=""></div><div class="ww-field"><label for="np">New password <span class="ww-req">(required)</span></label><input class="ww-input" id="np" type="password" value="" aria-describedby="np-h"><span class="ww-hint" id="np-h">Policy applies. Other sessions end when changed.</span></div><div class="ww-field"><label for="cp">Confirm new password <span class="ww-req">(required)</span></label><input class="ww-input" id="cp" type="password" value=""></div><div class="ww-formfoot"><button class="ww-btn" type="submit">Change password</button></div></form></section><section class="ww-card" id="t-m" aria-labelledby="t-m-h"><h2 id="t-m-h">Multi-factor</h2><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Factors</caption><thead><tr><th scope="col" aria-sort="ascending"><button type="button">Factor <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Status <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th></tr></thead><tbody><tr><td>Authenticator app</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></td></tr><tr><td>Recovery codes</td><td>8 of 10 left</td></tr></tbody></table></div><div class="ww-actions"><a class="ww-btn" href="scr-idn-mfa-enrol.html">Manage authenticator</a></div></section><section class="ww-card" id="t-s" aria-labelledby="t-s-h"><h2 id="t-s-h">Sessions</h2><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Sessions</caption><thead><tr><th scope="col" aria-sort="ascending"><button type="button">Device <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Last activity <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col">Actions</th></tr></thead><tbody><tr><td>This browser (desktop)</td><td><time datetime="2026-10-30T10:12-05:00" title="2026-10-30 10:12 CDT (America/Chicago)">1 day ago</time></td><td><span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>This session</span></td></tr><tr><td>Phone browser</td><td><time datetime="2026-10-30T07:41-05:00" title="2026-10-30 07:41 CDT (America/Chicago)">2 days ago</time></td><td><div class="ww-rowact"><a class="ww-btn" href="#s-default">Revoke other session</a></div></td></tr></tbody></table></div><div class="ww-actions"><a class="ww-btn ww-btn--danger" href="scr-idn-signin.html">Sign out</a></div></section>
+</section>
+<section class="ww-state" id="s-loading" aria-label="State: loading">
+<div class="ww-state-title">State: loading</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading account...</div></div>
+</section>
+<section class="ww-state" id="s-notfound" aria-label="State: not found">
+<div class="ww-state-title">State: not found</div>
+<div class="ww-empty"><h2>This record does not exist or was removed</h2><p>Return to the home page.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="scr-ast-asset-list.html">Back to assets</a></div></div>
+</section>
+<section class="ww-state" id="s-locked" aria-label="State: locked (read only)">
+<div class="ww-state-title">State: locked (read only)</div>
+<div class="ww-pagehead"><div class="ww-muted">Page head in this state</div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-lk">Save profile</button><p class="ww-why" id="why-lk"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Unavailable: your profile is managed by your company account.</p></div></div><div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span><div><h2>Your profile is managed by your company account</h2><p>Name and email come from single sign-on and cannot be changed here. Fields are disabled.</p></div></div><form class="ww-form" onsubmit="return false"><div class="ww-field"><label for="an">Full name <span class="ww-req">(required)</span></label><input class="ww-input" id="an" type="text" value="Pat Planner" readonly></div><div class="ww-field"><label for="ae">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="ae" type="email" value="pat.planner@example.test" readonly></div><dl class="ww-kv"><dt>Roles</dt><dd>Planner/Scheduler</dd><dt>Sites</dt><dd>Northgate Plant (NG1)</dd><dt>Record version</dt><dd>v4 (checked on save)</dd></dl><a href="scr-ntf-preferences.html">Open my notification preferences</a><div class="ww-formfoot"></div></form>
+</section>
+<section class="ww-state" id="s-conflict" aria-label="State: conflict">
+<div class="ww-state-title">State: conflict</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Your profile was changed elsewhere</h2><p>Ada Admin saved v5 at 2026-10-30 10:30 CDT. Reload to see it, or overwrite.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Reload</a><a class="ww-btn ww-btn--danger" href="#s-default">Overwrite</a></div></div></div>
+</section>
+<section class="ww-state" id="s-error" aria-label="State: error">
+<div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Your account could not be saved</h2><p>Nothing was changed. Reference: ERR-7F3A.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+</section>
+<section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+<div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Account data is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly or contact your administrator.</p></div></div>
+</section>
+<section class="ww-state" id="s-warning" aria-label="State: session timeout warning">
+<div class="ww-state-title">State: session timeout warning</div>
+<div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#8505;</span><div><h2>Your session will end soon</h2><p>You will be signed out in 2 minutes (Value set by rule data (see Functional Spec)). Unsaved work is preserved.</p><div class="ww-actions"><a class="ww-btn ww-btn--primary" href="#s-default">Stay signed in</a><a class="ww-btn" href="scr-idn-signin.html">Sign out</a></div></div></div>
+</section>
+</div>
+<div class="mock-aid" role="note" aria-label="Design aid (mockup only)"><p><b>Save feedback and the unsaved-changes guard (rule 9.10).</b> Type in any field: the Unsaved changes tag beside the main action appears, and leaving asks first. A saved profile or changed password cannot be undone with one click, so the toast has no Undo.</p><div class="ww-toastregion is-static"><div class="ww-toast" role="status"><span>Profile saved.</span></div></div><div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-label="Leave this page? (sample)"><h2>Leave this page?</h2><p>Your changes will be lost.</p><div class="ww-dialog-actions"><button type="button" class="ww-btn ww-btn--primary">Keep editing</button><button type="button" class="ww-btn ww-btn--danger">Leave and discard</button></div></div></div></div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+<script>/* mockup-only: a submit shows the save toast and clears the unsaved tag (rule 9.10) */document.addEventListener("submit",function(e){if(window.WWShell){WWShell.saved("Profile saved.");}});</script>
+</body>
+</html>

@@ -1,0 +1,786 @@
+{
+  "pack": {
+    "code": "test_pack",
+    "name": "Test pack (dev seed)",
+    "version": "1.0.0"
+  },
+  "content": {
+    "version": "1",
+    "citation": "Wrenchwell dev seed fixture pack (not shipped; Run 9 E2E fixtures, FX16-3)",
+    "effectiveFrom": "2026-01-01",
+    "releasedOn": "2026-12-04",
+    "summary": "Dev seed only: the test_pack record types the Run 9 E2E specs drive (corrective action, slotted action, extension request, safety incident and the others of the QA fixture manifest). Never shipped; loaded by seed-dev from Wrenchwell.Tools/DevPacks.",
+    "record_types": [
+      {
+        "code": "test_pack_corrective_action",
+        "name": "Corrective action (test pack)",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "test_pack",
+        "signature_level": "simple",
+        "fields_schema": [
+          {
+            "code": "cause",
+            "label": "Cause",
+            "kind": "text",
+            "required": true,
+            "max_length": 500
+          },
+          {
+            "code": "due",
+            "label": "Due",
+            "kind": "date",
+            "required": false
+          },
+          {
+            "code": "cost",
+            "label": "Cost",
+            "kind": "decimal",
+            "scale": 2,
+            "required": false
+          }
+        ],
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "in_review",
+            "label": "In review",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "period_value": 1,
+          "period_unit": "year",
+          "basis": "regulation",
+          "citation": "Test source 4.2(b)",
+          "floor_value": 1,
+          "floor_unit": "year",
+          "effective_from": "2020-01-01",
+          "anchor_kind": "own_event"
+        }
+      },
+      {
+        "code": "test_pack_vehicle_service",
+        "name": "Vehicle service (test pack)",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": false,
+        "pack_code": "test_pack",
+        "signature_level": "simple",
+        "fields_schema": [
+          {
+            "code": "service",
+            "label": "Service done",
+            "kind": "text",
+            "required": true,
+            "max_length": 500
+          }
+        ],
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "period_value": 6,
+          "period_unit": "month",
+          "basis": "regulation",
+          "citation": "Test source 9.1",
+          "effective_from": "2020-01-01",
+          "anchor_kind": "linked_record_event",
+          "anchor_event": "asset.disposed",
+          "anchor_link_relation": "pack_record.asset"
+        }
+      },
+      {
+        "code": "test_pack_inspection_log",
+        "name": "Inspection log (test pack)",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": false,
+        "pack_code": "test_pack",
+        "signature_level": "simple",
+        "fields_schema": [
+          {
+            "code": "finding",
+            "label": "Finding",
+            "kind": "text",
+            "required": true,
+            "max_length": 500
+          }
+        ],
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "period_value": 2,
+          "period_unit": "year",
+          "basis": "regulation",
+          "citation": "Test source 7.3",
+          "effective_from": "2020-01-01",
+          "anchor_kind": "later_of",
+          "anchor_event": "pack_record.closed",
+          "anchor_event_b": "pack_record.signed"
+        }
+      },
+      {
+        "code": "test_pack_leak_repair",
+        "name": "Leak repair (test pack)",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "test_pack",
+        "signature_level": "simple",
+        "fields_schema": [
+          {
+            "code": "leak_point",
+            "label": "Leak point",
+            "kind": "text",
+            "required": true,
+            "max_length": 200
+          },
+          {
+            "code": "refrigerant_added",
+            "label": "Refrigerant added (lb)",
+            "kind": "decimal",
+            "scale": 2,
+            "required": false
+          }
+        ],
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "period_value": 3,
+          "period_unit": "year",
+          "basis": "regulation",
+          "citation": "Test source 82.166",
+          "effective_from": "2020-01-01",
+          "anchor_kind": "own_event"
+        }
+      },
+      {
+        "code": "test_pack_slotted_action",
+        "name": "Slotted corrective action (test pack, R3)",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": false,
+        "pack_code": "test_pack",
+        "signature_level": "simple",
+        "fields_schema": [
+          {
+            "code": "root_cause",
+            "label": "Root cause",
+            "kind": "text",
+            "required": true,
+            "max_length": 500
+          }
+        ],
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          }
+        ]
+      },
+      {
+        "code": "test_pack_attested_action",
+        "name": "Attested action (test pack, R3)",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": false,
+        "pack_code": "test_pack",
+        "signature_level": "simple",
+        "fields_schema": [
+          {
+            "code": "root_cause",
+            "label": "Root cause",
+            "kind": "text",
+            "required": true,
+            "max_length": 500
+          }
+        ],
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          }
+        ]
+      },
+      {
+        "code": "test_pack_extension_request",
+        "name": "Extension request (test pack, R3)",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": false,
+        "pack_code": "test_pack",
+        "signature_level": "simple",
+        "fields_schema": [
+          {
+            "code": "reason",
+            "label": "Reason",
+            "kind": "text",
+            "required": true,
+            "max_length": 500
+          }
+        ],
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          }
+        ]
+      },
+      {
+        "code": "test_pack_periodic_inspection",
+        "name": "Periodic inspection (test pack, R3)",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": false,
+        "pack_code": "test_pack",
+        "signature_level": "simple",
+        "fields_schema": [
+          {
+            "code": "procedure_ref",
+            "label": "Procedure",
+            "kind": "text",
+            "required": true,
+            "max_length": 100
+          },
+          {
+            "code": "finding",
+            "label": "Finding",
+            "kind": "text",
+            "required": false,
+            "max_length": 500
+          }
+        ],
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          }
+        ]
+      },
+      {
+        "code": "test_pack_safety_meeting",
+        "name": "Safety meeting (test pack, R3)",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": false,
+        "pack_code": "test_pack",
+        "signature_level": "simple",
+        "fields_schema": [
+          {
+            "code": "topic",
+            "label": "Topic",
+            "kind": "text",
+            "required": true,
+            "max_length": 200
+          }
+        ],
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          }
+        ]
+      },
+      {
+        "code": "test_pack_toolbox_talk",
+        "name": "Toolbox talk (test pack, R3)",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": false,
+        "pack_code": "test_pack",
+        "signature_level": "simple",
+        "fields_schema": [
+          {
+            "code": "topic",
+            "label": "Topic",
+            "kind": "text",
+            "required": true,
+            "max_length": 200
+          }
+        ],
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          }
+        ]
+      },
+      {
+        "code": "test_pack_vehicle_hold",
+        "name": "Vehicle hold (test pack, R3)",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": false,
+        "pack_code": "test_pack",
+        "signature_level": "simple",
+        "fields_schema": [
+          {
+            "code": "template",
+            "label": "Template",
+            "kind": "choice",
+            "choices": [
+              "standard",
+              "yard_move",
+              "road"
+            ],
+            "required": true
+          },
+          {
+            "code": "defect",
+            "label": "Defect",
+            "kind": "text",
+            "required": false,
+            "max_length": 500
+          }
+        ],
+        "status_list": [
+          {
+            "code": "held",
+            "label": "Held",
+            "closing": false
+          },
+          {
+            "code": "released",
+            "label": "Released",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          }
+        ]
+      },
+      {
+        "code": "test_pack_safety_incident",
+        "name": "Safety incident (test pack, R4)",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": false,
+        "pack_code": "test_pack",
+        "signature_level": "simple",
+        "fields_schema": [
+          {
+            "code": "injured_party_name",
+            "label": "Injured party",
+            "kind": "text",
+            "required": false,
+            "max_length": 200
+          },
+          {
+            "code": "severity",
+            "label": "Severity",
+            "kind": "choice",
+            "choices": [
+              "minor",
+              "serious"
+            ],
+            "required": true
+          }
+        ],
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "investigating",
+            "label": "Investigating",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          }
+        ]
+      }
+    ],
+    "signature_meanings": [
+      {
+        "code": "reviewed",
+        "label": "Reviewed"
+      },
+      {
+        "code": "responsible",
+        "label": "Responsible"
+      },
+      {
+        "code": "authored",
+        "label": "Authored"
+      }
+    ],
+    "identity_verification_methods": [
+      {
+        "code": "in_person_photo_id",
+        "label": "In person, photo ID"
+      }
+    ],
+    "certification_types": [
+      {
+        "code": "repair_certification",
+        "label": "Repair certification"
+      }
+    ],
+    "signature_slot_rules": [
+      {
+        "record_type": "test_pack_slotted_action",
+        "slot_no": 1,
+        "label": "Author",
+        "meaning": "authored",
+        "signer_role": "completer",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": []
+      },
+      {
+        "record_type": "test_pack_slotted_action",
+        "slot_no": 2,
+        "label": "Reviewer",
+        "meaning": "reviewed",
+        "signer_role": "verifier",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": []
+      },
+      {
+        "record_type": "test_pack_slotted_action",
+        "slot_no": 3,
+        "label": "Approver",
+        "meaning": "approved",
+        "signer_role": "approver",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": []
+      },
+      {
+        "record_type": "test_pack_attested_action",
+        "slot_no": 1,
+        "label": "Responsible person",
+        "meaning": "responsible",
+        "signer_role": "approver",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": [],
+        "require_identity_attestation": true
+      },
+      {
+        "record_type": "test_pack_extension_request",
+        "slot_no": 1,
+        "label": "Requester",
+        "meaning": "authored",
+        "signer_role": "completer",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": []
+      },
+      {
+        "record_type": "test_pack_extension_request",
+        "slot_no": 2,
+        "label": "Company official",
+        "meaning": "approved",
+        "signer_role": "approver",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": [],
+        "sign_only_max_days": 7
+      },
+      {
+        "record_type": "test_pack_periodic_inspection",
+        "slot_no": 1,
+        "label": "Performer",
+        "meaning": "completed",
+        "signer_role": "completer",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": []
+      },
+      {
+        "record_type": "test_pack_periodic_inspection",
+        "slot_no": 2,
+        "label": "Inspector",
+        "meaning": "inspected",
+        "signer_role": "inspector",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": [
+          "procedure_user",
+          "performer"
+        ],
+        "procedure_ref_field": "procedure_ref"
+      },
+      {
+        "record_type": "test_pack_periodic_inspection",
+        "slot_no": 3,
+        "label": "Second review",
+        "meaning": "reviewed",
+        "signer_role": "verifier",
+        "required": false,
+        "signer_mode": "single",
+        "excluded_sets": [
+          "earlier_signer"
+        ]
+      },
+      {
+        "record_type": "test_pack_periodic_inspection",
+        "slot_no": 4,
+        "label": "Shift verification",
+        "meaning": "verified",
+        "signer_role": "verifier",
+        "required": false,
+        "signer_mode": "single",
+        "excluded_sets": [
+          "procedure_user"
+        ],
+        "procedure_ref_field": "procedure_ref",
+        "allow_override": true,
+        "override_notice_role": "Supervisor/Approver"
+      },
+      {
+        "record_type": "test_pack_periodic_inspection",
+        "slot_no": 5,
+        "label": "Release",
+        "meaning": "approved",
+        "signer_role": "approver",
+        "required": false,
+        "signer_mode": "single",
+        "excluded_sets": [
+          "procedure_user"
+        ],
+        "procedure_ref_field": "procedure_ref",
+        "allow_override": false
+      },
+      {
+        "record_type": "test_pack_periodic_inspection",
+        "slot_no": 6,
+        "label": "Filing",
+        "meaning": "acknowledged",
+        "signer_role": "acknowledger",
+        "required": false,
+        "signer_mode": "single",
+        "excluded_sets": []
+      },
+      {
+        "record_type": "test_pack_safety_meeting",
+        "slot_no": 1,
+        "label": "Attendees",
+        "meaning": "acknowledged",
+        "signer_role": "acknowledger",
+        "required": true,
+        "signer_mode": "group",
+        "excluded_sets": []
+      },
+      {
+        "record_type": "test_pack_safety_meeting",
+        "slot_no": 2,
+        "label": "Supervisor review",
+        "meaning": "reviewed",
+        "signer_role": "verifier",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": []
+      },
+      {
+        "record_type": "test_pack_toolbox_talk",
+        "slot_no": 1,
+        "label": "Attendees",
+        "meaning": "acknowledged",
+        "signer_role": "acknowledger",
+        "required": true,
+        "signer_mode": "group",
+        "min_signers": 2,
+        "excluded_sets": []
+      },
+      {
+        "record_type": "test_pack_vehicle_hold",
+        "slot_no": 1,
+        "label": "Hold placed by",
+        "meaning": "authored",
+        "signer_role": "completer",
+        "required": false,
+        "signer_mode": "single",
+        "excluded_sets": []
+      }
+    ],
+    "status_clearance_rules": [
+      {
+        "record_type": "test_pack_vehicle_hold",
+        "status_code": "released",
+        "certification_type": "repair_certification",
+        "template_code": null,
+        "allow_override": false
+      },
+      {
+        "record_type": "test_pack_vehicle_hold",
+        "status_code": "released",
+        "certification_type": "repair_certification",
+        "template_code": "yard_move",
+        "allow_override": true
+      },
+      {
+        "record_type": "test_pack_vehicle_hold",
+        "status_code": "released",
+        "certification_type": "repair_certification",
+        "template_code": "road",
+        "allow_override": false
+      }
+    ],
+    "transaction_types": [
+      {
+        "code": "test_pack_add_to_appliance",
+        "label": "Add to appliance",
+        "base_kind": "issue",
+        "target_kind": "asset",
+        "requires_reason": true,
+        "reversal_allowed": true,
+        "reversal_verb": "adjust",
+        "allow_import": false
+      },
+      {
+        "code": "test_pack_recover_from_appliance",
+        "label": "Recover from appliance",
+        "base_kind": "receive",
+        "target_kind": "asset",
+        "requires_reason": true,
+        "reversal_allowed": false,
+        "reversal_verb": "adjust",
+        "allow_import": false
+      },
+      {
+        "code": "test_pack_charge_correction",
+        "label": "Charge correction",
+        "base_kind": "adjust",
+        "target_kind": "bin",
+        "requires_reason": true,
+        "reversal_allowed": true,
+        "reversal_verb": "adjust",
+        "allow_import": false
+      }
+    ],
+    "attribute_definitions": [
+      {
+        "code": "full_charge",
+        "subject_kind": "asset",
+        "label": "Full charge (lb)",
+        "value_type": "decimal",
+        "scale": 2,
+        "protected": false,
+        "effective_dated": true
+      },
+      {
+        "code": "refrigerant_type",
+        "subject_kind": "asset",
+        "label": "Refrigerant type",
+        "value_type": "choice",
+        "choices": [
+          "R-410A",
+          "R-22",
+          "R-454B"
+        ],
+        "protected": true,
+        "effective_dated": true
+      }
+    ]
+  }
+}

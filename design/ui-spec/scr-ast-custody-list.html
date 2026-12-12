@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- ROUTE: /assets/custody -->
+<!-- SCREEN: SCR-AST-019 scr-ast-custody-list | kind: list-search | roles: ADM VC; PLN VC; SUP VC; TEC V C (own); AUD V | Run 2 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custody: who has what - Wrenchwell mockup scr-ast-custody-list</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-ast-custody-list" data-screen-no="SCR-AST-019" data-module="ast" data-route="/assets/custody" data-kind="list-search">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Assets" data-group="assets"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-ast-custody-list (SCR-AST-019) - Run 2</span>
+  <span><b>Viewing as:</b> Supervisor (SUP)</span>
+  <span><b>Route:</b> <code>/assets/custody</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-ast-asset-list.html">Assets</a></li><li aria-current="page">Custody: who has what</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Custody: who has what</h1><p class="ww-sub">Portable assets and tools that are checked out now.</p></div><div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="scr-ast-custody-checkout.html">Check out an asset</a></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">default</a><a href="#s-due-soon">filter: due soon</a><a href="#s-overdue">filter: overdue</a><a href="#s-loading">loading</a><a href="#s-empty">empty</a><a href="#s-no-results">no results</a><a href="#s-error">error</a><a href="#s-unavailable">unavailable</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: default">
+<div class="ww-state-title">State: default</div>
+<form class="ww-form" data-ww-form="ast-custody-filter" aria-label="Filter custody" onsubmit="return false"><div class="ww-field"><label for="cf">Show</label><select class="ww-select" id="cf"><option selected>All out now</option><option>Due soon</option><option>Overdue</option><option>Mine</option></select></div><div class="ww-formfoot"><button class="ww-btn" type="button">Clear filter</button></div></form><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Who has what</caption><thead><tr><th scope="col">Asset</th><th scope="col">Holder</th><th scope="col">Checked out</th><th scope="col">Due back</th><th scope="col">State</th></tr></thead><tbody><tr><td><a class="ww-rec" href="scr-ast-asset-detail-custody.html">AST-000231 Torque wrench 3/4 in</a></td><td>Tess Technician</td><td>2026-10-30</td><td>2026-11-06</td><td><span class="ww-status ww-status--info">Out</span></td></tr><tr><td><a class="ww-rec" href="scr-ast-asset-detail-custody.html">AST-000187 Thermal camera</a></td><td>Sam Supervisor</td><td>2026-10-20</td><td>2026-10-27</td><td><span class="ww-status ww-status--danger">Overdue by 5 days</span></td></tr><tr><td><a class="ww-rec" href="scr-ast-asset-detail-custody.html">AST-000302 Pipe press</a></td><td>Dana Driver</td><td>2026-10-31</td><td>2026-11-02</td><td><span class="ww-status ww-status--warning">Due soon (tomorrow)</span></td></tr><tr><td><a class="ww-rec" href="scr-ast-asset-detail-custody.html">AST-000144 Laser aligner</a></td><td>Tess Technician</td><td>2026-10-25</td><td>2026-10-31</td><td><span class="ww-status ww-status--danger">Overdue by 1 day</span></td></tr></tbody></table></div>
+</section>
+<section class="ww-state" id="s-due-soon" aria-label="State: filter: due soon">
+<div class="ww-state-title">State: filter: due soon</div>
+<form class="ww-form" data-ww-form="ast-custody-filter" aria-label="Filter custody" onsubmit="return false"><div class="ww-field"><label for="cf">Show</label><select class="ww-select" id="cf"><option>All out now</option><option selected>Due soon</option><option>Overdue</option><option>Mine</option></select></div><div class="ww-formfoot"><button class="ww-btn" type="button">Clear filter</button></div></form><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Who has what</caption><thead><tr><th scope="col">Asset</th><th scope="col">Holder</th><th scope="col">Checked out</th><th scope="col">Due back</th><th scope="col">State</th></tr></thead><tbody><tr><td><a class="ww-rec" href="scr-ast-asset-detail-custody.html">AST-000302 Pipe press</a></td><td>Dana Driver</td><td>2026-10-31</td><td>2026-11-02</td><td><span class="ww-status ww-status--warning">Due soon (tomorrow)</span></td></tr></tbody></table></div>
+</section>
+<section class="ww-state" id="s-overdue" aria-label="State: filter: overdue">
+<div class="ww-state-title">State: filter: overdue</div>
+<form class="ww-form" data-ww-form="ast-custody-filter" aria-label="Filter custody" onsubmit="return false"><div class="ww-field"><label for="cf">Show</label><select class="ww-select" id="cf"><option>All out now</option><option>Due soon</option><option selected>Overdue</option><option>Mine</option></select></div><div class="ww-formfoot"><button class="ww-btn" type="button">Clear filter</button></div></form><div class="ww-banner ww-banner--warning" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>2 items are overdue</h2><p>Holders and the people who checked them out have been notified.</p></div></div><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Who has what</caption><thead><tr><th scope="col">Asset</th><th scope="col">Holder</th><th scope="col">Checked out</th><th scope="col">Due back</th><th scope="col">State</th></tr></thead><tbody><tr><td><a class="ww-rec" href="scr-ast-asset-detail-custody.html">AST-000187 Thermal camera</a></td><td>Sam Supervisor</td><td>2026-10-20</td><td>2026-10-27</td><td><span class="ww-status ww-status--danger">Overdue by 5 days</span></td></tr><tr><td><a class="ww-rec" href="scr-ast-asset-detail-custody.html">AST-000144 Laser aligner</a></td><td>Tess Technician</td><td>2026-10-25</td><td>2026-10-31</td><td><span class="ww-status ww-status--danger">Overdue by 1 day</span></td></tr></tbody></table></div>
+</section>
+<section class="ww-state" id="s-loading" aria-label="State: loading">
+<div class="ww-state-title">State: loading</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading custody list...</div></div>
+</section>
+<section class="ww-state" id="s-empty" aria-label="State: empty">
+<div class="ww-state-title">State: empty</div>
+<div class="ww-empty"><h2>Nothing is checked out</h2><p>When someone checks out a portable asset or tool, it appears here with the holder and due-back date.</p></div>
+</section>
+<section class="ww-state" id="s-no-results" aria-label="State: no results">
+<div class="ww-state-title">State: no results</div>
+<form class="ww-form" data-ww-form="ast-custody-filter" aria-label="Filter custody" onsubmit="return false"><div class="ww-field"><label for="cf">Show</label><select class="ww-select" id="cf"><option>All out now</option><option>Due soon</option><option>Overdue</option><option selected>Mine</option></select></div><div class="ww-formfoot"><button class="ww-btn" type="button">Clear filter</button></div></form><div class="ww-empty"><h2>Nothing matches this filter</h2><div class="ww-actions" style="justify-content:center"><button class="ww-btn" type="button">Clear filter</button></div></div>
+</section>
+<section class="ww-state" id="s-error" aria-label="State: error">
+<div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The list could not be loaded</h2><p>Reference: ERR-2B33.</p><div class="ww-actions"><button class="ww-btn" type="button">Try again</button></div></div></div>
+</section>
+<section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+<div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>The custody list is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly.</p></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- ROUTE: /assets/classes -->
+<!-- SCREEN: SCR-AST-004 scr-ast-class-list | kind: list-search | roles: ADM VCEM; PLN V; SUP V; TEC V; AUD V -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class list - Wrenchwell mockup scr-ast-class-list</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-ast-class-list" data-screen-no="SCR-AST-004" data-module="ast" data-route="/assets/classes" data-kind="list-search">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Asset classes" data-group="assets" data-user="Ada Admin (Administrator)"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-ast-class-list (SCR-AST-004)</span>
+    <span><b>Viewing as:</b> Administrator (ADM)</span>
+    <span><b>Route:</b> <code>/assets/classes</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-ast-asset-list.html">Assets</a></li><li aria-current="page">Asset classes</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Asset classes</h1><p class="ww-sub">Categories that carry default fields, criticality and downtime cost.</p></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="scr-ast-class-form.html">Add class</a></div>
+  </div>
+  <p><span class="ww-chip ww-chip--info">Role note</span> Planners, supervisors, technicians and auditors see this list read only (no Add class or Retire class).</p>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default</a><a href="#s-loading">Loading</a><a href="#s-empty">Empty</a><a href="#s-noresults">No results</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a><a href="#s-readonly">Read only role</a>
+  </div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+      <form class="ww-filters" role="search" aria-label="Filter asset classes"><div class="ww-field ww-search"><label for="cq">Search <span class="ww-req">(optional)</span></label><input class="ww-input" id="cq" type="search" value="pump"></div><div class="ww-field"><label for="cst">Filter: status <span class="ww-req">(optional)</span></label><select class="ww-select" id="cst"><option selected>Any</option><option>Active</option><option>Retired</option></select></div><button class="ww-btn" type="button">Apply filters</button><div class="ww-savedfilters"><div class="ww-field"><label for="sf3">Saved filters</label><select class="ww-select" id="sf3"><option>None</option><option>Saved view</option></select></div><button class="ww-btn" type="button">Save filter</button></div></form><div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Search: pump<button type="button" aria-label="Remove filter Search: pump"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div><p class="ww-hint">A class in use is retired, never deleted; assets keep a retired class.</p><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Asset classes</caption><thead><tr><th scope="col" aria-sort="ascending"><button type="button">Name <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Parent class <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Naming convention <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Default criticality <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Downtime cost / hour <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Status <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Assets <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col"><span class="ww-sr">Actions</span></th></tr></thead><tbody><tr><td><a class="ww-rec" href="scr-ast-class-form.html">Pump</a></td><td>Rotating equipment</td><td>PMP-{area}-{nn}</td><td>B</td><td>USD 120.00</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></td><td><span class="ww-num">14</span></td><td><div class="ww-rowact"><a class="ww-btn ww-btn-sm" href="scr-ast-class-form.html">Open class</a><button class="ww-btn ww-btn-sm" type="button">Retire class</button></div></td></tr><tr><td><a class="ww-rec" href="scr-ast-class-form.html">Conveyor</a></td><td>-</td><td>CNV-{line}</td><td>A</td><td>USD 300.00</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></td><td><span class="ww-num">6</span></td><td><div class="ww-rowact"><a class="ww-btn ww-btn-sm" href="scr-ast-class-form.html">Open class</a><button class="ww-btn ww-btn-sm" type="button">Retire class</button></div></td></tr><tr><td><a class="ww-rec" href="scr-ast-class-form.html">Forklift (legacy)</a></td><td>-</td><td>-</td><td>C</td><td>-</td><td><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-archive"/></svg>Retired</span></td><td><span class="ww-num">2</span></td><td><div class="ww-rowact"><a class="ww-btn ww-btn-sm" href="scr-ast-class-form.html">Open class</a></div></td></tr></tbody></table><div class="ww-listfoot"><span>Showing 3 of 3 asset classes (filtered)</span><span>Times shown in America/Chicago</span><span class="ww-paginator"><span>Items per page: 25</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div></div>
+    </section>
+
+    <section class="ww-state" id="s-loading" aria-label="State: loading">
+      <div class="ww-state-title">State: loading (the shell stays; only this pane loads)</div>
+      <div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading asset classes...</div></div>
+    </section>
+
+    <section class="ww-state" id="s-empty" aria-label="State: empty">
+      <div class="ww-state-title">State: empty (no records exist yet)</div>
+      <div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-tag"/></svg><h2>No asset classes yet</h2><p>The product ships an empty class library. Add the first class or import classes.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn ww-btn--primary" href="scr-ast-class-form.html">Add class</a><a class="ww-btn" href="scr-ast-import-wizard.html">Import classes</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-noresults" aria-label="State: no results">
+      <div class="ww-state-title">State: no results (filters match nothing; filters stay visible and clearable)</div>
+      <div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Search: zzz<button type="button" aria-label="Remove filter Search: zzz"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div><div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-filter"/></svg><h2>No asset classes match these filters</h2><p>Try fewer filters or a different search.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="#s-default">Clear all filters</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The asset classes list could not be loaded</h2><p>The request failed. Nothing was changed. Reference: ERR-7F3A.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable (a data source is down; never shown as zero or empty)</div>
+      <div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Asset classes data is unavailable</h2><p>The service did not respond. Counts and statuses are not shown because they cannot be confirmed. Try again shortly or contact your administrator.</p></div></div>
+    </section>
+
+    <section class="ww-state" id="s-readonly" aria-label="State: read only role">
+      <div class="ww-state-title">State: read only role (main action disabled with the reason)</div>
+      <div class="ww-pagehead"><div><p class="ww-sub">Variant for a role that cannot add class: the main action stays top right, disabled, with the reason beside it.</p></div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="add-why">Add class</button><p class="ww-why" id="add-why"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for your role. Ask an administrator to add classes.</p></div></div>
+    </section>
+
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

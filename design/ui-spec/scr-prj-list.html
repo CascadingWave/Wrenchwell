@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- ROUTE: /projects -->
+<!-- SCREEN: scr-prj-list | kind: list-search | requirements: WOM-61 | roles: PLN VCE; SUP VCEA; AUD VX | permission: projects.view (create: projects.create) | Run 4 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects - Wrenchwell mockup scr-prj-list</title>
+<link rel="stylesheet" href="assets/mockups.css">
+<style>
+.pln-tz{font-size:12px;color:var(--ww-mid);border:1px solid var(--ww-border);border-radius:4px;padding:0 4px;margin-left:2px}
+.pln-board{display:grid;grid-template-columns:170px repeat(7,minmax(128px,1fr));border:1px solid var(--ww-border);border-radius:var(--ww-r2);overflow-x:auto;background:var(--ww-surface)}
+.pln-board>div{border-right:1px solid var(--ww-border);border-bottom:1px solid var(--ww-border);padding:6px;min-height:44px;font-size:14px}
+.pln-board .pln-h{background:var(--ww-surface-alt,#f3f2fb);font-weight:700;position:sticky;top:0}
+.pln-board .pln-off{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(120,120,160,.12) 6px 12px)}
+.pln-board .pln-who{font-weight:700}
+.pln-card{border:1px solid var(--ww-border);border-left:4px solid var(--ww-brand-strong,#4a47a3);border-radius:6px;padding:4px 6px;margin:4px 0;background:var(--ww-surface)}
+.pln-card .ww-btn{min-height:28px;padding:2px 8px;font-size:13px;margin-top:4px}
+.pln-cap{display:block;font-size:12px;color:var(--ww-mid)}
+.pln-daylist{display:none}
+.pln-frozen{background:rgba(120,120,160,.08)}
+@media (max-width:759px){.pln-board{display:none}.pln-daylist{display:block}}
+</style></head>
+<body data-screen="scr-prj-list" data-module="prj" data-route="/projects" data-kind="list-search">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Projects" data-group="workorders"></div><script src="assets/shell.js"></script>
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-prj-list - Run 4</span>
+  <span><b>Viewing as:</b> Planner (PLN)</span>
+  <span><b>Route:</b> <code>/projects</code></span>
+  <span><b>Permission:</b> <code>projects.view (create: projects.create)</code></span>
+  <span><b>Requirements:</b> WOM-61</span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-prj-list.html">Planned work</a></li><li><a href="scr-prj-list.html">Projects</a></li><li aria-current="page">All projects</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Projects</h1><p class="ww-sub">Projects group work orders and roll up progress, hours and cost in USD.</p></div><div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="scr-prj-form.html">New project</a></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default</a><a href="#s-readonly">Read only role</a><a href="#s-empty">Empty</a><a href="#s-loading">Loading</a><a href="#s-denied">Denied</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: Default"><div class="ww-state-title">State: Default</div><form class="ww-filters" role="search" aria-label="Filter projects" data-ww-form="prj-list-filter" onsubmit="return false"><div class="ww-field"><label for="pl-q">Search <span class="ww-req">(optional)</span></label><input class="ww-input" id="pl-q" type="search" value=""></div><div class="ww-field"><label for="pl-st">Filter: state <span class="ww-req">(optional)</span></label><select class="ww-select" id="pl-st"><option selected>Any</option><option>Draft</option><option>Active</option><option>On hold</option><option>Closed</option><option>Cancelled</option></select></div><button class="ww-btn" type="button">Apply filters</button></form><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Projects</caption><thead><tr><th scope="col">Number</th><th scope="col">Name</th><th scope="col">State</th><th scope="col">Owner</th><th scope="col">Dates</th><th scope="col">Work orders</th><th scope="col">Complete</th><th scope="col">Budget (USD)</th></tr></thead><tbody><tr><td><a class="ww-rec" href="scr-prj-detail.html">PRJ-0007</a></td><td>Line 2 conveyor upgrade</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></td><td>Sam Supervisor</td><td><time datetime="2026-10-05">2026-10-05</time> <span class="pln-tz" title="Site time zone America/Chicago">CT</span> to <time datetime="2026-12-18">2026-12-18</time> <span class="pln-tz" title="Site time zone America/Chicago">CT</span></td><td>18</td><td>61%</td><td>$42,500.00</td></tr><tr><td><a class="ww-rec" href="scr-prj-detail.html">PRJ-0006</a></td><td>Boiler 1 annual shutdown</td><td><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg>Draft</span></td><td>Priya Nair</td><td><time datetime="2027-01-11">2027-01-11</time> <span class="pln-tz" title="Site time zone America/Chicago">CT</span> to <time datetime="2027-01-22">2027-01-22</time> <span class="pln-tz" title="Site time zone America/Chicago">CT</span></td><td>0</td><td>0%</td><td>$18,000.00</td></tr><tr><td><a class="ww-rec" href="scr-prj-detail.html">PRJ-0005</a></td><td>Compressor room relocation</td><td><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>On hold</span></td><td>Sam Supervisor</td><td><time datetime="2026-09-01">2026-09-01</time> <span class="pln-tz" title="Site time zone America/Chicago">CT</span> to <time datetime="2026-11-27">2026-11-27</time> <span class="pln-tz" title="Site time zone America/Chicago">CT</span></td><td>9</td><td>33%</td><td>$27,300.00</td></tr><tr><td><a class="ww-rec" href="scr-prj-detail.html">PRJ-0004</a></td><td>Safety signage refresh</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Closed</span></td><td>Marco Reyes</td><td><time datetime="2026-07-06">2026-07-06</time> <span class="pln-tz" title="Site time zone America/Chicago">CT</span> to <time datetime="2026-08-14">2026-08-14</time> <span class="pln-tz" title="Site time zone America/Chicago">CT</span></td><td>12</td><td>100%</td><td>$3,860.00</td></tr><tr><td><a class="ww-rec" href="scr-prj-detail.html">PRJ-0003</a></td><td>Warehouse lighting retrofit</td><td><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>Cancelled</span></td><td>Sam Supervisor</td><td><time datetime="2026-06-01">2026-06-01</time> <span class="pln-tz" title="Site time zone America/Chicago">CT</span> to <time datetime="2026-07-31">2026-07-31</time> <span class="pln-tz" title="Site time zone America/Chicago">CT</span></td><td>2</td><td>0%</td><td>$9,400.00</td></tr></tbody></table><div class="ww-listfoot"><span>Showing 5 of 5 projects</span><span>Dates shown in the site time zone, America/Chicago (CT)</span><span class="ww-paginator"><span>Items per page: 25</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div></div></section>
+<section class="ww-state" id="s-readonly" aria-label="State: Read only role"><div class="ww-state-title">State: Read only role</div><p><span class="ww-chip ww-chip--info">Read only for this role</span> Needs <code>projects.create</code> to add a project.</p></section>
+<section class="ww-state" id="s-empty" aria-label="State: Empty"><div class="ww-state-title">State: Empty</div><div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg><h2>No projects yet</h2><p>Group work orders into a project to see roll-ups of hours and cost.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn ww-btn--primary" href="scr-prj-form.html">New project</a></div></div></section>
+<section class="ww-state" id="s-loading" aria-label="State: Loading"><div class="ww-state-title">State: Loading</div><div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading projects...</div></div></section>
+<section class="ww-state" id="s-denied" aria-label="State: Denied"><div class="ww-state-title">State: Denied</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You do not have access to projects</h2><p>This needs the permission <code>projects.view</code>. Ask an administrator to grant it. Nothing was changed.</p></div></div></section>
+<section class="ww-state" id="s-error" aria-label="State: Error"><div class="ww-state-title">State: Error</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Projects could not be loaded</h2><p>Your entries are still here. Nothing was lost. Reference: ERR-4C21.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div></section>
+<section class="ww-state" id="s-unavailable" aria-label="State: Unavailable"><div class="ww-state-title">State: Unavailable</div><div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Projects is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly.</p></div></div></section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Dates in the site time zone (Northgate Plant, America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

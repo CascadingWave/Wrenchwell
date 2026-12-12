@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- ROUTE: /operator/accounts -->
+<!-- SCREEN: SCR-PLT-011 scr-plt-operator-list | kind: list-search | roles: OPR V (console administrator manages) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operator accounts - Wrenchwell mockup scr-plt-operator-list</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-plt-operator-list" data-screen-no="SCR-PLT-011" data-module="plt" data-route="/operator/accounts" data-kind="list-search">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app ww-operator">
+
+<div data-ww-shell data-area="operator" data-active="Operator accounts" data-group="console"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-plt-operator-list (SCR-PLT-011)</span>
+    <span><b>Viewing as:</b> Platform operator (OPR); the console administrator manages</span>
+    <span><b>Route:</b> <code>/operator/accounts</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-plt-tenant-list.html">Operator console</a></li><li aria-current="page">Operator accounts</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Operator accounts</h1><p class="ww-sub">People who can sign in to the operator console. <span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for this role</span></p></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="scr-plt-operator-form.html">Add operator</a></div>
+  </div>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default</a><a href="#s-loading">Loading</a><a href="#s-empty">Empty</a><a href="#s-noresults">No results</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a><a href="#s-nonadmin">Read only (not console administrator)</a>
+  <a href="#s-toast">Action toast with Undo</a></div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+<form class="ww-filters" role="search" aria-label="Filter operators"><div class="ww-field ww-search"><label for="q">Search <span class="ww-req">(optional)</span></label><input class="ww-input" id="q" type="search" value=""></div><div class="ww-field"><label for="st">Status</label><select class="ww-select" id="st"><option>Any</option><option>Active</option><option>Deactivated</option></select></div><button class="ww-btn" type="button">Apply filters</button><div class="ww-savedfilters"><div class="ww-field"><label for="sf">Saved filters</label><select class="ww-select" id="sf"><option>None</option><option>Active operators</option></select></div><button class="ww-btn" type="button">Save filter</button></div></form><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Operator accounts</caption><thead><tr><th scope="col" aria-sort="ascending"><button type="button">Name <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Email <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Operator role <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Status <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Second factor <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col">Actions</th></tr></thead><tbody><tr><td><a class="ww-rec" href="scr-plt-operator-form.html">Olga Operator</a></td><td>olga.operator@example.test</td><td>Console administrator</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></td><td>Enrolled</td><td><a class="ww-btn ww-btn-sm" href="scr-plt-operator-form.html">Open operator</a> <a class="ww-btn ww-btn-sm" href="#">Deactivate operator</a></td></tr><tr><td><a class="ww-rec" href="scr-plt-operator-form.html">Omar Operator</a></td><td>omar.operator@example.test</td><td>Operator</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></td><td>Enrolled</td><td><a class="ww-btn ww-btn-sm" href="scr-plt-operator-form.html">Open operator</a> <a class="ww-btn ww-btn-sm" href="#">Deactivate operator</a></td></tr><tr><td><a class="ww-rec" href="scr-plt-operator-form.html">Ines Operator</a></td><td>ines.operator@example.test</td><td>Operator</td><td><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-dots"/></svg>Deactivated</span></td><td>Enrolled</td><td><a class="ww-btn ww-btn-sm" href="scr-plt-operator-form.html">Open operator</a> <a class="ww-btn ww-btn-sm" href="#">Reactivate operator</a></td></tr></tbody></table><div class="ww-listfoot"><span>Showing 3 of 3 operator accounts</span><span>Times shown in America/Chicago</span><span class="ww-paginator"><span>Items per page: 25</span><span>1 - 3 of 3</span><button class="ww-btn ww-btn-sm" disabled>Previous</button><button class="ww-btn ww-btn-sm" disabled>Next</button></span></div></div><p class="ww-hint">Operator accounts are separate from tenant users and never appear in a tenant user list. There is no delete.</p>
+    </section>
+
+    <section class="ww-state" id="s-loading" aria-label="State: loading">
+      <div class="ww-state-title">State: loading</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading operator accounts...</div></div>
+    </section>
+
+    <section class="ww-state" id="s-empty" aria-label="State: empty">
+      <div class="ww-state-title">State: empty</div>
+<div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-key"/></svg><h2>No operator accounts yet</h2><p>Add the first console administrator.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn ww-btn--primary" href="scr-plt-operator-form.html">Add operator</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-noresults" aria-label="State: no results">
+      <div class="ww-state-title">State: no results</div>
+<div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Search: zzz<button type="button" aria-label="Remove filter Search: zzz"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div><div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-filter"/></svg><h2>No operator accounts match these filters</h2><p>Try fewer filters or a different search.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="#s-default">Clear all filters</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>The operator list could not be loaded</h2><p>The request failed. Nothing was changed. Reference: ERR-7F3A.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span>
+  <div><h2>Operator list is unavailable</h2><p>The source did not respond. Counts and statuses are not shown because they cannot be confirmed. Try again shortly or contact your administrator. This is not an empty result.</p></div></div>
+    </section>
+
+    <section class="ww-state" id="s-nonadmin" aria-label="State: read only (not console administrator)">
+      <div class="ww-state-title">State: read only (not console administrator)</div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span>
+  <div><h2>Read only</h2><p>Only the console administrator adds, deactivates or reactivates operators.</p></div></div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" disabled aria-describedby="why1" aria-describedby="why1">Add operator</button><p class="ww-why" id="why1"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Disabled: requires console administrator</p></div>
+    </section>
+
+    <section class="ww-state" id="s-toast" aria-label="State: action toast with Undo (reversible action)">
+      <div class="ww-state-title">State: action toast with Undo (reversible action)</div>
+<div class="mock-aid"><div class="ww-toastregion is-static" role="status"><div class="ww-toast"><span>Operator Omar Operator deactivated.</span><button type="button" class="ww-toast-undo"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-undo"/></svg>Undo</button></div></div></div>
+    </section>
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

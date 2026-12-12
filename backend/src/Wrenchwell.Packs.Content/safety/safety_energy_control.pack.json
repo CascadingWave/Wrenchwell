@@ -1,0 +1,1274 @@
+{
+  "pack": { "code": "safety_energy_control", "name": "Energy control (lockout and tagout)", "version": "1.0.0", "umbrella": "safety" },
+  "content": {
+    "version": "9",
+    "citation": "Wrenchwell starter structure; each item names its own reference or none stated",
+    "effectiveFrom": "2026-11-16",
+    "releasedOn": "2026-11-19",
+    "summary": "Structure only: the applicability notice placeholder, asset flags, the procedure document kind, the procedure header and exception claim layouts, the periodic inspection record, its marker, clock, review templates, slots, inspector requirement, register, tiles, role templates and notification types; the per-job lockout record and the procedure exchange. No procedure or standards text ships.",
+    "notices": [
+      {
+        "code": "energy_control_applicability",
+        "family_pack_code": "safety_energy_control",
+        "version": 1,
+        "effective_from": "2026-11-16",
+        "citation": "29 CFR 1910.147(a)(1)(ii)(A) to (E), (a)(2)(ii); counsel to confirm",
+        "text_status": "placeholder",
+        "body": "Notice text supplied by the licensee or counsel.",
+        "statements": [
+          { "code": "excl_construction_agriculture", "text": "Construction and agriculture", "counsel_to_confirm": true },
+          { "code": "excl_maritime", "text": "Maritime work", "counsel_to_confirm": true },
+          { "code": "excl_electric_utility", "text": "Electric utility installations", "counsel_to_confirm": true },
+          { "code": "excl_subpart_s_electrical", "text": "Electrical hazards covered by the electrical subpart", "counsel_to_confirm": true },
+          { "code": "excl_oil_gas_drilling", "text": "Oil and gas well drilling and servicing", "counsel_to_confirm": true },
+          { "code": "normal_production_outside", "text": "Normal production operations (wording supplied by the licensee or counsel)", "counsel_to_confirm": true },
+          { "code": "records_not_certify", "text": "Wrenchwell records information and does not certify compliance or decide applicability", "counsel_to_confirm": true }
+        ]
+      }
+    ],
+    "flag_definitions": [
+      { "code": "safety.lockout_required", "label": "Lockout required", "applies_to": "asset", "protected": true, "family": "safety_energy_control", "citation": "none stated" },
+      { "code": "safety.authorized_repair_only", "label": "Authorized repair only", "applies_to": "asset", "protected": true, "family": "safety_energy_control", "citation": "none stated" },
+      { "code": "safety.process_critical", "label": "Process critical", "applies_to": "asset", "protected": true, "family": "safety_process_safety", "citation": "none stated" },
+      { "code": "safety.hot_work_covered_process", "label": "Hot work in a covered process area", "applies_to": "asset", "protected": true, "family": "safety_hot_work", "citation": "none stated" }
+    ],
+    "document_kinds": [
+      {
+        "code": "energy_control_procedure", "label": "Energy control procedure", "controlled": true, "approval_required": true, "regulated": true,
+        "signature_meaning": "approved", "retention_record_type": "energy_control_procedure_revision", "header_record_type": "energy_control_procedure",
+        "retraining": { "task_title": "Retraining on the new procedure revision (starter, review by your safety person)", "due_days": 30 },
+        "review_interval_months": 12,
+        "citation": "none stated"
+      }
+    ],
+    "record_types": [
+      {
+        "code": "energy_control_procedure", "name": "Energy control procedure (header)", "module": "records", "table": "app.pack_record", "event": "closed",
+        "purge": false, "regulated": true, "pack_code": "safety_energy_control", "signature_level": "simple",
+        "status_list": [ { "code": "draft", "label": "Draft", "closing": false }, { "code": "approved", "label": "Approved", "closing": true } ],
+        "retention": "none stated"
+      },
+      {
+        "code": "energy_exception", "name": "Energy control exception claim", "module": "records", "table": "app.pack_record", "event": "closed",
+        "purge": false, "regulated": true, "pack_code": "safety_energy_control", "signature_level": "simple",
+        "status_list": [ { "code": "open", "label": "Open", "closing": false }, { "code": "closed", "label": "Closed", "closing": true } ],
+        "retention": "none stated"
+      },
+      {
+        "code": "energy_control_procedure_revision", "name": "Energy control procedure revision", "module": "assets", "table": "app.document_revision", "event": "superseded",
+        "purge": false, "regulated": false,
+        "retention": "none stated"
+      },
+      {
+        "code": "energy_control_procedure_revision_signature", "name": "Energy control procedure revision approval signature", "module": "records",
+        "table": "app.record_signature", "event": "created", "purge": false, "regulated": true,
+        "follows": "energy_control_procedure_revision", "follows_column": "document_revision_id",
+        "retention": "none stated"
+      },
+      {
+        "code": "lockout_inspection", "name": "Lockout inspection (periodic)", "module": "records", "table": "app.pack_record", "event": "closed",
+        "purge": false, "regulated": true, "pack_code": "safety_energy_control", "signature_level": "simple",
+        "status_list": [ { "code": "open", "label": "Open", "closing": false }, { "code": "locked", "label": "Certified", "closing": true } ],
+        "retention": { "keep": true, "anchor_event": "pack_record.closed", "citation": "none stated; entries and addenda follow the record; floor none stated" }
+      },
+      {
+        "code": "procedure_inspection_marker", "name": "Procedure inspection frequency marker", "module": "records", "table": "app.pack_record", "event": "closed",
+        "purge": false, "regulated": false, "pack_code": "safety_energy_control", "signature_level": "simple",
+        "status_list": [ { "code": "proposed", "label": "Proposed", "closing": false }, { "code": "active", "label": "Active", "closing": false }, { "code": "ended", "label": "Ended", "closing": true } ],
+        "retention": { "keep": true, "anchor_event": "pack_record.created", "citation": "none stated; floor none stated" }
+      },
+      {
+        "code": "lockout_record", "name": "Lockout record (per job)", "module": "records", "table": "app.pack_record", "event": "closed",
+        "purge": false, "regulated": true, "pack_code": "safety_energy_control", "signature_level": "simple",
+        "status_list": [ { "code": "open", "label": "Open", "closing": false }, { "code": "closed", "label": "Closed", "closing": true } ],
+        "retention": { "keep": true, "anchor_event": "pack_record.closed", "citation": "none stated; entries and links follow the record; floor none stated" }
+      },
+      {
+        "code": "procedure_exchange", "name": "Procedure exchange with outside personnel", "module": "records", "table": "app.pack_record", "event": "closed",
+        "purge": false, "regulated": true, "pack_code": "safety_energy_control", "signature_level": "simple",
+        "status_list": [ { "code": "open", "label": "Open", "closing": false }, { "code": "acknowledged", "label": "Acknowledged", "closing": true } ],
+        "retention": { "keep": true, "anchor_event": "pack_record.closed", "citation": "none stated; floor none stated" }
+      }
+    ],
+    "record_layouts": [
+      {
+        "record_type_code": "energy_control_procedure",
+        "layout_version": 1,
+        "citation": "none stated",
+        "fields": [
+          { "code": "identifier", "label": "Procedure identifier", "kind": "text", "required": true, "max_length": 40 },
+          { "code": "equipment", "label": "Equipment", "kind": "asset_ref" },
+          { "code": "scope_note", "label": "Scope (written by your safety person)", "kind": "text", "max_length": 400 },
+          { "code": "approver", "label": "Approver", "kind": "user_ref", "required_at": "certify" }
+        ],
+        "entry_kinds": [
+          {
+            "code": "isolation_point", "label": "Isolation point",
+            "fields": [
+              { "code": "code", "label": "Point code", "kind": "text", "required": true, "max_length": 40 },
+              { "code": "energy_type", "label": "Energy type", "kind": "choice",
+                "choices": [ "electrical", "pneumatic", "hydraulic", "mechanical", "thermal", "chemical", "gravity", "other" ] },
+              { "code": "location_text", "label": "Location", "kind": "text", "max_length": 200 },
+              { "code": "device", "label": "Isolating device", "kind": "text", "max_length": 100 }
+            ],
+            "statuses": [ { "code": "active", "closing": false, "transitions": [ "withdrawn" ] }, { "code": "withdrawn", "closing": true, "transitions": [] } ],
+            "unique_field": "code",
+            "post_lock": false
+          }
+        ],
+        "statuses": [
+          { "code": "draft", "label": "Draft", "closing": false, "requires_verb": null },
+          { "code": "approved", "label": "Approved", "closing": true, "requires_verb": "approve" }
+        ],
+        "starter": true,
+        "starter_label": "starter, review by your safety person"
+      },
+      {
+        "record_type_code": "energy_control_procedure",
+        "layout_version": 2,
+        "citation": "none stated",
+        "fields": [
+          { "code": "identifier", "label": "Procedure identifier", "kind": "text", "required": true, "max_length": 40 },
+          { "code": "intended_use", "label": "Intended use (written by your safety person)", "kind": "text", "max_length": 400 },
+          { "code": "equipment_covered", "label": "Equipment covered", "kind": "text", "max_length": 400 },
+          { "code": "form", "label": "Form", "kind": "choice", "choices": [ "structured", "attached" ], "default": "structured" },
+          { "code": "approver", "label": "Approver", "kind": "user_ref", "required_at": "certify" },
+          { "code": "shutdown_steps", "label": "Shutdown (written by your safety person)", "kind": "text", "max_length": 4000, "required_at": "certify", "not_required_when": { "form": "attached" } },
+          { "code": "isolation_steps", "label": "Isolation (written by your safety person)", "kind": "text", "max_length": 4000, "required_at": "certify", "not_required_when": { "form": "attached" } },
+          { "code": "device_steps", "label": "Lockout or tagout devices (written by your safety person)", "kind": "text", "max_length": 4000, "required_at": "certify", "not_required_when": { "form": "attached" } },
+          { "code": "stored_energy_steps", "label": "Stored energy (written by your safety person)", "kind": "text", "max_length": 4000, "required_at": "certify", "not_required_when": { "form": "attached" } },
+          { "code": "verification_steps", "label": "Verification (written by your safety person)", "kind": "text", "max_length": 4000, "required_at": "certify", "not_required_when": { "form": "attached" } },
+          { "code": "release_steps", "label": "Release from lockout (written by your safety person)", "kind": "text", "max_length": 4000, "required_at": "certify", "not_required_when": { "form": "attached" } }
+        ],
+        "entry_kinds": [
+          {
+            "code": "energy_source", "label": "Energy source",
+            "fields": [
+              { "code": "energy_type", "label": "Energy type", "kind": "choice", "required": true,
+                "choices": [ "electrical", "pneumatic", "hydraulic", "mechanical", "thermal", "chemical", "gravity", "other" ] },
+              { "code": "magnitude", "label": "Magnitude", "kind": "text", "max_length": 100 }
+            ],
+            "statuses": [ { "code": "active", "closing": false, "transitions": [ "withdrawn" ] }, { "code": "withdrawn", "closing": true, "transitions": [] } ],
+            "post_lock": false,
+            "min_count_at_certify": 1
+          },
+          {
+            "code": "isolation_point", "label": "Isolation point",
+            "fields": [
+              { "code": "code", "label": "Point code", "kind": "text", "required": true, "max_length": 40 },
+              { "code": "energy_type", "label": "Energy type", "kind": "choice",
+                "choices": [ "electrical", "pneumatic", "hydraulic", "mechanical", "thermal", "chemical", "gravity", "other" ] },
+              { "code": "location_text", "label": "Location", "kind": "text", "max_length": 200 },
+              { "code": "device", "label": "Isolating device", "kind": "text", "max_length": 100 },
+              { "code": "lock_capability", "label": "Lock capability", "kind": "choice", "choices": [ "lockable", "tag_only" ] }
+            ],
+            "statuses": [ { "code": "active", "closing": false, "transitions": [ "withdrawn" ] }, { "code": "withdrawn", "closing": true, "transitions": [] } ],
+            "unique_field": "code",
+            "duplicate_message": "Isolation point {value} already exists in this procedure.",
+            "post_lock": false,
+            "min_count_at_certify": 1,
+            "not_required_when": { "form": "attached" }
+          }
+        ],
+        "statuses": [
+          { "code": "draft", "label": "Draft", "closing": false, "requires_verb": null },
+          { "code": "approved", "label": "Approved", "closing": true, "requires_verb": "approve" }
+        ],
+        "lock_on_signing": true,
+        "starter": true,
+        "starter_label": "starter, review by your safety person"
+      },
+      {
+        "record_type_code": "energy_control_procedure",
+        "layout_version": 3,
+        "citation": "none stated",
+        "fields": [
+          { "code": "identifier", "label": "Procedure identifier", "kind": "text", "required": true, "max_length": 40 },
+          { "code": "intended_use", "label": "Intended use (written by your safety person)", "kind": "text", "max_length": 400 },
+          { "code": "equipment_covered", "label": "Equipment covered", "kind": "text", "max_length": 400 },
+          { "code": "form", "label": "Form", "kind": "choice", "choices": [ "structured", "attached" ], "default": "structured" },
+          { "code": "approver", "label": "Approver", "kind": "user_ref", "required_at": "certify" },
+          { "code": "shutdown_steps", "label": "Shutdown (written by your safety person)", "kind": "text", "max_length": 4000, "required_at": "certify", "not_required_when": { "form": "attached" } },
+          { "code": "isolation_steps", "label": "Isolation (written by your safety person)", "kind": "text", "max_length": 4000, "required_at": "certify", "not_required_when": { "form": "attached" } },
+          { "code": "device_steps", "label": "Lockout or tagout devices (written by your safety person)", "kind": "text", "max_length": 4000, "required_at": "certify", "not_required_when": { "form": "attached" } },
+          { "code": "stored_energy_steps", "label": "Stored energy (written by your safety person)", "kind": "text", "max_length": 4000, "required_at": "certify", "not_required_when": { "form": "attached" } },
+          { "code": "verification_steps", "label": "Verification (written by your safety person)", "kind": "text", "max_length": 4000, "required_at": "certify", "not_required_when": { "form": "attached" } },
+          { "code": "release_steps", "label": "Release from lockout (written by your safety person)", "kind": "text", "max_length": 4000, "required_at": "certify", "not_required_when": { "form": "attached" } }
+        ],
+        "entry_kinds": [
+          {
+            "code": "energy_source", "label": "Energy source",
+            "fields": [
+              { "code": "energy_type", "label": "Energy type", "kind": "choice", "required": true,
+                "choices": [ "electrical", "pneumatic", "hydraulic", "mechanical", "thermal", "chemical", "gravity", "other" ] },
+              { "code": "magnitude", "label": "Magnitude", "kind": "text", "max_length": 100 }
+            ],
+            "statuses": [ { "code": "active", "closing": false, "transitions": [ "withdrawn" ] }, { "code": "withdrawn", "closing": true, "transitions": [] } ],
+            "post_lock": false,
+            "min_count_at_certify": 1
+          },
+          {
+            "code": "isolation_point", "label": "Isolation point",
+            "fields": [
+              { "code": "code", "label": "Point code", "kind": "text", "required": true, "max_length": 40 },
+              { "code": "energy_type", "label": "Energy type", "kind": "choice",
+                "choices": [ "electrical", "pneumatic", "hydraulic", "mechanical", "thermal", "chemical", "gravity", "other" ] },
+              { "code": "location_text", "label": "Location", "kind": "text", "max_length": 200 },
+              { "code": "device", "label": "Isolating device", "kind": "text", "max_length": 100 },
+              { "code": "lock_capability", "label": "Lock capability", "kind": "choice", "choices": [ "lockable", "tag_only" ] },
+              { "code": "method", "label": "Method used at this point", "kind": "choice", "choices": [ "lock", "tag" ] }
+            ],
+            "statuses": [ { "code": "active", "closing": false, "transitions": [ "withdrawn" ] }, { "code": "withdrawn", "closing": true, "transitions": [] } ],
+            "unique_field": "code",
+            "duplicate_message": "Isolation point {value} already exists in this procedure.",
+            "post_lock": false,
+            "min_count_at_certify": 1,
+            "not_required_when": { "form": "attached" }
+          }
+        ],
+        "statuses": [
+          { "code": "draft", "label": "Draft", "closing": false, "requires_verb": null },
+          { "code": "approved", "label": "Approved", "closing": true, "requires_verb": "approve" }
+        ],
+        "lock_on_signing": true,
+        "starter": true, "starter_label": "starter, review by your safety person"
+      },
+      {
+        "record_type_code": "lockout_inspection",
+        "layout_version": 1,
+        "citation": "none stated",
+        "fields": [
+          { "code": "procedure", "label": "Procedure", "kind": "document_ref", "required": true },
+          { "code": "occurred_at", "label": "Date of inspection", "kind": "datetime", "required": true },
+          { "code": "performed_by", "label": "Performed by", "kind": "user_ref", "required": true },
+          { "code": "method", "label": "Method used", "kind": "choice", "choices": [ "demonstration", "random_audit", "walk_through", "other" ], "required_at": "certify" },
+          { "code": "method_note", "label": "Method note", "kind": "text", "max_length": 1000, "required_when": { "field_key": "method", "in": [ "other" ] } },
+          { "code": "deviations_found", "label": "Deviations found", "kind": "choice", "choices": [ "yes", "no" ], "required_at": "certify" },
+          { "code": "result", "label": "Result", "kind": "choice", "choices": [ "satisfactory", "not_satisfactory", "deviations_found" ], "required_at": "certify" },
+          { "code": "uses_tagout", "label": "Procedure uses tags only at some point", "kind": "bool", "hidden": true, "derived": true },
+          { "code": "full_protection_prompt", "label": "A lockable point is tagged", "kind": "bool", "hidden": true, "derived": true },
+          { "code": "tag_topic_a", "label": "Tag topic A (wording supplied by the licensee or counsel)", "kind": "choice", "choices": [ "covered", "not_covered" ], "required_when": { "field_key": "uses_tagout", "in": [ "true" ] } },
+          { "code": "tag_topic_b", "label": "Tag topic B (wording supplied by the licensee or counsel)", "kind": "choice", "choices": [ "covered", "not_covered" ], "required_when": { "field_key": "uses_tagout", "in": [ "true" ] } },
+          { "code": "tag_topic_c", "label": "Tag topic C (wording supplied by the licensee or counsel)", "kind": "choice", "choices": [ "covered", "not_covered" ], "required_when": { "field_key": "uses_tagout", "in": [ "true" ] } },
+          { "code": "tag_topic_d", "label": "Tag topic D (wording supplied by the licensee or counsel)", "kind": "choice", "choices": [ "covered", "not_covered" ], "required_when": { "field_key": "uses_tagout", "in": [ "true" ] } },
+          { "code": "tag_topic_e", "label": "Tag topic E (wording supplied by the licensee or counsel)", "kind": "choice", "choices": [ "covered", "not_covered" ], "required_when": { "field_key": "uses_tagout", "in": [ "true" ] } },
+          { "code": "tag_topic_f", "label": "Tag topic F (wording supplied by the licensee or counsel)", "kind": "choice", "choices": [ "covered", "not_covered" ], "required_when": { "field_key": "uses_tagout", "in": [ "true" ] } },
+          { "code": "full_protection_doc", "label": "Full employee protection document", "kind": "document_ref", "required_when": { "field_key": "full_protection_prompt", "in": [ "true" ] } }
+        ],
+        "entry_kinds": [
+          {
+            "code": "deviation", "label": "Deviation or inadequacy",
+            "fields": [
+              { "code": "description", "label": "Description", "kind": "text", "required": true, "max_length": 1000 },
+              { "code": "category", "label": "Category", "kind": "choice", "required": true, "choices": [ "procedure_inadequacy", "employee_knowledge_or_use", "other" ] },
+              { "code": "employee", "label": "Employee", "kind": "user_ref" }
+            ],
+            "statuses": [
+              { "code": "open", "closing": false, "transitions": [ "closed", "accepted" ] },
+              { "code": "closed", "closing": true, "transitions": [] },
+              { "code": "accepted", "closing": true, "transitions": [] }
+            ],
+            "post_lock": true,
+            "required_when": { "field_key": "deviations_found", "in": [ "yes" ] }
+          }
+        ],
+        "statuses": [
+          { "code": "open", "label": "Open", "closing": false, "requires_verb": null },
+          { "code": "locked", "label": "Certified", "closing": true, "requires_verb": null }
+        ],
+        "lock_on_signing": true,
+        "starter": true, "starter_label": "starter, review by your safety person"
+      },
+      {
+        "record_type_code": "procedure_inspection_marker",
+        "layout_version": 1,
+        "citation": "none stated",
+        "fields": [
+          { "code": "procedure", "label": "Procedure", "kind": "document_ref", "required": true },
+          { "code": "marker_kind", "label": "Marker", "kind": "choice", "choices": [ "rarely_used" ], "required": true },
+          { "code": "reason", "label": "Reason", "kind": "text", "required": true, "max_length": 1000 },
+          { "code": "approver", "label": "Approver", "kind": "user_ref", "required": true },
+          { "code": "effective_on", "label": "Effective on", "kind": "date", "required": true }
+        ],
+        "statuses": [
+          { "code": "proposed", "label": "Proposed", "closing": false, "requires_verb": null },
+          { "code": "active", "label": "Active", "closing": false, "requires_verb": null },
+          { "code": "ended", "label": "Ended", "closing": true, "requires_verb": "approve" }
+        ],
+        "slot_signers": { "1": "approver" },
+        "separation_messages": { "record_creator": "The approver must be a different person from the person who marks the procedure." },
+        "user_ref_requires_verb": [ { "field": "approver", "verb": "approve", "code": "marker_approver_not_permitted", "message": "The approver must hold the approve permission for pack records at the record's site." } ],
+        "starter": true, "starter_label": "starter, review by your safety person"
+      },
+      {
+        "record_type_code": "energy_exception",
+        "layout_version": 1,
+        "citation": "none stated",
+        "fields": [
+          { "code": "summary", "label": "Summary", "kind": "text", "required": true, "max_length": 400 },
+          { "code": "equipment", "label": "Equipment", "kind": "asset_ref" },
+          { "code": "c1", "label": "Condition 1 (wording supplied by the licensee or counsel)", "kind": "bool", "required_at": "certify" },
+          { "code": "c2", "label": "Condition 2 (wording supplied by the licensee or counsel)", "kind": "bool", "required_at": "certify" },
+          { "code": "c3", "label": "Condition 3 (wording supplied by the licensee or counsel)", "kind": "bool", "required_at": "certify" },
+          { "code": "c4", "label": "Condition 4 (wording supplied by the licensee or counsel)", "kind": "bool", "required_at": "certify" },
+          { "code": "c5", "label": "Condition 5 (wording supplied by the licensee or counsel)", "kind": "bool", "required_at": "certify" },
+          { "code": "c6", "label": "Condition 6 (wording supplied by the licensee or counsel)", "kind": "bool", "required_at": "certify" },
+          { "code": "c7", "label": "Condition 7 (wording supplied by the licensee or counsel)", "kind": "bool", "required_at": "certify" },
+          { "code": "c8", "label": "Condition 8 (wording supplied by the licensee or counsel)", "kind": "bool", "required_at": "certify" },
+          { "code": "decider", "label": "Decided by", "kind": "user_ref", "required_at": "certify" },
+          { "code": "reviewer", "label": "Reviewed by", "kind": "user_ref", "required_at": "certify" },
+          { "code": "decided_on", "label": "Decided on", "kind": "date", "required_at": "certify" },
+          { "code": "withdrawn", "label": "Withdrawn (changed by addendum)", "kind": "bool" }
+        ],
+        "statuses": [
+          { "code": "open", "label": "Open", "closing": false, "requires_verb": null },
+          { "code": "closed", "label": "Closed", "closing": true, "requires_verb": null }
+        ],
+        "lock_on_signing": true,
+        "slot_signers": { "1": "decider", "2": "reviewer" },
+        "distinct_fields": [ { "fields": [ "decider", "reviewer" ], "code": "reviewer_same_as_decider", "message": "The reviewer is another person than the decider." } ],
+        "warning_rules": [
+          { "code": "incident_on_asset", "record_type": "safety_incident", "match": { "incident_type": "unexpected_energization" }, "scope": "same_asset" }
+        ],
+        "starter": true,
+        "starter_label": "starter, review by your safety person"
+      },
+      {
+        "record_type_code": "energy_control_procedure",
+        "layout_version": 4,
+        "citation": "none stated",
+        "fields": [
+          {
+            "code": "identifier",
+            "label": "Procedure identifier",
+            "kind": "text",
+            "required": true,
+            "max_length": 40
+          },
+          {
+            "code": "intended_use",
+            "label": "Intended use (written by your safety person)",
+            "kind": "text",
+            "max_length": 400
+          },
+          {
+            "code": "equipment_covered",
+            "label": "Equipment covered",
+            "kind": "text",
+            "max_length": 400
+          },
+          {
+            "code": "form",
+            "label": "Form",
+            "kind": "choice",
+            "choices": [
+              "structured",
+              "attached"
+            ],
+            "default": "structured"
+          },
+          {
+            "code": "approver",
+            "label": "Approver",
+            "kind": "user_ref",
+            "required_at": "certify"
+          },
+          {
+            "code": "shutdown_steps",
+            "label": "Shutdown (written by your safety person)",
+            "kind": "text",
+            "max_length": 4000,
+            "required_at": "certify",
+            "not_required_when": {
+              "form": "attached"
+            }
+          },
+          {
+            "code": "isolation_steps",
+            "label": "Isolation (written by your safety person)",
+            "kind": "text",
+            "max_length": 4000,
+            "required_at": "certify",
+            "not_required_when": {
+              "form": "attached"
+            }
+          },
+          {
+            "code": "device_steps",
+            "label": "Lockout or tagout devices (written by your safety person)",
+            "kind": "text",
+            "max_length": 4000,
+            "required_at": "certify",
+            "not_required_when": {
+              "form": "attached"
+            }
+          },
+          {
+            "code": "stored_energy_steps",
+            "label": "Stored energy (written by your safety person)",
+            "kind": "text",
+            "max_length": 4000,
+            "required_at": "certify",
+            "not_required_when": {
+              "form": "attached"
+            }
+          },
+          {
+            "code": "verification_steps",
+            "label": "Verification (written by your safety person)",
+            "kind": "text",
+            "max_length": 4000,
+            "required_at": "certify",
+            "not_required_when": {
+              "form": "attached"
+            }
+          },
+          {
+            "code": "release_steps",
+            "label": "Release from lockout (written by your safety person)",
+            "kind": "text",
+            "max_length": 4000,
+            "required_at": "certify",
+            "not_required_when": {
+              "form": "attached"
+            }
+          },
+          {
+            "code": "removal_exception_defined",
+            "label": "The procedure documents removal of a device by another person",
+            "kind": "bool",
+            "requires_verb": "approve"
+          }
+        ],
+        "entry_kinds": [
+          {
+            "code": "energy_source",
+            "label": "Energy source",
+            "fields": [
+              {
+                "code": "energy_type",
+                "label": "Energy type",
+                "kind": "choice",
+                "required": true,
+                "choices": [
+                  "electrical",
+                  "pneumatic",
+                  "hydraulic",
+                  "mechanical",
+                  "thermal",
+                  "chemical",
+                  "gravity",
+                  "other"
+                ]
+              },
+              {
+                "code": "magnitude",
+                "label": "Magnitude",
+                "kind": "text",
+                "max_length": 100
+              }
+            ],
+            "statuses": [
+              {
+                "code": "active",
+                "closing": false,
+                "transitions": [
+                  "withdrawn"
+                ]
+              },
+              {
+                "code": "withdrawn",
+                "closing": true,
+                "transitions": []
+              }
+            ],
+            "post_lock": false,
+            "min_count_at_certify": 1
+          },
+          {
+            "code": "isolation_point",
+            "label": "Isolation point",
+            "fields": [
+              {
+                "code": "code",
+                "label": "Point code",
+                "kind": "text",
+                "required": true,
+                "max_length": 40
+              },
+              {
+                "code": "energy_type",
+                "label": "Energy type",
+                "kind": "choice",
+                "choices": [
+                  "electrical",
+                  "pneumatic",
+                  "hydraulic",
+                  "mechanical",
+                  "thermal",
+                  "chemical",
+                  "gravity",
+                  "other"
+                ]
+              },
+              {
+                "code": "location_text",
+                "label": "Location",
+                "kind": "text",
+                "max_length": 200
+              },
+              {
+                "code": "device",
+                "label": "Isolating device",
+                "kind": "text",
+                "max_length": 100
+              },
+              {
+                "code": "lock_capability",
+                "label": "Lock capability",
+                "kind": "choice",
+                "choices": [
+                  "lockable",
+                  "tag_only"
+                ]
+              },
+              {
+                "code": "method",
+                "label": "Method used at this point",
+                "kind": "choice",
+                "choices": [
+                  "lock",
+                  "tag"
+                ]
+              }
+            ],
+            "statuses": [
+              {
+                "code": "active",
+                "closing": false,
+                "transitions": [
+                  "withdrawn"
+                ]
+              },
+              {
+                "code": "withdrawn",
+                "closing": true,
+                "transitions": []
+              }
+            ],
+            "unique_field": "code",
+            "duplicate_message": "Isolation point {value} already exists in this procedure.",
+            "post_lock": false,
+            "min_count_at_certify": 1,
+            "not_required_when": {
+              "form": "attached"
+            }
+          }
+        ],
+        "statuses": [
+          {
+            "code": "draft",
+            "label": "Draft",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "approved",
+            "label": "Approved",
+            "closing": true,
+            "requires_verb": "approve"
+          }
+        ],
+        "lock_on_signing": true,
+        "starter": true,
+        "starter_label": "starter, review by your safety person"
+      },
+      {
+        "record_type_code": "lockout_record",
+        "layout_version": 1,
+        "citation": "none stated",
+        "fields": [
+          {
+            "code": "group_mode",
+            "label": "Group lockout",
+            "kind": "bool",
+            "default": "false"
+          },
+          {
+            "code": "work_description",
+            "label": "Work description",
+            "kind": "text",
+            "max_length": 300
+          },
+          {
+            "code": "no_procedure_reason",
+            "label": "Why no procedure applies",
+            "kind": "text",
+            "max_length": 500
+          }
+        ],
+        "entry_kinds": [
+          {
+            "code": "device",
+            "label": "Lockout or tagout device",
+            "dedicated_route": true,
+            "fields": [
+              {
+                "code": "code",
+                "label": "Device identifier",
+                "kind": "text",
+                "required": true,
+                "max_length": 40
+              },
+              {
+                "code": "device_kind",
+                "label": "Device kind",
+                "kind": "choice",
+                "choices": [
+                  "lock",
+                  "tag"
+                ]
+              },
+              {
+                "code": "point_label",
+                "label": "Isolation point",
+                "kind": "text",
+                "max_length": 200
+              },
+              {
+                "code": "energy_type",
+                "label": "Energy type",
+                "kind": "choice",
+                "choices": [
+                  "electrical",
+                  "pneumatic",
+                  "hydraulic",
+                  "mechanical",
+                  "thermal",
+                  "chemical",
+                  "gravity",
+                  "other"
+                ]
+              }
+            ],
+            "statuses": [
+              {
+                "code": "applied",
+                "closing": false,
+                "transitions": [
+                  "removed",
+                  "removed_by_other"
+                ]
+              },
+              {
+                "code": "removed",
+                "closing": true,
+                "transitions": []
+              },
+              {
+                "code": "removed_by_other",
+                "closing": true,
+                "transitions": []
+              }
+            ],
+            "unique_field": "code",
+            "duplicate_message": "Device {value} is already applied on this record.",
+            "post_lock": false
+          },
+          {
+            "code": "step",
+            "label": "Step",
+            "dedicated_route": true,
+            "fields": [
+              {
+                "code": "code",
+                "label": "Step",
+                "kind": "choice",
+                "required": true,
+                "choices": [
+                  "energy_hazard_knowledge",
+                  "shutdown",
+                  "isolation",
+                  "device_application",
+                  "stored_energy_relieved",
+                  "verification_of_isolation",
+                  "verification_continues",
+                  "area_inspected",
+                  "employees_positioned",
+                  "affected_notified_after"
+                ]
+              },
+              {
+                "code": "method",
+                "label": "Verification method",
+                "kind": "choice",
+                "choices": [
+                  "try_start",
+                  "test_instrument",
+                  "other"
+                ]
+              },
+              {
+                "code": "method_note",
+                "label": "Method note",
+                "kind": "text",
+                "max_length": 500
+              },
+              {
+                "code": "verified_at",
+                "label": "Verified at",
+                "kind": "datetime"
+              },
+              {
+                "code": "out_of_order",
+                "label": "Recorded out of order",
+                "kind": "bool"
+              },
+              {
+                "code": "reason",
+                "label": "Reason for skipping",
+                "kind": "text",
+                "max_length": 500
+              }
+            ],
+            "statuses": [
+              {
+                "code": "done",
+                "closing": true,
+                "transitions": []
+              },
+              {
+                "code": "skipped",
+                "closing": true,
+                "transitions": []
+              },
+              {
+                "code": "open",
+                "closing": false,
+                "transitions": [
+                  "done"
+                ]
+              }
+            ],
+            "sequence": [
+              "shutdown",
+              "isolation",
+              "device_application",
+              "verification_of_isolation"
+            ],
+            "code_labels": {
+              "energy_hazard_knowledge": "Knowledge of the energy and hazards",
+              "shutdown": "Shutdown",
+              "isolation": "Isolation",
+              "device_application": "Device application",
+              "stored_energy_relieved": "Stored energy relieved",
+              "verification_of_isolation": "Verification of isolation",
+              "verification_continues": "Verification continues",
+              "area_inspected": "Work area inspected",
+              "employees_positioned": "Employees positioned",
+              "affected_notified_after": "Affected employees told after release"
+            },
+            "post_lock": false
+          },
+          {
+            "code": "notification",
+            "label": "Affected employees notified",
+            "dedicated_route": true,
+            "code_field": "phase",
+            "fields": [
+              {
+                "code": "phase",
+                "label": "Phase",
+                "kind": "choice",
+                "required": true,
+                "choices": [
+                  "before",
+                  "after"
+                ]
+              },
+              {
+                "code": "notified_user_ids",
+                "label": "People notified",
+                "kind": "text",
+                "max_length": 4000
+              },
+              {
+                "code": "notified_names",
+                "label": "Names notified",
+                "kind": "text",
+                "max_length": 4000
+              },
+              {
+                "code": "how",
+                "label": "How",
+                "kind": "text",
+                "max_length": 100
+              }
+            ],
+            "statuses": [
+              {
+                "code": "recorded",
+                "closing": true,
+                "transitions": []
+              }
+            ],
+            "post_lock": false
+          },
+          {
+            "code": "participant",
+            "label": "Group participant",
+            "dedicated_route": true,
+            "fields": [
+              {
+                "code": "code",
+                "label": "Person",
+                "kind": "user_ref",
+                "required": true
+              },
+              {
+                "code": "crew",
+                "label": "Crew",
+                "kind": "text",
+                "max_length": 100
+              }
+            ],
+            "statuses": [
+              {
+                "code": "active",
+                "closing": false,
+                "transitions": [
+                  "left"
+                ]
+              },
+              {
+                "code": "left",
+                "closing": true,
+                "transitions": []
+              }
+            ],
+            "post_lock": false
+          },
+          {
+            "code": "responsible",
+            "label": "Responsible or coordinator",
+            "dedicated_route": true,
+            "fields": [
+              {
+                "code": "code",
+                "label": "Role",
+                "kind": "choice",
+                "required": true,
+                "choices": [
+                  "responsible",
+                  "coordinator"
+                ]
+              },
+              {
+                "code": "user_id",
+                "label": "Person",
+                "kind": "user_ref",
+                "required": true
+              },
+              {
+                "code": "basis",
+                "label": "Basis",
+                "kind": "choice",
+                "choices": [
+                  "named",
+                  "handover",
+                  "named_by_supervisor"
+                ]
+              },
+              {
+                "code": "reason",
+                "label": "Reason",
+                "kind": "text",
+                "max_length": 500
+              }
+            ],
+            "statuses": [
+              {
+                "code": "current",
+                "closing": false,
+                "transitions": [
+                  "transferred"
+                ]
+              },
+              {
+                "code": "transferred",
+                "closing": true,
+                "transitions": []
+              }
+            ],
+            "post_lock": false
+          },
+          {
+            "code": "handover_ack",
+            "label": "Handover acknowledgment",
+            "dedicated_route": true,
+            "fields": [
+              {
+                "code": "code",
+                "label": "Responsible entry",
+                "kind": "text",
+                "required": true,
+                "max_length": 40
+              },
+              {
+                "code": "side",
+                "label": "Side",
+                "kind": "choice",
+                "required": true,
+                "choices": [
+                  "offgoing",
+                  "oncoming"
+                ]
+              },
+              {
+                "code": "to_user_id",
+                "label": "Taking over",
+                "kind": "user_ref"
+              }
+            ],
+            "statuses": [
+              {
+                "code": "recorded",
+                "closing": true,
+                "transitions": []
+              }
+            ],
+            "post_lock": false
+          },
+          {
+            "code": "removal_exception",
+            "label": "Removal by another person",
+            "dedicated_route": true,
+            "fields": [
+              {
+                "code": "code",
+                "label": "Device entry",
+                "kind": "text",
+                "required": true,
+                "max_length": 40
+              },
+              {
+                "code": "verified_by",
+                "label": "Verified the applier is not at the facility",
+                "kind": "text",
+                "required": true,
+                "max_length": 200
+              },
+              {
+                "code": "verified_at",
+                "label": "Verified at",
+                "kind": "datetime",
+                "required": true
+              },
+              {
+                "code": "contact_efforts",
+                "label": "Efforts to contact the applier",
+                "kind": "text",
+                "required": true,
+                "max_length": 1000
+              },
+              {
+                "code": "applier_informed",
+                "label": "Applier informed",
+                "kind": "choice",
+                "required": true,
+                "choices": [
+                  "informed",
+                  "before_resuming"
+                ]
+              },
+              {
+                "code": "informed_at",
+                "label": "Informed at",
+                "kind": "datetime"
+              }
+            ],
+            "statuses": [
+              {
+                "code": "recorded",
+                "closing": true,
+                "transitions": []
+              }
+            ],
+            "post_lock": false
+          }
+        ],
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "close_requires": [
+          {
+            "kind": "all_in_status",
+            "entry_kind": "device",
+            "statuses": [
+              "removed",
+              "removed_by_other"
+            ],
+            "message": "Device {code} is still applied."
+          },
+          {
+            "kind": "latest_in_status",
+            "entry_kind": "step",
+            "statuses": [
+              "done",
+              "skipped"
+            ],
+            "message": "{label} is still open."
+          },
+          {
+            "kind": "codes_present",
+            "entry_kind": "step",
+            "statuses": [
+              "done",
+              "skipped"
+            ],
+            "codes": [
+              "area_inspected",
+              "employees_positioned"
+            ],
+            "message": "{label} is not recorded."
+          },
+          {
+            "kind": "codes_present",
+            "entry_kind": "step",
+            "statuses": [
+              "skipped"
+            ],
+            "codes": [
+              "affected_notified_after"
+            ],
+            "message": "{label}: record the notice after release, or skip the step with a reason.",
+            "or": {
+              "kind": "codes_present",
+              "entry_kind": "notification",
+              "codes": [
+                "after"
+              ]
+            }
+          }
+        ],
+        "starter": true,
+        "starter_label": "starter, review by your safety person"
+      },
+      {
+        "record_type_code": "procedure_exchange",
+        "layout_version": 1,
+        "citation": "none stated",
+        "fields": [
+          {
+            "code": "exchange_kind",
+            "label": "Exchange kind",
+            "kind": "choice",
+            "required": true,
+            "choices": [
+              "lockout",
+              "confined_space"
+            ]
+          },
+          {
+            "code": "contractor_company",
+            "label": "Contractor company",
+            "kind": "text",
+            "required": true,
+            "min_length": 2,
+            "max_length": 200
+          },
+          {
+            "code": "contractor_contact",
+            "label": "Contractor contact",
+            "kind": "text",
+            "max_length": 200
+          },
+          {
+            "code": "employer_informed_contractor",
+            "label": "The on-site employer informed the contractor of its procedures",
+            "kind": "bool"
+          },
+          {
+            "code": "contractor_informed_employer",
+            "label": "The contractor informed the on-site employer of its procedures",
+            "kind": "bool"
+          },
+          {
+            "code": "exchange_date",
+            "label": "Date of the exchange",
+            "kind": "date",
+            "required": true
+          },
+          {
+            "code": "procedures_covered",
+            "label": "Procedures covered",
+            "kind": "text",
+            "required": true,
+            "min_length": 3,
+            "max_length": 500
+          }
+        ],
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "acknowledged",
+            "label": "Acknowledged",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "close_requires": [
+          {
+            "kind": "slots_signed",
+            "slots": [
+              1,
+              2
+            ]
+          }
+        ],
+        "starter": true,
+        "starter_label": "starter, review by your safety person"
+      }
+    ],
+    "signature_meanings": [
+      { "code": "decided", "label": "Decided" }, { "code": "reviewed", "label": "Reviewed" }, { "code": "acknowledged", "label": "Reviewed my responsibilities" },
+      { "code": "certified", "label": "Certified the inspection" }, { "code": "approved", "label": "Approved" },
+      { "code": "responsible", "label": "Responsible for the lockout" }, { "code": "applied", "label": "Applied my device" },
+      { "code": "removed", "label": "Removed my device" }, { "code": "informed", "label": "Informed of the procedures" }
+    ],
+    "signature_slot_rules": [
+      { "record_type": "energy_exception", "slot_no": 1, "label": "Decided by", "meaning": "decided", "signer_role": "completer", "required": true, "signer_mode": "single", "excluded_sets": [] },
+      { "record_type": "energy_exception", "slot_no": 2, "label": "Reviewed by", "meaning": "reviewed", "signer_role": "verifier", "required": true, "signer_mode": "single", "excluded_sets": [ "earlier_signer" ] },
+      { "record_type": "lockout_inspection", "slot_no": 1, "label": "Responsibility review", "meaning": "acknowledged", "signer_role": "acknowledger", "required": false, "signer_mode": "group", "excluded_sets": [], "allow_after_lock": true },
+      { "record_type": "lockout_inspection", "slot_no": 2, "label": "Certified by", "meaning": "certified", "signer_role": "inspector", "required": true, "signer_mode": "single", "excluded_sets": [ "procedure_user", "performer" ], "procedure_ref_field": "procedure", "allow_override": false },
+      { "record_type": "procedure_inspection_marker", "slot_no": 1, "label": "Approved by", "meaning": "approved", "signer_role": "approver", "required": true, "signer_mode": "single", "excluded_sets": [ "record_creator" ] },
+      { "record_type": "lockout_record", "slot_no": 1, "label": "responsible authorized employee", "meaning": "responsible", "signer_role": "acknowledger", "required": false, "signer_mode": "single", "excluded_sets": [] },
+      { "record_type": "lockout_record", "slot_no": 2, "label": "applied", "meaning": "applied", "signer_role": "acknowledger", "required": false, "signer_mode": "group", "min_signers": 1, "excluded_sets": [] },
+      { "record_type": "lockout_record", "slot_no": 3, "label": "removed", "meaning": "removed", "signer_role": "acknowledger", "required": false, "signer_mode": "group", "min_signers": 1, "excluded_sets": [] },
+      { "record_type": "procedure_exchange", "slot_no": 1, "label": "on-site employer informed", "meaning": "informed", "signer_role": "completer", "required": true, "signer_mode": "single", "excluded_sets": [] },
+      { "record_type": "procedure_exchange", "slot_no": 2, "label": "contractor acknowledged", "meaning": "acknowledged", "signer_role": "acknowledger", "required": true, "signer_mode": "single", "sign_only_max_days": 14, "excluded_sets": [] }
+    ],
+    "qualification_requirements": [
+      {
+        "code": "energy_control_authorized_flagged_asset",
+        "qualification_type": { "code": "energy_control_authorized", "name": "Energy control authorized employee", "role_codes": [ "authorized", "affected", "other" ] },
+        "subject_kind": "asset_flag", "subject_ref": "safety.lockout_required", "role_code": "authorized",
+        "mode": "warn", "check_at": [ "assignment", "start" ], "citation": "none stated"
+      },
+      {
+        "code": "energy_control_authorized_procedure",
+        "qualification_type": { "code": "energy_control_authorized", "name": "Energy control authorized employee", "role_codes": [ "authorized", "affected", "other" ] },
+        "subject_kind": "document", "subject_ref": "energy_control_procedure", "role_code": "authorized",
+        "mode": "warn", "check_at": [ "assignment", "start" ], "citation": "none stated"
+      },
+      {
+        "code": "lockout_inspection_inspector",
+        "qualification_type": { "code": "energy_control_authorized", "name": "Energy control authorized employee", "role_codes": [ "authorized", "affected", "other" ] },
+        "subject_kind": "record_type", "subject_ref": "lockout_inspection", "role_code": "authorized", "slot_no": 2,
+        "mode": "block", "check_at": [ "signing" ], "citation": "none stated"
+      }
+    ],
+    "clock_templates": [
+      {
+        "code": "safety.proc_inspection", "name": "Periodic inspection of an energy control procedure", "regulated": true, "unit": "months", "value": 12, "hard_max_months": 12,
+        "hard_max_action": "block", "extension_max_count": 0, "warn_lead_days": [ 60, 30, 7 ], "auto_suspend": false, "schedule": "fixed",
+        "citation": "29 CFR 1910.147(c)(6)(i); counsel to confirm", "effective_from": "2026-11-16",
+        "starter": true, "starter_label": "starter, review by your safety person"
+      }
+    ],
+    "review_task_templates": [
+      {
+        "code": "safety.proc_inspection_first", "name": "Periodic inspection of the procedure", "clock_template_code": "safety.proc_inspection", "subject_kinds": [ "pack_record" ],
+        "create_on_event_code": "document_revision_approved", "renews_on_complete": true, "assignee_role_template": "safety_coordinator", "citation": "none stated",
+        "starter": true, "starter_label": "starter, review by your safety person"
+      },
+      {
+        "code": "safety.proc_inspection_use", "name": "Inspection of a rarely used procedure after its use", "clock_template_code": "safety.proc_inspection",
+        "subject_kinds": [ "pack_record" ], "create_on_event_code": "work_order_pinned", "renews_on_complete": false, "assignee_role_template": "safety_coordinator",
+        "citation": "none stated", "starter": true, "starter_label": "starter, review by your safety person"
+      },
+      {
+        "code": "safety.deviation_retraining", "name": "Retraining after an inspection deviation", "clock_template_code": "safety.deviation_retraining",
+        "subject_kinds": [ "pack_record" ], "renews_on_complete": false, "assignee_role_template": "safety_coordinator", "due_days": 30, "citation": "none stated",
+        "starter": true, "starter_label": "starter, review by your safety person"
+      },
+      {
+        "code": "safety.proc_inspection_use_lockout", "name": "Inspection of a rarely used procedure after a lockout under it", "clock_template_code": "safety.proc_inspection",
+        "subject_kinds": [ "pack_record" ], "create_on_event_code": "lockout_record_opened", "renews_on_complete": false, "assignee_role_template": "safety_coordinator",
+        "citation": "none stated", "starter": true, "starter_label": "starter, review by your safety person"
+      },
+      {
+        "code": "lockout_removed_by_other_review", "name": "Review of a lockout device removed by another person", "clock_template_code": "safety.lockout_removed_by_other_review",
+        "subject_kinds": [ "pack_record" ], "renews_on_complete": false, "assignee_role_template": "safety_coordinator", "citation": "none stated",
+        "starter": true, "starter_label": "starter, review by your safety person"
+      }
+    ],
+    "dashboard_tiles": [
+      { "code": "safety.inspections_overdue", "label": "Procedure inspections overdue", "source": "pack_review_register", "family": "safety_energy_control", "measure": { "kind": "report_summary", "report": "cmp_lockout_inspections", "key": "overdue" }, "link": "/safety/inspections", "citation": "none stated" },
+      { "code": "safety.inspections_due_soon", "label": "Procedure inspections due soon", "source": "pack_review_register", "family": "safety_energy_control", "measure": { "kind": "report_summary", "report": "cmp_lockout_inspections", "key": "dueSoon" }, "link": "/safety/inspections", "citation": "none stated" },
+      { "code": "safety.open_deviations", "label": "Open inspection deviations", "source": "pack_review_register", "family": "safety_energy_control", "measure": { "kind": "report_summary", "report": "cmp_lockout_inspections", "key": "openDeviations" }, "link": "/safety/inspections", "citation": "none stated" },
+      { "code": "safety.reviews_pending", "label": "Responsibility reviews pending", "source": "pack_review_register", "family": "safety_energy_control", "measure": { "kind": "pack_slot_pending", "record_type": "lockout_inspection", "slot": 1 }, "link": "/safety/inspections", "citation": "none stated" }
+    ],
+    "report_definitions": [
+      { "code": "cmp_lockout_inspections", "name": "Lockout inspection certificates", "source": "pack_review_register", "family": "safety_energy_control", "citation": "none stated" }
+    ],
+    "notification_types": [
+      { "code": "procedure_newer_revision", "label": "A newer procedure revision is approved", "audience_role": "Supervisor", "template_key": "procedure_newer_revision", "citation": "none stated" },
+      { "code": "retraining_due", "label": "Retraining on a procedure revision is due", "audience_role": "Authorized employee", "template_key": "retraining_due", "citation": "none stated" },
+      { "code": "inspection_due", "label": "A procedure inspection is due", "audience_role": "Safety Coordinator", "template_key": "inspection_due", "citation": "none stated" },
+      { "code": "inspection_overdue", "label": "A procedure inspection is overdue", "audience_role": "Safety Coordinator", "template_key": "inspection_overdue", "citation": "none stated" },
+      { "code": "no_eligible_inspector", "label": "Nobody is eligible to inspect a procedure", "audience_role": "Safety Coordinator", "template_key": "no_eligible_inspector", "citation": "none stated" },
+      { "code": "lockout_open_at_completion", "label": "A lockout record is open on a finished work order", "audience_role": "Supervisor", "template_key": "lockout_open_at_completion", "citation": "none stated" },
+      { "code": "lockout_no_responsible", "label": "A lockout record has no responsible person at the shift end", "audience_role": "Supervisor", "template_key": "lockout_no_responsible", "citation": "none stated" },
+      { "code": "lockout_removed_by_other", "label": "A lockout device was removed by another person", "audience_role": "Safety Coordinator", "template_key": "lockout_removed_by_other", "citation": "none stated" }
+    ],
+    "role_templates": [
+      {
+        "code": "safety_coordinator", "label": "Safety Coordinator", "family": "safety", "per_site": true, "default_page": "safety_compliance", "citation": "none stated",
+        "grants": [
+          { "area": "pack_records", "verb": "view" }, { "area": "pack_records", "verb": "create" }, { "area": "pack_records", "verb": "edit" },
+          { "area": "pack_records", "verb": "sign" }, { "area": "pack_records", "verb": "approve" }, { "area": "documents", "verb": "view" },
+          { "area": "documents", "verb": "approve" }, { "area": "permits", "verb": "templates" }, { "area": "retention", "verb": "acknowledge_floor" },
+          { "area": "reports", "verb": "view" }
+        ]
+      },
+      {
+        "code": "entry_supervisor", "label": "Entry Supervisor", "family": "safety_confined_space", "per_site": true, "citation": "none stated",
+        "grants": [
+          { "area": "pack_records", "verb": "view" }, { "area": "pack_records", "verb": "edit" }, { "area": "pack_records", "verb": "sign" },
+          { "area": "work_orders", "verb": "view" }
+        ]
+      },
+      {
+        "code": "authorized_employee", "label": "Authorized Employee", "family": "safety_energy_control", "per_site": true, "citation": "none stated",
+        "grants": [
+          { "area": "pack_records", "verb": "view" }, { "area": "pack_records", "verb": "create" }, { "area": "pack_records", "verb": "edit" },
+          { "area": "pack_records", "verb": "sign" }
+        ]
+      },
+      {
+        "code": "truck_operator_evaluator", "label": "Truck Operator evaluator", "family": "safety_powered_trucks", "per_site": true, "citation": "none stated",
+        "grants": [
+          { "area": "pack_records", "verb": "view" }, { "area": "pack_records", "verb": "create" }, { "area": "pack_records", "verb": "sign" },
+          { "area": "qualifications", "verb": "view" }, { "area": "qualifications", "verb": "create" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- ROUTE: /operator/accounts/new and /operator/accounts/:id -->
+<!-- SCREEN: SCR-PLT-012 scr-plt-operator-form | kind: add (single-section form) | roles: OPR C E (console administrator) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operator account - Wrenchwell mockup scr-plt-operator-form</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-plt-operator-form" data-screen-no="SCR-PLT-012" data-module="plt" data-route="/operator/accounts/new and /operator/accounts/:id" data-kind="add (single-section form)">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app ww-operator">
+
+<div data-ww-shell data-area="operator" data-active="Operator accounts" data-group="console"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-plt-operator-form (SCR-PLT-012)</span>
+    <span><b>Viewing as:</b> Platform operator (OPR) as console administrator</span>
+    <span><b>Route:</b> <code>/operator/accounts/new and /operator/accounts/:id</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-plt-tenant-list.html">Operator console</a></li><li><a href="scr-plt-operator-list.html">Operator accounts</a></li><li aria-current="page">Operator account</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Operator account</h1><p class="ww-sub">One form for add (/operator/accounts/new) and edit (/operator/accounts/:id).</p><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="#s-saved">Save operator</a></div>
+  </div>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default (add)</a><a href="#s-edit">Edit</a><a href="#s-loading">Loading</a><a href="#s-validation">Validation</a><a href="#s-saving">Saving</a><a href="#s-locked">Read only</a><a href="#s-notfound">Not found</a><a href="#s-conflict">Conflict</a><a href="#s-error">Error</a>
+  <a href="#s-saved">Saved and unsaved guard</a></div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default (add)">
+      <div class="ww-state-title">State: default (add)</div>
+<h2>Add operator</h2><form class="ww-form ww-form--wide"><div class="ww-grid2"><div class="ww-field"><label for="on">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="on" type="text" value="Nora Operator"></div><div class="ww-field"><label for="oe">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="oe" type="email" value="nora.operator@example.test"></div><div class="ww-field"><label for="or">Operator role <span class="ww-req">(required)</span></label><select class="ww-select" id="or"><option>Console administrator</option><option selected>Operator</option></select></div></div><p class="ww-hint">An operator with no second factor enrolled cannot sign in to the console.</p></form><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="button">Save operator</button><a class="ww-btn" href="#s-default">Cancel</a></div>
+    </section>
+
+    <section class="ww-state" id="s-edit" aria-label="State: edit">
+      <div class="ww-state-title">State: edit</div>
+<h2>Edit operator: Omar Operator</h2><form class="ww-form ww-form--wide"><div class="ww-grid2"><div class="ww-field"><label for="on">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="on" type="text" value="Omar Operator"></div><div class="ww-field"><label for="oe">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="oe" type="email" value="omar.operator@example.test"></div><div class="ww-field"><label for="or">Operator role <span class="ww-req">(required)</span></label><select class="ww-select" id="or"><option>Console administrator</option><option selected>Operator</option></select></div></div><p class="ww-hint">An operator with no second factor enrolled cannot sign in to the console.</p><p><a class="ww-btn" href="#">Reset MFA</a> <span class="ww-hint">Requires a second console administrator.</span></p></form><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="button">Save operator</button><a class="ww-btn" href="#s-default">Cancel</a></div>
+    </section>
+
+    <section class="ww-state" id="s-loading" aria-label="State: loading">
+      <div class="ww-state-title">State: loading</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading operator account...</div></div>
+    </section>
+
+    <section class="ww-state" id="s-validation" aria-label="State: validation">
+      <div class="ww-state-title">State: validation</div>
+<form class="ww-form ww-form--wide"><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>Fix 2 fields before saving</h2><p>Name (required): enter the operator name<br>Email (required): enter a valid email</p></div></div><div class="ww-grid2"><div class="ww-field is-invalid"><label for="on">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="on" type="text" value="" aria-invalid="true"><span class="ww-error" id="on-e">Enter the operator name</span></div><div class="ww-field is-invalid"><label for="oe">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="oe" type="email" value="" aria-invalid="true"><span class="ww-error" id="oe-e">Enter a valid email address</span></div><div class="ww-field"><label for="or">Operator role <span class="ww-req">(required)</span></label><select class="ww-select" id="or"><option>Console administrator</option><option selected>Operator</option></select></div></div><p class="ww-hint">An operator with no second factor enrolled cannot sign in to the console.</p></form><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="button">Save operator</button><a class="ww-btn" href="#s-default">Cancel</a></div>
+    </section>
+
+    <section class="ww-state" id="s-saving" aria-label="State: saving">
+      <div class="ww-state-title">State: saving</div>
+<form class="ww-form ww-form--wide"><div class="ww-grid2"><div class="ww-field"><label for="on">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="on" type="text" value="Nora Operator"></div><div class="ww-field"><label for="oe">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="oe" type="email" value="nora.operator@example.test"></div><div class="ww-field"><label for="or">Operator role <span class="ww-req">(required)</span></label><select class="ww-select" id="or"><option>Console administrator</option><option selected>Operator</option></select></div></div><p class="ww-hint">An operator with no second factor enrolled cannot sign in to the console.</p></form><div role="status" class="ww-card"><div class="ww-progress"><i></i></div><div class="ww-loading">Saving operator...</div></div>
+    </section>
+
+    <section class="ww-state" id="s-locked" aria-label="State: read only">
+      <div class="ww-state-title">State: read only</div>
+<div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-s-locked">Save operator</button><p class="ww-why" id="why-s-locked"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for your role. Only a console administrator can change operator accounts.</p></div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span>
+  <div><h2>Read only</h2><p>Only the console administrator can change operator accounts. Fields are disabled.</p></div></div><form class="ww-form ww-form--wide"><div class="ww-grid2"><div class="ww-field"><label for="on">Name <span class="ww-req">(required)</span></label><input class="ww-input" id="on" type="text" value="Omar Operator" disabled></div><div class="ww-field"><label for="oe">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="oe" type="email" value="omar.operator@example.test" disabled></div><div class="ww-field"><label for="or">Operator role <span class="ww-req">(required)</span></label><select class="ww-select" id="or" disabled><option>Console administrator</option><option selected>Operator</option></select></div></div><p class="ww-hint">An operator with no second factor enrolled cannot sign in to the console.</p><p><a class="ww-btn" href="#">Reset MFA</a> <span class="ww-hint">Requires a second console administrator.</span></p></form>
+    </section>
+
+    <section class="ww-state" id="s-notfound" aria-label="State: not found">
+      <div class="ww-state-title">State: not found</div>
+<div class="ww-empty"><h2>This record does not exist or was removed</h2><p>The operator account was not found. It may have been removed, or you may not have access to it.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="#s-default">Back to list</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-conflict" aria-label="State: conflict">
+      <div class="ww-state-title">State: conflict</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>Email already used, or the record changed</h2><p>olga.operator@example.test belongs to another operator, or Olga Operator changed this record at <time datetime="2026-10-30T09:40-05:00" title="2026-10-30 09:40 CDT (America/Chicago)">2 days ago</time>. Reload or choose another email.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Reload</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>The operator could not be saved</h2><p>Nothing was changed. Reference: ERR-3D17.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+<section class="ww-state" id="s-saved" aria-label="State: saved and unsaved-changes guard">
+      <div class="ww-state-title">State: saved and unsaved-changes guard</div>
+<div class="mock-aid"><div class="ww-toastregion is-static" role="status"><div class="ww-toast"><span>Operator Nora Operator saved.</span></div></div>
+<p><span class="ww-dirty"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span></p>
+<div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-label="Leave this page? (sample)"><h2>Leave this page?</h2><p>Your changes will be lost.</p><div class="ww-dialog-actions"><button type="button" class="ww-btn ww-btn--primary">Keep editing</button><button type="button" class="ww-btn ww-btn--danger">Leave and discard</button></div></div></div>
+</div>
+    </section>
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

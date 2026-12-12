@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- ROUTE: /admin/users/new -->
+<!-- SCREEN: SCR-IDN-002 scr-idn-user-add | kind: add | roles: ADM C -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invite user - Wrenchwell mockup scr-idn-user-add</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-idn-user-add" data-screen-no="SCR-IDN-002" data-module="idn" data-route="/admin/users/new" data-kind="add">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Users and roles" data-group="admin"></div><script src="assets/shell.js"></script>
+
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-idn-user-add (SCR-IDN-002)</span>
+  <span><b>Viewing as:</b> Administrator (ADM), Ada Admin</span>
+  <span><b>Route:</b> <code>/admin/users/new</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-idn-user-list.html">Users and roles</a></li><li><a href="scr-idn-user-list.html">Users</a></li><li aria-current="page">Invite user</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Invite user</h1><p class="ww-sub">Creates an invitation; the person sets their own password.</p></div><div class="ww-mainaction"><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span><button class="ww-btn ww-btn--primary" type="submit" form="mf">Send invitation</button></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default</a><a href="#s-saving">Saving</a><a href="#s-validation">Validation</a><a href="#s-conflict">Conflict</a><a href="#s-selfgrant">Self-grant refused</a><a href="#s-denied">Permission denied</a><a href="#s-error">Error</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: default">
+<div class="ww-state-title">State: default</div>
+<form class="ww-form" id="mf" onsubmit="return false"><div class="ww-field"><label for="em">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="em" type="email" value="new.hire@example.test" aria-describedby="em-h"><span class="ww-hint" id="em-h">Must not belong to an active user in this organization.</span></div><div class="ww-field"><label for="fn">Full name <span class="ww-req">(required)</span></label><input class="ww-input" id="fn" type="text" value="Nina New"></div><div class="ww-field"><label for="rl">Roles and site scope: role <span class="ww-req">(required)</span></label><select class="ww-select" id="rl"><option selected>Technician</option><option>Planner/Scheduler</option><option>Supervisor/Approver</option><option>Administrator</option><option>Read-only/Auditor</option><option>Operator and Driver</option></select></div><fieldset class="ww-fieldset"><legend>Site scope (required)</legend><div class="ww-check"><input type="checkbox" id="s1" checked><label for="s1">Northgate Plant (NG1)</label></div><div class="ww-check"><input type="checkbox" id="s2"><label for="s2">Riverside Depot (RD2)</label></div></fieldset><div class="ww-check"><input type="checkbox" id="dr"><label for="dr">Operator or driver user (badge and PIN sign-in; no second factor)</label></div><p class="ww-hint">The invitation is single-use and expires: Value set by rule data (see Functional Spec). Sending is audited. You cannot invite yourself or grant yourself a role.</p><div class="ww-formfoot"><a class="ww-btn" href="scr-idn-user-list.html">Cancel</a></div></form>
+</section>
+<section class="ww-state" id="s-saving" aria-label="State: saving">
+<div class="ww-state-title">State: saving</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading invitation...</div></div><form class="ww-form" onsubmit="return false"><div class="ww-field"><label for="em">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="em" type="email" value="new.hire@example.test" aria-describedby="em-h"><span class="ww-hint" id="em-h">Must not belong to an active user in this organization.</span></div><div class="ww-field"><label for="fn">Full name <span class="ww-req">(required)</span></label><input class="ww-input" id="fn" type="text" value="Nina New"></div><div class="ww-field"><label for="rl">Roles and site scope: role <span class="ww-req">(required)</span></label><select class="ww-select" id="rl"><option selected>Technician</option><option>Planner/Scheduler</option><option>Supervisor/Approver</option><option>Administrator</option><option>Read-only/Auditor</option><option>Operator and Driver</option></select></div><fieldset class="ww-fieldset"><legend>Site scope (required)</legend><div class="ww-check"><input type="checkbox" id="s1" checked><label for="s1">Northgate Plant (NG1)</label></div><div class="ww-check"><input type="checkbox" id="s2"><label for="s2">Riverside Depot (RD2)</label></div></fieldset><div class="ww-check"><input type="checkbox" id="dr"><label for="dr">Operator or driver user (badge and PIN sign-in; no second factor)</label></div><p class="ww-hint">The invitation is single-use and expires: Value set by rule data (see Functional Spec). Sending is audited. You cannot invite yourself or grant yourself a role.</p><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" disabled>Sending...</button></div></form>
+</section>
+<section class="ww-state" id="s-validation" aria-label="State: validation">
+<div class="ww-state-title">State: validation</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Please fix 3 problems before continuing</h2><p>Email: enter a valid email address.<br>Full name is required.<br>Site scope: choose at least one site.</p></div></div><form class="ww-form" onsubmit="return false"><div class="ww-field is-invalid"><label for="em">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="em" type="email" value="new.hire@" aria-invalid="true" aria-describedby="em-e"><span class="ww-error" id="em-e">Enter a valid email address, for example name@example.test.</span></div><div class="ww-field is-invalid"><label for="fn">Full name <span class="ww-req">(required)</span></label><input class="ww-input" id="fn" type="text" value="" aria-invalid="true" aria-describedby="fn-e"><span class="ww-error" id="fn-e">Full name is required.</span></div><fieldset class="ww-fieldset"><legend>Site scope (required)</legend><div class="ww-check"><input type="checkbox" id="s1"><label for="s1">Northgate Plant (NG1)</label></div><span class="ww-error">Choose at least one site.</span></fieldset><div class="ww-formfoot"><a class="ww-btn" href="scr-idn-user-list.html">Cancel</a></div></form>
+</section>
+<section class="ww-state" id="s-conflict" aria-label="State: conflict">
+<div class="ww-state-title">State: conflict</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>This email is already in use</h2><p>An active user in this organization (Tess Technician) already uses tess.technician@example.test. Open that user instead, or enter a different email. This list was also changed by Ada Admin at 2026-10-30 09:12 CDT.</p><div class="ww-actions"><a class="ww-btn" href="scr-idn-user-detail.html">Open that user</a></div></div></div><form class="ww-form" onsubmit="return false"><div class="ww-field is-invalid"><label for="em">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="em" type="email" value="tess.technician@example.test" aria-invalid="true" aria-describedby="em-e"><span class="ww-error" id="em-e">Already used by an active user.</span></div><div class="ww-formfoot"><a class="ww-btn" href="scr-idn-user-list.html">Cancel</a></div></form>
+</section>
+<section class="ww-state" id="s-selfgrant" aria-label="State: self-grant refused">
+<div class="ww-state-title">State: self-grant refused</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You cannot invite yourself or grant yourself a role</h2><p>Ask another administrator. The attempt is audited.</p></div></div><form class="ww-form" onsubmit="return false"><div class="ww-field is-invalid"><label for="em">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="em" type="email" value="ada.admin@example.test" aria-invalid="true" aria-describedby="em-e"><span class="ww-error" id="em-e">This is your own address.</span></div><div class="ww-formfoot"><a class="ww-btn" href="scr-idn-user-list.html">Cancel</a></div></form>
+</section>
+<section class="ww-state" id="s-denied" aria-label="State: permission denied">
+<div class="ww-state-title">State: permission denied</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You do not have permission to invite users</h2><p>Only administrators can invite users. Your role is Planner/Scheduler (view only).</p></div></div><div class="ww-pagehead"><div class="ww-muted">Page head in this state</div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-dn">Send invitation</button><p class="ww-why" id="why-dn"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Disabled: requires the Administrator role.</p></div></div>
+</section>
+<section class="ww-state" id="s-error" aria-label="State: error">
+<div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The invitation could not be sent</h2><p>Nothing was changed. Reference: ERR-7F3A.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+</section>
+</div>
+<div class="mock-aid" role="note" aria-label="Design aid (mockup only)"><p><b>Save feedback and the unsaved-changes guard (rule 9.10).</b> Type in any field: the Unsaved changes tag beside the main action appears. Leaving the page with edits asks first. After a successful save a toast confirms it; there is no Undo here because saving a invitation is not reversed by one click.</p><div class="ww-toastregion is-static"><div class="ww-toast" role="status"><span>Invitation sent.</span></div></div><div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-label="Leave this page? (sample)"><h2>Leave this page?</h2><p>Your changes will be lost.</p><div class="ww-dialog-actions"><button type="button" class="ww-btn ww-btn--primary">Keep editing</button><button type="button" class="ww-btn ww-btn--danger">Leave and discard</button></div></div></div></div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+<script>/* mockup-only: a submit shows the save toast and clears the unsaved tag (rule 9.10) */document.addEventListener("submit",function(e){if(window.WWShell){WWShell.saved("Invitation sent.");}});</script>
+</body>
+</html>

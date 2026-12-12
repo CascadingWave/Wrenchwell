@@ -1,0 +1,19 @@
+{
+  "pack": { "code": "__PACK__", "name": "QA fixture (__PACK__)", "version": "1.0.0" },
+  "content": {
+    "version": "1",
+    "citation": "starter structure",
+    "effectiveFrom": "2027-01-01",
+    "releasedOn": "2027-01-01",
+    "summary": "QA signed fixture",
+    "record_types": [
+      {
+        "code": "__RT__", "name": "Exception claim (QA __PACK__)", "module": "records", "table": "app.pack_record", "event": "closed",
+        "purge": false, "regulated": false, "pack_code": "__PACK__", "signature_level": "simple",
+        "fields_schema": [ { "code": "summary", "label": "Summary", "kind": "text", "required": true, "max_length": 200 } ],
+        "status_list": [ { "code": "open", "label": "Open", "closing": false }, { "code": "closed", "label": "Closed", "closing": true } ],
+        "retention": "none stated"
+      }
+    ]
+  }
+}

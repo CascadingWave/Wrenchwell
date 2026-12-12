@@ -1,0 +1,49 @@
+{
+  "comment": "Run 9 R1a golden vectors for difference_from_reference v1 (PEN-06). difference = reading - reference, rounded by the parameter set; within_tolerance = |difference| <= tolerance (\"true\" or \"false\"). Cases avoid the open question whether the tolerance is compared before or after rounding (both give the same answer here). Synthetic values. 'error' = a CalcInputException is expected whose message contains the text ('*' = any message).",
+  "calculation": "difference_from_reference",
+  "version": 1,
+  "cases": [
+    {
+      "id": "above_tolerance",
+      "inputs": { "reading": "10.50", "reference": "10.00" },
+      "parameters": { "tolerance": "0.25", "rounding_mode": "half_away_from_zero", "rounding_scale": "2" },
+      "results": { "difference": "0.50", "within_tolerance": "false" }
+    },
+    {
+      "id": "below_reference_within",
+      "inputs": { "reading": "9.90", "reference": "10.00" },
+      "parameters": { "tolerance": "0.25", "rounding_mode": "half_away_from_zero", "rounding_scale": "2" },
+      "results": { "difference": "-0.10", "within_tolerance": "true" }
+    },
+    {
+      "id": "exactly_at_tolerance_is_within",
+      "inputs": { "reading": "10.25", "reference": "10.00" },
+      "parameters": { "tolerance": "0.25", "rounding_mode": "half_away_from_zero", "rounding_scale": "2" },
+      "results": { "difference": "0.25", "within_tolerance": "true" }
+    },
+    {
+      "id": "equal_is_zero",
+      "inputs": { "reading": "10.00", "reference": "10.00" },
+      "parameters": { "tolerance": "0.00", "rounding_mode": "half_even", "rounding_scale": "2" },
+      "results": { "difference": "0.00", "within_tolerance": "true" }
+    },
+    {
+      "id": "half_away_rounds_up",
+      "inputs": { "reading": "10.005", "reference": "10.000" },
+      "parameters": { "tolerance": "0.010", "rounding_mode": "half_away_from_zero", "rounding_scale": "2" },
+      "results": { "difference": "0.01", "within_tolerance": "true" }
+    },
+    {
+      "id": "half_even_rounds_to_even",
+      "inputs": { "reading": "10.005", "reference": "10.000" },
+      "parameters": { "tolerance": "0.010", "rounding_mode": "half_even", "rounding_scale": "2" },
+      "results": { "difference": "0.00", "within_tolerance": "true" }
+    },
+    {
+      "id": "not_a_number_refused",
+      "inputs": { "reading": "ten", "reference": "10.00" },
+      "parameters": { "tolerance": "0.25", "rounding_mode": "half_away_from_zero", "rounding_scale": "2" },
+      "error": "*"
+    }
+  ]
+}

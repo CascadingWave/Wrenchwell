@@ -1,0 +1,101 @@
+/**
+ * Strings of Run 3 round R6b (contract F105-F112, rulings F115-F117): after the seal. scr-wom-closeout addendum and reopen modes,
+ * the detail's sealed-record panel (Addenda, correction requests, Follow-ups, retention banner, comments after closing), the Ask for a
+ * fix dialog on a Closed order's time row, "Needs more work" on the closeout screen, the print view (scr-wom-print) and the Labour
+ * rates tab of scr-wom-type-list. Imported only by lazily loaded work order components, so none of it is in the initial bundle.
+ * English only by decision P3. No compliance or legal sign-off statements (stack rules section 1).
+ */
+export const w6b = {
+  addendumLabel: 'Addendum',
+  commentLabel: 'Comment (not an addendum)',
+  commentsAfterClosing: 'Comments after closing - not a correction',
+  addendaHeading: 'Addenda',
+  regulatedOnly: 'Regulated records take addenda only',
+  retentionHeld: 'Retention: held',
+  retentionKept: 'Retention: kept',
+  notSent: 'Not sent',
+  notCreated: 'Not created',
+  targetKinds: { field: 'Field', time_entry: 'Time entry', step: 'Step', attachment: 'Attachment', cost: 'Cost', other: 'Other' } as Record<string, string>,
+  line: {
+    head: 'Addendum {seq}', by: ' by {who}', on: ' on {date}', reason: 'Reason: {reason}.', change: 'Correction: {value}.', was: '{value} (was {old})', cost: 'Cost note: {note}.',
+    files: '{n} file(s) attached', hidden: 'Correction: the values are costs and are shown only to people who can see costs.',
+  },
+  sealed: {
+    title: 'Closed and locked - {number}', body: 'Fields cannot be edited. Add an addendum to correct a detail; the original entry is kept.',
+    addAddendum: 'Add addendum', reopen: 'Reopen', print: 'Print', daysLeft: 'Reopen is allowed until {date} ({days} days left).', dayLeft: 'Reopen is allowed until {date} (1 day left).',
+    lastDay: 'Reopen is allowed until {date} (last day).', expired: 'The reopen window ended on {date}. Corrections are made as addenda.',
+    regulated: 'Regulated records take addenda only',
+  },
+  addenda: { none: 'None. Addenda are dated corrections with a reason, added only after the work order is Closed.', loadFailed: 'Addenda could not be loaded.' },
+  requests: {
+    title: 'Correction requests', none: 'No correction requests.', requestedBy: 'Asked by {who} on {date}', reason: 'Reason: {reason}', requested: 'Requested', original: 'Original',
+    hidden: 'The values are costs and are shown only to people who can see costs.',
+    target: 'What: {what}', status: { requested: 'Open', filed: 'Filed as an addendum', declined: 'Declined' } as Record<string, string>,
+    declined: 'Declined: {reason}', file: 'File addendum', decline: 'Decline',
+    declineTitle: 'Decline the correction request', declineIntro: 'Say why the record stays as it is. The person who asked is told.', declineReason: 'Reason', declineSave: 'Decline request',
+    declinedDone: 'Correction request declined.', loadFailed: 'Correction requests could not be loaded.', reasonRequired: 'Give a reason.',
+  },
+  followUps: {
+    title: 'Follow-ups', none: 'No follow-up work orders.', create: 'Create follow-up', createTitle: 'Create a follow-up work order',
+    createIntro: 'A new work order linked to this one, with its assets and location. This work order is not changed.', titleLabel: 'Title', titleHint: 'Leave blank for "Follow-up: {title}".',
+    description: 'Description', priority: 'Priority', samePriority: 'Same as this work order', save: 'Create follow-up', created: 'Follow-up {number} created.', loadFailed: 'Follow-ups could not be loaded.',
+    parent: 'Follow-up of', status: '{status}',
+  },
+  retention: {
+    title: 'Retention', recordType: 'Record type: {type}.', period: 'Kept for {period}.', noPeriod: 'Kept until a retention period is set (default after expiry: keep).',
+    hold: 'A legal hold applies: nothing is purged.', noHold: 'No legal hold.', noDelete: 'Work order records have no delete action.', loadFailed: 'Retention could not be loaded.',
+  },
+  comments: { none: 'No comments after closing.', note: 'Comments are appended and time-stamped. They do not change the sealed record or its addenda.' },
+  askFix: {
+    title: 'Ask for a fix', intro: 'This work order is Closed. Your request goes to the people who file addenda; the entry stays as recorded until an addendum is filed.',
+    reason: 'Reason', requested: 'Requested value', requestedHint: 'For example the hours it should have been.', send: 'Send', sent: 'Correction request sent. The people who file addenda are notified.',
+  },
+  addendum: {
+    title: 'Add addendum to {number}', loadTitle: 'Add addendum', crumb: 'Addendum', intro: 'A dated correction with a reason. The sealed record is kept as it was; the addendum is shown and printed beside it.',
+    form: 'Add addendum', reason: 'Reason', what: 'What is corrected', chooseWhat: 'Choose what is corrected', target: 'Which one', chooseTarget: 'Choose one',
+    field: 'Field', chooseField: 'Choose a field', oldValue: 'Recorded value (kept)', oldNone: 'Nothing recorded', newValue: 'New value', text: 'Correction (in words)',
+    textHint: 'What changed, as it should read.', file: 'Photo or file', fileHint: 'Stored with the addendum, never on the sealed record.', costNote: 'Cost impact note',
+    costHint: 'For information. The frozen cost of the closed work order is not changed.', save: 'Save addendum', cancel: 'Cancel',
+    saved: 'Addendum {seq} added to {number}.', savedNoSeq: 'Addendum added to {number}.', fileFailed: 'The addendum was saved but the file was not attached: {detail}',
+    reasonRequired: 'Give a reason for the addendum.', whatRequired: 'Choose what is corrected.', fieldRequired: 'Choose the field.', targetRequired: 'Choose which one.',
+    changeRequired: 'Enter the new value or the correction in words.', refused: 'The addendum was not saved', notClosed: 'Addenda are added only after the work order is Closed',
+    notClosedBody: 'Status: {status}. Edit the work order instead.', denied: 'You cannot add addenda', deniedBody: 'Needs work_orders.correct.',
+    filing: 'Filing the correction request of {who}', filingBody: 'Reason given: {reason}', signNeeded: 'This addendum needs your signature. Sign to save it.',
+    openRequests: 'Open correction requests', back: 'Back to the work order', what2: 'the addendum',
+    fields: { title: 'Title', description: 'Description', dueDate: 'Due date', priority: 'Priority', estimatedHours: 'Estimated hours', location: 'Location' } as Record<string, string>,
+  },
+  reopen: {
+    title: 'Reopen {number}', loadTitle: 'Reopen work order', crumb: 'Reopen', form: 'Reopen work order', closedOn: 'Closed {date}.',
+    allowed: 'Reopen is allowed until {date} ({days} days left).', allowedOne: 'Reopen is allowed until {date} (1 day left).', allowedLast: 'Reopen is allowed until {date} (last day).',
+    notice: 'Reopening returns the work order to In progress. Its signatures become superseded: they are kept, not erased. Cost already posted stays; time and cost added after the reopen are counted at the next close.',
+    reason: 'Reason', reasonRequired: 'Give a reason for reopening.', save: 'Reopen', cancel: 'Cancel', done: '{number} reopened. It is In progress again.',
+    regulatedBody: 'This record was closed as regulated. Corrections are made as dated addenda.', addAddendum: 'Add addendum',
+    expiredTitle: 'The reopen window has ended', expiredBody: 'Reopen was allowed until {date}. Corrections are made as addenda.',
+    deniedTitle: 'You cannot reopen work orders', deniedBody: 'Needs work_orders.reopen.', notClosedTitle: 'Only a Closed work order can be reopened', notClosedBody: 'Status: {status}.',
+    refused: 'The work order was not reopened', windowUnknown: 'The reopen window is checked when you press Reopen.',
+  },
+  needsMore: {
+    legend: 'Needs more work', check: 'Create a follow-up work order linked to this one',
+    hint: 'Created when you confirm, with the assets and location of this work order. This work order is not changed.', created: 'Follow-up {number} created.',
+    failed: 'The completion was saved but the follow-up was not created. Create it from the work order.',
+  },
+  print: {
+    title: 'Print {number}', loadTitle: 'Print work order', crumb: 'Print', print: 'Print', back: 'Back', sealedTitle: 'Closed work order - sealed copy',
+    sealedBody: 'The sheet shows the closed record, each addendum with its date and reason, and the signature record (signer, time, meaning).',
+    sealedRecord: 'Sealed record', record: 'Work order', assets: 'Assets', location: 'Location', assigned: 'Assigned', problem: 'Problem', type: 'Type', priority: 'Priority',
+    status: 'Status', closedAt: 'Closed', procedure: 'Procedure revision acknowledged', procedureNone: 'No procedure document on the safety panel.',
+    acknowledged: 'Acknowledged by {who} on {time}', notAcknowledged: 'Not acknowledged', closeout: 'Closeout', finding: 'Finding', whatWasDone: 'What was done',
+    signatures: 'Signature record', signer: 'Signer', meaning: 'Meaning', signedAt: 'Signed', state: 'State', noSignatures: 'No signatures.', superseded: 'Superseded',
+    valid: 'Valid', cost: 'Frozen cost', costNone: 'The cost was not frozen.', steps: 'Steps', step: 'Step', result: 'Result', noSteps: 'No checklist steps.',
+    printed: 'Printed {time} {zone} by {who}.', signOff: 'Completed by ____________________ Date ________ Verified by ____________________ Date ________',
+    loadFailed: 'The print sheet could not be prepared', what: 'the print sheet',
+  },
+  rates: {
+    tab: 'Labour rates', intro: 'Hourly labour rates by role, in USD. A change is a new version from its effective date; earlier versions stay, and closed work orders keep the cost frozen at close.',
+    caption: 'Labour rate versions by role', role: 'Role', rate: 'Rate per hour (USD)', from: 'Effective from', state: 'In force', current: 'Current', earlier: 'Earlier', future: 'From {date}',
+    empty: 'No labour rates yet', emptyBody: 'Time entries have no rate until one is added; their cost shows as missing, never 0.', add: 'Add rate', addTitle: 'Add a labour rate version',
+    addIntro: 'The new rate applies to time recorded on or after its effective date. Nothing is edited or deleted.', chooseRole: 'Choose a role', save: 'Add rate',
+    saved: 'Rate for {role} added from {date}.', roleRequired: 'Choose a role.', rateRequired: 'Enter a rate greater than 0.', fromRequired: 'Enter the effective date.',
+    loading: 'Loading labour rates...', what: 'the labour rates', denied: 'Labour rates need work_orders.view_costs.', noun: 'versions', readOnly: 'Adding a rate needs work_orders.administer.',
+  },
+};

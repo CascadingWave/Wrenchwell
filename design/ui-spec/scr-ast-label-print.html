@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- ROUTE: /assets/labels -->
+<!-- SCREEN: SCR-AST-014 scr-ast-label-print | kind: tool | roles: ADM VCX; PLN VCX; SUP V; TEC V -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label print - Wrenchwell mockup scr-ast-label-print</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-ast-label-print" data-screen-no="SCR-AST-014" data-module="ast" data-route="/assets/labels" data-kind="tool">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Labels" data-group="assets"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-ast-label-print (SCR-AST-014)</span>
+    <span><b>Viewing as:</b> Planner (PLN)</span>
+    <span><b>Route:</b> <code>/assets/labels</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-ast-asset-list.html">Assets</a></li><li aria-current="page">Labels</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Print labels</h1><p class="ww-sub">Choose assets and a format, preview, then print.</p></div>
+    <div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button">Print</button></div>
+  </div>
+  <p><span class="ww-chip ww-chip--info">Role note</span> Supervisors and technicians can view only; printing is for administrators and planners.</p>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default</a><a href="#s-reprint">Reprint dialog</a><a href="#s-empty">Empty</a><a href="#s-denied">Denied</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a><a href="#s-done">Done (toast)</a>
+  </div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+      <div class="ww-card"><h2>1. Select assets</h2><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Select assets</caption><thead><tr><th scope="col"><span class="ww-sr">Select</span></th><th scope="col" aria-sort="ascending"><button type="button">Asset tag <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Name <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Location <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Last printed tag <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th></tr></thead><tbody><tr><td><input type="checkbox" aria-label="Select AST-000142" checked></td><td>AST-000142</td><td>Transfer pump 2</td><td>Northgate / Line 1</td><td>P-2 <span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-label"/></svg>Reprint recommended</span></td></tr><tr><td><input type="checkbox" aria-label="Select AST-000150" checked></td><td>AST-000150</td><td>Coolant pump A</td><td>Northgate / Line 2</td><td>AST-000150</td></tr><tr><td><input type="checkbox" aria-label="Select AST-000143"></td><td>AST-000143</td><td>Transfer pump 3</td><td>Northgate / Line 1</td><td>-</td></tr></tbody></table><div class="ww-listfoot"><span>Showing 3 of 3 select assets</span><span>Times shown in America/Chicago</span></div></div></div><div class="ww-card"><h2>2. Select format</h2><form class="ww-form"><div class="ww-field"><label for="f-fmt">Select format <span class="ww-req">(required)</span></label><select class="ww-select" id="f-fmt" aria-describedby="f-fmt-h"><option selected>Sheet grid 2 x 5 (A4)</option><option>Label printer 50 x 25 mm</option></select><span class="ww-hint" id="f-fmt-h">Format controls code kind (QR or Code 128), error correction, quiet zone and fields printed.</span></div></form></div><div class="ww-card"><h2>3. Print preview (black and white safe)</h2><div class="ww-sheet"><div class="ww-label-tile"><div class="ww-qr" role="img" aria-label="QR code for K7Q2M9"></div><div><div class="ww-lt-code">K7Q2M9</div><div class="ww-lt-name">AST-000142 - Transfer pump 2</div><div class="ww-lt-name">Northgate / Line 1</div><div class="ww-lt-name">Acme Manufacturing (licensee) - REPRINT RECOMMENDED</div></div></div><div class="ww-label-tile"><div class="ww-qr" role="img" aria-label="QR code for M3R8T1"></div><div><div class="ww-lt-code">M3R8T1</div><div class="ww-lt-name">AST-000150 - Coolant pump A</div><div class="ww-lt-name">Northgate / Line 2</div><div class="ww-lt-name">Acme Manufacturing (licensee)</div></div></div></div><p class="ww-hint">Each label shows the QR code, human-readable code, tag, name, location and licensee name. The code encodes the permanent short code, so the old code stays valid after a reprint. Print-ready HTML pages; PDF is deferred.</p></div><div class="ww-actions"><span><button class="ww-btn" type="button">Print preview</button></span><span><button class="ww-btn" type="button">Test print alignment page</button></span><span><button class="ww-btn" type="button">Reprint with reason</button></span></div><div class="ww-card"><h3>Label print records</h3><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Label print records</caption><thead><tr><th scope="col">Printed</th><th scope="col">By</th><th scope="col">Format</th><th scope="col">Code</th><th scope="col">Tag at print</th><th scope="col">Reason</th></tr></thead><tbody><tr><td><time datetime="2026-05-03T09:20-05:00" title="2026-05-03 09:20 CDT (America/Chicago)">2026-05-03</time></td><td>Pat Planner</td><td>Sheet grid 2 x 5</td><td><span class="ww-mono">K7Q2M9</span></td><td>P-2</td><td>First print</td></tr></tbody></table></div></div>
+    </section>
+
+    <section class="ww-state" id="s-reprint" aria-label="State: reprint dialog">
+      <div class="ww-state-title">State: reprint dialog</div>
+      <div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-modal="true" aria-label="Reprint with reason"><h2>Reprint with reason</h2><p>Writes a label print record and an audit event for each selected asset.</p><div class="ww-field"><label for="r-reason">Reason <span class="ww-req">(required)</span></label><textarea class="ww-textarea" id="r-reason">Tag changed from P-2 to AST-000142</textarea></div><div class="ww-dialog-actions"><span><button class="ww-btn" type="button">Cancel</button></span><span><button class="ww-btn ww-btn--primary" type="button">Reprint</button></span></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-empty" aria-label="State: empty">
+      <div class="ww-state-title">State: empty</div>
+      <div class="ww-empty"><h2>No assets selected</h2><p>Select one or more assets to preview labels.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="scr-ast-asset-list.html">Open the asset list</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-denied" aria-label="State: denied">
+      <div class="ww-state-title">State: denied</div>
+      <div class="ww-pagehead"><div class="ww-muted mock-aid">Page head in this state</div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-s-denied">Print</button><p class="ww-why" id="why-s-denied"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Print is unavailable for the Supervisor role.</p></div></div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You do not have permission to print labels</h2><p>Print needs Administrator or Planner rights. You can view label records.</p></div></div><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Select assets</caption><thead><tr><th scope="col"><span class="ww-sr">Select</span></th><th scope="col" aria-sort="ascending"><button type="button">Asset tag <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Name <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Location <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Last printed tag <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th></tr></thead><tbody><tr><td><input type="checkbox" aria-label="Select AST-000142" checked></td><td>AST-000142</td><td>Transfer pump 2</td><td>Northgate / Line 1</td><td>P-2 <span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-label"/></svg>Reprint recommended</span></td></tr><tr><td><input type="checkbox" aria-label="Select AST-000150" checked></td><td>AST-000150</td><td>Coolant pump A</td><td>Northgate / Line 2</td><td>AST-000150</td></tr><tr><td><input type="checkbox" aria-label="Select AST-000143"></td><td>AST-000143</td><td>Transfer pump 3</td><td>Northgate / Line 1</td><td>-</td></tr></tbody></table><div class="ww-listfoot"><span>Showing 3 of 3 select assets</span><span>Times shown in America/Chicago</span></div></div><div class="ww-actions"></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The labels could not be prepared</h2><p>The request failed. No label print record was written. Reference: ERR-6B07.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable</div>
+      <div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Label data is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly.</p></div></div>
+    </section>
+
+    <section class="ww-state" id="s-done" aria-label="State: done (toast)">
+      <div class="ww-state-title">State: done (rule 9.10)</div>
+      <div class="ww-toastregion is-static"><div class="ww-toast" role="status"><span>Print job for 2 labels sent.</span></div></div><p class="ww-hint mock-aid">The toast says what happened, is announced, and lasts about 4 seconds. No Undo: this action cannot be reversed with one click, so it is confirmed first, naming the record.</p>
+    </section>
+
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,167 @@
+/**
+ * User-facing strings of Run 3 round R2a (requests core and public intake: WRQ-01, 02, 03, 04, 12, MOB-03). English only by
+ * decision P3; whole sentences with named placeholders ({name}), filled with fmt() from core/i18n. Wording from the mockups
+ * design/ui-spec/scr-wrq-public-form, -public-confirm, -public-status, -staff-add and -intake-admin. Where the R2a contract
+ * replaced a mockup element (a location list for "Where is it?", the asset by its tag or code, the sent page, the reference
+ * shown XXXX-XXXX), the contract wins. Word rules: "report" on the public pages, "request" on staff pages; never
+ * "compliant"; the public pages never name the organization. Menu labels never contain Cancel, Hold, Delete or Save (R1
+ * lesson: menu text collides with page selectors).
+ */
+import { rqNav } from './requests-nav';
+
+export const rq = {
+  nav: rqNav,
+  common: {
+    req: '(required)', opt: '(optional)', yes: 'Yes', cancel: 'Cancel', tryAgain: 'Try again', loading: 'Loading...', dash: '-',
+    fixFields: 'Fix {count} things before sending', fixField: 'Fix 1 thing before sending', fixBelow: 'Fix the fields marked below.',
+    zone: 'Times shown in {zone}.',
+  },
+  urgency: { low: 'Can wait', normal: 'Soon', urgent: 'Urgent' } as Record<string, string>,
+  source: { signed_in: 'Signed in', staff_entered: 'Entered by staff', link: 'Public link', qr: 'QR code' } as Record<string, string>,
+
+  // ---------- scr-wrq-public-form (/r/:token) ----------
+  pub: {
+    title: 'Report a problem',
+    formLabel: 'Report a problem',
+    intro: 'Tell us what needs attention. You do not need an account.',
+    loading: 'Loading the form...',
+    site: 'Site: {site}',
+    what: 'What is wrong?', whatHint: 'Short and plain is fine.', whatRequired: 'Describe what is wrong.', whatLong: 'Use 2000 characters or fewer.',
+    where: 'Where is it?', whereHint: 'Choose the area closest to the problem.', chooseWhere: 'Choose a place', whereRequired: 'Tell us where it is.',
+    asset: 'Tag or code on the machine', assetHint: 'Optional. Type the code printed on the machine label, or scan its QR code.',
+    assetCheck: 'Check code', assetFound: 'Found: {label}.', assetNotFound: 'We could not find that item here.', assetChecking: 'Checking the code...',
+    assetRemove: 'Remove the machine code',
+    scan: 'Scan the QR code on the machine', scanStop: 'Stop scanning', scanHint: 'Typing is always fine if scanning does not work.',
+    videoLabel: 'Camera view for scanning the QR code', camDenied: 'The camera was not allowed. Type the code instead.',
+    camUnavailable: 'No camera can be used here. Type the code instead.',
+    urgency: 'How urgent does it feel?', urgencyHint: 'This is your suggestion. A reviewer sets the real priority.',
+    photos: 'Photos', photosHint: 'Up to {max} photos, {mb} MB each (JPEG or PNG). Photos are checked before they are stored.',
+    noPhotos: 'Photos are not accepted on this form. Describe the problem in words.',
+    photoUploading: 'Uploading photo {n} of {total}. Your answers are kept.', photoAdded: '{name} - added', photoRemove: 'Remove {name}',
+    photoRefused: '{name} was not added: {why}', photoType: 'Photos must be JPEG or PNG.', photoTooLarge: 'The photo is too large.',
+    photoTooMany: 'You can add up to {max} photos.',
+    name: 'Your name', nameRequired: 'Enter your name.',
+    email: 'Your email', emailHint: 'We send one confirmation link and status updates here. A phone number alone is not accepted.',
+    emailRequired: 'Enter an email address. A phone number alone is not accepted.', emailInvalid: 'Enter a full email address, such as name@example.com.',
+    phone: 'Your phone', phoneHint: 'Optional. Only used together with your email.',
+    safety: 'This is a safety concern (someone could be hurt)', safetyHint: 'Safety concerns go straight to reviewers. Use it only when it is true.',
+    dangerTitle: 'If someone is in danger now', dangerBody: 'Call your local emergency number first. This form is not monitored as an emergency line.',
+    honeypot: 'Leave this field empty',
+    send: 'Send report',
+    sending: 'Sending your report. Please wait; tapping again will not send it twice.',
+    notSentTitle: 'Your report was not sent', notSentBody: 'Your entries are still here. Nothing was lost.',
+    notSentRetry: 'The connection was lost or the service failed. Your entries are still here. Send again to try once more; it will not be sent twice.',
+    retry: 'Send again',
+    staleForm: 'The form had to be refreshed. Check your entries and send again.',
+    rateTitle: 'Please try again later', rateBody: 'Too many reports were sent from this connection. Nothing was stored. You can try again in about {minutes} minutes.',
+    inactiveTitle: 'This link is no longer active', inactiveBody: 'It may have been replaced or switched off. Please ask the person who gave you the link for the current one.',
+    unavailableTitle: 'The request form is unavailable', unavailableBody: 'The service did not respond. Try again shortly.',
+  },
+
+  // ---------- scr-wrq-public-confirm (/r/:token/sent and /r/confirm) ----------
+  sent: {
+    title: 'Report received',
+    haveTitle: 'We have your report',
+    refIntro: 'Your reference. Keep it to check progress.',
+    confirmTitle: 'Confirm your email',
+    confirmBody: 'We sent a confirmation link to the email address you gave. Your report waits for a reviewer until you open it.',
+    anyBrowser: 'Opening the link works in any browser; you do not need to sign in.',
+    safetyTitle: 'Reviewers have been told now', safetyBody: 'Your safety concern did not wait for email confirmation.',
+    noState: 'Your report was sent. The reference code and the confirmation link are in the email we sent you.',
+    another: 'Report another problem',
+  },
+  confirm: {
+    title: 'Confirm your email',
+    working: 'Confirming your email...',
+    confirmedTitle: 'Email confirmed', confirmedBody: 'Thank you. A reviewer will look at your report. We will email you when its status changes.',
+    heldTitle: 'Received and waiting for approval', heldBody: 'A reviewer checks reports from new contacts before they enter the queue. You do not need to do anything.',
+    againTitle: 'Already confirmed', againBody: 'This email was confirmed before. Nothing more is needed.',
+    reference: 'Reference',
+    noToken: 'Open the confirmation link from the email we sent you.',
+    missTitle: 'This confirmation link cannot be used', missBody: 'It may be wrong or too old. Check the email we sent you.',
+    rateTitle: 'Please wait before trying again', rateBody: 'Too many attempts from this connection. Try again in about {minutes} minutes.',
+    unavailableTitle: 'Confirmation is unavailable', unavailableBody: 'The service did not respond. Try again shortly.',
+  },
+  status: {
+    title: 'Request status',
+    intro: 'Only what the reporter may see. Names and internal notes are never shown.',
+    working: 'Looking up your report...',
+    reference: 'Reference',
+    reported: 'Reported', where: 'Where', problem: 'Problem', updated: 'Last update',
+    noNames: 'Someone is looking at this; we do not show names.',
+    noToken: 'Open the status link from the email we sent you.',
+    missTitle: 'We cannot find that status page',
+    rateTitle: 'Please try again later', rateBody: 'Too many attempts from this connection. Try again in about {minutes} minutes.',
+    unavailableTitle: 'Status is unavailable', unavailableBody: 'The service did not respond. Try again shortly.',
+  },
+
+  // ---------- scr-wrq-staff-add (/requests/new) ----------
+  add: {
+    title: 'Add a request', crumb: 'Add a request', intro: 'Record a problem for yourself or on behalf of someone.',
+    formLabel: 'Add a request', what: 'What is wrong?', whatRequired: 'Describe what is wrong.', whatLong: 'Use 2000 characters or fewer.',
+    location: 'Location', chooseLocation: 'Choose a location', locationHint: 'The site comes from the location.', locationRequired: 'Choose a location.',
+    asset: 'Asset', assetHint: 'Optional. A location is enough.', assetFromLabel: 'From the scanned label: {asset}', assetClear: 'Remove the asset',
+    urgency: 'Suggested urgency', urgencyHint: 'A suggestion; the reviewer sets the real priority.',
+    behalf: 'Reported on behalf of', behalfHint: 'Fill in only when someone else reported it. Leave blank if it is you.',
+    behalfName: 'Their name', behalfEmail: 'Their email', behalfPhone: 'Their phone', behalfEmailInvalid: 'Enter a full email address, such as name@example.com.',
+    safety: 'This is a safety concern', safetyHint: 'Goes straight to designated reviewers.',
+    submit: 'Submit request',
+    savedTitle: 'Request {ref} recorded', saved: 'Request {ref} recorded.', alreadySaved: 'Request {ref} was already recorded; nothing new was added.',
+    savedStatus: 'Status: {status}.', addAnother: 'Add another request', openMine: 'Open my requests',
+    notSavedTitle: 'The request was not recorded', notSavedRetry: 'The connection was lost or the service failed. Your entries are still here. Try again sends the same request, so it is never recorded twice.',
+    retry: 'Try again', errorTitle: 'The request was not recorded',
+    deniedTitle: 'You do not have access to adding requests', deniedBody: 'This needs the permission requests.create. Nothing was changed.',
+    loading: 'Loading the form...', what2: 'request form',
+  },
+
+  // ---------- my requests (/requests/mine) ----------
+  mine: {
+    title: 'My requests', intro: 'Requests you reported, newest first.', caption: 'My requests',
+    colRef: 'Reference', colWhat: 'Problem', colWhere: 'Location', colStatus: 'Status', colSubmitted: 'Reported', colSource: 'Source',
+    safety: 'Safety concern', empty: 'You have not reported anything yet.', count: 'Showing {shown} of {total}', what: 'requests',
+  },
+
+  // ---------- scr-wrq-intake-admin (/settings/requests/intake) ----------
+  intake: {
+    title: 'Public request link', crumbSettings: 'Settings', crumbRequests: 'Requests',
+    intro: 'Turn a public link on or off, rotate it, and set who reviews what arrives.',
+    create: 'Create link', createTitle: 'New public link', createSubmit: 'Create', createDone: 'Link "{label}" created. It is off until you enable it.',
+    label: 'Label', labelHint: 'For your own reference, for example "Lobby poster". Never shown to the public.', labelRequired: 'Enter a label.',
+    site: 'Site', chooseSite: 'Choose a site', siteRequired: 'Choose a site.',
+    scope: 'Places offered on the form', scopeHint: 'The form offers this place and the places inside it.', chooseScope: 'The whole site',
+    expires: 'Link expires on', expiresHint: 'Optional. After this date the link says it is no longer active and creates nothing.',
+    caption: 'Public links', colLabel: 'Label', colSite: 'Site', colStatus: 'Status', colExpires: 'Expires', none: 'No public link yet. Create one to start.',
+    status: { enabled: 'Enabled', disabled: 'Off', expired: 'Expired', retired: 'Replaced' } as Record<string, string>,
+    detailTitle: 'Public request link - {label}',
+    formLabel: 'Public request link settings',
+    linkText: 'Link', linkHint: 'Anyone holding this link or QR code can submit. It shows no company name before submission.',
+    linkOnce: 'Copy or print it now: the full link and its QR code are shown only once. Rotate the link to get a new one.',
+    linkHidden: 'The full link is shown only when it is created or rotated. Rotate the link to print a new code.',
+    copy: 'Copy link', copied: 'Link copied.', qr: 'QR code', qrAlt: 'QR code for the public request link', print: 'Print QR code',
+    qrNote: 'Print for a poster or machine sticker. Rotating the link makes every printed code stop working at once.',
+    enable: 'Enable link', disable: 'Switch off link', enabled: 'The link is on: the public can send reports.', disabled: 'The link is off.',
+    enableHint: 'It cannot be switched on until designated reviewers, a fallback reviewer, an emergency notice and a passed mail test exist.',
+    notReadyTitle: 'The link cannot be enabled yet', notReadyBody: 'Missing:',
+    missing: {
+      designated_reviewer: 'at least one designated reviewer', fallback_reviewer: 'a fallback reviewer',
+      distinct_reviewers: 'a fallback reviewer who is not also the only designated reviewer', emergency_notice: 'an emergency notice',
+      mail_test: 'a passed mail test (Admin, Settings, Mail)', routing_queue: 'a routing queue',
+    } as Record<string, string>,
+    nowEnabled: 'Link "{label}" enabled.', nowDisabled: 'Link "{label}" switched off.',
+    notice: 'Emergency notice', noticeHint: 'Shown at the top of the form and after sending, for example who to call when someone is in danger.',
+    showSite: 'Show the site name on the form', showSiteHint: 'Off by default. The organization name is never shown.',
+    hold: 'Hold submissions from unknown contacts until a reviewer approves', holdHint: 'Safety concerns skip the hold and go to reviewers at once.',
+    reviewersTitle: 'Reviewers', designated: 'Designated reviewers', designatedHint: 'They review what arrives through this link.',
+    fallback: 'Fallback reviewer', chooseFallback: 'Choose a person', fallbackHint: 'Used for held submissions and when no designated reviewer is available.',
+    noPeople: 'No people could be listed. Ask an administrator with access to users.',
+    saveSettings: 'Save settings', settingsSaved: 'Settings of "{label}" saved.',
+    rotate: 'Rotate link', rotateTitle: 'Rotate the public link?',
+    rotateBody: 'The current link and every printed QR code stop working immediately. People who open the old link see that it is no longer active and nothing is created.',
+    grace: 'Grace period (days)', graceHint: 'Optional, 0 by default. During a grace period the old link keeps working. Audited.',
+    reason: 'Reason', reasonHint: 'Leave it empty with no grace period; it is required when keeping the old link for a grace period. Recorded in the audit trail.', rotateConfirm: 'Rotate link', rotated: 'Link "{label}" rotated. The new link is shown below.',
+    extend: 'Change expiry', extendSubmit: 'Set expiry', extended: 'Expiry of "{label}" changed.',
+    retiredNote: 'This link was replaced by a rotation.', graceUntil: 'The old link works until {date}.',
+    deniedAction: 'Changes need requests.administer.',
+    what: 'public links',
+  },
+};

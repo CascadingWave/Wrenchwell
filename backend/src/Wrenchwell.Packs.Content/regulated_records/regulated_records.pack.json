@@ -1,0 +1,839 @@
+{
+  "pack": {
+    "code": "regulated_records",
+    "name": "Regulated electronic records",
+    "version": "1.0.0"
+  },
+  "content": {
+    "version": "1.0.5",
+    "citation": "21 CFR Part 11",
+    "effectiveFrom": "2026-12-05",
+    "releasedOn": "2026-12-05",
+    "summary": "Structure only: the applicability notice and the behaviours the switch turns on, a placeholder signing statement, signature level suggestions for the core signed record kinds (advice, never applied by the pack), the signature meanings and a starter list of identity verification methods. No regulation text ships; the product records, calculates and reminds and never certifies compliance.",
+    "contentStatus": "unverified",
+    "unverifiedReason": "counsel to confirm; SME and INF items",
+    "starterLabel": "starter, review by your quality person",
+    "notices": [
+      {
+        "code": "regulated_records.scope",
+        "family_pack_code": "regulated_records",
+        "version": 1,
+        "effective_from": "2026-12-05",
+        "citation": "21 CFR 11.1",
+        "text_status": "placeholder",
+        "statements": [
+          {
+            "code": "not_compliance_claim",
+            "group": "statement",
+            "text": "This pack helps you run your own program. It does not certify anything and it is not a judgement of your program.",
+            "counsel_to_confirm": true
+          },
+          {
+            "code": "applicability_is_yours",
+            "group": "statement",
+            "text": "Whether Part 11 applies to your records is for your counsel or quality team to decide.",
+            "counsel_to_confirm": true
+          },
+          {
+            "code": "scope_note",
+            "group": "statement",
+            "text": "Part 11 reaches records kept under FDA record requirements. It does not reach records required only by Part 117, unless another rule also requires them.",
+            "counsel_to_confirm": true
+          },
+          {
+            "code": "switch_off_new_only",
+            "group": "switch_off",
+            "text": "After the pack is off, the stricter signing behaviours stop applying to new signings only. Old signatures stay readable and verifiable.",
+            "counsel_to_confirm": true
+          }
+        ],
+        "turns_on": [
+          {
+            "code": "signature_manifestation",
+            "label": "Printed name, time and meaning on every signature"
+          },
+          {
+            "code": "signature_content_version",
+            "label": "Content version kept on every signature"
+          },
+          {
+            "code": "per_type_signature_level",
+            "label": "Part 11 style level set per record type"
+          },
+          {
+            "code": "signing_statement",
+            "label": "Signing statement shown before the credential prompt"
+          },
+          {
+            "code": "signature_verify_all",
+            "label": "Verify all signatures (nightly and on demand)"
+          },
+          {
+            "code": "view_as_signed",
+            "label": "View a record as it was signed"
+          }
+        ]
+      },
+      {
+        "code": "regulated_records.validation_statement",
+        "family_pack_code": "regulated_records",
+        "version": 1,
+        "effective_from": "2026-12-05",
+        "citation": "none stated",
+        "text_status": "placeholder",
+        "confirm_at_switch_on": false,
+        "statements": [
+          {
+            "code": "validation_statement",
+            "group": "statement",
+            "text": "Validation of this system is the customer's responsibility. The validation support package is not a validation.",
+            "counsel_to_confirm": true
+          },
+          {
+            "code": "ai_limits",
+            "group": "statement",
+            "text": "AI features are off by default; enabling an AI feature needs the customer's own validation of that feature.",
+            "counsel_to_confirm": true
+          }
+        ]
+      },
+      {
+        "code": "regulated_records.system_definitions",
+        "family_pack_code": "regulated_records",
+        "version": 1,
+        "effective_from": "2026-12-05",
+        "citation": "21 CFR 11.3(b)(4); 21 CFR 11.3(b)(9)",
+        "text_status": "placeholder",
+        "confirm_at_switch_on": false,
+        "body": "Read the cited definitions in the regulation itself. This product records the classification your organization decides and makes no determination of its own.",
+        "statements": [
+          {
+            "code": "closed_system_pointer",
+            "group": "statement",
+            "text": "The meaning of a closed system is in the cited section. Your organization decides whether its use of this product is one.",
+            "counsel_to_confirm": true,
+            "citation": "21 CFR 11.3(b)(4)"
+          },
+          {
+            "code": "open_system_pointer",
+            "group": "statement",
+            "text": "The meaning of an open system is in the cited section. This product records your decision and does not make it.",
+            "counsel_to_confirm": true,
+            "citation": "21 CFR 11.3(b)(9)"
+          }
+        ]
+      }
+    ],
+    "signing_statements": [
+      {
+        "code": "default",
+        "version": 1,
+        "effective_from": "2026-12-05",
+        "citation": "21 CFR 11.50",
+        "text_status": "placeholder"
+      }
+    ],
+    "signature_level_suggestions": [
+      {
+        "record_type": "work_order",
+        "level": "part11",
+        "citation": "21 CFR 11.10"
+      },
+      {
+        "record_type": "work_order_step",
+        "level": "part11",
+        "citation": "21 CFR 11.10"
+      },
+      {
+        "record_type": "inspection_record",
+        "level": "part11",
+        "citation": "21 CFR 11.10"
+      }
+    ],
+    "signature_meanings": [
+      {
+        "code": "review",
+        "label": "Review"
+      },
+      {
+        "code": "approval",
+        "label": "Approval"
+      },
+      {
+        "code": "responsibility",
+        "label": "Responsibility"
+      },
+      {
+        "code": "authorship",
+        "label": "Authorship"
+      },
+      {
+        "code": "import_review",
+        "label": "Review of imported record"
+      }
+    ],
+    "identity_verification_methods": [
+      {
+        "code": "in_person_photo_id",
+        "label": "In person, photo ID"
+      },
+      {
+        "code": "remote_photo_id",
+        "label": "Remote, photo ID on a video call"
+      }
+    ],
+    "config_lists": [
+      {
+        "code": "regulated_records_document_types",
+        "name": "Controlled document type",
+        "extends_list_name": "Controlled document type",
+        "kind": "type",
+        "owning_area": "assets",
+        "citation": "none stated",
+        "values": [
+          {
+            "code": "e_signature_certification",
+            "label": "e-signature certification"
+          },
+          {
+            "code": "user_guide",
+            "label": "User guide"
+          },
+          {
+            "code": "admin_guide",
+            "label": "Administrator guide"
+          },
+          {
+            "code": "security_pack",
+            "label": "Security pack"
+          },
+          {
+            "code": "data_dictionary",
+            "label": "Data dictionary"
+          },
+          {
+            "code": "validation_package",
+            "label": "Validation support package"
+          },
+          {
+            "code": "esign_policy",
+            "label": "E-signature policy"
+          }
+        ]
+      }
+    ],
+    "pack_settings": [
+      {
+        "key": "regulated_records.signing_device_check",
+        "label": "Device check at Part 11 style signing",
+        "type": "choice",
+        "default": "off",
+        "choices": [
+          "off",
+          "ranges",
+          "registered_devices"
+        ],
+        "verb": "pack_records.administer",
+        "protected": true,
+        "citation": "none stated"
+      },
+      {
+        "key": "regulated_records.signing_ranges",
+        "label": "Network address ranges allowed for signing (your own list)",
+        "type": "list",
+        "default": [],
+        "max_items": 50,
+        "verb": "pack_records.administer",
+        "protected": true,
+        "citation": "the licensee's own source"
+      },
+      {
+        "key": "regulated_records.restricted_document_types",
+        "label": "System document types only some roles may read",
+        "type": "list",
+        "default": [
+          "admin_guide",
+          "security_pack",
+          "data_dictionary",
+          "validation_package"
+        ],
+        "max_items": 20,
+        "verb": "pack_records.administer",
+        "protected": true,
+        "citation": "the licensee's own source"
+      },
+      {
+        "key": "regulated_records.restricted_document_roles",
+        "label": "Roles that may read the restricted system documents",
+        "type": "list",
+        "default": [
+          "Administrator",
+          "Read-only/Auditor"
+        ],
+        "max_items": 20,
+        "verb": "pack_records.administer",
+        "protected": true,
+        "citation": "the licensee's own source"
+      },
+      {
+        "key": "regulated_records.credential_review_periodic",
+        "label": "Periodic credential review instead of password aging",
+        "type": "bool",
+        "default": false,
+        "verb": "pack_records.administer",
+        "protected": true,
+        "citation": "the licensee's own source"
+      },
+      {
+        "key": "regulated_records.credential_check_interval_days",
+        "label": "Days between authenticator checks (0 = off)",
+        "type": "int",
+        "default": 0,
+        "min": 0,
+        "max": 366,
+        "verb": "pack_records.administer",
+        "protected": true,
+        "citation": "the licensee's own source"
+      },
+      {
+        "key": "regulated_records.credential_check_grace_days",
+        "label": "Days an authenticator check stays open",
+        "type": "int",
+        "default": 14,
+        "min": 1,
+        "max": 60,
+        "verb": "pack_records.administer",
+        "protected": true,
+        "citation": "the licensee's own source"
+      },
+      {
+        "key": "regulated_records.access_review_interval_days",
+        "label": "Days between access reviews (0 = off)",
+        "type": "int",
+        "default": 0,
+        "min": 0,
+        "max": 366,
+        "verb": "pack_records.administer",
+        "protected": true,
+        "citation": "the licensee's own source"
+      },
+      {
+        "key": "regulated_records.policy_ack_block",
+        "label": "A missing policy acknowledgment blocks Part 11 style signing",
+        "type": "bool",
+        "default": true,
+        "verb": "pack_records.administer",
+        "protected": true,
+        "citation": "21 CFR 11.10(j)"
+      },
+      {
+        "key": "regulated_records.policy_ack_document_kinds",
+        "label": "Controlled document types that need an acknowledgment",
+        "type": "list",
+        "default": [
+          "esign_policy"
+        ],
+        "max_items": 20,
+        "verb": "pack_records.administer",
+        "protected": true,
+        "citation": "21 CFR 11.10(j)"
+      },
+      {
+        "key": "regulated_records.signing_statement_text",
+        "label": "Your own signing statement (shown before the credential prompt)",
+        "type": "text",
+        "default": "",
+        "max_length": 2000,
+        "verb": "pack_records.administer",
+        "protected": true,
+        "citation": "21 CFR 11.50"
+      },
+      {
+        "key": "regulated_records.allow_external_signers_part11",
+        "label": "Sign-only external accounts may give Part 11 style signatures",
+        "type": "bool",
+        "default": false,
+        "verb": "pack_records.administer",
+        "protected": true,
+        "citation": "21 CFR 11.100"
+      },
+      {
+        "key": "regulated_records.esystem_classification",
+        "label": "Your classification of this system",
+        "type": "choice",
+        "default": "not_decided",
+        "choices": [
+          "not_decided",
+          "closed",
+          "open"
+        ],
+        "verb": "pack_records.administer",
+        "protected": true,
+        "citation": "21 CFR 11.3(b)(4); 21 CFR 11.3(b)(9)"
+      },
+      {
+        "key": "regulated_records.esystem_classification_note",
+        "label": "Why your organization chose this classification",
+        "type": "text",
+        "default": "",
+        "max_length": 1000,
+        "verb": "pack_records.administer",
+        "protected": true,
+        "citation": "21 CFR 11.3(b)(4); 21 CFR 11.3(b)(9)"
+      }
+    ],
+    "qualification_requirements": [
+      {
+        "code": "rr_ers_training",
+        "qualification_type": {
+          "code": "ers_training",
+          "name": "Electronic records and signature training",
+          "requires_evidence": false,
+          "requires_expiry": false
+        },
+        "subject_kind": "type_only",
+        "mode": "warn",
+        "check_at": [
+          "signing"
+        ],
+        "citation": "21 CFR 11.10(i)",
+        "status": "unverified"
+      }
+    ],
+    "role_templates": [
+      {
+        "code": "e_record_reviewer",
+        "label": "E-record reviewer",
+        "family": "regulated_records",
+        "per_site": true,
+        "citation": "none stated",
+        "grants": [
+          {
+            "area": "pack_records",
+            "verb": "view"
+          },
+          {
+            "area": "pack_records",
+            "verb": "sign"
+          }
+        ]
+      },
+      {
+        "code": "e_record_approver",
+        "label": "E-record approver",
+        "family": "regulated_records",
+        "per_site": true,
+        "citation": "none stated",
+        "grants": [
+          {
+            "area": "pack_records",
+            "verb": "view"
+          },
+          {
+            "area": "pack_records",
+            "verb": "sign"
+          }
+        ]
+      }
+    ],
+    "identity": {
+      "password_aging_default_days": 90,
+      "password_aging_default_status": "unverified",
+      "citation": "the licensee's own source"
+    },
+    "record_types": [
+      {
+        "code": "access_review",
+        "name": "Access review",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "audit_reads": true,
+        "pack_code": "regulated_records",
+        "signature_level": "simple",
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          }
+        ],
+        "retention": {
+          "keep": true,
+          "anchor_event": "pack_record.closed",
+          "citation": "none stated; kept until the organization sets a period"
+        }
+      }
+    ],
+    "record_layouts": [
+      {
+        "record_type_code": "access_review",
+        "layout_version": 1,
+        "citation": "none stated",
+        "fields": [
+          {
+            "code": "cycle_due_on",
+            "label": "Cycle due on",
+            "kind": "date",
+            "required": true
+          },
+          {
+            "code": "snapshot_at",
+            "label": "Snapshot taken at",
+            "kind": "datetime",
+            "required": true
+          },
+          {
+            "code": "holders_count",
+            "label": "People holding a signing permission",
+            "kind": "integer",
+            "required": true
+          },
+          {
+            "code": "added_since_last",
+            "label": "Added since the last review",
+            "kind": "integer"
+          },
+          {
+            "code": "removed_since_last",
+            "label": "Removed since the last review",
+            "kind": "integer"
+          },
+          {
+            "code": "reviewer_note",
+            "label": "Reviewer note",
+            "kind": "text",
+            "max_length": 2000,
+            "detail_only": true
+          },
+          {
+            "code": "changes_made",
+            "label": "Changes made (write \"none\" if nothing changed)",
+            "kind": "text",
+            "max_length": 2000,
+            "required_at": "certify",
+            "detail_only": true
+          }
+        ],
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "lock_on_signing": true,
+        "locked_status": "closed",
+        "entry_kinds": [
+          {
+            "code": "reviewed_person",
+            "label": "Person reviewed",
+            "dedicated_route": true,
+            "append_only": true,
+            "post_lock": false,
+            "fields": [
+              {
+                "code": "user_id",
+                "label": "User id",
+                "kind": "text",
+                "max_length": 36
+              },
+              {
+                "code": "name",
+                "label": "Name",
+                "kind": "text",
+                "max_length": 200
+              },
+              {
+                "code": "roles",
+                "label": "Roles",
+                "kind": "text",
+                "max_length": 1000
+              },
+              {
+                "code": "attestation",
+                "label": "Identity check",
+                "kind": "text",
+                "max_length": 200
+              },
+              {
+                "code": "last_sign_in",
+                "label": "Last sign-in",
+                "kind": "text",
+                "max_length": 40
+              },
+              {
+                "code": "latest_check",
+                "label": "Latest authenticator check",
+                "kind": "text",
+                "max_length": 40
+              },
+              {
+                "code": "self_in_set",
+                "label": "Reviewer is in the reviewed set",
+                "kind": "text",
+                "max_length": 5
+              }
+            ],
+            "statuses": [
+              {
+                "code": "recorded",
+                "closing": true,
+                "transitions": []
+              }
+            ]
+          },
+          {
+            "code": "deactivated_person",
+            "label": "Person deactivated since the last review",
+            "dedicated_route": true,
+            "append_only": true,
+            "post_lock": false,
+            "fields": [
+              {
+                "code": "user_id",
+                "label": "User id",
+                "kind": "text",
+                "max_length": 36
+              },
+              {
+                "code": "name",
+                "label": "Name",
+                "kind": "text",
+                "max_length": 200
+              },
+              {
+                "code": "deactivated_at",
+                "label": "Deactivated at",
+                "kind": "text",
+                "max_length": 40
+              }
+            ],
+            "statuses": [
+              {
+                "code": "recorded",
+                "closing": true,
+                "transitions": []
+              }
+            ]
+          },
+          {
+            "code": "flagged_event",
+            "label": "Event flagged for the review",
+            "dedicated_route": true,
+            "append_only": true,
+            "post_lock": false,
+            "fields": [
+              {
+                "code": "user_id",
+                "label": "User id",
+                "kind": "text",
+                "max_length": 36
+              },
+              {
+                "code": "event",
+                "label": "Event",
+                "kind": "text",
+                "max_length": 60
+              },
+              {
+                "code": "ref_id",
+                "label": "Reference",
+                "kind": "text",
+                "max_length": 36
+              },
+              {
+                "code": "detail",
+                "label": "Detail",
+                "kind": "text",
+                "max_length": 200
+              }
+            ],
+            "statuses": [
+              {
+                "code": "recorded",
+                "closing": true,
+                "transitions": []
+              }
+            ]
+          }
+        ],
+        "starter": true,
+        "starter_label": "starter, review by your quality person",
+        "post_lock_link_kinds": [
+          "document"
+        ],
+        "outside_signature_label": "Attached scan of a signature made outside this system. Not an electronic signature under this pack."
+      }
+    ],
+    "signature_slot_rules": [
+      {
+        "record_type": "access_review",
+        "slot_no": 1,
+        "label": "Reviewed by",
+        "meaning": "review",
+        "signer_role": "verifier",
+        "required": true,
+        "signer_mode": "single",
+        "excluded_sets": [
+          "earlier_signer"
+        ],
+        "allow_override": false,
+        "require_identity_attestation": true
+      }
+    ],
+    "visibility_rules": [
+      {
+        "record_type": "access_review",
+        "effect": "visible_only",
+        "roles": [
+          "Administrator",
+          "Read-only/Auditor"
+        ],
+        "owner_visible": false,
+        "citation": "none stated"
+      }
+    ],
+    "report_definitions": [
+      {
+        "code": "regulated_records.signatures_by_signer",
+        "name": "Signed records by signer, meaning and date",
+        "source": "pack_signatures",
+        "family": "regulated_records",
+        "citation": "none stated",
+        "definition_version": "1",
+        "formula_text": "One row per signature on a pack record signed in the date range at the sites you can view, grouped by signer, meaning and signing date; a signature is valid when the signed record version equals the record's current version. Record types hidden from your roles are left out."
+      },
+      {
+        "code": "regulated_records.awaiting_signature",
+        "name": "Records awaiting a signature",
+        "source": "pack_awaiting_signature",
+        "family": "regulated_records",
+        "citation": "none stated",
+        "definition_version": "1",
+        "formula_text": "One row per active signature slot assignment at the sites you can view that has no signature yet from that person for that slot. Record types hidden from your roles are left out."
+      },
+      {
+        "code": "regulated_records.signers",
+        "name": "Signers: identity check, training and policy acknowledgment",
+        "source": "pack_signers",
+        "family": "regulated_records",
+        "citation": "none stated",
+        "definition_version": "1",
+        "formula_text": "One row per signer: each person who holds a role with a sign verb today and each sign-only external account holder, with the identity attestation, the e-record training state, the acknowledgment of the policy revision in force, the authenticator, the last sign-in and the last credential event."
+      },
+      {
+        "code": "regulated_records.failed_signings",
+        "name": "Refused and failed signing attempts",
+        "source": "pack_failed_signings",
+        "family": "regulated_records",
+        "citation": "none stated",
+        "definition_version": "1",
+        "formula_text": "One row per refused or failed signing attempt, qualification block and signing lock set in the date range, read from the organization's audit trail."
+      },
+      {
+        "code": "regulated_records.credential_events",
+        "name": "Credential events of signers",
+        "source": "pack_credential_events",
+        "family": "regulated_records",
+        "citation": "none stated",
+        "definition_version": "1",
+        "formula_text": "One row per credential or access event of a person in the date range (password, authenticator, lockout, deactivation, recall and credential check), read from the organization's audit trail."
+      },
+      {
+        "code": "regulated_records.access_reviews",
+        "name": "Access reviews",
+        "source": "pack_access_reviews",
+        "family": "regulated_records",
+        "citation": "none stated",
+        "definition_version": "1",
+        "formula_text": "One row per access review record at the sites you can view, with the signature of its first slot. Record types hidden from your roles are left out."
+      },
+      {
+        "code": "regulated_records.verification_runs",
+        "name": "Signature verification runs",
+        "source": "pack_verification_runs",
+        "family": "regulated_records",
+        "citation": "none stated",
+        "definition_version": "1",
+        "formula_text": "One row per bulk signature verification run of the organization, newest first, with its counts by result; the date range does not apply (each verification run is timed by the database clock)."
+      },
+      {
+        "code": "regulated_records.inspection_copies",
+        "name": "Inspection copies and exports",
+        "source": "pack_inspection_copies",
+        "family": "regulated_records",
+        "citation": "none stated",
+        "definition_version": "1",
+        "formula_text": "One row per export request, record packet built and inspection copy built or refused in the date range, read from the organization's audit trail."
+      }
+    ],
+    "dashboard_tiles": [
+      {
+        "code": "regulated_records.training_gap",
+        "label": "Signers without current e-record training",
+        "source": "pack_signers",
+        "family": "regulated_records",
+        "page": {
+          "code": "regulated_records_board",
+          "order": 1
+        },
+        "measure": {
+          "kind": "dataset_flag_count",
+          "report": "regulated_records.signers",
+          "key": "training_gap"
+        },
+        "link": "/regulated-records/reports",
+        "citation": "none stated"
+      },
+      {
+        "code": "regulated_records.policy_ack_gap",
+        "label": "Signers who have not acknowledged the policy in force",
+        "source": "pack_signers",
+        "family": "regulated_records",
+        "page": {
+          "code": "regulated_records_board",
+          "order": 2
+        },
+        "measure": {
+          "kind": "dataset_flag_count",
+          "report": "regulated_records.signers",
+          "key": "policy_ack_missing"
+        },
+        "link": "/regulated-records/reports",
+        "citation": "none stated"
+      },
+      {
+        "code": "regulated_records.last_verification_mismatches",
+        "label": "Signature verification mismatches",
+        "source": "pack_verification_runs",
+        "family": "regulated_records",
+        "page": {
+          "code": "regulated_records_board",
+          "order": 3
+        },
+        "measure": {
+          "kind": "dataset_flag_count",
+          "report": "regulated_records.verification_runs",
+          "key": "mismatch_count"
+        },
+        "link": "/regulated-records/reports",
+        "citation": "none stated"
+      }
+    ]
+  }
+}

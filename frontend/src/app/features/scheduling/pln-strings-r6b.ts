@@ -1,0 +1,76 @@
+/**
+ * Run 4 R6b strings of the planning screens (scr-pln-backlog, scr-pln-readiness, scr-pln-print, scr-pln-myday on /work/my, the crafts part of
+ * scr-pln-availability and the R6a gaps of K125). Lazy: imported only by the scheduling, work order and technician feature chunks, never by
+ * core or the shell (the initial bundle is at its budget, K118). English only.
+ */
+export const pl7 = {
+  readiness: {
+    title: 'Readiness', overall: 'Overall:', loading: 'Loading readiness...', what: 'readiness',
+    overallWords: { ready: 'Ready', not_ready: 'Not ready', unknown: 'Not ready' } as Record<string, string>,
+    states: { ok: 'OK', not_ok: 'Not OK', unknown: 'Not checked', not_applicable: 'Not applicable' } as Record<string, string>,
+    components: {
+      asset: 'Asset available', qualification: 'Qualification', permit: 'Permit and safety items', checklist: 'Checklist',
+      access: 'Access / shutdown window', parts: 'Parts',
+    } as Record<string, string>,
+    qualificationNote: 'A qualification gap is a warning; it never blocks scheduling.',
+    forced: 'Forced ready', forcedBy: 'Forced ready by {name}: {reason}', forcedNoName: 'Forced ready: {reason}',
+    force: 'Force ready', forceTitle: 'Force ready', forceIntro: 'The order counts as Ready on the backlog and the board. The reason is recorded. A permit that is not valid is never overridden.',
+    reason: 'Reason', reasonHint: 'Recorded with the order, for example "Parts staged at the line by stores".', reasonRequired: 'Give a reason for forcing the order ready.',
+    forceWhy: 'Forcing readiness needs scheduling.edit.', forced_done: '{number} forced ready.', forcedDoneNoNumber: 'Forced ready.', failed: 'Readiness was not changed',
+    deniedTitle: 'You do not have access to readiness', deniedBody: 'This needs the permission scheduling.view. Ask an administrator to grant it. Nothing was changed.',
+  },
+  backlog: {
+    title: 'Backlog', pageTitle: 'Backlog - Wrenchwell', crumb: 'Backlog', intro: 'Approved work orders waiting to be scheduled at {site}. Dates are local to the site: {zone}.',
+    tabs: 'Backlog tabs', tabNames: { ready: 'Ready', planned: 'Planned', on_hold: 'On hold' } as Record<string, string>,
+    filterForm: 'Filter backlog', site: 'Site', priority: 'Filter: priority', type: 'Filter: type', assignee: 'Filter: assignee', team: 'Filter: crew',
+    assetClass: 'Filter: asset class', source: 'Filter: origin', regulated: 'Filter: regulated', ready: 'Filter: readiness', any: 'Any',
+    yes: 'Regulated only', no: 'Not regulated',
+    readyValues: { ready: 'Ready', not_ready: 'Not ready', unknown: 'Not checked' } as Record<string, string>,
+    sources: { manual: 'Manual', request: 'Request', template: 'Template', failed_step: 'Failed step', pm: 'PM schedule', follow_up: 'Follow-up', import: 'Import' } as Record<string, string>,
+    apply: 'Apply filters', applied: 'Applied filters', clearAll: 'Clear all', removeChip: 'Remove filter {label}', chip: '{name}: {value}',
+    chipNames: { priority: 'Priority', type: 'Type', assignee: 'Assignee', team: 'Crew', assetClass: 'Asset class', source: 'Origin', regulated: 'Regulated', ready: 'Readiness' } as Record<string, string>,
+    views: 'Saved views', chooseView: 'Choose a saved view', saveView: 'Save view', viewTitle: 'Save this view', viewIntro: 'Saves the tab and the filters under a name. Only you see your saved views.',
+    viewName: 'View name', viewNameRequired: 'Enter a name for the view.', viewNameTaken: 'A view with this name exists: it is replaced.',
+    viewSaved: 'View "{name}" saved.', deleteView: 'Delete view', deleteViewName: 'Delete view {name}', viewDeleted: 'View "{name}" deleted.',
+    caption: 'Backlog', number: 'Number', titleCol: 'Title', asset: 'Asset', location: 'Location', typeCol: 'Type', priorityCol: 'Priority', due: 'Due',
+    planned: 'Planned date', aging: 'Aging', readiness: 'Readiness', hardMax: 'Hard max', assigneeCol: 'Assignee', actions: 'Actions',
+    hardMaxChip: 'Max {date}', hardMaxTitle: 'Latest allowed date {date} {zone}, from {pm}', pinned: 'Regulated', unassigned: 'Unassigned',
+    showReadiness: 'Show readiness', showReadinessName: 'Show readiness of {number}', scheduleTo: 'Schedule to...', scheduleToName: 'Schedule {number} to...',
+    showing: 'Showing {from}-{to} of {total} work orders', showingNone: 'Showing 0 work orders', previous: 'Previous', next: 'Next', page: 'Page {page} of {pages}',
+    interim: 'Aging buckets and the regulated pin follow the interim v1 rule set.', zoneFoot: 'Dates shown in the site time zone, {zone}',
+    empty: 'Nothing waiting to be scheduled', emptyBody: 'Approved work orders without a date appear here.', openBoard: 'Open the schedule board',
+    noResults: 'No work orders match these filters', noResultsBody: 'Try fewer filters.', clearFilters: 'Clear all filters',
+    exportCsv: 'Export CSV', exportWhy: 'Exporting needs the permission scheduling.export.', csvFile: 'backlog.csv', csvFailed: 'The CSV could not be downloaded. Try again.',
+    loading: 'Loading the backlog...', what: 'backlog', noSites: 'No sites are in your reach.',
+    deniedTitle: 'You do not have access to the backlog', deniedBody: 'This needs the permission scheduling.view. Ask an administrator to grant it. Nothing was changed.',
+  },
+  print: {
+    title: 'Print schedule', pageTitle: 'Print schedule - Wrenchwell', crumb: 'Print', intro: 'A printable week of the schedule. Times are local to the site.',
+    options: 'Print options', site: 'Site', week: 'Week starting', rows: 'Rows', rowNames: { people: 'People', crews: 'Crews', locations: 'Locations' } as Record<string, string>,
+    titles: 'Include work order titles', costs: 'Include costs', costsHint: 'Adds the cost columns to the CSV.', print: 'Print', csv: 'Download CSV', csvFile: 'schedule.csv',
+    csvWhy: 'Downloading the CSV needs the permission scheduling.export.', csvFailed: 'The CSV could not be downloaded. Try again.',
+    heading: 'Schedule, week of {date} {zone} - {site}', caption: 'Printable schedule', person: 'Row', total: '{n} h', leave: 'Leave', unassigned: 'Unassigned',
+    foot: 'Showing {n} rows. Printed {date} {zone}.', zoneFoot: 'Dates shown in the site time zone, {zone}', empty: 'Nothing to print', emptyBody: 'No work is scheduled for this week.',
+    loading: 'Loading the schedule...', what: 'schedule', noSites: 'No sites are in your reach.',
+    deniedTitle: 'You do not have access to the schedule', deniedBody: 'This needs the permission scheduling.view. Ask an administrator to grant it. Nothing was changed.',
+  },
+  crafts: {
+    title: 'Crafts', intro: 'Crafts are the qualifications people hold. The primary craft counts a person once in the capacity by craft.',
+    caption: 'Crafts per person', person: 'Person', crafts: 'Crafts', primary: '(primary)', retired: '(retired)', none: 'No qualifications recorded.',
+    capacity: 'Capacity by craft, next 4 weeks', capacityLine: '{craft}: {hours} h available', capacityScheduled: ', {scheduled} h scheduled', noCapacity: 'No capacity by craft yet.',
+    loading: 'Loading crafts...', unavailable: 'Crafts could not be loaded.',
+  },
+  board: { capacityByCraft: 'Capacity by craft:', craftLine: '{craft} ({people}): {scheduled} h scheduled, {available} h available' },
+  dialog: {
+    qualification: 'Qualification warning', qualificationBody: 'Missing qualification: {names}. This is a warning; the save goes through.',
+  },
+  myday: {
+    title: 'My day', section: 'My day', today: '{day} {date} {zone}', order: 'Order', time: 'Time', location: 'Location', refresh: 'Refresh',
+    start: '{time} {zone}', noStart: 'No start time', onHold: 'On hold', overdue: 'Overdue', safety: 'Safety', pm: 'PM {number}',
+    empty: 'Nothing scheduled for you today', emptyBody: 'Nothing scheduled or assigned to you for today. Your planner schedules work to you.',
+    reassigned: '{number} {title} was reassigned to someone else.', reassignedTitle: 'Reassigned since the last refresh',
+    offlineTitle: 'Not up to date', offlineBody: 'The connection was lost. The list is not shown because it may be out of date. Reload when you are back online.',
+    loading: 'Loading my day...', what: 'my day', count: '{n} work orders today', countOne: '1 work order today',
+    weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+  },
+};

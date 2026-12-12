@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!-- ROUTE: /work-orders/:id/closeout -->
+<!-- SCREEN: scr-wom-closeout | kind: form | requirements: WOM-19 WOM-20 WOM-25 WOM-28 WOM-29 WOM-30 WOM-32 WOM-51 MOB-24 | roles: TEC CE (assigned); SUP CE; PLN CE | permission: work_orders.execute or work_orders.edit | Run 3 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complete work order - Wrenchwell mockup scr-wom-closeout</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-wom-closeout" data-module="wom" data-route="/work-orders/:id/closeout" data-kind="form">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Work orders" data-group="workorders"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-wom-closeout - Run 3</span>
+  <span><b>Viewing as:</b> Technician (TEC)</span>
+  <span><b>Route:</b> <code>/work-orders/WO-2026-000412/closeout</code></span>
+  <span><b>Permission:</b> <code>work_orders.execute</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-wom-list.html">Work orders</a></li><li><a href="scr-wom-detail.html">WO-2026-000412</a></li><li aria-current="page">Complete</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Complete WO-2026-000412</h1><p class="ww-sub">Marking Completed means the technician is done. The work order is Closed only after another person verifies it.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Corrective (failure data)</a><a href="#s-routine">Routine (short)</a><a href="#s-validation">Validation</a><a href="#s-signature">Signature required</a><a href="#s-incomplete">Steps incomplete</a><a href="#s-done">Completed (toast)</a><a href="#s-sealed">Already closed</a><a href="#s-denied">Denied</a><a href="#s-error">Error</a></div>
+
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: corrective closeout">
+<div class="ww-state-title">State: default - corrective type, standard closeout level, safety flagged</div>
+<form class="ww-form" data-ww-form="wom-closeout" aria-label="Complete work order" onsubmit="return false">
+<div class="ww-field"><label for="c-res">What was done <span class="ww-req">(required)</span></label><textarea class="ww-input" id="c-res" rows="4">Replaced drive end seal, leak test passed at 6 bar.</textarea></div>
+<div class="ww-field"><label for="c-fail">Observed failure <span class="ww-req">(required for corrective)</span></label><select class="ww-select" id="c-fail"><option>Choose a failure</option><option selected>Leak</option><option>Vibration</option><option>Overheating</option></select></div>
+<div class="ww-field"><label for="c-cause">Cause <span class="ww-req">(required for corrective)</span></label><select class="ww-select" id="c-cause"><option>Choose a cause</option><option selected>Normal wear</option><option>Misalignment</option><option>Contamination</option></select></div>
+<div class="ww-field"><label for="c-mech">Mechanism <span class="ww-req">(optional)</span></label><select class="ww-select" id="c-mech"><option selected>Not recorded</option><option>Wear</option><option>Fatigue</option></select></div>
+<fieldset class="ww-fieldset"><legend>Downtime (separate from labor)</legend>
+<div class="ww-check"><input type="checkbox" id="c-down" checked><label for="c-down">Asset was down</label></div>
+<div class="ww-field"><label for="c-ds">Down from <span class="ww-req">(required if down)</span></label><input class="ww-input" id="c-ds" type="datetime-local" value="2026-11-01T08:00"></div>
+<div class="ww-field"><label for="c-de">Back in service <span class="ww-req">(required if down)</span></label><input class="ww-input" id="c-de" type="datetime-local" value="2026-11-01T12:20"></div>
+<div class="ww-field"><label for="c-dr">Downtime reason <span class="ww-req">(required if down)</span></label><select class="ww-select" id="c-dr"><option selected>Unplanned repair</option><option>Waiting for parts</option></select></div></fieldset>
+<div class="ww-check"><input type="checkbox" id="c-fu"><label for="c-fu">Create a follow-up work order linked to this one</label></div>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Mark Completed</button><a class="ww-btn" href="scr-wom-detail.html">Cancel</a></div>
+<p class="ww-hint">Total time 4.25 h will be carried over. A verifier other than you is required because the work order is safety flagged.</p>
+</form>
+</section>
+
+<section class="ww-state" id="s-routine" aria-label="State: routine closeout">
+<div class="ww-state-title">State: routine planned maintenance (fast closeout, MOB-24)</div>
+<form class="ww-form" data-ww-form="wom-closeout" aria-label="Complete work order" onsubmit="return false">
+<div class="ww-banner ww-banner--success" role="status"><span class="ww-banner-ico" aria-hidden="true">&#10003;</span><div><h2>All 6 steps done, 1.5 h recorded</h2><p>Nothing else is required for this type. Failure data is not asked.</p></div></div>
+<div class="ww-field"><label for="r-n">Notes <span class="ww-req">(optional)</span></label><textarea class="ww-input" id="r-n" rows="2"></textarea></div>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Mark Completed</button></div>
+</form>
+</section>
+
+<section class="ww-state" id="s-validation" aria-label="State: validation">
+<div class="ww-state-title">State: validation</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Fix 2 fields before completing</h2><p>Choose the observed failure. Back in service must be after Down from.</p></div></div>
+<form class="ww-form" data-ww-form="wom-closeout" aria-label="Complete work order" onsubmit="return false">
+<div class="ww-field is-invalid"><label for="v-fail">Observed failure <span class="ww-req">(required for corrective)</span></label><select class="ww-select" id="v-fail" aria-invalid="true" aria-describedby="v-fail-e"><option selected>Choose a failure</option><option>Leak</option></select><span class="ww-error" id="v-fail-e">Choose a failure.</span></div>
+<div class="ww-field is-invalid"><label for="v-de">Back in service <span class="ww-req">(required if down)</span></label><input class="ww-input" id="v-de" type="datetime-local" value="2026-11-01T07:00" aria-invalid="true" aria-describedby="v-de-e"><span class="ww-error" id="v-de-e">Must be after 2026-11-01 08:00.</span></div>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Mark Completed</button></div>
+</form>
+</section>
+
+<section class="ww-state" id="s-signature" aria-label="State: signature required">
+<div class="ww-state-title">State: signature required (Part 11 level shown in the signature dialog)</div>
+<div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9432;</span><div><h2>This closeout needs your signature</h2><p>Safety-critical type. You will confirm your identity and the meaning of the signature (completed by).</p><div class="ww-actions"><a class="ww-btn ww-btn--primary" href="scr-sig-dialog.html">Sign and complete</a></div></div></div>
+</section>
+
+<section class="ww-state" id="s-incomplete" aria-label="State: steps incomplete">
+<div class="ww-state-title">State: steps incomplete (completion blocked)</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You cannot complete yet</h2><p>Step 4 (leak test) is not done and the required photo on step 3 is missing.</p><div class="ww-actions"><a class="ww-btn" href="scr-wom-execute.html#s-running">Back to steps</a></div></div></div>
+<button class="ww-btn ww-btn--primary" type="button" disabled>Mark Completed</button>
+</section>
+
+<section class="ww-state" id="s-done" aria-label="State: completed">
+<div class="ww-state-title">State: completed (toast)</div>
+<div class="ww-toastregion is-static"><div class="ww-toast" role="status">WO-2026-000412 marked Completed. Sent to Sam Supervisor to verify. <a href="#s-default">Undo</a></div></div>
+</section>
+
+<section class="ww-state" id="s-sealed" aria-label="State: already closed">
+<div class="ww-state-title">State: already Closed (read only)</div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span><div><h2>This work order is Closed</h2><p>Closeout cannot be changed. Add an addendum from the detail screen.</p><div class="ww-actions"><a class="ww-btn" href="scr-wom-detail.html#s-closed">Open detail</a></div></div></div>
+</section>
+
+<section class="ww-state" id="s-denied" aria-label="State: denied">
+<div class="ww-state-title">State: permission denied</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You cannot complete this work order</h2><p>Only the assigned technician, or a supervisor with <code>work_orders.edit</code>, can complete it.</p></div></div>
+</section>
+
+<section class="ww-state" id="s-error" aria-label="State: error">
+<div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Completion was not saved</h2><p>Your entries are still here. Reference: ERR-3F70.</p></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

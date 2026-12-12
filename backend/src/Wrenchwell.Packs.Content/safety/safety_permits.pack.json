@@ -1,0 +1,667 @@
+{
+  "pack": {
+    "code": "safety_permits",
+    "name": "Permits (confined space entry and hot work)",
+    "version": "1.0.0",
+    "umbrella": "safety"
+  },
+  "content": {
+    "version": "1",
+    "citation": "Wrenchwell starter structure; each item names its own reference or none stated",
+    "effectiveFrom": "2026-11-17",
+    "releasedOn": "2026-11-17",
+    "summary": "Structure only: the confined-space entry and hot work permit templates (empty fields with their keys, kinds and roles; the asset flag safety.hot_work_covered_process picks the covered hot work template), the issuer and fire watch role templates, the permit program review record layout, the permit notification types, the permit board tile and the permit register report. No standards text ships.",
+    "role_templates": [
+      {
+        "code": "issuer",
+        "label": "Hot work issuer",
+        "family": "safety_hot_work",
+        "per_site": true,
+        "citation": "none stated",
+        "grants": [
+          {
+            "area": "work_orders",
+            "verb": "view"
+          },
+          {
+            "area": "work_orders",
+            "verb": "sign"
+          }
+        ]
+      },
+      {
+        "code": "fire_watch",
+        "label": "Fire watch",
+        "family": "safety_hot_work",
+        "per_site": true,
+        "citation": "none stated",
+        "grants": [
+          {
+            "area": "work_orders",
+            "verb": "view"
+          },
+          {
+            "area": "work_orders",
+            "verb": "execute"
+          }
+        ]
+      }
+    ],
+    "record_types": [
+      {
+        "code": "permit_program_review",
+        "name": "Permit program review",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "safety_permits",
+        "signature_level": "simple",
+        "status_list": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true
+          }
+        ],
+        "retention": "none stated"
+      }
+    ],
+    "record_layouts": [
+      {
+        "record_type_code": "permit_program_review",
+        "layout_version": 1,
+        "citation": "none stated",
+        "fields": [
+          {
+            "code": "summary",
+            "label": "Review summary (written by your safety person)",
+            "kind": "text",
+            "required": true,
+            "max_length": 400
+          },
+          {
+            "code": "reviewer",
+            "label": "Reviewed by",
+            "kind": "user_ref",
+            "required_at": "certify"
+          },
+          {
+            "code": "reviewed_on",
+            "label": "Reviewed on",
+            "kind": "date",
+            "required_at": "certify"
+          }
+        ],
+        "statuses": [
+          {
+            "code": "open",
+            "label": "Open",
+            "closing": false,
+            "requires_verb": null
+          },
+          {
+            "code": "closed",
+            "label": "Closed",
+            "closing": true,
+            "requires_verb": null
+          }
+        ],
+        "starter": true,
+        "starter_label": "starter, review by your safety person",
+        "lock_on_signing": true,
+        "signature_meanings": [
+          "program_reviewed"
+        ],
+        "signing_requires_links": [
+          {
+            "link_kind": "permit",
+            "code": "review_needs_permits",
+            "message": "Link at least one permit that was reviewed."
+          }
+        ]
+      }
+    ],
+    "notification_types": [
+      {
+        "code": "permit_expiry",
+        "label": "A permit is past its end and not cancelled",
+        "audience_role": "Supervisor",
+        "template_key": "permit_expiry",
+        "citation": "none stated"
+      },
+      {
+        "code": "permit_program_review_due",
+        "label": "A permit program review is due",
+        "audience_role": "Supervisor",
+        "template_key": "permit_program_review_due",
+        "citation": "none stated"
+      },
+      {
+        "code": "permit_offline_start",
+        "label": "Work started on a cached permit status",
+        "audience_role": "Supervisor",
+        "template_key": "permit_offline_start",
+        "citation": "none stated"
+      },
+      {
+        "code": "permit_offline_start_invalid",
+        "label": "A permit was no longer current when work started offline",
+        "audience_role": "Supervisor",
+        "template_key": "permit_offline_start_invalid",
+        "citation": "none stated"
+      }
+    ],
+    "permit_templates": [
+      {
+        "code": "cse_entry",
+        "name": "Confined space entry permit",
+        "legally_required": true,
+        "citation": "none stated",
+        "starter": true,
+        "starter_label": "starter, review by your safety person",
+        "version": {
+          "max_duration_minutes": 480,
+          "duration_required": true,
+          "cancel_signer_role": "entry_supervisor",
+          "cancel_requires_signature": false,
+          "retention_months": 12,
+          "program_review_months": 12,
+          "offline_start_allowed": false,
+          "reminder_lead_minutes": [
+            30
+          ],
+          "fields": [
+            {
+              "key": "space",
+              "label": "Space to be entered",
+              "type": "text",
+              "required": true,
+              "locked": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "purpose",
+              "label": "Purpose of entry",
+              "type": "text",
+              "required": true,
+              "locked": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "entry_date",
+              "label": "Date of entry",
+              "type": "date",
+              "required": true,
+              "locked": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "entrants",
+              "label": "Authorized entrants",
+              "type": "text",
+              "required": true,
+              "locked": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "attendants",
+              "label": "Attendants",
+              "type": "text",
+              "required": true,
+              "locked": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "entry_supervisor",
+              "label": "Entry supervisor",
+              "type": "person",
+              "required": true,
+              "locked": true,
+              "role_code": "entry_supervisor",
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "hazards",
+              "label": "Hazards",
+              "type": "text",
+              "required": true,
+              "locked": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "isolation_measures",
+              "label": "Isolation and control measures",
+              "type": "text",
+              "required": true,
+              "locked": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "acceptable_conditions",
+              "label": "Acceptable entry conditions",
+              "type": "text",
+              "required": true,
+              "locked": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "test_results",
+              "label": "Test results",
+              "type": "text",
+              "required": false,
+              "locked": true,
+              "post_sign": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "rescue_services",
+              "label": "Rescue and emergency services",
+              "type": "text",
+              "required": true,
+              "locked": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "communication",
+              "label": "Communication procedures",
+              "type": "text",
+              "required": true,
+              "locked": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "equipment",
+              "label": "Equipment",
+              "type": "text",
+              "required": true,
+              "locked": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "other_information",
+              "label": "Other information",
+              "type": "text",
+              "required": true,
+              "locked": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "additional_permits",
+              "label": "Additional permits",
+              "type": "text",
+              "required": true,
+              "locked": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "entrants_added",
+              "label": "Entrants added",
+              "type": "text",
+              "required": false,
+              "post_sign": true,
+              "counts_entrants": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "problems_noted",
+              "label": "Problems noted",
+              "type": "text",
+              "required": false,
+              "post_sign": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            }
+          ],
+          "signer_slots": [
+            {
+              "slot_no": 1,
+              "meaning": "Entry authorized",
+              "role_code": "entry_supervisor",
+              "signer_field": "entry_supervisor",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "code": "hot_work_covered",
+        "name": "Hot work permit, covered process area",
+        "legally_required": true,
+        "citation": "none stated",
+        "starter": true,
+        "starter_label": "starter, review by your safety person",
+        "selector": {
+          "group": "hot_work",
+          "flag_code": "safety.hot_work_covered_process",
+          "when_flag": true
+        },
+        "version": {
+          "max_duration_minutes": 480,
+          "duration_required": false,
+          "cancel_signer_role": "issuer",
+          "cancel_requires_signature": false,
+          "retention_days": 1,
+          "offline_start_allowed": false,
+          "reminder_lead_minutes": [],
+          "min_wait_minutes": 30,
+          "early_close": "block",
+          "anchor_field": "work_ended_at",
+          "min_wait_condition": {
+            "field_key": "fire_watch_basis",
+            "in": [
+              "Combustibles within 35 feet",
+              "Openings in walls or floors"
+            ]
+          },
+          "fields": [
+            {
+              "key": "location_object",
+              "label": "Location or object",
+              "type": "text",
+              "required": true,
+              "locked": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "date_authorized",
+              "label": "Date authorized",
+              "type": "date",
+              "required": true,
+              "locked": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "authorizer",
+              "label": "Authorized by",
+              "type": "person",
+              "required": true,
+              "locked": true,
+              "role_code": "issuer",
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "area_inspected",
+              "label": "Area inspected",
+              "type": "choice",
+              "choices": [
+                "yes",
+                "no"
+              ],
+              "required": true,
+              "locked": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "precautions",
+              "label": "Precautions",
+              "type": "text",
+              "required": false,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "fire_prevention_confirmed",
+              "label": "Fire prevention confirmed",
+              "type": "choice",
+              "choices": [
+                "yes",
+                "no"
+              ],
+              "required": true,
+              "locked": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "fire_watch_basis",
+              "label": "Fire watch basis",
+              "type": "choice",
+              "choices": [
+                "Combustibles within 35 feet",
+                "Openings in walls or floors"
+              ],
+              "required": false,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "fire_watch",
+              "label": "Fire watch",
+              "type": "person",
+              "required": false,
+              "role_code": "fire_watch",
+              "required_when": {
+                "field_key": "fire_watch_basis",
+                "in": [
+                  "Combustibles within 35 feet",
+                  "Openings in walls or floors"
+                ]
+              },
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "work_ended_at",
+              "label": "Hot work ended at",
+              "type": "datetime",
+              "required": false,
+              "post_sign": true,
+              "required_when": {
+                "field_key": "fire_watch_basis",
+                "in": [
+                  "Combustibles within 35 feet",
+                  "Openings in walls or floors"
+                ]
+              },
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            }
+          ],
+          "signer_slots": [
+            {
+              "slot_no": 1,
+              "meaning": "Hot work authorized",
+              "role_code": "issuer",
+              "signer_field": "authorizer",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "code": "hot_work_internal",
+        "name": "Hot work permit, internal",
+        "legally_required": false,
+        "citation": "none stated",
+        "starter": true,
+        "starter_label": "starter, review by your safety person",
+        "selector": {
+          "group": "hot_work",
+          "flag_code": "safety.hot_work_covered_process",
+          "when_flag": false
+        },
+        "version": {
+          "max_duration_minutes": 480,
+          "duration_required": false,
+          "cancel_signer_role": "issuer",
+          "cancel_requires_signature": false,
+          "retention_days": 1,
+          "offline_start_allowed": false,
+          "reminder_lead_minutes": [],
+          "min_wait_minutes": 30,
+          "early_close": "block",
+          "anchor_field": "work_ended_at",
+          "min_wait_condition": {
+            "field_key": "fire_watch_basis",
+            "in": [
+              "Combustibles within 35 feet",
+              "Openings in walls or floors"
+            ]
+          },
+          "fields": [
+            {
+              "key": "location_object",
+              "label": "Location or object",
+              "type": "text",
+              "required": true,
+              "locked": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "date_authorized",
+              "label": "Date authorized",
+              "type": "date",
+              "required": true,
+              "locked": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "authorizer",
+              "label": "Authorized by",
+              "type": "person",
+              "required": true,
+              "locked": true,
+              "role_code": "issuer",
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "area_inspected",
+              "label": "Area inspected",
+              "type": "choice",
+              "choices": [
+                "yes",
+                "no"
+              ],
+              "required": true,
+              "locked": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "precautions",
+              "label": "Precautions",
+              "type": "text",
+              "required": false,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "fire_prevention_confirmed",
+              "label": "Fire prevention confirmed",
+              "type": "choice",
+              "choices": [
+                "yes",
+                "no"
+              ],
+              "required": true,
+              "locked": true,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "fire_watch_basis",
+              "label": "Fire watch basis",
+              "type": "choice",
+              "choices": [
+                "Combustibles within 35 feet",
+                "Openings in walls or floors"
+              ],
+              "required": false,
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "fire_watch",
+              "label": "Fire watch",
+              "type": "person",
+              "required": false,
+              "role_code": "fire_watch",
+              "required_when": {
+                "field_key": "fire_watch_basis",
+                "in": [
+                  "Combustibles within 35 feet",
+                  "Openings in walls or floors"
+                ]
+              },
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            },
+            {
+              "key": "work_ended_at",
+              "label": "Hot work ended at",
+              "type": "datetime",
+              "required": false,
+              "post_sign": true,
+              "required_when": {
+                "field_key": "fire_watch_basis",
+                "in": [
+                  "Combustibles within 35 feet",
+                  "Openings in walls or floors"
+                ]
+              },
+              "starter": true,
+              "starter_label": "starter, review by your safety person"
+            }
+          ],
+          "signer_slots": [
+            {
+              "slot_no": 1,
+              "meaning": "Hot work authorized",
+              "role_code": "issuer",
+              "signer_field": "authorizer",
+              "required": true
+            }
+          ]
+        }
+      }
+    ],
+    "dashboard_tiles": [
+      {
+        "code": "permit_board",
+        "label": "Permits",
+        "source": "permits",
+        "family": "safety_confined_space",
+        "citation": "none stated"
+      }
+    ],
+    "report_definitions": [
+      {
+        "code": "cmp_permit_register",
+        "name": "Permit register",
+        "source": "permits",
+        "family": "safety_confined_space",
+        "citation": "none stated"
+      }
+    ]
+  }
+}

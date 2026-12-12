@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!-- ROUTE: /projects/:projectId -->
+<!-- SCREEN: scr-prj-detail | kind: detail | requirements: WOM-61 WOM-62 WOM-63 | roles: PLN VCE; SUP VCEA; AUD VX | permission: projects.view (state changes: projects.edit; close/cancel: projects.administer) | Run 4 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line 2 conveyor upgrade - Wrenchwell mockup scr-prj-detail</title>
+<link rel="stylesheet" href="assets/mockups.css">
+<style>
+.pln-tz{font-size:12px;color:var(--ww-mid);border:1px solid var(--ww-border);border-radius:4px;padding:0 4px;margin-left:2px}
+.pln-board{display:grid;grid-template-columns:170px repeat(7,minmax(128px,1fr));border:1px solid var(--ww-border);border-radius:var(--ww-r2);overflow-x:auto;background:var(--ww-surface)}
+.pln-board>div{border-right:1px solid var(--ww-border);border-bottom:1px solid var(--ww-border);padding:6px;min-height:44px;font-size:14px}
+.pln-board .pln-h{background:var(--ww-surface-alt,#f3f2fb);font-weight:700;position:sticky;top:0}
+.pln-board .pln-off{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(120,120,160,.12) 6px 12px)}
+.pln-board .pln-who{font-weight:700}
+.pln-card{border:1px solid var(--ww-border);border-left:4px solid var(--ww-brand-strong,#4a47a3);border-radius:6px;padding:4px 6px;margin:4px 0;background:var(--ww-surface)}
+.pln-card .ww-btn{min-height:28px;padding:2px 8px;font-size:13px;margin-top:4px}
+.pln-cap{display:block;font-size:12px;color:var(--ww-mid)}
+.pln-daylist{display:none}
+.pln-frozen{background:rgba(120,120,160,.08)}
+@media (max-width:759px){.pln-board{display:none}.pln-daylist{display:block}}
+</style></head>
+<body data-screen="scr-prj-detail" data-module="prj" data-route="/projects/:projectId" data-kind="detail">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Projects" data-group="workorders"></div><script src="assets/shell.js"></script>
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-prj-detail - Run 4</span>
+  <span><b>Viewing as:</b> Supervisor (SUP)</span>
+  <span><b>Route:</b> <code>/projects/:projectId</code></span>
+  <span><b>Permission:</b> <code>projects.view (state changes: projects.edit; close/cancel: projects.administer)</code></span>
+  <span><b>Requirements:</b> WOM-61 WOM-62 WOM-63</span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-prj-list.html">Planned work</a></li><li><a href="scr-prj-list.html">Projects</a></li><li aria-current="page">PRJ-0007</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Line 2 conveyor upgrade</h1><p class="ww-sub">Project PRJ-0007. Roll-ups of progress, hours and cost in USD.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default</a><a href="#s-hold">On hold</a><a href="#s-closed">Closed (read only)</a><a href="#s-empty">No work orders</a><a href="#s-loading">Loading</a><a href="#s-denied">Denied</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: Default"><div class="ww-state-title">State: Default</div><nav class="ww-tabs" aria-label="Sections"><a href="#" aria-current="page">Roll-ups</a><a href="#">Work orders</a><a href="#">History</a></nav><div class="ww-actions" style="margin-bottom:12px"><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span><button class="ww-btn" type="button">Put on hold</button><button class="ww-btn" type="button">Close project</button><button class="ww-btn ww-btn--danger" type="button">Cancel project</button></div><p class="ww-muted">PRJ-0007 - Sam Supervisor - <time datetime="2026-10-05">2026-10-05</time> <span class="pln-tz" title="Site time zone America/Chicago">CT</span> to <time datetime="2026-12-18">2026-12-18</time> <span class="pln-tz" title="Site time zone America/Chicago">CT</span></p><div class="ww-grid2"><div class="ww-kpi"><div class="ww-kpi-val">18</div><div class="ww-kpi-def">Work orders (11 completed, 5 open, 2 scheduled)</div></div><div class="ww-kpi"><div class="ww-kpi-val">61%</div><div class="ww-kpi-def">Complete</div></div><div class="ww-kpi"><div class="ww-kpi-val">212.0 h</div><div class="ww-kpi-def">Actual hours (estimate 340.0 h)</div></div><div class="ww-kpi"><div class="ww-kpi-val">$25,925.00</div><div class="ww-kpi-def">Actual cost of $42,500.00 budget (USD)</div></div></div><h2>Work orders in this project</h2><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Project work orders</caption><thead><tr><th scope="col">Number</th><th scope="col">Title</th><th scope="col">Status</th><th scope="col">Assigned</th><th scope="col">Estimate</th><th scope="col">Actual</th><th scope="col">Cost (USD)</th></tr></thead><tbody><tr><td><a class="ww-rec" href="scr-wom-detail.html">WO-2026-000431</a></td><td>Replace drive motor, conveyor 2A</td><td><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Completed</span></td><td>Tess Technician</td><td>8.0 h</td><td>9.5 h</td><td>$1,420.00</td></tr><tr><td><a class="ww-rec" href="scr-wom-detail.html">WO-2026-000440</a></td><td>Replace belt, conveyor 2B</td><td><span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>In progress</span></td><td>Tess Technician</td><td>6.0 h</td><td>3.0 h</td><td>$310.00</td></tr><tr><td><a class="ww-rec" href="scr-wom-detail.html">WO-2026-000446</a></td><td>Align rollers, conveyor 2C</td><td><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg>Scheduled</span></td><td>Marco Reyes</td><td>5.0 h</td><td>0.0 h</td><td>$0.00</td></tr></tbody></table><div class="ww-listfoot"><span>Showing 3 of 18 work orders</span><span>Dates shown in the site time zone, America/Chicago (CT)</span><span class="ww-paginator"><span>Items per page: 25</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div></div></section>
+<section class="ww-state" id="s-hold" aria-label="State: On hold"><div class="ww-state-title">State: On hold</div><div class="ww-banner ww-banner--hold" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9650;</span><div><h2>Project is on hold</h2><p>Held by Sam Supervisor on 2026-11-02 CT: waiting for the motor delivery. Work orders keep their dates.</p><div class="ww-actions"><button class="ww-btn" type="button">Resume project</button></div></div></div><div class="ww-grid2"><div class="ww-kpi"><div class="ww-kpi-val">9</div><div class="ww-kpi-def">Work orders</div></div><div class="ww-kpi"><div class="ww-kpi-val">33%</div><div class="ww-kpi-def">Complete</div></div></div></section>
+<section class="ww-state" id="s-closed" aria-label="State: Closed (read only)"><div class="ww-state-title">State: Closed (read only)</div><div class="ww-banner ww-banner--success" role="status"><span class="ww-banner-ico" aria-hidden="true">&#10003;</span><div><h2>Project closed</h2><p>Closed on 2026-08-14 CT. Roll-ups are final.</p></div></div><div class="ww-grid2"><div class="ww-kpi"><div class="ww-kpi-val">12</div><div class="ww-kpi-def">Work orders</div></div><div class="ww-kpi"><div class="ww-kpi-val">100%</div><div class="ww-kpi-def">Complete</div></div><div class="ww-kpi"><div class="ww-kpi-val">$3,860.00</div><div class="ww-kpi-def">Final cost (USD)</div></div></div></section>
+<section class="ww-state" id="s-empty" aria-label="State: No work orders"><div class="ww-state-title">State: No work orders</div><div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><h2>No work orders in this project</h2><p>Add work orders from the work order list or create one from this project.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="scr-wom-add.html">Add work order</a></div></div></section>
+<section class="ww-state" id="s-loading" aria-label="State: Loading"><div class="ww-state-title">State: Loading</div><div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading this project...</div></div></section>
+<section class="ww-state" id="s-denied" aria-label="State: Denied"><div class="ww-state-title">State: Denied</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You do not have access to this project</h2><p>This needs the permission <code>projects.view</code>. Ask an administrator to grant it. Nothing was changed.</p></div></div></section>
+<section class="ww-state" id="s-error" aria-label="State: Error"><div class="ww-state-title">State: Error</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>This project could not be loaded</h2><p>Your entries are still here. Nothing was lost. Reference: ERR-4C21.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div></section>
+<section class="ww-state" id="s-unavailable" aria-label="State: Unavailable"><div class="ww-state-title">State: Unavailable</div><div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>This project is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly.</p></div></div></section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Dates in the site time zone (Northgate Plant, America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

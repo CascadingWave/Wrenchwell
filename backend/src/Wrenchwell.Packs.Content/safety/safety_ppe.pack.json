@@ -1,0 +1,184 @@
+{
+  "pack": { "code": "safety_ppe", "name": "Personal protective equipment (hazard assessment certification and training)", "version": "1.0.0", "umbrella": "safety" },
+  "content": {
+    "version": "1",
+    "citation": "Wrenchwell starter structure; each item names its own reference or none stated",
+    "effectiveFrom": "2026-11-16",
+    "releasedOn": "2026-11-19",
+    "summary": "Structure only: the hazard assessment certification and the PPE training record (pack records that lock on signing), their signature slots, the reassessment and retraining review templates and the organization rule set that holds the reassessment interval. No standards text ships and no interval is shipped.",
+    "ruleSets": [
+      {
+        "name": "safety.ppe",
+        "version": 1,
+        "citation": "none stated; the reassessment interval (key ppe_reassess_months) is set by the organization as customer policy",
+        "effectiveFrom": "2026-11-16",
+        "values": []
+      }
+    ],
+    "record_types": [
+      {
+        "code": "ppe_hazard_assessment",
+        "name": "PPE hazard assessment certification",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "safety_ppe",
+        "signature_level": "simple",
+        "status_list": [
+          { "code": "draft", "label": "Draft", "closing": false },
+          { "code": "locked", "label": "Certified", "closing": true }
+        ],
+        "retention": { "keep": true, "anchor_event": "pack_record.closed", "citation": "none stated in the sections read; kept until the organization sets a period" }
+      },
+      {
+        "code": "ppe_training",
+        "name": "PPE training record",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "pack_code": "safety_ppe",
+        "signature_level": "simple",
+        "status_list": [
+          { "code": "draft", "label": "Draft", "closing": false },
+          { "code": "locked", "label": "Recorded", "closing": true }
+        ],
+        "retention": { "keep": true, "anchor_event": "pack_record.closed", "citation": "none stated in the sections read; kept until the organization sets a period" }
+      }
+    ],
+    "record_layouts": [
+      {
+        "record_type_code": "ppe_hazard_assessment",
+        "layout_version": 1,
+        "citation": "none stated",
+        "title_default": "Certification of hazard assessment",
+        "fields": [
+          { "code": "assessed_on", "label": "Assessed on", "kind": "date", "required_at": "certify" },
+          { "code": "assessed_through", "label": "Assessed through", "kind": "date" },
+          { "code": "workplace_note", "label": "Workplace note", "kind": "text", "max_length": 200 },
+          { "code": "attached_document", "label": "Assessment worksheet", "kind": "document_ref" },
+          { "code": "reassess_by", "label": "Reassess by", "kind": "date", "derived": true }
+        ],
+        "statuses": [
+          { "code": "draft", "label": "Draft", "closing": false, "requires_verb": null },
+          { "code": "locked", "label": "Certified", "closing": true, "requires_verb": null }
+        ],
+        "lock_on_signing": true,
+        "follow_ups": [
+          {
+            "code": "ppe_reassessment_due",
+            "on": "lock",
+            "target_kind": "review_task",
+            "target_code": "ppe_reassessment",
+            "due_from_fields": [ "assessed_through", "assessed_on" ],
+            "interval_rule": { "rule_set": "safety.ppe", "key": "ppe_reassess_months", "unit": "month" },
+            "result_field": "reassess_by",
+            "trigger_code": "ppe_reassess_months",
+            "reason_template": "Reassessment interval {value} months ({citation})",
+            "not_set_text": "No reassessment interval set (customer policy)"
+          }
+        ],
+        "starter": true,
+        "starter_label": "starter, review by your safety person"
+      },
+      {
+        "record_type_code": "ppe_training",
+        "layout_version": 1,
+        "citation": "none stated",
+        "fields": [
+          { "code": "employee", "label": "Employee", "kind": "user_ref", "required_at": "certify" },
+          { "code": "trained_on", "label": "Trained on", "kind": "date", "required": true },
+          { "code": "ppe_required", "label": "PPE required", "kind": "text", "max_length": 500 },
+          { "code": "when_required", "label": "When it is required", "kind": "text", "max_length": 500 },
+          { "code": "wear_and_care", "label": "How to wear and care for it", "kind": "text", "max_length": 500 },
+          { "code": "limitations", "label": "Limitations", "kind": "text", "max_length": 500 },
+          { "code": "understanding_demonstrated", "label": "Understanding demonstrated", "kind": "bool", "required_at": "certify", "must_be_true": true },
+          { "code": "trainer_note", "label": "Trainer note", "kind": "text", "max_length": 300 }
+        ],
+        "statuses": [
+          { "code": "draft", "label": "Draft", "closing": false, "requires_verb": null },
+          { "code": "locked", "label": "Recorded", "closing": true, "requires_verb": null }
+        ],
+        "lock_on_signing": true,
+        "starter": true,
+        "starter_label": "starter, review by your safety person"
+      }
+    ],
+    "signature_meanings": [
+      { "code": "certified", "label": "Certified the inspection" },
+      { "code": "recorded", "label": "Recorded the training" }
+    ],
+    "signature_slot_rules": [
+      { "record_type": "ppe_hazard_assessment", "slot_no": 1, "label": "Certified by", "meaning": "certified", "signer_role": "completer", "required": true, "signer_mode": "single", "excluded_sets": [] },
+      { "record_type": "ppe_training", "slot_no": 1, "label": "Recorded by", "meaning": "recorded", "signer_role": "completer", "required": true, "signer_mode": "single", "excluded_sets": [] }
+    ],
+    "clock_templates": [
+      {
+        "code": "safety.ppe_reassessment",
+        "name": "PPE hazard reassessment (the due date is the organization interval; this clock carries the reminder lead)",
+        "regulated": false,
+        "unit": "days",
+        "value": 30,
+        "extension_max_count": 0,
+        "warn_lead_days": [ 30 ],
+        "auto_suspend": false,
+        "schedule": "fixed",
+        "citation": "none stated",
+        "effective_from": "2026-11-16",
+        "starter": true,
+        "starter_label": "starter, review by your safety person"
+      },
+      {
+        "code": "safety.ppe_retraining",
+        "name": "PPE retraining after a trigger",
+        "regulated": false,
+        "unit": "days",
+        "value": 30,
+        "extension_max_count": 0,
+        "warn_lead_days": [ 7 ],
+        "auto_suspend": false,
+        "schedule": "fixed",
+        "citation": "none stated",
+        "effective_from": "2026-11-16",
+        "starter": true,
+        "starter_label": "starter, review by your safety person"
+      }
+    ],
+    "review_task_templates": [
+      {
+        "code": "ppe_reassessment",
+        "name": "PPE hazard reassessment",
+        "clock_template_code": "safety.ppe_reassessment",
+        "subject_kinds": [ "pack_record" ],
+        "renews_on_complete": false,
+        "assignee_role_template": "safety_coordinator",
+        "citation": "none stated; the interval is customer policy",
+        "starter": true,
+        "starter_label": "starter, review by your safety person"
+      },
+      {
+        "code": "ppe_retraining",
+        "name": "PPE retraining",
+        "clock_template_code": "safety.ppe_retraining",
+        "subject_kinds": [ "pack_record" ],
+        "renews_on_complete": false,
+        "assignee_role_template": "safety_coordinator",
+        "subject_record_type": "ppe_training",
+        "trigger_codes": [ "workplace_change", "ppe_type_change", "inadequacy_shown" ],
+        "complete_requires": {
+          "kind": "newer_record",
+          "record_type": "ppe_training",
+          "match_field": "employee",
+          "code": "retraining_record_required",
+          "message": "Record the new PPE training before closing this task."
+        },
+        "citation": "none stated",
+        "starter": true,
+        "starter_label": "starter, review by your safety person"
+      }
+    ]
+  }
+}

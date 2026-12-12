@@ -1,0 +1,13 @@
+{
+  "pack": { "code": "qa_procedures_key", "name": "QA procedures key (unit fixture, SAF-15 AC2)", "version": "1.0.0" },
+  "content": {
+    "version": "1",
+    "citation": "starter structure",
+    "effectiveFrom": "2027-01-01",
+    "releasedOn": "2027-01-01",
+    "summary": "QA unit fixture: a pack file that tries to ship procedures",
+    "procedures": [
+      { "code": "LOTO-PRESS-3", "title": "Press 3 lockout", "steps": [ "Shut down", "Isolate", "Lock", "Verify" ] }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- ROUTE: /records/retention -->
+<!-- SCREEN: SCR-AUD-005 scr-aud-policy-list | list-search | ADM VM; AUD V -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retention policies - Wrenchwell mockup scr-aud-policy-list</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-aud-policy-list" data-screen-no="SCR-AUD-005" data-module="aud" data-route="/records/retention" data-kind="list-search">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Records" data-group="admin"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-aud-policy-list (SCR-AUD-005)</span>
+    <span><b>Viewing as:</b> Administrator (ADM) (also AUD)</span>
+    <span><b>Route:</b> <code>/records/retention</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-aud-policy-list.html">Records</a></li><li aria-current="page">Retention policies</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Retention policies</h1><p class="ww-sub">How long each record type is kept, with basis and citation.</p></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="scr-aud-policy-detail.html">New override version</a></div>
+  </div>
+  <div class="mock-aid" role="group" aria-label="Main action variant"><b>Variant for Auditor (AUD):</b> the one main action, disabled, with the reason beside it.
+    <div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-main">New override version</button>
+      <p class="ww-why" id="why-main"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Read only for your role. Ask an administrator to create an override version.</p></div></div>
+  <p class="ww-asof">Auditor (AUD): read only; New override version is not offered.</p>
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong><a href="#s-default">default (Policies tab)</a><a href="#s-types">Record types tab</a><a href="#s-empty">empty</a><a href="#s-noresults">no results</a><a href="#s-error">error</a><a href="#s-unavailable">unavailable</a>
+  </div>
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default (Policies tab)">
+      <div class="ww-state-title">State: default (Policies tab)</div>
+      <div class="ww-tabs" role="navigation" aria-label="Tabs"><a href="#s-default" aria-current="page">Policies</a><a href="#s-types">Record types</a></div><form class="ww-filters" data-ww-noguard role="search" aria-label="Filter policies"><div class="ww-field"><label for="rt">Record type <span class="ww-req">(optional)</span></label><select class="ww-select" id="rt"><option selected>Any</option><option>Audit rows</option><option>Users and roles</option><option>Qualifications</option></select></div><div class="ww-field"><label for="sc">Scope <span class="ww-req">(optional)</span></label><select class="ww-select" id="sc"><option selected>Any</option><option>Platform default</option><option>Pack default</option><option>Organization override</option></select></div><button class="ww-btn" type="button">Apply filters</button><div class="ww-savedfilters"><div class="ww-field"><label for="sf">Saved filters</label><select class="ww-select" id="sf"><option>None</option><option>Organization overrides</option></select></div><button class="ww-btn" type="button">Save filter</button></div></form><div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-chipbar-lbl">No filters applied.</span></div><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Retention policies</caption><thead><tr><th scope="col" aria-sort="none"><button type="button">Record type <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Period <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Trigger event <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Basis <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Source citation <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Scope <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Version <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="descending"><button type="button">Effective <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortdown"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Approved by <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th></tr></thead><tbody><tr><td><a class="ww-rec" href="scr-aud-policy-detail.html">Asset documents</a></td><td><span class="ww-hint">Value set by rule data (see Functional Spec)</span></td><td>Created</td><td>Regulation</td><td>Citation held in rule data</td><td>Pack default (pack 1.0)</td><td>1</td><td>From pack effective date</td><td>&mdash;</td></tr><tr><td><a class="ww-rec" href="scr-aud-policy-detail.html">Audit rows</a></td><td><span class="ww-hint">Value set by rule data (see Functional Spec)</span></td><td>Created</td><td>Company policy</td><td>&mdash;</td><td><span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Organization override</span></td><td>2</td><td>From 2026-09-01</td><td>Ada Admin</td></tr><tr><td>Meters and readings</td><td><span class="ww-hint">Value set by rule data (see Functional Spec)</span></td><td>Created</td><td>Regulation</td><td>Citation held in rule data</td><td>Platform default (applies; no policy set)</td><td>1</td><td>Platform default</td><td>&mdash;</td></tr></tbody></table><div class="ww-listfoot"><span aria-live="polite">Showing 3 of 3 retention policies</span><span>Times shown in America/Chicago</span><span class="ww-paginator"><span>Items per page: 25</span><span>1 - 3 of 3</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div></div><p class="ww-hint">A type with no policy shows "platform default applies", never blank. Policy periods and citations are rule data.</p>
+    </section>
+
+    <section class="ww-state" id="s-types" aria-label="State: Record types tab">
+      <div class="ww-state-title">State: Record types tab</div>
+      <div class="ww-tabs" role="navigation" aria-label="Tabs"><a href="#s-default">Policies</a><a href="#s-types" aria-current="page">Record types</a></div><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Record types</caption><thead><tr><th scope="col" aria-sort="ascending"><button type="button">Name <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Owning module <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Retention trigger event <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Retention-governed <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Description <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th></tr></thead><tbody><tr><td>Audit rows</td><td>aud</td><td>Created, closed or retired (per type)</td><td>Yes</td><td>Governed record type, shown read only</td></tr><tr><td>Users and roles</td><td>idn</td><td>Created, closed or retired (per type)</td><td>Yes</td><td>Governed record type, shown read only</td></tr><tr><td>Qualifications</td><td>idn</td><td>Created, closed or retired (per type)</td><td>Yes</td><td>Governed record type, shown read only</td></tr><tr><td>Assets and status history</td><td>ast</td><td>Created, closed or retired (per type)</td><td>Yes</td><td>Governed record type, shown read only</td></tr><tr><td>Locations</td><td>ast</td><td>Created, closed or retired (per type)</td><td>Yes</td><td>Governed record type, shown read only</td></tr><tr><td>Asset documents</td><td>ast</td><td>Created, closed or retired (per type)</td><td>Yes</td><td>Governed record type, shown read only</td></tr><tr><td>Meters and readings</td><td>ast</td><td>Created, closed or retired (per type)</td><td>Yes</td><td>Governed record type, shown read only</td></tr><tr><td>Import batches</td><td>ast</td><td>Created, closed or retired (per type)</td><td>Yes</td><td>Governed record type, shown read only</td></tr><tr><td>API key events</td><td>plt</td><td>Created, closed or retired (per type)</td><td>Yes</td><td>Governed record type, shown read only</td></tr><tr><td>Holds</td><td>aud</td><td>Created, closed or retired (per type)</td><td>Yes</td><td>Governed record type, shown read only</td></tr><tr><td>Purge records</td><td>aud</td><td>Created, closed or retired (per type)</td><td>Yes</td><td>Governed record type, shown read only</td></tr><tr><td>Export manifests</td><td>aud</td><td>Created, closed or retired (per type)</td><td>Yes</td><td>Governed record type, shown read only</td></tr></tbody></table><div class="ww-listfoot"><span aria-live="polite">Showing 12 of 12 record types</span><span>Times shown in America/Chicago</span><span class="ww-paginator"><span>Items per page: 25</span><span>1 - 12 of 12</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div></div>
+    </section>
+
+    <section class="ww-state" id="s-empty" aria-label="State: empty">
+      <div class="ww-state-title">State: empty</div>
+      <div class="ww-empty"><h2>No retention policies yet</h2><p>The platform default applies to every record type until a policy is set.</p><a class="ww-btn" href="#s-types">Show record types</a></div>
+    </section>
+
+    <section class="ww-state" id="s-noresults" aria-label="State: no results">
+      <div class="ww-state-title">State: no results</div>
+      <div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Scope: Pack default<button type="button" aria-label="Remove filter Scope: Pack default"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div><div class="ww-empty"><h2>No policies match these filters</h2><p>Try fewer filters or a different search.</p><a class="ww-btn" href="#s-default">Clear all filters</a></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The policy list could not be loaded</h2><p>The request failed. Nothing was changed. Reference: ERR-A41C.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable</div>
+      <div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Retention policies are unavailable</h2><p>The policy source did not respond. Nothing is shown as zero or empty because it cannot be confirmed.</p></div></div>
+    </section>
+
+  </div>
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

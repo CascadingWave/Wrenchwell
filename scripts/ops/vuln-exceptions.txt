@@ -1,0 +1,9 @@
+# Accepted vulnerability findings for the release gate (PLT-25 AC2). One line per finding:
+# <package or advisory id> | <owner> | <reason> | <expiry yyyy-mm-dd>
+# (none recorded for 1.0.0-run1)
+# Run 16 R5 (FX16-51 aborted, FX16-52, RS-R5-7; RS for the Orchestrator): the lockfile-only update could not be validated (the fixed versions are
+# not in the offline package cache and the build machine has no egress). Mobile build and test tooling only; nothing ships in the app bundle.
+# Run 17 R4 (S17-2): the release scan now audits mobile/ too; these two had no line. Both are build-time tooling of the mobile app, not app code;
+# the lockfile update inside the existing ranges is FX17-25 (needs the online registry).
+# Run 17 R3 (FX17-25, 2026-12-07): the in-range lockfile update (cross-spawn 7.1.2, ws 7.5.14 / 8.23.1, node-forge 1.4.4, terser 5.51.4) was made with
+# the online registry and proven (npm ci, tsc, gen-api check, jest 173 suites 960 passed); the four exception lines are removed: those findings are fixed.

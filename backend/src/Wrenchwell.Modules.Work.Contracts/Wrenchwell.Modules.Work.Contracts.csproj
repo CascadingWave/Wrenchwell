@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Wrenchwell.SharedKernel/Wrenchwell.SharedKernel.csproj" />
+    <!-- Run 3 R4b F63: the RFC 8785 canonicalizer of the audit chain (CanonicalJson) for the signature record hash -->
+    <ProjectReference Include="../Wrenchwell.Modules.Audit.Contracts/Wrenchwell.Modules.Audit.Contracts.csproj" />
+    <!-- Run 4 R1a: ComputeDue reads the site CalendarView and SiteDateMath (PEN-01) -->
+    <ProjectReference Include="../Wrenchwell.Modules.Tenancy.Contracts/Wrenchwell.Modules.Tenancy.Contracts.csproj" />
+    <ProjectReference Include="../Wrenchwell.Modules.Scheduling.Contracts/Wrenchwell.Modules.Scheduling.Contracts.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- ROUTE: /work-orders/:id/assign -->
+<!-- SCREEN: scr-wom-assign | kind: form | requirements: WOM-09 WOM-11 WOM-37 | roles: PLN CE; SUP CE; ADM CE | permission: work_orders.assign | Run 3 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assign work order - Wrenchwell mockup scr-wom-assign</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-wom-assign" data-module="wom" data-route="/work-orders/:id/assign" data-kind="form">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Work orders" data-group="workorders"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-wom-assign - Run 3</span>
+  <span><b>Viewing as:</b> Planner (PLN)</span>
+  <span><b>Route:</b> <code>/work-orders/WO-2026-000405/assign</code></span>
+  <span><b>Permission:</b> <code>work_orders.assign</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-wom-list.html">Work orders</a></li><li><a href="scr-wom-detail.html">WO-2026-000405</a></li><li aria-current="page">Assign</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Assign WO-2026-000405</h1><p class="ww-sub">Pressure relief valve test, boiler 1. Assign to one or more people or to a group, or leave it in the unassigned pool.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default</a><a href="#s-qual">Qualification warning</a><a href="#s-expired">Qualification expired (override)</a><a href="#s-group">Group assignment</a><a href="#s-validation">Validation</a><a href="#s-denied">Denied</a><a href="#s-saved">Saved (toast)</a><a href="#s-error">Error</a></div>
+
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: default">
+<div class="ww-state-title">State: default (qualified person chosen)</div>
+<form class="ww-form" data-ww-form="wom-assign" aria-label="Assign work order" onsubmit="return false">
+<div class="ww-card"><h2>Requirement</h2><p>This work order needs: pressure-equipment qualification (current), lockout authorised. Safety flag on.</p></div>
+<fieldset class="ww-field"><legend>Assign to <span class="ww-req">(choose at least one, or Unassigned)</span></legend>
+<div class="ww-check"><input type="checkbox" id="as1" checked><label for="as1">Alex Boiler Tech <span class="ww-chip ww-chip--success">Qualified until 2027-03-01</span></label></div>
+<div class="ww-check"><input type="checkbox" id="as2"><label for="as2">Tess Technician <span class="ww-chip ww-chip--warning">Expires 2026-11-01</span></label></div>
+<div class="ww-check"><input type="checkbox" id="as3"><label for="as3">Sam Supervisor <span class="ww-chip ww-chip--neutral">No record</span></label></div></fieldset>
+<div class="ww-field"><label for="as-d">Planned date <span class="ww-req">(optional)</span></label><input class="ww-input" id="as-d" type="date" value="2026-11-03"></div>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Assign</button><a class="ww-btn" href="scr-wom-detail.html">Cancel</a></div></form>
+</section>
+
+<section class="ww-state" id="s-qual" aria-label="State: qualification warning">
+<div class="ww-state-title">State: qualification warning (warns; assignment still allowed)</div>
+<div class="ww-banner ww-banner--hold" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9650;</span><div><h2>Sam Supervisor has no pressure-equipment qualification on record</h2><p>You can still assign. The warning is recorded on the work order and the person sees it before starting.</p></div></div>
+<form class="ww-form" data-ww-form="wom-assign" aria-label="Assign work order" onsubmit="return false"><div class="ww-check"><input type="checkbox" id="q-c" checked><label for="q-c">I understand and want to assign anyway</label></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Assign anyway</button><a class="ww-btn" href="#s-default">Choose someone else</a></div></form>
+</section>
+
+<section class="ww-state" id="s-expired" aria-label="State: qualification expired">
+<div class="ww-state-title">State: expired qualification on a safety-critical type (reason required)</div>
+<div class="ww-banner ww-banner--hold" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9650;</span><div><h2>Tess Technician's qualification expired on 2026-11-01</h2><p>Safety-critical type. Assigning needs a reason and is audited (workorders.assignment.qualification_overridden).</p></div></div>
+<form class="ww-form" data-ww-form="wom-assign" aria-label="Assign work order" onsubmit="return false"><div class="ww-field is-invalid"><label for="e-r">Reason to assign anyway <span class="ww-req">(required)</span></label><textarea class="ww-input" id="e-r" rows="3" aria-invalid="true" aria-describedby="e-r-e"></textarea><span class="ww-error" id="e-r-e">Give a reason.</span></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Assign anyway</button></div></form>
+</section>
+
+<section class="ww-state" id="s-group" aria-label="State: group assignment">
+<div class="ww-state-title">State: group assignment</div>
+<form class="ww-form" data-ww-form="wom-assign" aria-label="Assign work order" onsubmit="return false"><div class="ww-field"><label for="g-t">Team <span class="ww-req">(required)</span></label><select class="ww-select" id="g-t"><option selected>Mechanical day shift (5 people)</option><option>Electrical</option></select></div><p class="ww-hint">Anyone in the team can pick it up from Unassigned in My work. Qualification is checked when a person starts.</p><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Assign to team</button></div></form>
+</section>
+
+<section class="ww-state" id="s-validation" aria-label="State: validation">
+<div class="ww-state-title">State: validation</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Choose someone to assign</h2><p>Select a person or a team, or leave the work order in the unassigned pool.</p></div></div>
+</section>
+
+<section class="ww-state" id="s-denied" aria-label="State: denied">
+<div class="ww-state-title">State: permission denied</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You cannot assign work orders</h2><p>Needs <code>work_orders.assign</code>.</p></div></div>
+</section>
+
+<section class="ww-state" id="s-saved" aria-label="State: saved">
+<div class="ww-state-title">State: saved (toast)</div>
+<div class="ww-toastregion is-static"><div class="ww-toast" role="status">WO-2026-000405 assigned to Alex Boiler Tech. They have been notified. <a href="#s-default">Undo</a></div></div>
+</section>
+
+<section class="ww-state" id="s-error" aria-label="State: error">
+<div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Assignment was not saved</h2><p>Your choices are still here. Reference: ERR-1A6E.</p></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

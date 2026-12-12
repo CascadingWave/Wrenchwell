@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- ROUTE: /about -->
+<!-- SCREEN: SCR-PLT-006 scr-plt-about | kind: viewer | roles: ANY V; ADM X (diagnostic bundle) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About - Wrenchwell mockup scr-plt-about</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-plt-about" data-screen-no="SCR-PLT-006" data-module="plt" data-route="/about" data-kind="viewer">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="" data-group="admin"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-plt-about (SCR-PLT-006)</span>
+    <span><b>Viewing as:</b> Administrator (ADM); any signed-in user sees the same without the export</span>
+    <span><b>Route:</b> <code>/about</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-plt-about.html">Help</a></li><li aria-current="page">About</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>About</h1><p class="ww-sub">Product version, build, licensee and deployment mode.</p></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="#s-default">Export diagnostic bundle</a></div>
+  </div>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default</a><a href="#s-loading">Loading</a><a href="#s-empty">Empty</a><a href="#s-noresults">No results</a><a href="#s-notfound">Not found</a><a href="#s-error">Error</a><a href="#s-nonadmin">Role note (non-admin)</a><a href="#s-unavailable">Unavailable</a>
+  </div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+<div class="ww-grid2"><div class="ww-card"><dl class="ww-kv"><dt>Product version</dt><dd>1.0.0</dd><dt>Build</dt><dd>2026.10.28-r417</dd><dt>Licensee name</dt><dd>Northgate Works Inc.</dd><dt>Deployment mode</dt><dd>Licensee-operated</dd><dt>Installed</dt><dd>2026-09-14</dd></dl></div><div class="ww-card"><h2>Documentation</h2><ul><li><a href="#">Administrator guide</a></li><li><a href="#">Security documentation pack</a></li><li><a href="#">Data dictionary</a></li></ul></div></div><p class="ww-hint">There is no licence key, expiry or activation field; licence terms are contractual.</p><p><a class="ww-btn" href="#">Export diagnostic bundle</a> <span class="ww-hint">Administrators only. Contains no passwords, secrets, tokens or tenant business content; an export manifest entry is written.</span></p>
+    </section>
+
+    <section class="ww-state" id="s-loading" aria-label="State: loading">
+      <div class="ww-state-title">State: loading</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading installation profile...</div></div>
+    </section>
+
+    <section class="ww-state" id="s-empty" aria-label="State: empty">
+      <div class="ww-state-title">State: empty</div>
+<div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><h2>No installation profile yet</h2><p>The installation profile has not been recorded. Contact your administrator.</p></div>
+    </section>
+
+    <section class="ww-state" id="s-noresults" aria-label="State: no results">
+      <div class="ww-state-title">State: no results</div>
+<div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-filter"/></svg><h2>No documentation links match</h2><p>Try a different term.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="#s-default">Clear</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-notfound" aria-label="State: not found">
+      <div class="ww-state-title">State: not found</div>
+<div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><h2>This record does not exist or was removed</h2><p>The installation profile was not found. It may have been removed, or you may not have access to it.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="#s-default">Back to list</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span>
+  <div><h2>The installation profile could not be loaded</h2><p>The request failed. Nothing was changed. Reference: ERR-7F3A.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-nonadmin" aria-label="State: role note (non-admin)">
+      <div class="ww-state-title">State: role note (non-admin)</div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span>
+  <div><h2>Read only</h2><p>The diagnostic bundle export is available to administrators only.</p></div></div><div class="ww-mainaction"><button class="ww-btn" disabled aria-describedby="why1" aria-describedby="why1">Export diagnostic bundle</button><p class="ww-why" id="why1"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Disabled: requires Organization administrator (X)</p></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span>
+  <div><h2>Installation profile is unavailable</h2><p>The source did not respond. Counts and statuses are not shown because they cannot be confirmed. Try again shortly or contact your administrator. This is not an empty result.</p></div></div>
+    </section>
+
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

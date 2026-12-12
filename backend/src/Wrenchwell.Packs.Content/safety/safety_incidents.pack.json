@@ -1,0 +1,133 @@
+{
+  "pack": { "code": "safety_incidents", "name": "Incidents and near misses (log, privacy, investigation, follow-ups)", "version": "1.0.0", "umbrella": "safety" },
+  "content": {
+    "version": "2",
+    "citation": "Wrenchwell starter structure; each item names its own reference or none stated",
+    "effectiveFrom": "2026-11-16",
+    "releasedOn": "2026-11-19",
+    "summary": "Structure only: the incident and near-miss record (closes after its approval signature, then takes addenda), its type and severity lists, its visibility rule (Safety Coordinator template and site supervisor; the creator keeps their own record), notification types, follow-ups and page tiles. No standards text, no medical field, no notice.",
+    "record_types": [
+      {
+        "code": "safety_incident",
+        "name": "Safety incident or near miss",
+        "module": "records",
+        "table": "app.pack_record",
+        "event": "closed",
+        "purge": false,
+        "regulated": true,
+        "audit_reads": true,
+        "pack_code": "safety_incidents",
+        "signature_level": "simple",
+        "status_list": [
+          { "code": "open", "label": "Open", "closing": false },
+          { "code": "investigating", "label": "Investigating", "closing": false },
+          { "code": "closed", "label": "Closed", "closing": true }
+        ],
+        "retention": { "keep": true, "anchor_event": "pack_record.closed", "citation": "none stated in the sections read; kept until the organization sets a period" }
+      }
+    ],
+    "record_layouts": [
+      {
+        "record_type_code": "safety_incident",
+        "layout_version": 1,
+        "citation": "none stated",
+        "fields": [
+          { "code": "incident_type", "label": "Incident type", "kind": "list", "list": "safety_incident_type", "required": true },
+          { "code": "severity", "label": "Severity", "kind": "list", "list": "safety_incident_severity" },
+          { "code": "occurred_at", "label": "Occurred at", "kind": "datetime", "required": true },
+          { "code": "what_happened", "label": "What happened", "kind": "text", "max_length": 2000, "detail_only": true },
+          { "code": "immediate_action", "label": "Immediate action taken", "kind": "text", "max_length": 1000, "detail_only": true },
+          { "code": "people_involved", "label": "People involved (roles, not medical details)", "kind": "text", "max_length": 500, "detail_only": true },
+          { "code": "investigator", "label": "Investigator", "kind": "user_ref" },
+          { "code": "findings", "label": "Investigation findings", "kind": "text", "max_length": 4000, "detail_only": true }
+        ],
+        "statuses": [
+          { "code": "open", "label": "Open", "closing": false, "requires_verb": null },
+          { "code": "investigating", "label": "Investigating", "closing": false, "requires_verb": null },
+          { "code": "closed", "label": "Closed", "closing": true, "requires_verb": null }
+        ],
+        "lock_on_signing": false,
+        "notify_on_create": "safety_incident_reported",
+        "notify_on_assign": { "field": "investigator", "type": "safety_incident_assigned" },
+        "close_requires": [
+          { "kind": "slots_signed", "slots": [ 1 ], "message": "The incident needs its approval signature before it closes." }
+        ],
+        "follow_ups": [
+          {
+            "code": "permit_space_entry_review",
+            "when": { "field": "incident_type", "in": [ "unauthorized_permit_space_entry" ] },
+            "requires_link_kind": "permit",
+            "target_kind": "program_review_link",
+            "target_code": "permit_program_review"
+          },
+          {
+            "code": "truck_refresher",
+            "when": { "field": "incident_type", "in": [ "near_miss", "property_damage", "injury_or_illness" ] },
+            "asset_class": "powered_industrial_truck",
+            "target_kind": "review_task",
+            "target_code": "truck_operator_refresher"
+          }
+        ],
+        "starter": true,
+        "starter_label": "starter, review by your safety person"
+      }
+    ],
+    "signature_meanings": [
+      { "code": "approved", "label": "Approved" }
+    ],
+    "signature_slot_rules": [
+      { "record_type": "safety_incident", "slot_no": 1, "label": "Approved by", "meaning": "approved", "signer_role": "approver", "required": true, "signer_mode": "single", "excluded_sets": [] }
+    ],
+    "config_lists": [
+      {
+        "code": "safety_incident_type",
+        "name": "Safety incident type",
+        "kind": "type",
+        "owning_area": "pack_records",
+        "citation": "none stated",
+        "values": [
+          { "code": "injury_or_illness", "label": "Injury or illness" },
+          { "code": "near_miss", "label": "Near miss" },
+          { "code": "property_damage", "label": "Property damage" },
+          { "code": "unsafe_condition", "label": "Unsafe condition" },
+          { "code": "unexpected_energization", "label": "Unexpected energization" },
+          { "code": "unauthorized_permit_space_entry", "label": "Unauthorized permit-space entry" },
+          { "code": "other", "label": "Other" }
+        ],
+        "starter": true,
+        "starter_label": "starter, review by your safety person"
+      },
+      {
+        "code": "safety_incident_severity",
+        "name": "Safety incident severity",
+        "kind": "category",
+        "owning_area": "pack_records",
+        "citation": "none stated",
+        "values": [
+          { "code": "minor", "label": "Minor" },
+          { "code": "moderate", "label": "Moderate" },
+          { "code": "serious", "label": "Serious" }
+        ],
+        "starter": true,
+        "starter_label": "starter, review by your safety person"
+      }
+    ],
+    "visibility_rules": [
+      { "record_type": "safety_incident", "effect": "visible_only", "roles": [ "safety_coordinator", "Supervisor/Approver" ], "owner_visible": true, "citation": "none stated" }
+    ],
+    "notification_types": [
+      { "code": "safety_incident_reported", "label": "An incident or near miss was reported", "audience_role": "Safety Coordinator", "template_key": "safety_incident_reported", "citation": "none stated" },
+      { "code": "safety_incident_assigned", "label": "An incident investigation was assigned to you", "audience_role": "Investigator", "template_key": "safety_incident_assigned", "citation": "none stated" }
+    ],
+    "dashboard_tiles": [
+      { "code": "safety.procedures_inspection_due", "label": "Procedure inspections due", "source": "pack_review_register", "same_as": "safety.inspections_overdue", "family": "safety_energy_control", "page": { "code": "safety_compliance", "order": 1 }, "citation": "none stated" },
+      { "code": "safety.procedures_gaps", "label": "Machines without an approved procedure", "source": "pack_records", "family": "safety_energy_control", "page": { "code": "safety_compliance", "order": 2 }, "measure": { "kind": "assets_without_procedure", "flag": "safety.lockout_required" }, "link": "/safety/no-procedure", "citation": "none stated" },
+      { "code": "safety.permits_open_expired", "label": "Permits open or expired", "source": "permits", "same_as": "permit_board", "family": "safety_confined_space", "page": { "code": "safety_compliance", "order": 3 }, "measure": { "kind": "permits_open_expired" }, "link": "/permits", "citation": "none stated" },
+      { "code": "safety.open_lockouts", "label": "Open lockouts", "source": "pack_records", "family": "safety_energy_control", "page": { "code": "safety_compliance", "order": 4 }, "measure": { "kind": "pack_count_by_status", "record_type": "lockout_record", "statuses": ["open"] }, "link": "/safety/lockout", "citation": "none stated" },
+      { "code": "safety.trucks_cranes_out_of_service", "label": "Trucks and cranes out of service", "source": "assets", "family": "safety_equipment", "page": { "code": "safety_compliance", "order": 5 }, "measure": { "kind": "assets_count_by_class_status", "classes": ["powered_industrial_truck", "overhead_crane"], "status": "out_of_service" }, "link": "/assets?status=out_of_service", "citation": "none stated" },
+      { "code": "safety.crane_certifications_overdue", "label": "Crane certifications overdue", "source": "pack_records", "family": "safety_equipment", "page": { "code": "safety_compliance", "order": 6 }, "measure": { "kind": "pack_valid_through_overdue", "record_type": "crane_component_certification" }, "link": "/records/pack/crane_component_certification", "citation": "none stated" },
+      { "code": "safety.certs_training_expiring", "label": "Certifications and training expiring", "source": "reports", "family": "safety", "page": { "code": "safety_compliance", "order": 7 }, "measure": { "kind": "qualifications_expiring" }, "link": "/reports/compliance/cmp_qualifications", "citation": "none stated" },
+      { "code": "safety.incidents_open", "label": "Open incidents", "source": "pack_records", "record_type": "safety_incident", "replaces": "safety_flagged_open", "family": "safety_incidents", "page": { "code": "safety_compliance", "order": 8 }, "measure": { "kind": "pack_count_by_status", "record_type": "safety_incident", "statuses": ["open", "investigating"] }, "link": "/safety/incidents", "citation": "none stated" }
+    ]
+  }
+}

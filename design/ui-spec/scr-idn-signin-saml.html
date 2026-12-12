@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- ROUTE: /sign-in -->
+<!-- SCREEN: SCR-IDN-019 scr-idn-signin-saml | kind: flow | roles: PUB | Run 2 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in (company sign-in variant) - Wrenchwell mockup scr-idn-signin-saml</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-idn-signin-saml" data-screen-no="SCR-IDN-019" data-module="idn" data-route="/sign-in" data-kind="flow">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-bare">
+<header class="ww-top"><a class="ww-brandname" href="#main">Wrenchwell</a><span class="ww-spacer"></span></header>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-idn-signin-saml (SCR-IDN-019) - Run 2</span>
+  <span><b>Viewing as:</b> Public (PUB), not signed in</span>
+  <span><b>Route:</b> <code>/sign-in</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="#main">Wrenchwell</a></li><li aria-current="page">Sign in (company sign-in variant)</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Sign in (company sign-in variant)</h1><p class="ww-sub">Sign in with email and password, or with the organization's identity provider.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">default</a><a href="#s-redirect">redirecting</a><a href="#s-not-linked">not linked</a><a href="#s-assertion-invalid">assertion invalid</a><a href="#s-expired">expired</a><a href="#s-idp-down">provider unavailable</a><a href="#s-disabled">not set up</a><a href="#s-lockedout">locked out</a><a href="#s-unavailable">unavailable</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: default">
+<div class="ww-state-title">State: default</div>
+<div class="ww-card"><h2>Sign in</h2><form class="ww-form" data-ww-form="idn-signin-saml" aria-label="Sign in" onsubmit="return false"><div class="ww-field"><label for="em">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="em" type="email" value="pat.planner@example.test"></div><div class="ww-field"><label for="pw">Password <span class="ww-req">(required)</span></label><input class="ww-input" id="pw" type="password" value=""></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button><a href="scr-idn-password-reset.html">Forgot password</a></div></form><p class="ww-hint">or</p><div class="ww-actions"><a class="ww-btn" href="#s-redirect">Sign in with Example SSO</a></div></div>
+</section>
+<section class="ww-state" id="s-redirect" aria-label="State: redirecting">
+<div class="ww-state-title">State: redirecting</div>
+<div class="ww-card"><h2>Sign in with Example SSO</h2><div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Sending you to Example SSO...</div></div><p>You will be sent only to the identity provider your organization configured.</p></div>
+</section>
+<section class="ww-state" id="s-not-linked" aria-label="State: not linked">
+<div class="ww-state-title">State: not linked</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Your company account is not linked to Wrenchwell</h2><p>Example SSO signed you in, but no Wrenchwell account is linked to it. Accounts are not created at sign-in. Ask an administrator to link you, or sign in with your email and password. Reference: ERR-6B12.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Sign in with email</a></div></div></div><div class="ww-card"><h2>Sign in</h2><form class="ww-form" data-ww-form="idn-signin-saml" aria-label="Sign in" onsubmit="return false"><div class="ww-field"><label for="em">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="em" type="email" value="pat.planner@example.test"></div><div class="ww-field"><label for="pw">Password <span class="ww-req">(required)</span></label><input class="ww-input" id="pw" type="password" value=""></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button><a href="scr-idn-password-reset.html">Forgot password</a></div></form><p class="ww-hint">or</p><div class="ww-actions"><a class="ww-btn" href="#s-redirect">Sign in with Example SSO</a></div></div>
+</section>
+<section class="ww-state" id="s-assertion-invalid" aria-label="State: assertion invalid">
+<div class="ww-state-title">State: assertion invalid</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Company sign-in could not be verified</h2><p>The sign-in response from Example SSO was not valid (signature or audience). Nothing was accepted. Try again; if it keeps failing, tell your administrator. Reference: ERR-6B12.</p><div class="ww-actions"><a class="ww-btn" href="#s-redirect">Try again</a></div></div></div><div class="ww-card"><h2>Sign in</h2><form class="ww-form" data-ww-form="idn-signin-saml" aria-label="Sign in" onsubmit="return false"><div class="ww-field"><label for="em">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="em" type="email" value="pat.planner@example.test"></div><div class="ww-field"><label for="pw">Password <span class="ww-req">(required)</span></label><input class="ww-input" id="pw" type="password" value=""></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button><a href="scr-idn-password-reset.html">Forgot password</a></div></form><p class="ww-hint">or</p><div class="ww-actions"><a class="ww-btn" href="#s-redirect">Sign in with Example SSO</a></div></div>
+</section>
+<section class="ww-state" id="s-expired" aria-label="State: expired">
+<div class="ww-state-title">State: expired</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>That company sign-in expired</h2><p>The sign-in response arrived too late or was already used. Start again from this page. Reference: ERR-6B12.</p><div class="ww-actions"><a class="ww-btn" href="#s-redirect">Sign in with Example SSO</a></div></div></div><div class="ww-card"><h2>Sign in</h2><form class="ww-form" data-ww-form="idn-signin-saml" aria-label="Sign in" onsubmit="return false"><div class="ww-field"><label for="em">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="em" type="email" value="pat.planner@example.test"></div><div class="ww-field"><label for="pw">Password <span class="ww-req">(required)</span></label><input class="ww-input" id="pw" type="password" value=""></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button><a href="scr-idn-password-reset.html">Forgot password</a></div></form><p class="ww-hint">or</p><div class="ww-actions"><a class="ww-btn" href="#s-redirect">Sign in with Example SSO</a></div></div>
+</section>
+<section class="ww-state" id="s-idp-down" aria-label="State: provider unavailable">
+<div class="ww-state-title">State: provider unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Company sign-in is unavailable</h2><p>Example SSO did not respond. You can sign in with your email and password.</p></div></div><div class="ww-card"><h2>Sign in</h2><form class="ww-form" data-ww-form="idn-signin-saml" aria-label="Sign in" onsubmit="return false"><div class="ww-field"><label for="em">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="em" type="email" value="pat.planner@example.test"></div><div class="ww-field"><label for="pw">Password <span class="ww-req">(required)</span></label><input class="ww-input" id="pw" type="password" value=""></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button><a href="scr-idn-password-reset.html">Forgot password</a></div></form><p class="ww-hint">or</p><div class="ww-actions"><a class="ww-btn" href="#s-redirect">Sign in with Example SSO</a></div></div>
+</section>
+<section class="ww-state" id="s-disabled" aria-label="State: not set up">
+<div class="ww-state-title">State: not set up</div>
+<div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#8505;</span><div><h2>Company sign-in is not set up</h2><p>This organization has not turned on company sign-in. Password sign-in only; no Sign in with button is shown.</p></div></div>
+</section>
+<section class="ww-state" id="s-lockedout" aria-label="State: locked out">
+<div class="ww-state-title">State: locked out</div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span><div><h2>Sign-in is temporarily locked</h2><p>Too many failed attempts. Try again after 2026-11-01 09:45 CST. Company sign-in is not affected.</p></div></div><div class="ww-card"><h2>Sign in</h2><form class="ww-form" data-ww-form="idn-signin-saml" aria-label="Sign in" onsubmit="return false"><div class="ww-field"><label for="em">Email <span class="ww-req">(required)</span></label><input class="ww-input" id="em" type="email" value="pat.planner@example.test"></div><div class="ww-field"><label for="pw">Password <span class="ww-req">(required)</span></label><input class="ww-input" id="pw" type="password" value=""></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button><a href="scr-idn-password-reset.html">Forgot password</a></div></form><p class="ww-hint">or</p><div class="ww-actions"><a class="ww-btn" href="#s-redirect">Sign in with Example SSO</a></div></div>
+</section>
+<section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+<div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Sign-in is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly.</p></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

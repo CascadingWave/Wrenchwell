@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- ROUTE: /assets/transfers/new -->
+<!-- SCREEN: SCR-AST-011 scr-ast-transfer-add | kind: add | roles: ADM C; PLN C; SUP C -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer add - Wrenchwell mockup scr-ast-transfer-add</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-ast-transfer-add" data-screen-no="SCR-AST-011" data-module="ast" data-route="/assets/transfers/new" data-kind="add">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Transfers" data-group="assets"></div><script src="assets/shell.js"></script>
+
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-ast-transfer-add (SCR-AST-011)</span>
+    <span><b>Viewing as:</b> Planner (PLN)</span>
+    <span><b>Route:</b> <code>/assets/transfers/new</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-ast-asset-list.html">Assets</a></li><li><a href="scr-ast-transfer-list.html">Transfers</a></li><li aria-current="page">Request transfer</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Request transfer</h1><p class="ww-sub">Ask to move an asset to another location.</p></div>
+    <div class="ww-mainaction"><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span><button class="ww-btn ww-btn--primary" type="submit" form="f-default">Request transfer</button></div>
+  </div>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default</a><a href="#s-validation">Validation</a><a href="#s-conflict">Conflict</a><a href="#s-denied">Denied</a><a href="#s-error">Error</a><a href="#s-saved">Saved (toast)</a><a href="#s-unsaved">Unsaved changes</a>
+  </div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+      <form class="ww-form" id="f-default" onsubmit="return false" aria-label="Request transfer"><div class="ww-field"><label for="a-asset">Asset <span class="ww-req">(required)</span></label><select class="ww-select" id="a-asset"><option selected>AST-000142 Transfer pump 2</option></select></div><div class="ww-field"><label for="a-to">To location <span class="ww-req">(required)</span></label><select class="ww-select" id="a-to" aria-describedby="a-to-h"><option>Choose a location</option><option selected>Northgate / Line 2</option><option>Riverside Depot / Garage</option></select><span class="ww-hint" id="a-to-h">A transfer across sites needs your permission on both sites.</span></div><div class="ww-field"><label for="a-reason">Reason <span class="ww-req">(required)</span></label><select class="ww-select" id="a-reason" aria-describedby="a-reason-h"><option>Choose a reason</option><option selected>Line reconfiguration</option></select><span class="ww-hint" id="a-reason-h">Chosen from the transfer reason list (Value set by rule data (see Functional Spec)).</span></div><div class="ww-check"><input type="checkbox" id="a-kids" checked><label for="a-kids">Children follow</label></div><p class="ww-hint">The asset location does not change until the transfer is approved and completed.</p><div class="ww-formfoot"><a class="ww-btn" href="scr-ast-transfer-list.html">Cancel</a></div></form>
+    </section>
+
+    <section class="ww-state" id="s-validation" aria-label="State: validation">
+      <div class="ww-state-title">State: validation</div>
+      <div class="ww-pagehead"><div class="ww-muted mock-aid">Page head in this state</div><div class="ww-mainaction"><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span><button class="ww-btn ww-btn--primary" type="submit" form="f-validation">Request transfer</button></div></div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Fix 2 fields before saving</h2><p>To location is required. Reason is required.</p></div></div><form class="ww-form" id="f-validation" onsubmit="return false" aria-label="Request transfer"><div class="ww-field"><label for="v-asset">Asset <span class="ww-req">(required)</span></label><select class="ww-select" id="v-asset"><option selected>AST-000142 Transfer pump 2</option></select></div><div class="ww-field is-invalid"><label for="v-to">To location <span class="ww-req">(required)</span></label><select class="ww-select" id="v-to" aria-describedby="v-to-h"><option selected>Choose a location</option><option>Northgate / Line 2</option><option>Riverside Depot / Garage</option></select><span class="ww-error" id="v-to-h">To location is required.</span></div><div class="ww-field is-invalid"><label for="v-reason">Reason <span class="ww-req">(required)</span></label><select class="ww-select" id="v-reason" aria-describedby="v-reason-h"><option selected>Choose a reason</option><option>Line reconfiguration</option></select><span class="ww-error" id="v-reason-h">Reason is required.</span></div><div class="ww-check"><input type="checkbox" id="v-kids" checked><label for="v-kids">Children follow</label></div><p class="ww-hint">The asset location does not change until the transfer is approved and completed.</p><div class="ww-formfoot"><a class="ww-btn" href="scr-ast-transfer-list.html">Cancel</a></div></form>
+    </section>
+
+    <section class="ww-state" id="s-conflict" aria-label="State: conflict">
+      <div class="ww-state-title">State: conflict</div>
+      <div class="ww-pagehead"><div class="ww-muted mock-aid">Page head in this state</div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="submit" form="f-conflict" disabled aria-describedby="why-s-conflict">Request transfer</button><p class="ww-why" id="why-s-conflict"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Unavailable: a transfer is already open for this asset.</p></div></div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>A transfer is already open for this asset</h2><p>TR-0007 was requested by Pat Planner on 2026-10-29 and is still awaiting approval. Cancel it first or open it.</p><div class="ww-actions"><a class="ww-btn" href="scr-ast-transfer-detail.html">Open TR-0007</a></div></div></div><form class="ww-form" id="f-conflict" onsubmit="return false" aria-label="Request transfer"><div class="ww-field"><label for="c-asset">Asset <span class="ww-req">(required)</span></label><select class="ww-select" id="c-asset" disabled><option selected>AST-000142 Transfer pump 2</option></select></div><div class="ww-field"><label for="c-to">To location <span class="ww-req">(required)</span></label><select class="ww-select" id="c-to" disabled aria-describedby="c-to-h"><option>Choose a location</option><option selected>Northgate / Line 2</option><option>Riverside Depot / Garage</option></select><span class="ww-hint" id="c-to-h">A transfer across sites needs your permission on both sites.</span></div><div class="ww-field"><label for="c-reason">Reason <span class="ww-req">(required)</span></label><select class="ww-select" id="c-reason" disabled aria-describedby="c-reason-h"><option>Choose a reason</option><option selected>Line reconfiguration</option></select><span class="ww-hint" id="c-reason-h">Chosen from the transfer reason list (Value set by rule data (see Functional Spec)).</span></div><div class="ww-check"><input type="checkbox" id="c-kids" checked disabled><label for="c-kids">Children follow</label></div><p class="ww-hint">The asset location does not change until the transfer is approved and completed.</p><div class="ww-formfoot"><a class="ww-btn" href="scr-ast-transfer-list.html">Cancel</a></div></form>
+    </section>
+
+    <section class="ww-state" id="s-denied" aria-label="State: denied">
+      <div class="ww-state-title">State: denied</div>
+      <div class="ww-pagehead"><div class="ww-muted mock-aid">Page head in this state</div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="submit" form="f-denied" disabled aria-describedby="why-s-denied">Request transfer</button><p class="ww-why" id="why-s-denied"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Unavailable: you need permission on both sites.</p></div></div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You do not have permission on both sites</h2><p>A transfer from Northgate Plant to Riverside Depot needs permission on both sites.</p></div></div><form class="ww-form" id="f-denied" onsubmit="return false" aria-label="Request transfer"><div class="ww-field"><label for="d-asset">Asset <span class="ww-req">(required)</span></label><select class="ww-select" id="d-asset" disabled><option selected>AST-000142 Transfer pump 2</option></select></div><div class="ww-field"><label for="d-to">To location <span class="ww-req">(required)</span></label><select class="ww-select" id="d-to" disabled aria-describedby="d-to-h"><option>Choose a location</option><option selected>Northgate / Line 2</option><option>Riverside Depot / Garage</option></select><span class="ww-hint" id="d-to-h">A transfer across sites needs your permission on both sites.</span></div><div class="ww-field"><label for="d-reason">Reason <span class="ww-req">(required)</span></label><select class="ww-select" id="d-reason" disabled aria-describedby="d-reason-h"><option>Choose a reason</option><option selected>Line reconfiguration</option></select><span class="ww-hint" id="d-reason-h">Chosen from the transfer reason list (Value set by rule data (see Functional Spec)).</span></div><div class="ww-check"><input type="checkbox" id="d-kids" checked disabled><label for="d-kids">Children follow</label></div><p class="ww-hint">The asset location does not change until the transfer is approved and completed.</p><div class="ww-formfoot"><a class="ww-btn" href="scr-ast-transfer-list.html">Cancel</a></div></form><span class="ww-btn-why">Request transfer is unavailable: no permission at Riverside Depot (RD2).</span>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The transfer could not be requested</h2><p>The request failed. Nothing was changed. Reference: ERR-8A12.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-saved" aria-label="State: saved (toast)">
+      <div class="ww-state-title">State: saved (rule 9.10)</div>
+      <div class="ww-toastregion is-static"><div class="ww-toast" role="status"><span>Transfer requested for AST-000142.</span></div></div><p class="ww-hint mock-aid">After Save the toast says what was saved, is announced, and lasts about 4 seconds. Undo is not offered: this save is not reversed with one click.</p>
+    </section>
+
+    <section class="ww-state" id="s-unsaved" aria-label="State: unsaved changes">
+      <div class="ww-state-title">State: unsaved changes (leaving the page, rule 9.10)</div>
+      <div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-modal="true" aria-label="Leave this page?"><h2>Leave this page?</h2><p>Your changes will be lost.</p><div class="ww-dialog-actions"><button type="button" class="ww-btn ww-btn--primary">Keep editing</button><button type="button" class="ww-btn ww-btn--danger">Leave and discard</button></div></div></div>
+    </section>
+
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+<script>/* mockup-only: a save shows the toast and clears the unsaved tag (rule 9.10) */document.addEventListener("submit",function(e){if(window.WWShell){WWShell.saved("Transfer requested for AST-000142.");}});</script>
+</body>
+</html>

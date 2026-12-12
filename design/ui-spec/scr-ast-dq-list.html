@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- ROUTE: /assets/data-quality -->
+<!-- SCREEN: SCR-AST-013 scr-ast-dq-list | kind: list-search | roles: ADM VE; PLN VE; SUP V; AUD V -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data-quality list - Wrenchwell mockup scr-ast-dq-list</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-ast-dq-list" data-screen-no="SCR-AST-013" data-module="ast" data-route="/assets/data-quality" data-kind="list-search">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Data quality" data-group="assets"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-ast-dq-list (SCR-AST-013)</span>
+    <span><b>Viewing as:</b> Planner (PLN)</span>
+    <span><b>Route:</b> <code>/assets/data-quality</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-ast-asset-list.html">Assets</a></li><li aria-current="page">Data quality</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Data-quality items</h1><p class="ww-sub">Duplicates, catch-all assets, missing fields and meter decreases awaiting review.</p></div>
+    <div class="ww-mainaction"></div>
+  </div>
+  <p><span class="ww-chip ww-chip--info">Role note</span> Supervisors and auditors see this read only (no acknowledge or resolve).</p>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default</a><a href="#s-loading">Loading</a><a href="#s-empty">Empty</a><a href="#s-noresults">No results</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a><a href="#s-dialog">Acknowledge dialog</a>
+  </div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default">
+      <div class="ww-state-title">State: default</div>
+      <form class="ww-filters" role="search" aria-label="Filter data-quality items"><div class="ww-field"><label for="dkind">Filter: kind <span class="ww-req">(optional)</span></label><select class="ww-select" id="dkind"><option selected>Any</option><option>Catch-all asset</option><option>Duplicate serial</option><option>Similar name</option><option>Tag reuse</option><option>Missing fields</option><option>Import warning</option><option>Meter decrease</option></select></div><div class="ww-field"><label for="dst">Filter: status <span class="ww-req">(optional)</span></label><select class="ww-select" id="dst"><option selected>Any</option><option>Open</option><option>Acknowledged</option><option>Resolved</option></select></div><button class="ww-btn" type="button">Apply filters</button><div class="ww-savedfilters"><div class="ww-field"><label for="sf4">Saved filters</label><select class="ww-select" id="sf4"><option>None</option><option>Saved view</option></select></div><button class="ww-btn" type="button">Save filter</button></div></form><div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Status: Open<button type="button" aria-label="Remove filter Status: Open"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div><div class="ww-tablewrap ww-tablewrap--scroll"><table class="ww-table"><caption class="ww-sr">Data-quality items</caption><thead><tr><th scope="col" aria-sort="ascending"><button type="button">Kind <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sortup"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Subject <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">When <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Detected by <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Status <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col" aria-sort="none"><button type="button">Acknowledgement reason <svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-sort"/></svg></button></th><th scope="col"><span class="ww-sr">Actions</span></th></tr></thead><tbody><tr><td>Duplicate serial</td><td><a class="ww-rec" href="scr-ast-asset-detail.html">AST-000151</a></td><td><time datetime="2026-10-30T08:12-05:00" title="2026-10-30 08:12 CDT (America/Chicago)">2 days ago</time></td><td>Asset add (Tess Technician)</td><td><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Open</span></td><td>-</td><td><div class="ww-rowact"><a class="ww-btn ww-btn-sm" href="#s-dialog">Acknowledge with reason</a><button class="ww-btn ww-btn-sm" type="button">Mark resolved</button><a class="ww-btn ww-btn-sm" href="scr-ast-asset-detail.html">Open subject</a></div></td></tr><tr><td>Meter decrease</td><td><a class="ww-rec" href="scr-ast-asset-detail.html">AST-000142</a></td><td><time datetime="2026-10-29T16:00-05:00" title="2026-10-29 16:00 CDT (America/Chicago)">2 days ago</time></td><td>Meter reading rules</td><td><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Open</span></td><td>-</td><td><div class="ww-rowact"><a class="ww-btn ww-btn-sm" href="#s-dialog">Acknowledge with reason</a><a class="ww-btn ww-btn-sm" href="scr-ast-asset-detail.html">Open subject</a></div></td></tr><tr><td>Missing fields</td><td><a class="ww-rec" href="scr-ast-asset-detail.html">AST-000160</a></td><td><time datetime="2026-10-28T10:40-05:00" title="2026-10-28 10:40 CDT (America/Chicago)">3 days ago</time></td><td>Quick create</td><td><span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Acknowledged</span></td><td>Awaiting nameplate photo</td><td><div class="ww-rowact"><button class="ww-btn ww-btn-sm" type="button">Mark resolved</button></div></td></tr></tbody></table><div class="ww-listfoot"><span>Showing 3 of 3 data-quality items (filtered)</span><span>Times shown in America/Chicago</span><span class="ww-paginator"><span>Items per page: 25</span><button class="ww-btn ww-btn-sm" type="button" disabled>Previous</button><button class="ww-btn ww-btn-sm" type="button" disabled>Next</button></span></div></div><p class="ww-hint">Reports and dashboards are not in this release; this list is the capture.</p>
+    </section>
+
+    <section class="ww-state" id="s-loading" aria-label="State: loading">
+      <div class="ww-state-title">State: loading (the shell stays; only this pane loads)</div>
+      <div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading data-quality items...</div></div>
+    </section>
+
+    <section class="ww-state" id="s-empty" aria-label="State: empty">
+      <div class="ww-state-title">State: empty (no records exist yet)</div>
+      <div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><h2>No data-quality items yet</h2><p>Items appear when duplicates, catch-all assets, missing fields or meter decreases are detected.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="scr-ast-asset-list.html">Go to assets</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-noresults" aria-label="State: no results">
+      <div class="ww-state-title">State: no results (filters match nothing; filters stay visible and clearable)</div>
+      <div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Kind: Tag reuse<button type="button" aria-label="Remove filter Kind: Tag reuse"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div><div class="ww-empty"><svg class="ww-ico ww-ico--lg" aria-hidden="true" focusable="false"><use href="#i-filter"/></svg><h2>No data-quality items match these filters</h2><p>Try fewer filters or a different search.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="#s-default">Clear all filters</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-error" aria-label="State: error">
+      <div class="ww-state-title">State: error</div>
+      <div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The data-quality items list could not be loaded</h2><p>The request failed. Nothing was changed. Reference: ERR-7F3A.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable (a data source is down; never shown as zero or empty)</div>
+      <div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Data-quality items data is unavailable</h2><p>The service did not respond. Counts and statuses are not shown because they cannot be confirmed. Try again shortly or contact your administrator.</p></div></div>
+    </section>
+
+    <section class="ww-state" id="s-dialog" aria-label="State: acknowledge dialog">
+      <div class="ww-state-title">State: acknowledge dialog</div>
+      <div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-modal="true" aria-label="Acknowledge data-quality item"><h2>Acknowledge data-quality item</h2><p>A reason is required and is recorded with your name and the time.</p><div class="ww-field"><label for="k-reason">Reason <span class="ww-req">(required)</span></label><textarea class="ww-textarea" id="k-reason"></textarea></div><div class="ww-dialog-actions"><span><button class="ww-btn" type="button">Cancel</button></span><span><button class="ww-btn ww-btn--primary" type="button">Acknowledge</button></span></div></div></div>
+    </section>
+
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

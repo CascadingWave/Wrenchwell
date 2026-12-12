@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- ROUTE: /planning/readiness/:workOrderId -->
+<!-- SCREEN: scr-pln-readiness | kind: panel | requirements: PLN-11 | roles: PLN V; SUP V; TEC V (own) | permission: scheduling.view | Run 4 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Readiness - Wrenchwell mockup scr-pln-readiness</title>
+<link rel="stylesheet" href="assets/mockups.css">
+<style>
+.pln-tz{font-size:12px;color:var(--ww-mid);border:1px solid var(--ww-border);border-radius:4px;padding:0 4px;margin-left:2px}
+.pln-board{display:grid;grid-template-columns:170px repeat(7,minmax(128px,1fr));border:1px solid var(--ww-border);border-radius:var(--ww-r2);overflow-x:auto;background:var(--ww-surface)}
+.pln-board>div{border-right:1px solid var(--ww-border);border-bottom:1px solid var(--ww-border);padding:6px;min-height:44px;font-size:14px}
+.pln-board .pln-h{background:var(--ww-surface-alt,#f3f2fb);font-weight:700;position:sticky;top:0}
+.pln-board .pln-off{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(120,120,160,.12) 6px 12px)}
+.pln-board .pln-who{font-weight:700}
+.pln-card{border:1px solid var(--ww-border);border-left:4px solid var(--ww-brand-strong,#4a47a3);border-radius:6px;padding:4px 6px;margin:4px 0;background:var(--ww-surface)}
+.pln-card .ww-btn{min-height:28px;padding:2px 8px;font-size:13px;margin-top:4px}
+.pln-cap{display:block;font-size:12px;color:var(--ww-mid)}
+.pln-daylist{display:none}
+.pln-frozen{background:rgba(120,120,160,.08)}
+@media (max-width:759px){.pln-board{display:none}.pln-daylist{display:block}}
+</style></head>
+<body data-screen="scr-pln-readiness" data-module="pln" data-route="/planning/readiness/:workOrderId" data-kind="panel">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Board" data-group="scheduling"></div><script src="assets/shell.js"></script>
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-pln-readiness - Run 4</span>
+  <span><b>Viewing as:</b> Planner (PLN)</span>
+  <span><b>Route:</b> <code>/planning/readiness/:workOrderId</code></span>
+  <span><b>Permission:</b> <code>scheduling.view</code></span>
+  <span><b>Requirements:</b> PLN-11</span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-pln-board.html">Planned work</a></li><li aria-current="page">Readiness</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Readiness</h1><p class="ww-sub">A panel shown on the board card, the schedule dialog and the work order. Parts: not checked.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default (panel on a work order or card)</a><a href="#s-ready">All ready</a><a href="#s-blocked">Blocked</a><a href="#s-loading">Loading</a><a href="#s-denied">Denied</a><a href="#s-error">Error</a><a href="#s-unavailable">Unavailable</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: Default (panel on a work order or card)"><div class="ww-state-title">State: Default (panel on a work order or card)</div><div class="ww-card"><h2>Readiness</h2><p>Overall: <span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Needs attention</span></p><dl class="ww-kv"><dt>Asset available</dt><dd><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Ready</span> AST-000142 in service</dd><dt>Qualification</dt><dd><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Ready</span> Tess Technician holds Seal replacement, valid to <time datetime="2027-03-31">2027-03-31</time> <span class="pln-tz" title="Site time zone America/Chicago">CT</span></dd><dt>Lockout plan</dt><dd><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Needs attention</span> Plan not reviewed. <a href="scr-wom-detail.html">Open work order</a></dd><dt>Permit</dt><dd><span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Ready</span> Not required</dd><dt>Parts</dt><dd><span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>Not checked</span> Parts availability is not checked here.</dd></dl><p class="ww-muted">Checked <time datetime="2026-11-04">2026-11-04</time> <span class="pln-tz" title="Site time zone America/Chicago">CT</span> 09:12. Readiness never blocks scheduling; it shows on the card.</p></div></section>
+<section class="ww-state" id="s-ready" aria-label="State: All ready"><div class="ww-state-title">State: All ready</div><div class="ww-card"><h2>Readiness</h2><p>Overall: <span class="ww-status ww-status--success"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Ready</span></p><p class="ww-muted">Parts: <span class="ww-status ww-status--neutral"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>Not checked</span></p></div></section>
+<section class="ww-state" id="s-blocked" aria-label="State: Blocked"><div class="ww-state-title">State: Blocked</div><div class="ww-card"><h2>Readiness</h2><p>Overall: <span class="ww-status ww-status--danger"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Blocked</span></p><p>Asset AST-000142 is out of service. <a class="ww-btn ww-btn-sm" href="scr-ast-asset-detail.html">Open asset</a></p></div></section>
+<section class="ww-state" id="s-loading" aria-label="State: Loading"><div class="ww-state-title">State: Loading</div><div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading readiness...</div></div></section>
+<section class="ww-state" id="s-denied" aria-label="State: Denied"><div class="ww-state-title">State: Denied</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You do not have access to readiness</h2><p>This needs the permission <code>scheduling.view</code>. Ask an administrator to grant it. Nothing was changed.</p></div></div></section>
+<section class="ww-state" id="s-error" aria-label="State: Error"><div class="ww-state-title">State: Error</div><div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Readiness could not be loaded</h2><p>Your entries are still here. Nothing was lost. Reference: ERR-4C21.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div></section>
+<section class="ww-state" id="s-unavailable" aria-label="State: Unavailable"><div class="ww-state-title">State: Unavailable</div><div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Readiness is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly.</p></div></div></section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Dates in the site time zone (Northgate Plant, America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

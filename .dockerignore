@@ -1,0 +1,28 @@
+# Build context for docker/*.Dockerfile (repository root). Keep secrets, build output and local state out of images.
+.git
+.claude
+**/bin
+**/obj
+**/node_modules
+**/.angular
+frontend/dist
+frontend/e2e
+frontend/test-results
+frontend/playwright-report
+backend/tests
+design
+docs
+# the licence register is embedded in the Operations assembly (About screen, PLT-25): the one docs file the build needs
+!docs/licence-register.md
+tools
+deploy/secrets
+deploy/certs
+**/*.pw
+**/*.pem
+**/*.key
+**/*.pfx
+**/.env
+**/.env.*
+**/*.log
+Podium-*.md
+trigger_spec_*.md

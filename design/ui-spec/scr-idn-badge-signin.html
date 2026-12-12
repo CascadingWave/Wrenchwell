@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- ROUTE: /badge -->
+<!-- SCREEN: SCR-IDN-016 scr-idn-badge-signin | kind: flow | roles: PUB; DRV -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operator and driver sign-in - Wrenchwell mockup scr-idn-badge-signin</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-idn-badge-signin" data-screen-no="SCR-IDN-016" data-module="idn" data-route="/badge" data-kind="flow">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-bare ww-phone">
+<header class="ww-top">
+  <a class="ww-brandname" href="#main">Wrenchwell</a>
+  <span class="ww-spacer"></span>
+</header>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-idn-badge-signin (SCR-IDN-016)</span>
+  <span><b>Viewing as:</b> Public (PUB) / Operator-driver (DRV)</span>
+  <span><b>Route:</b> <code>/badge</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-idn-signin.html">Sign in</a></li><li aria-current="page">Badge sign-in</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Badge sign-in</h1><p class="ww-sub">Scan your badge, then enter your PIN. No second factor for operators and drivers.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Scan badge</a><a href="#s-loading">Loading</a><a href="#s-pin">Enter PIN</a><a href="#s-signedin">Signed in</a><a href="#s-validation">Validation (wrong PIN)</a><a href="#s-error">Error (generic)</a><a href="#s-lockedout">Locked out</a><a href="#s-timeout">Idle: PIN required again</a><a href="#s-unavailable">Unavailable</a><a href="#s-nocamera">Camera unavailable or not secure</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: scan badge">
+<div class="ww-state-title">State: scan badge</div>
+<div class="ww-scan"><div class="ww-viewfinder" role="img" aria-label="Camera view placeholder">Camera view (placeholder)</div><div class="ww-actions"><button class="ww-btn ww-btn--primary" type="button">Scan badge</button></div><div class="ww-fallback"><div class="ww-field"><label for="bc">Enter badge code by typing <span class="ww-req">(optional)</span></label><input class="ww-input" id="bc" type="text" value=""></div></div></div>
+</section>
+<section class="ww-state" id="s-loading" aria-label="State: loading">
+<div class="ww-state-title">State: loading</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading badge...</div></div>
+</section>
+<section class="ww-state" id="s-pin" aria-label="State: enter pin">
+<div class="ww-state-title">State: enter pin</div>
+<div class="ww-card"><h2>Enter PIN</h2><form class="ww-form" onsubmit="return false"><div class="ww-field"><label for="pn">PIN <span class="ww-req">(required)</span></label><input class="ww-input" id="pn" type="password" value="" aria-describedby="pn-h"><span class="ww-hint" id="pn-h">Repeated digits and 1234 are not allowed as PINs.</span></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button><a class="ww-btn" href="#s-default">Back</a></div></form></div>
+</section>
+<section class="ww-state" id="s-signedin" aria-label="State: signed in">
+<div class="ww-state-title">State: signed in</div>
+<div class="ww-banner ww-banner--success" role="status"><span class="ww-banner-ico" aria-hidden="true">&#10003;</span><div><h2>Signed in as Dana Driver</h2><p>Riverside Depot (RD2): inspect and report only.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Sign out</a></div></div></div>
+</section>
+<section class="ww-state" id="s-validation" aria-label="State: validation (wrong pin)">
+<div class="ww-state-title">State: validation (wrong pin)</div>
+<div class="ww-card"><h2>Enter PIN</h2><form class="ww-form" onsubmit="return false"><div class="ww-field is-invalid"><label for="pn">PIN <span class="ww-req">(required)</span></label><input class="ww-input" id="pn" type="password" value="" aria-invalid="true" aria-describedby="pn-e"><span class="ww-error" id="pn-e">PIN not accepted. 2 of 5 attempts used.</span></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button></div></form></div>
+</section>
+<section class="ww-state" id="s-error" aria-label="State: error (generic)">
+<div class="ww-state-title">State: error (generic)</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>We could not sign you in with that badge</h2><p>The same message is shown for unknown, revoked and deactivated badges. Reference: ERR-7F3A.</p></div></div>
+</section>
+<section class="ww-state" id="s-lockedout" aria-label="State: locked out">
+<div class="ww-state-title">State: locked out</div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span><div><h2>This badge is locked on this device</h2><p>Five wrong PINs. A supervisor has been notified. Ask a supervisor to unlock it.</p></div></div>
+</section>
+<section class="ww-state" id="s-timeout" aria-label="State: idle: pin required again">
+<div class="ww-state-title">State: idle: pin required again</div>
+<div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#8505;</span><div><h2>Enter your PIN again</h2><p>The device was idle past the short timeout (Value set by rule data (see Functional Spec)).</p></div></div><div class="ww-card"><h2>Enter PIN</h2><form class="ww-form" onsubmit="return false"><div class="ww-field"><label for="pn">PIN <span class="ww-req">(required)</span></label><input class="ww-input" id="pn" type="password" value="" aria-describedby="pn-h"><span class="ww-hint" id="pn-h">Repeated digits and 1234 are not allowed as PINs.</span></div><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Sign in</button><a class="ww-btn" href="#s-default">Back</a></div></form></div>
+</section>
+<section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+<div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Badge sign-in is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly or contact your administrator.</p></div></div>
+</section>
+<section class="ww-state" id="s-nocamera" aria-label="State: camera unavailable or not secure">
+<div class="ww-state-title">State: camera unavailable or not secure</div>
+<div class="ww-banner ww-banner--unavailable" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>The camera is unavailable</h2><p>Camera access needs permission and a secure (https) connection. Type the badge code instead.</p></div></div><div class="ww-scan"><div class="ww-fallback"><div class="ww-field"><label for="bc2">Enter badge code by typing <span class="ww-req">(required)</span></label><input class="ww-input" id="bc2" type="text" value=""></div></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

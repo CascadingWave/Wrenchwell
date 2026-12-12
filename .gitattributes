@@ -1,0 +1,15 @@
+* text=auto
+*.sh text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.ts text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+# packaging files are read inside Linux containers and by POSIX sh (R6a)
+deploy/Caddyfile text eol=lf
+deploy/env.example text eol=lf
+docker/*.Dockerfile text eol=lf
+.dockerignore text eol=lf
+scripts/ops/*.txt text eol=lf

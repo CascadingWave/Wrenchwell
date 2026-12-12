@@ -1,0 +1,519 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Wrenchwell Product Architecture v3</title>
+<style>
+:root{--ww-brand:#C7C4F0;--ww-brand-dark:#2A2970;--ww-brand-strong:#3F3D9E;--ww-tint:#F1F0FB;--ww-nav:#D9D6F6;--ww-page:#FAFAFD;--ww-surface:#FFFFFF;--ww-sidebar:#E9E7F8;--ww-border:#DCDCE4;--ww-control:#6E6C9A;--ww-ink:#1F1F2E;--ww-mid:#4B4B60;--ww-muted:#62627A;--ww-font:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;
+--ww-ok-t:#14532D;--ww-ok-b:#DDF3E4;--ww-warn-t:#6B3A00;--ww-warn-b:#FFF0D1;--ww-bad-t:#7A1712;--ww-bad-b:#FBDDDA;--ww-info-t:#17497F;--ww-info-b:#DCEAFB;--ww-neu-t:#3C3C52;--ww-neu-b:#ECECF3}
+*{box-sizing:border-box}body{margin:0;background:var(--ww-page);color:var(--ww-ink);font:16px/1.5 var(--ww-font)}
+header{background:var(--ww-brand);color:var(--ww-brand-dark);padding:24px 32px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:var(--ww-ink);font-size:14px}
+nav{background:var(--ww-sidebar);padding:8px 32px;font-size:14px;display:flex;flex-wrap:wrap;gap:16px}nav a{color:var(--ww-brand-strong)}
+main{padding:24px 32px}h2{font-size:18px;color:var(--ww-brand-dark);border-bottom:2px solid var(--ww-brand);padding-bottom:4px;margin-top:40px}h3{font-size:16px;margin:16px 0 4px}
+p,li{max-width:110ch}table{border-collapse:collapse;width:100%;background:var(--ww-surface);font-size:14px;margin:8px 0 16px}th{background:var(--ww-tint);color:var(--ww-brand-dark);text-align:left}th,td{border:1px solid var(--ww-border);padding:6px 10px;vertical-align:top}
+.wrap{overflow-x:auto}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.card{border:1px solid var(--ww-border);border-radius:10px;padding:12px 14px;box-shadow:0 1px 4px rgba(42,41,112,.12);color:var(--ww-ink)}.card h3{margin-top:0;color:var(--ww-brand-dark)}
+.chip{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;background:var(--ww-neu-b);color:var(--ww-neu-t)}.must{background:var(--ww-ok-b);color:var(--ww-ok-t)}.should{background:var(--ww-warn-b);color:var(--ww-warn-t)}.later{background:var(--ww-info-b);color:var(--ww-info-t)}
+.note{background:var(--ww-tint);border-left:4px solid var(--ww-brand-strong);padding:8px 12px;margin:12px 0}td.c{text-align:center;font-weight:600}
+.ok{background:var(--ww-ok-b);color:var(--ww-ok-t)}.warn{background:var(--ww-warn-b);color:var(--ww-warn-t)}.bad{background:var(--ww-bad-b);color:var(--ww-bad-t)}.info{background:var(--ww-info-b);color:var(--ww-info-t)}.neu{background:var(--ww-neu-b);color:var(--ww-neu-t)}.tblwrap{overflow-x:auto}.small{font-size:13px;color:var(--ww-mid)}.callout{background:var(--ww-warn-b);color:var(--ww-warn-t);border-radius:6px;padding:8px 12px;margin:8px 0}td.id{white-space:nowrap;font-weight:600;color:var(--ww-brand-strong)}</style></head><body>
+<header><h1>Wrenchwell Product Architecture v3</h1><p>Business view of the whole product as built for release 1.0: what it does, for whom, and with what guarantees. Run 19, round R4 (architecture set version 3, documentation only). Date 2026-12-10. v1 and v2 stay next to this file as history.</p></header>
+<nav><a href="#verified">1 Verified against</a><a href="#shape">2 Product shape</a><a href="#who">3 Who uses it</a><a href="#cap">4 Capability map</a><a href="#packs">5 Packs as content</a><a href="#roles">6 Roles and permissions</a><a href="#sec">7 Security and tenant model</a><a href="#mobile">8 Mobile and offline</a><a href="#integ">9 Notifications and integration</a><a href="#deploy">10 Deployment and operation</a><a href="#trace">11 Traceability</a><a href="#notbuilt">12 Not built and owed</a><a href="#rulings">13 Rulings for Owner</a><a href="#assume">14 Assumptions</a></nav><main>
+<section id="verified"><h2 style="margin-top:8px">1. Verified against</h2>
+<div class="callout"><b>Verified against the code, not the older documents.</b> Code: commit <code>6507b61f</code> (main, merge of PR 25, Run 18). Documentation head: this branch (feature/20261210-wrenchwell-run19, the Run 19 final head; its code is identical to main 6507b61f). Date: 2026-12-10.
+<br><b>How it was checked.</b> (1) Read-only SELECT queries on the Run 19 database <code>wrenchwell_20261210_run19</code> (PostgreSQL 18.6, migrated and seeded by the orchestrator). (2) Reads of the source files named in each chapter. (3) A script over the 987 requirement entry files. Base numbers carry their id from <a href="run19-verification.md">run19-verification.md</a> (V-, L-, T-rows). Every other number carries a P-id; the command and its output for each P-id are in section 4 (rows P1-P42) of <a href="run19-verification.md">run19-verification.md</a>.
+<br><b>Rule of this document.</b> Where an older document says something stronger than the code, this document describes the code, in conservative words, and cites the finding (RF19-n) or ruling (RS19-n) of the <a href="run19-drift-record.md">Run 19 drift record</a>.</div>
+<h3>What changed from v2</h3><div class="wrap"><table><tr><th>#</th><th>Change</th><th>Why (drift record)</th><th>Where</th></tr>
+<tr><td>1</td><td>Scope is the whole 1.0 product (modules A to K and six packs), not the Run 1 slice S1 of 68 items</td><td>4.A 1.1 row 1, 1.2 rows 9 and 10</td><td>4, 11</td></tr>
+<tr><td>2</td><td>SAML, passkeys (as a second factor), the mobile app with offline sync, the own minimal PDF writer, the six packs, Module J and Module K are described as built, with the run that built them. v1 and v2 called them deferred or planned</td><td>4.A 1.1 rows 2 to 6; 1.2 rows 1 to 4, 8, 15</td><td>4, 7.11, 8</td></tr>
+<tr><td>3</td><td>Push is stated exactly: the model and settings are built, but no real sender ships (fake provider only)</td><td>RF19-15, RS19-8</td><td>9</td></tr>
+<tr><td>4</td><td>User types extended: sign-only accounts, external read (auditor) accounts with an expiry, BI readers, mobile devices, service accounts, the platform operator</td><td>4.A 1.2 row 12</td><td>3</td></tr>
+<tr><td>5</td><td>Permission matrix rebuilt from the database for all 43 areas, including sign, close, export, permits, signatures and pack areas</td><td>4.A 1.1 row 7</td><td>6</td></tr>
+<tr><td>6</td><td>New chapter 7: the security and tenant model as built, with every place where the code is weaker than an older document</td><td>RF19-2 to RF19-41, RS19-1 to RS19-27</td><td>7</td></tr>
+<tr><td>7</td><td>Deployment options added: installed (compose), hosted mode, Azure and AWS kits (dry run only)</td><td>4.A 1.2 row 17</td><td>10</td></tr>
+<tr><td>8</td><td>Traceability now counts the requirement register by command (987 entries) instead of a hand table; the old trace table of 68 S1 items is replaced</td><td>4.A 1.2 row 10</td><td>11</td></tr>
+<tr><td>9</td><td>The amendment table (AM-01 to AM-25) is replaced by the register: the 25 AM entries are all Resolved</td><td>4.A 1.2 row 18</td><td>11</td></tr>
+<tr><td>10</td><td>The run plan table is replaced by "what each run delivered"</td><td>4.A 1.2 row 9</td><td>4, 11</td></tr>
+<tr><td>11</td><td>Technology detail is not repeated here: each chapter links the Technical Architecture v3 chapter, the PDM v3, the Logical Data Model v3 or the Architecture Diagram v3</td><td>reuse, never fork</td><td>all</td></tr>
+</table></div>
+</section>
+<h2 id="shape">2. Product shape</h2>
+<div class="cards">
+<div class="card" style="background:#F1F0FB"><h3>A licensed, installed product</h3><p>The default is an installation run by the licensee: four services (database, API, Worker, web) and a tools container, started with Docker Compose (<code>deploy/compose.yaml</code>, T17). The licensee owns the server, the database, the backups and the keys. The product makes no outbound call that the licensee did not configure (<a href="../security/egress.md">egress.md</a>, <a href="Wrenchwell_Technical_Architecture_v3.html#s21">TA v3 ch. 21</a>).</p></div>
+<div class="card" style="background:#DCEAFB"><h3>Hosted mode from the same code</h3><p>Each organization record carries a deployment mode: <b>installed</b> or <b>hosted</b> (database CHECK, P7). Both seeded organizations of the run database are installed (P8). There is one code base and one database per installation. Support access by the operator into customer data (PLT-48, hosted only) is not built: default deny (chapter 12).</p></div>
+<div class="card" style="background:#DDF3E4"><h3>Cloud kits for Azure and AWS</h3><p>Run 18 added an Azure kit (Bicep, 10 modules plus main) and an AWS kit (Terraform, 16 files) (T17). Both were checked in a dry run only. No live deployment has been made; the live proof is owed (<a href="../install/kit-verification.md">kit-verification.md</a>).</p></div>
+<div class="card" style="background:#FFF0D1"><h3>English and US dollars only</h3><p>The organization's default language must be <code>en</code> and its default currency must be <code>USD</code>: the database refuses anything else (CHECK constraints, P7, L15). Money columns end in <code>_usd</code> (L14).</p></div>
+<div class="card" style="background:#ECECF3"><h3>Records and calculates; no accounting entries</h3><p>The product keeps maintenance records and calculates costs, stock values and compliance figures. It does not post journal entries and is not a ledger. Costing (moving average and a dated, approved cutover to FIFO) is described in <a href="Wrenchwell_Technical_Architecture_v3.html#s11">TA v3 ch. 11</a> and the <a href="Wrenchwell_Logical_Data_Model_v3.md">Logical Data Model v3</a>; the pack/FIFO scope ruling is still owed (RS19-15).</p></div>
+<div class="card" style="background:#FBDDDA"><h3>Many organizations, one installation</h3><p>An installation can hold several customer organizations. The organization is the tenant: every tenant-owned row carries <code>org_id</code>, and the database itself filters by it (chapter 7.1). Sites are the business units inside an organization; permissions are given per site (chapter 6).</p></div>
+</div>
+<p class="note">Product version. The code still says <code>0.2.0</code> (<code>backend/Directory.Build.props</code> and <code>release-record.json</code>) while the release documents say 1.0 (V28, RF19-6). This document describes the code that the release documents call 1.0.</p>
+<h2 id="who">3. Who uses it</h2>
+<p>Every kind of user below exists in the code. Counts come from the run database (two seeded organizations, P8). Technology of each sign-in is in <a href="Wrenchwell_Technical_Architecture_v3.html#s7">TA v3 ch. 7</a>.</p>
+<div class="wrap"><table><tr><th>User type</th><th>What they do</th><th>How they get in</th><th>Limits</th></tr>
+<tr><td><b>Staff with a baseline role</b>: Administrator, Supervisor/Approver, Planner/Scheduler, Technician, Storeroom, Read-only/Auditor, Requester, Operator and Driver</td><td>Run maintenance: requests, work orders, PM, assets, parts, records, reports</td><td>Password and second factor (TOTP or passkey), or company sign-in (SAML or OIDC)</td><td>Each organization gets these 8 baseline roles (T11; 16 rows for 2 organizations, P2). Permissions per area and per site (chapter 6)</td></tr>
+<tr><td><b>Requester (public)</b></td><td>Reports a problem without an account and follows it</td><td>Public form at <code>/r/&lt;link&gt;</code>, often from a QR label; status page <code>/r/status</code> by request code and the status token from the email (P22; PublicIntakeService.cs:525)</td><td>Sees only their own request and the comments marked visible. Uploads refused unless a malware scanner is configured (TA v3 ch. 14)</td></tr>
+<tr><td><b>Operator or driver</b></td><td>Scans equipment, records readings, runs checklists, reports problems</td><td>Badge and PIN on a shared device, or the mobile app</td><td>Narrow role: 7 permissions (P2). Badge limits per API copy (RF19-7)</td></tr>
+<tr><td><b>Mobile device user</b></td><td>Works offline in the field; syncs later</td><td>Mobile app sign-in, then a device-bound refresh token</td><td>Device can be revoked or wiped by an administrator (chapter 8)</td></tr>
+<tr><td><b>Sign-only account</b></td><td>A person outside the organization who signs one record type at one signature slot</td><td>Invited account of kind <code>sign_only</code></td><td>Record type and slot required by the database (P18). Expired by a Worker step</td></tr>
+<tr><td><b>External read account (auditor)</b></td><td>An outside auditor reads named records</td><td>Invited account of kind <code>external_read</code>; a second factor is required</td><td>View-only role, named sites, record types and a date range, mandatory expiry (at most 14 days by default rule, P19). Never deleted, only expired or deactivated (P18)</td></tr>
+<tr><td><b>BI reader</b></td><td>Reads the organization's data from a BI tool</td><td>Per-organization BI login role (database login)</td><td>Five BI views and 10 app tables, column by column (V32). Sees the whole organization, without site scope (RS19-12). No BI login exists in the run database (P24)</td></tr>
+<tr><td><b>Service account</b></td><td>An integration calls the API</td><td>API key <code>wwk_</code> (sandbox: <code>wws_</code>) in a header</td><td>Only on the 771 operations marked key-allowed (T1). Keys expire (365-day default rule, P19). A service account can never sign</td></tr>
+<tr><td><b>Platform operator</b></td><td>Runs the installation: tenant registry, sandboxes, health</td><td>Separate operator console at <code>/operator</code> with its own accounts and second factor (P23)</td><td>Platform data only. No access to customer data (PLT-48 not built: default deny)</td></tr>
+</table></div>
+<h2 id="cap">4. Capability map for 1.0</h2>
+<p>All modules and packs below are built. "Delivered in" is the <code>phase</code> field of the requirement entries (entry counts per run in brackets, P29). "Entries" counts the requirement entries of the family by status (P26). Closed means built and closed by a close-out PR; Resolved means built and waiting for the Resolved-to-Closed close-out PR (chapter 11). Module I (AI features) has no entries in the register and is not built (P37).</p>
+<div class="wrap"><table><tr><th>Module</th><th>Name</th><th>What it does (business terms)</th><th>Delivered in</th><th>Entries</th><th>Status</th></tr>
+<tr><td><b>A</b></td><td>Work requests and work orders</td><td>Public and staff requests, triage, conversion, work orders, steps, closeout, verification, return to service, addenda, readable records</td><td>Run 3 (62), Run 4 (3), Run 5 (2), Run 8 (3)</td><td>70: 66 Closed, 3 Resolved, 1 Withdrawn</td><td><span class="chip ok">built</span></td></tr>
+<tr><td><b>B</b></td><td>Preventive maintenance and scheduling</td><td>PM schedules by time and meter, change control, generation, planning board, freeze, deadline clocks</td><td>Run 4 (33), Run 5 (2)</td><td>35: 35 Closed</td><td><span class="chip ok">built</span></td></tr>
+<tr><td><b>C</b></td><td>Assets and locations</td><td>Location and equipment trees, asset identity, criticality, safety-critical flag, status history, retire never delete, transfer, documents, meters, CSV import</td><td>Run 1 (24), Run 2 (1), Run 5 (1)</td><td>26: 26 Closed</td><td><span class="chip ok">built</span></td></tr>
+<tr><td><b>D</b></td><td>Parts, inventory and purchasing</td><td>Parts, stock by bin, counts, issues, receipts, purchase orders, moving average and a dated FIFO cutover, light vendor invoices (Run 16)</td><td>Run 2 (1), Run 5 (24), Run 16 (9)</td><td>34: 25 Closed, 9 Resolved</td><td><span class="chip ok">built</span></td></tr>
+<tr><td><b>E</b></td><td>Mobile and offline</td><td>Native app, offline queue, sync with conflicts and quarantine, device registry, badge sign-in, offline signing grant</td><td>Run 3 (7), Run 8 (59)</td><td>66: 7 Closed, 53 Resolved, 6 Deferred</td><td><span class="chip ok">built</span></td></tr>
+<tr><td><b>G</b></td><td>Reporting and KPIs</td><td>Report catalog, KPI library with definitions and snapshots, dashboards, scheduled reports, record packets, BI views</td><td>Run 6 (24)</td><td>24: 24 Closed</td><td><span class="chip ok">built</span></td></tr>
+<tr><td><b>H</b></td><td>Platform</td><td>Organizations, sites, users, roles, audit chain, retention and legal hold, notifications, export, operator console, sandboxes, API keys</td><td>Run 1 (43), Run 4 (7), Run 6 (5), Run 8 (4)</td><td>59: 54 Closed, 4 Resolved, 1 Open</td><td><span class="chip ok">built</span></td></tr>
+<tr><td><b>J</b></td><td>Collaboration and automation</td><td>Comments and mentions (WOM-57 to 60, 64), automation rules (PLT-55 to 61), projects (WOM-61 to 63), check-in and check-out (AST-30, INV-29). All Closed except PLT-56 (Open, P35)</td><td>Run 2 (AST-30, INV-29), Run 3 (comments), Run 4 (automation, projects), Run 5 (WOM-62)</td><td>17 rows inside the WOM, PLT, AST and INV families (P35)</td><td><span class="chip ok">built</span></td></tr>
+<tr><td><b>K</b></td><td>Pack enablement (core hooks)</td><td>Clocks, registered calculations, pack-defined record types, signatures and slots, holds, permits, coupling, expiring accounts, switch-off rules; amendments AM-01 to AM-25</td><td>Run 3 and 9 (4), Run 9 (74)</td><td>78: 78 Resolved</td><td><span class="chip ok">built</span></td></tr>
+</table></div>
+<h3>The six packs</h3><div class="wrap"><table><tr><th>Pack code</th><th>Pack</th><th>What it adds (as content)</th><th>Delivered in</th><th>Entries</th><th>Status</th></tr>
+<tr><td><code>safety</code></td><td>Safety</td><td>Five content files: energy control (procedures, periodic inspection, clock), permits (confined-space entry and two hot work permit templates, issuer and fire watch roles), equipment (powered trucks, overhead cranes), incidents and near misses, PPE hazard assessment and training</td><td>Run 12</td><td>67: 59 Resolved, 8 Deferred</td><td><span class="chip ok">built</span> <span class="chip warn">some rows deferred</span></td></tr>
+<tr><td><code>fleet</code></td><td>Fleet</td><td>Vehicle class and attributes, driver inspection report (DVIR), periodic and state program inspections, out-of-service orders and roadside records, PMs, role templates</td><td>Run 13</td><td>50: 50 Resolved</td><td><span class="chip ok">built</span></td></tr>
+<tr><td><code>healthcare</code></td><td>Healthcare facilities</td><td>Life-safety flag and class group, empty test templates for the licensee to fill, code edition, waiver, emergency supply and outside-party test records, reports</td><td>Run 13b</td><td>43: 43 Resolved</td><td><span class="chip ok">built</span></td></tr>
+<tr><td><code>hvac_refrigerant</code></td><td>HVAC and refrigerant</td><td>Refrigerant appliance class with dated attributes, transaction record, advisory parameters, deadline clock, retrofit record, cylinders, role templates, reports</td><td>Run 14</td><td>69: 69 Resolved</td><td><span class="chip ok">built</span></td></tr>
+<tr><td><code>food</code></td><td>Food</td><td>Applicability notice, food-contact values, hygiene, lubricant, clean-and-release and sanitation prompt lists, part checks, food instrument calibration</td><td>Run 15 and 16</td><td>58: 45 Resolved, 13 Deferred</td><td><span class="chip ok">built</span> <span class="chip warn">some rows deferred</span></td></tr>
+<tr><td><code>regulated_records</code></td><td>Regulated records</td><td>Part 11 style behaviour switched on per site: placeholder signing statement, signature level suggestions (advice, never applied by the pack), signature meanings, identity verification methods, visibility rules</td><td>Run 15 and 16</td><td>58: 52 Resolved, 6 Deferred</td><td><span class="chip ok">built</span> <span class="chip warn">some rows deferred</span></td></tr>
+</table></div>
+<p class="small">Other families in the register: FX fix and follow-on entries of Runs 13 to 18 (169: 153 Resolved, 3 Open, 12 Carried, 1 Accepted); CO carry-overs of Runs 3 to 7; C, L carry-overs and rulings of Run 2; REL, FR, ONB release hardening of Run 7; E one Run 3 entry (P26, P29). The Run 17 entries (1.0 acceptance) and the Run 18 entries (cloud kit) are all FX entries.</p>
+<p>Where each module lives in the code: <a href="Wrenchwell_Technical_Architecture_v3.html#s5">TA v3 ch. 5</a> (29 module projects, V14). Where each pack's code lives: <a href="Wrenchwell_Technical_Architecture_v3.html#s11">TA v3 ch. 11</a>. Picture: <a href="Wrenchwell_Architecture_Diagram_v3.html#d1">Architecture Diagram v3, diagram 1</a>.</p>
+<h2 id="packs">5. Packs as content</h2>
+<p><b>Principle: a pack adds data, the core does the work.</b> A pack is a versioned file of content. The core reads it and applies it. The picture is <a href="Wrenchwell_Architecture_Diagram_v3.html#d4">Architecture Diagram v3, diagram 4</a>.</p>
+<h3>What a pack registers</h3>
+<p><b>Structure only.</b> Each shipped pack file describes itself as "structure only" (P16): it brings record types, templates, lists, roles and empty fields. It does not bring standard values from a regulation; where a figure is shipped it is labelled unverified until a person checks it (human checks HC1 to HC12, chapter 12).</p>
+<p>The shipped pack files use 42 kinds of content (P16). The main ones: record types and their layouts, retention policies, clock templates (deadlines), rule sets and calculation parameters with test vectors, checklist and PM templates, permit templates, signature meanings and signature slot rules, role templates, qualification and certification requirements, notification types, report definitions and dashboard tiles, notices (applicability text), asset classes, flags and custom fields, review task templates, visibility rules. The pack declares its content version; the loader keys on <code>content.version</code> (RF19-27).</p>
+<h3>What ships</h3>
+<p>Six folders, ten files, in <code>backend/src/Wrenchwell.Packs.Content</code>: fleet, food, healthcare, hvac_refrigerant, regulated_records and safety (five files: energy control, equipment, incidents, permits, PPE) (P15). The platform pack list has 21 codes, including <code>core</code> and <code>test_pack</code> (L52). In the run database 12 of them have a loaded content version: <code>fleet</code>, <code>food</code>, <code>healthcare</code>, <code>hvac_refrigerant</code>, <code>regulated_records</code>, <code>safety</code>, <code>safety_energy_control</code>, <code>safety_equipment</code>, <code>safety_incidents</code>, <code>safety_permits</code>, <code>safety_ppe</code>, <code>test_pack</code> (P14). The other 9 (<code>core</code>, <code>safety_confined_space</code>, <code>safety_construction_tagging</code>, <code>safety_electrical_tagging</code>, <code>safety_hazcom</code>, <code>safety_hot_work</code>, <code>safety_overhead_cranes</code>, <code>safety_powered_trucks</code>, <code>safety_process_safety</code>) have no content version of their own.</p>
+<h3>Loading and signing</h3>
+<ul>
+<li><b>Shipped packs load unsigned</b> from the folder that ships with the product (<code>load-packs</code>); tripwires on the content still apply (T21).</li>
+<li><b>An imported pack must be signed.</b> <code>import-pack &lt;file&gt; &lt;signature&gt;</code> checks a detached signature, in installed mode only (T21).</li>
+<li>Loading is one transaction, and is idempotent by pack, version and SHA-256 of the bytes. The same version with other bytes is refused (<code>pack_content_changed_in_place</code>) (T21).</li>
+</ul>
+<h3>Switching a pack on and off</h3>
+<ul>
+<li>A pack is switched on or off per organization, with an override per site (<code>Modules.Config/PackSwitchService.cs</code>). Each change needs a reason and is dated: the old switch row is closed, a new one is added, and the change is audited.</li>
+<li>Switching <b>on</b> is never blocked by open items; it is refused until every applicability notice in force that needs confirmation is confirmed at its current version (PackSwitchService.cs:70-81).</li>
+<li>Switching <b>off</b> is refused (409 <code>pack_switch_blocked</code>) at each site where items under the pack are still open. Eight blockers check this (P17): open permits, open regulated clocks, pending required signatures, pending regulated signature levels, open holds, open regulated records, open review tasks, and open signing locks or pending credential requests. An organization switch-off checks every site that inherits the organization setting.</li>
+<li>Items at sites the caller cannot see are counted, never listed. The refusal itself is audited.</li>
+<li>Switching off hides content. It never deletes records.</li>
+</ul>
+<h2 id="roles">6. Roles and permissions</h2>
+<p><b>Catalog.</b> 310 permissions in 43 areas; 148 are marked sensitive (T10, re-run P1). A permission is <i>area.action</i>. A person holds it through a role, at named sites. A role held at one site grants nothing at another. Technical detail: <a href="Wrenchwell_Technical_Architecture_v3.html#s8">TA v3 ch. 8</a>.</p>
+<p><b>Baseline roles.</b> Every organization gets eight (T11). Permissions held in the run database, organization <i>acme</i> (both organizations are the same, P2): Administrator 301, Operator and Driver 7, Planner/Scheduler 76, Read-only/Auditor 52, Requester 6, Storeroom 20, Supervisor/Approver 86, Technician 33.</p>
+<p><b>Not held by any baseline role</b> (9 permissions, P3): <code>pack_records.approve</code>, <code>permits.administer</code>, <code>permits.templates</code>, <code>refrigerant.accept_history</code>, <code>refrigerant.approve_migration</code>, <code>refrigerant.decide_start</code>, <code>refrigerant.release_schedule</code>, <code>refrigerant.sign</code>, <code>retention.acknowledge_floor</code>. Pack role templates give seven of them (P6): <code>pack_records.approve</code>, <code>permits.templates</code> and <code>retention.acknowledge_floor</code> (safety coordinator), <code>refrigerant.approve_migration</code> and <code>refrigerant.decide_start</code> (refrigerant coordinator), <code>refrigerant.sign</code> (authorized company official), <code>refrigerant.accept_history</code> (refrigerant history approver). <code>permits.administer</code> and <code>refrigerant.release_schedule</code> come only through a custom role. The shipped packs hold 23 role templates (P6). In the run database no role holds any of the nine (P5).</p>
+<p>Legend: <b>V</b> view, <b>C</b> create, <b>E</b> edit, <b>A</b> approve, <b>S</b> sign, <b>L</b> close, <b>X</b> export, <b>M</b> administer; other actions are written out. A dash means no permission in the area. "Perms" is the number of permissions in the area and how many are sensitive.</p>
+<div class="wrap"><table><tr><th>Area</th><th>Perms (sensitive)</th><th>Actions in the catalog</th><th>Administrator</th><th>Supervisor/Approver</th><th>Planner/Scheduler</th><th>Technician</th><th>Storeroom</th><th>Operator and Driver</th><th>Requester</th><th>Read-only/Auditor</th></tr>
+<tr><td><b>asset classes</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">V</span></td><td><span class="small">V C E X</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>assets</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">V E</span></td><td><span class="small">V C E X</span></td><td><span class="small">V C</span></td><td><span class="small">V</span></td><td><span class="small">V</span></td><td><span class="small">V</span></td><td><span class="small">V X</span></td></tr>
+<tr><td><b>audit</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V X</span></td></tr>
+<tr><td><b>automation</b></td><td>5 (2)</td><td>V C E M enable</td><td><span class="small">V C E M enable</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>calculations</b></td><td>5 (2)</td><td>V C E A M</td><td><span class="small">V C E A M</span></td><td><span class="small">V C</span></td><td><span class="small">-</span></td><td><span class="small">V C</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>checklists</b></td><td>6 (2)</td><td>V C E A M execute</td><td><span class="small">V C E A M execute</span></td><td><span class="small">V C E A execute</span></td><td><span class="small">V C E</span></td><td><span class="small">V execute</span></td><td><span class="small">-</span></td><td><span class="small">execute</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>clocks</b></td><td>2 (1)</td><td>V M</td><td><span class="small">V M</span></td><td><span class="small">V</span></td><td><span class="small">V</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>comments</b></td><td>5 (1)</td><td>V C E M view internal</td><td><span class="small">V C E M view internal</span></td><td><span class="small">V C E M view internal</span></td><td><span class="small">V C E view internal</span></td><td><span class="small">V C E view internal</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td><td><span class="small">V C</span></td><td><span class="small">V view internal</span></td></tr>
+<tr><td><b>configuration</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>custody</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">V C E M</span></td><td><span class="small">V C E</span></td><td><span class="small">V C</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>data quality</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">V</span></td><td><span class="small">V C E X</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>delegations</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>devices</b></td><td>2 (1)</td><td>V M</td><td><span class="small">V M</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td></tr>
+<tr><td><b>documents</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">V</span></td><td><span class="small">V C E X</span></td><td><span class="small">V</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>fleet</b></td><td>5 (2)</td><td>V C E A M</td><td><span class="small">V C E A M</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>food</b></td><td>3 (0)</td><td>V C reclassify</td><td><span class="small">V C reclassify</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>healthcare</b></td><td>8 (5)</td><td>V C E A S X M verify remote</td><td><span class="small">V C E A S X M verify remote</span></td><td><span class="small">V C E</span></td><td><span class="small">-</span></td><td><span class="small">V C</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>imports</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">V</span></td><td><span class="small">V C E X</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>inventory</b></td><td>12 (4)</td><td>V C E X M adjust count import issue override receive transfer</td><td><span class="small">V C E X M adjust count import issue override receive transfer</span></td><td><span class="small">V E count override</span></td><td><span class="small">V</span></td><td><span class="small">V</span></td><td><span class="small">V C E X adjust count import issue receive transfer</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V X</span></td></tr>
+<tr><td><b>labels</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">V</span></td><td><span class="small">V C E X</span></td><td><span class="small">V</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>locations</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">V</span></td><td><span class="small">V C E X</span></td><td><span class="small">V</span></td><td><span class="small">V</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td><td><span class="small">V X</span></td></tr>
+<tr><td><b>meters</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">V</span></td><td><span class="small">V C E X</span></td><td><span class="small">V C</span></td><td><span class="small">-</span></td><td><span class="small">V C</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>notifications</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>organization</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>pack records</b></td><td>6 (3)</td><td>V C E A S M</td><td><span class="small">V C E S M</span></td><td><span class="small">V</span></td><td><span class="small">V</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>permits</b></td><td>2 (2)</td><td>M templates</td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td></tr>
+<tr><td><b>projects</b></td><td>4 (1)</td><td>V C E M</td><td><span class="small">V C E M</span></td><td><span class="small">V C E M</span></td><td><span class="small">V C E</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>purchasing</b></td><td>9 (3)</td><td>V C E A X M import order receive</td><td><span class="small">V C E A X M import order receive</span></td><td><span class="small">V A</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V C E order receive</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V X</span></td></tr>
+<tr><td><b>qualifications</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">V</span></td><td><span class="small">V</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>records</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V X</span></td></tr>
+<tr><td><b>refrigerant</b></td><td>13 (9)</td><td>V C E A S X M accept history approve migration correct decide start import release schedule</td><td><span class="small">V C E A X M correct import</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V C</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>reports</b></td><td>6 (3)</td><td>V C E A X M</td><td><span class="small">V C E A X M</span></td><td><span class="small">V C X</span></td><td><span class="small">V C</span></td><td><span class="small">V</span></td><td><span class="small">V</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V X</span></td></tr>
+<tr><td><b>requests</b></td><td>7 (2)</td><td>V C E X M spam triage</td><td><span class="small">V C E X M spam triage</span></td><td><span class="small">V C E X M spam triage</span></td><td><span class="small">V C E triage</span></td><td><span class="small">V C</span></td><td><span class="small">-</span></td><td><span class="small">V C</span></td><td><span class="small">V C</span></td><td><span class="small">V X</span></td></tr>
+<tr><td><b>retention</b></td><td>1 (1)</td><td>acknowledge floor</td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td></tr>
+<tr><td><b>reviews</b></td><td>4 (2)</td><td>V C A M</td><td><span class="small">V C A M</span></td><td><span class="small">V C A</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>roles</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>scheduling</b></td><td>11 (5)</td><td>V C E A X M availability freeze generate move suspend</td><td><span class="small">V C E A X M availability freeze generate move suspend</span></td><td><span class="small">V C E A X availability freeze generate move suspend</span></td><td><span class="small">V C E availability generate move</span></td><td><span class="small">V</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V X</span></td></tr>
+<tr><td><b>service accounts</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>sites</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">V</span></td><td><span class="small">V</span></td><td><span class="small">V</span></td><td><span class="small">V</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>teams</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">V</span></td><td><span class="small">V</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>transfers</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">V C A</span></td><td><span class="small">V C E X</span></td><td><span class="small">V</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>users</b></td><td>8 (4)</td><td>V C E A S L X M</td><td><span class="small">V C E A S L X M</span></td><td><span class="small">V</span></td><td><span class="small">V</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V</span></td></tr>
+<tr><td><b>work orders</b></td><td>18 (9)</td><td>V C E A S L X M assign correct execute import override pick reopen verify verify remote view costs</td><td><span class="small">V C E A S L X M assign correct execute import override pick reopen verify verify remote view costs</span></td><td><span class="small">V C E A S L X assign correct execute override pick reopen verify verify remote view costs</span></td><td><span class="small">V C E L X assign correct view costs</span></td><td><span class="small">V C S execute pick</span></td><td><span class="small">V</span></td><td><span class="small">-</span></td><td><span class="small">-</span></td><td><span class="small">V X view costs</span></td></tr>
+</table></div>
+<p class="small">Source: P1 (catalog per area) and P4 (role permissions per area). Areas with only a few actions (for example <code>permits</code>: administer, templates; <code>retention</code>: acknowledge floor) are pack areas or special switches: the everyday permit work (issue, sign, close) is done under <code>work_orders</code> permissions and the permit's own roles.</p>
+<h3>Separation of duty and protection rules (as built)</h3>
+<div class="wrap"><table><tr><th>Rule</th><th>What the code does</th><th>Where to read more</th></tr>
+<tr><td><b>Only a person signs</b></td><td>A service account, import, automation rule, job or AI can never sign. The two signature stores carry a database CHECK for a person (<code>person</code> in one, <code>human</code> in the other: two words for one rule, RF19-18) (L18)</td><td><a href="Wrenchwell_Technical_Architecture_v3.html#s8">TA v3 ch. 8</a></td></tr>
+<tr><td><b>Signer not in a set</b></td><td>Signature slot rules (pack content) name the signer role, the minimum number of signers and excluded sets: a signer in an excluded set is refused (PEN-26, <code>excluded_sets</code> on the slot rule, P41)</td><td><a href="Wrenchwell_Technical_Architecture_v3.html#s8">TA v3 ch. 8</a>, chapter 5</td></tr>
+<tr><td><b>Signed time from the database clock</b></td><td>A signature whose time is more than 120 seconds from the database clock is refused (P20). It cannot be back-dated or post-dated by the app</td><td><a href="Wrenchwell_PDM_v3.html#controls">PDM v3 section 8</a></td></tr>
+<tr><td><b>Signing locks</b></td><td>An open signing lock on a person refuses every signing ceremony first; administered at <code>/signing-locks</code></td><td><a href="Wrenchwell_Technical_Architecture_v3.html#s8">TA v3 ch. 8</a></td></tr>
+<tr><td><b>Step-up at signing</b></td><td>Password, badge PIN or authenticator code, depending on the level and the device. A wrong credential is audited and counted, then the person waits; the account is never locked (a badge may be locked when its PIN fails, BadgePinCheck.cs:59-64)</td><td><a href="Wrenchwell_Technical_Architecture_v3.html#s8">TA v3 ch. 8</a></td></tr>
+<tr><td><b>No self-grant, grant ceiling</b></td><td>A person can grant only what they hold, at the sites where they hold it, and needs <code>users.administer</code></td><td><a href="Wrenchwell_Technical_Architecture_v3.html#s8">TA v3 ch. 8</a></td></tr>
+<tr><td><b>Last administrator</b></td><td>The last administrator of an organization cannot be removed or lose the role (checked in the role, user and team services, P42). Operator accounts have a separate break-glass unlock (Tools verb)</td><td><a href="Wrenchwell_Technical_Architecture_v3.html#s18">TA v3 ch. 18</a></td></tr>
+<tr><td><b>Auditor is read-only</b></td><td>The Read-only/Auditor baseline role holds only the view, view_costs, view_internal and export actions (P4)</td><td>matrix above</td></tr>
+<tr><td><b>External auditor expires</b></td><td>An external read account has a mandatory expiry; access ends at the end of the expiry date even before the expiry job runs; an extension is an audited administrator action</td><td><a href="Wrenchwell_Technical_Architecture_v3.html#s7">TA v3 ch. 7</a></td></tr>
+<tr><td><b>Operator is not a customer administrator</b></td><td>The operator console uses its own accounts and database role. Support access into customer data (PLT-48) is not built: default deny. The app role still holds write grants on the dormant support grant table (RF19-13, RS19-7)</td><td>chapter 7.3</td></tr>
+<tr><td><b>Nothing deleted inside retention</b></td><td>Deletes of governed records are refused by the database unless an approved purge names them (chapter 7.6)</td><td><a href="Wrenchwell_Technical_Architecture_v3.html#s10">TA v3 ch. 10</a></td></tr>
+<tr><td><b>Badge sign-in exception</b></td><td>Operator and driver sign in by badge and PIN instead of a second factor; the role is narrow (P2) and a badge can be revoked at once</td><td><a href="Wrenchwell_Technical_Architecture_v3.html#s7">TA v3 ch. 7</a></td></tr>
+</table></div>
+<h2 id="sec">7. Security and tenant model</h2>
+<p>This chapter states what the product guarantees and how, in business terms. It is exact where it matters. Tables, triggers and grants are in the <a href="Wrenchwell_PDM_v3.html">PDM v3</a>; the technical chapters are <a href="Wrenchwell_Technical_Architecture_v3.html#s6">TA v3 ch. 6</a> to <a href="Wrenchwell_Technical_Architecture_v3.html#s10">TA v3 ch. 10</a>. The picture is <a href="Wrenchwell_Architecture_Diagram_v3.html#d3">Architecture Diagram v3, diagram 3</a>. Every place where the code is weaker than an older document carries its RF19 or RS19 id.</p>
+<h3 id="sec-tenant">7.1 The organization is the tenant</h3>
+<ul>
+<li>Every tenant-owned row carries an <code>org_id</code> (not null on 318 tables; optional only on the four dual-scope default tables and the operator restore register <code>platform.backup_restore_record</code>). The database itself filters rows by the organization of the session: row-level security is enabled <b>and forced</b> on 323 tables (V10, L40, re-run P9). Forced means the rule also binds the owner of the tables. The count is of base tables; the 7 partitions of the audit event table are forced too (330 relations in all, V8).</li>
+<li>No table that has an <code>org_id</code> is left unforced (L40). The tables without <code>org_id</code> are a closed list of platform and rule tables (<a href="Wrenchwell_PDM_v3.html#noorg">PDM v3 section 12</a>).</li>
+<li>Some rule tables are dual-scope: a row with no organization is a platform or pack default; a row with an organization is that organization's own (L42).</li>
+<li><b>Sandbox organizations.</b> An organization is <code>production</code> or <code>sandbox</code>; a sandbox points to its parent and can be reset (L36). Sandbox API keys start <code>wws_</code>. The run database has no sandbox (P8).</li>
+</ul>
+<h3 id="sec-roles">7.2 Four database roles</h3>
+<p>Older documents said three roles. The code has four (RS19-12), and none of them is SUPERUSER or BYPASSRLS, or can create roles or databases (V12, re-run P10):</p>
+<div class="wrap"><table><tr><th>Role</th><th>Purpose</th><th>Can log in</th></tr>
+<tr><td><code>ww_owner</code></td><td>Owns the schema; applies migrations and loads packs</td><td>yes</td></tr>
+<tr><td><code>ww_app</code></td><td>The API and Worker: all normal work, inside row-level security</td><td>yes</td></tr>
+<tr><td><code>ww_operator</code></td><td>The operator console: platform tables only</td><td>yes</td></tr>
+<tr><td><code>ww_reporting</code></td><td>Group role for BI; per-organization BI login roles are its members</td><td>no</td></tr>
+</table></div>
+<p>The app role also reads 12 platform tables and writes three (RS19-7, <a href="Wrenchwell_PDM_v3.html#grants">PDM v3 section 6</a>).</p>
+<h3 id="sec-definer">7.3 Functions that run with the owner's rights</h3>
+<p>16 SECURITY DEFINER functions exist (V29, re-run P11). Older documents said one or none (RS19-11). Six owner policies serve them without the tenant filter: SELECT on intake links, work requests and request contacts for the public token resolvers, SELECT on KPI definitions limited to the organizations of registered BI logins, ALL on the BI login registry, and SELECT of restore rows in the backup register (RF19-32, RS19-26). They do narrow jobs that need to cross the tenant filter on purpose: resolve a public intake link, a request confirmation, a status lookup or a resend to its organization; purge mobile tokens, sync runs and state, push registrations and the request family; apply stock balances; resolve the BI organization; read upgrade and restore facts. List: <code>app.purge_mobile_refresh_tokens</code>, <code>app.purge_mobile_sync_runs</code>, <code>app.purge_mobile_sync_state</code>, <code>app.purge_push_registrations</code>, <code>app.tg_stock_balance_apply</code>, <code>platform.latest_restore_at</code>, <code>platform.migration_ids</code>, <code>platform.org_identifier_hash_key</code>, <code>platform.resolve_intake_link</code>, <code>platform.resolve_request_confirm_token</code>, <code>platform.resolve_request_resend</code>, <code>platform.resolve_request_status</code>, <code>platform.upgrade_facts</code>, <code>reporting.bi_kpi_cost_free_for</code>, <code>reporting.bi_org_for_role</code>, <code>rules.purge_request_family</code>. No defect is claimed; the ruling asks Owner to confirm each is intended (RS19-11). Detail: <a href="Wrenchwell_PDM_v3.html#definers">PDM v3 section 7</a>.</p>
+<h3 id="sec-operator">7.4 The operator realm is separate</h3>
+<p>Operator accounts, sessions, second factors, recovery codes and the operator action log are platform tables (seven <code>platform.operator*</code> tables, P23). The operator signs in at <code>/operator</code> with a separate cookie and its own TOTP. The operator console runs inside the API host (no separate host). The operator sees the tenant registry, health, usage and sandboxes, not customer records. Support access (PLT-48) is not built; the app role still holds INSERT and UPDATE on <code>platform.support_grant</code>, which no code writes (RF19-13, RS19-7).</p>
+<h3 id="sec-audit">7.5 Audit chain</h3>
+<ul>
+<li>Every audited change is appended to the organization's audit trail in the same transaction. Each event carries the hash of the event before it, so the trail is a hash chain. The app role can insert and read audit events; it cannot update or delete them (L46).</li>
+<li><b>The chain head is advanced by the app.</b> The app role holds column UPDATE on the chain head (last sequence, last hash). No database rule refuses a decrease or a hash that does not match the newest event (RF19-3). Conservative statement: <i>the chain head is updated by the app role on append; tampering is detected by seals and audit-verify, not prevented by a database rule</i> (RS19-2).</li>
+<li>A nightly step seals closed days and verifies the chain; <code>audit-verify</code> runs the same check on demand. A break fails the job and names the sequence number. External anchoring of the chain is not built.</li>
+<li>Event time comes from the host clock; a Worker step compares the host clock with the database clock.</li>
+</ul>
+<p>Detail: <a href="Wrenchwell_Technical_Architecture_v3.html#s9">TA v3 ch. 9</a>, <a href="Wrenchwell_PDM_v3.html#audit">PDM v3 section 9</a>, <a href="../security/audit-chain.md">audit-chain.md</a>.</p>
+<h3 id="sec-retention">7.6 Retention and legal hold</h3>
+<ul>
+<li>286 record types are registered, and all 286 are retention-governed (L20, re-run P13).</li>
+<li><b>Seeded defaults.</b> 61 default retention policies ship with no organization: 8 platform defaults and 53 pack defaults (V30, L25, re-run P12). Run 1 decision D32 said periods are not the build's to choose; the ruling asks whether the seeded defaults are wanted (RS19-13).</li>
+<li><b>Delete guard.</b> A delete of a governed record is refused by the database unless the record type supports purge, a purge record under an approved purge policy for that record type is in the transaction context, the row's retention stamp (which identifies the row; the purge record does not name it) says eligible, and no legal hold is open (V43). The app role can delete on 46 tables: 31 are guarded this way, 14 are working tables deletable by design (sessions, preferences, outbox and the like), and one can never be deleted (V31, L44).</li>
+<li><b>Document revisions are never deleted</b>, even after their retention period: a second database rule refuses every delete, so the approved-purge path for that record type cannot run (RF19-28, RS19-22).</li>
+<li><b>A legal hold covers only the held row.</b> A hold on an asset or a user stops deletion of that asset or user row only, not of the records that belong to it; to protect records, hold each record or a record-type range (carried since Run 17 as S17-5, F1940; RF19-30, RS19-24). For a record-type range the database ignores the dates and holds the whole type, which is stricter than the service (RF19-34). Releasing a hold is an audited action.</li>
+<li>Report deliveries and webhook rows are not purge-supported on the head, so they are kept until a purge is enabled (the Run 6 periods of 400, 90 and 400 days are not in force: RF19-31, RS19-25).</li>
+<li>Working data (mobile tokens, sync runs, push registrations, request family) is purged by owner-rights functions (chapter 7.3).</li>
+</ul>
+<p>Detail: <a href="Wrenchwell_Technical_Architecture_v3.html#s10">TA v3 ch. 10</a>, <a href="Wrenchwell_PDM_v3.html#retention">PDM v3 section 10</a>, <a href="Wrenchwell_Logical_Data_Model_v3.md">LDM v3 sections 4 and 5</a>.</p>
+<h3 id="sec-export">7.7 Export</h3>
+<ul>
+<li><b>Tenant export</b>: all data of one organization, as a queued job or the <code>tenant-export</code> tool. Secret tables and token columns are left out. Re-import needs a superuser, so not on managed PostgreSQL (F1972).</li>
+<li><b>Record packet</b>: a record set with a cover sheet, for an inspector.</li>
+<li><b>Protected download (<code>.wwenc</code>)</b>: encrypted at download time with a key or passphrase that is never stored, with a message authentication code over the manifest (not a legal signature). <b>The offline decrypt procedure is owed</b>: the code names <code>docs/security/export-protection.md</code>, which does not exist; until it is written the format is described only in the code (RF19-2, RS19-1).</li>
+<li><b>Export manifest.</b> Each export records scope, requester, row counts and file hashes. <b>The manifest is not frozen after completion</b>: the app role can still update it (RF19-4, RS19-3).</li>
+</ul>
+<p>Detail: <a href="Wrenchwell_Technical_Architecture_v3.html#s13">TA v3 ch. 13</a>.</p>
+<h3 id="sec-sign">7.8 Signatures</h3>
+<ul>
+<li>Two signature stores (RS19-17, L18): one for work-order subjects (six: work order, step, inspection record, closeout, approval, addendum) and one for pack and records subjects (five: pack record, certification, permit, document revision, pack record addendum).</li>
+<li>Two levels: <b>simple</b> (confirm on a personal device; password or PIN on a shared device) and <b>Part 11 style</b> (password and authenticator code at each signing). The pack and organization settings choose the level per record type.</li>
+<li>Printed name and meaning are kept as written. A hash of the signed content makes "changed after signing" detectable. A signature row is frozen except its state; superseded is final (L19).</li>
+<li>Signed time: database clock, 120 seconds tolerance (P20). Every signature is re-verified each night after the audit chain.</li>
+<li>Offline Part 11 style signing (REC-56) and biometric signatures (REC-23) are deferred.</li>
+</ul>
+<h3 id="sec-identity">7.9 Identity</h3>
+<div class="wrap"><table><tr><th>Credential</th><th>As built</th><th>Note</th></tr>
+<tr><td>Password</td><td>Hashed with the ASP.NET Core password hasher (PBKDF2); failed-attempt counter and lockout in the database</td><td>Argon2id not adopted (only the PasswordHasher of ASP.NET Core Identity is used: RS19-14)</td></tr>
+<tr><td>TOTP second factor</td><td>Own RFC 6238 code. A code is accepted once per time step: the step is claimed in one database statement, so two API copies never both accept it (Run 18 FX18-5)</td><td>Operator console: the step is claimed before the session is issued; a failed issue makes the same code wait up to 30 s (known-issues.md)</td></tr>
+<tr><td>Passkeys</td><td>WebAuthn as a <b>second factor</b> (not a password replacement); no metadata service, no outbound call</td><td>v1 and v2 said "should follow" (RS19-14)</td></tr>
+<tr><td>SAML 2.0</td><td>Service-provider initiated; identity-provider metadata pasted, never fetched; replay table</td><td>v1 and v2 said deferred (RS19-14)</td></tr>
+<tr><td>OpenID Connect</td><td>Authorization code with PKCE; endpoints configured per organization; calls only the configured token endpoint and keys</td><td>Depends on the public base URL setting (known-issues.md)</td></tr>
+<tr><td>API keys</td><td><code>wwk_PREFIX.ORG.SECRET</code>; sandbox <code>wws_</code>; the secret is 256 random bits and stored only as a hash; only on key-allowed operations</td><td>No <code>/auth/token</code> route (RS19-14)</td></tr>
+<tr><td>Mobile tokens</td><td>Short bearer token in memory and a device-bound refresh token that rotates; a reused old refresh token is detected; a 10-second grace answers once from an encrypted response that is cleared once read</td><td>RS19-18</td></tr>
+<tr><td>Badge and PIN</td><td>Shared-device sign-in; durable per-badge lockout in the database</td><td>Request and attempt windows are per API copy and are not divided by the cloud kits (RF19-7, RS19-5)</td></tr>
+<tr><td>External accounts</td><td>Sign-only and external read accounts; an external read account needs a second factor (code rule)</td><td>Expiry rules in chapter 3</td></tr>
+<tr><td>Invitation and reset links</td><td>Token in the request body; the older token-in-path routes are deprecated, Sunset 2027-05-01, answer 410 after it</td><td>Two different Deprecation instants are sent (RF19-16, RS19-9)</td></tr>
+</table></div>
+<p>Detail: <a href="Wrenchwell_Technical_Architecture_v3.html#s7">TA v3 ch. 7</a>, <a href="../security/authentication-and-mfa.md">authentication-and-mfa.md</a>.</p>
+<h3 id="sec-intake">7.10 Intake link QR: one-time token</h3>
+<p>A public request link is a secret token. When an administrator creates or rotates a link, the token is sealed with the installation's key ring and kept for 10 minutes (database clock) in a one-time row (migration M294, P21). The QR print that follows takes it once, on any API copy: one statement clears the sealed token and stamps the time taken. After that the token is not kept anywhere; to print again, the administrator rotates the link. The row is never deleted and is left out of the tenant export.</p>
+<p class="callout"><b>Failure path (RF19-10, RS19-20).</b> The token is cleared before it is unsealed. If the API copy that takes it has a different key ring, the unseal fails, the request answers 500, and the one-time QR is used up. Workaround: rotate the link. Conservative statement: <i>a QR take on a copy with a different key ring fails and uses up the token.</i></p>
+<h3 id="sec-secrets">7.11 Secrets handling</h3>
+<ul>
+<li>Database passwords are read from files (compose mounts them under <code>/run/secrets</code>, P38); the cloud kits use Key Vault or Secrets Manager.</li>
+<li>Tokens, keys and sealed values are protected by the installation's key ring; a certificate overlay can protect the key ring (C-15). In the cloud kits the key ring certificate is not wired (F2002).</li>
+<li>Secrets and personal data must never be logged (<a href="../security/logging-and-pii.md">logging-and-pii.md</a>). <b>Some Worker failures are logged with the full exception</b> (message and stack), not the error type only (RF19-29, RS19-23). The known-issues entry that says background job logs keep only the exception type is stronger than the code (P40).</li>
+<li>Shown-once secrets (API keys, invitation links) are shown once and stored only as hashes. The first administrator's invitation link is written to a file, never printed.</li>
+</ul>
+<h3 id="sec-external">7.12 External accounts and services</h3>
+<ul>
+<li><b>Email</b> is opt-in per organization, through the organization's own SMTP server (built in Run 1; Run 17 restricted the hosted edition to public mail servers, S17-3).</li>
+<li><b>File storage</b> is local, or the licensee's own Azure Blob or S3 (Run 18). On Azure, write-once for backups is enforced by the product code, not by the storage role (RF19-8, RS19-6).</li>
+<li><b>Company sign-in</b> calls only the organization's configured OIDC endpoints; SAML makes no server call.</li>
+<li><b>Push</b>: no real push sender ships in this release (fake provider only, fails closed) (RF19-15, RS19-8).</li>
+<li>Nothing else: no telemetry, no licence check, no update check, no relay (RS19-16, <a href="../security/egress.md">egress.md</a>).</li>
+</ul>
+<h3 id="sec-calc">7.13 Calculation integrity</h3>
+<p>Compliance figures come from registered calculations with parameter sets and self-test vectors shipped as pack content (chapter 5). Refrigerant cylinder <b>events</b> are append-only and stamp their own tare and net weight. The cylinder <b>master</b> (size, tare) is editable until the cylinder is retired (RF19-5, RS19-4).</p>
+<h3 id="sec-docs">7.14 Where documents are stronger than the code (summary)</h3>
+<div class="wrap"><table><tr><th>Area</th><th>Older document says</th><th>Code does (this document)</th><th>Id</th></tr>
+<tr><td>Audit</td><td>Audit tables insert-only for the app role</td><td>App role advances the chain head; detection, not prevention</td><td>RF19-3, RS19-2</td></tr>
+<tr><td>Audit, export</td><td>Export manifest is audit evidence</td><td>Manifest not frozen after completion</td><td>RF19-4, RS19-3</td></tr>
+<tr><td>Export</td><td>Offline decrypt procedure documented</td><td>Procedure owed</td><td>RF19-2, RS19-1</td></tr>
+<tr><td>Retention</td><td>Document revisions purgeable after their period</td><td>Never deleted</td><td>RF19-28, RS19-22</td></tr>
+<tr><td>Retention</td><td>No default policies</td><td>61 seeded defaults</td><td>RS19-13</td></tr>
+<tr><td>Tenant isolation</td><td>App role sees a platform directory view only</td><td>App role reads 12 platform tables, writes 3</td><td>RS19-7, RF19-13</td></tr>
+<tr><td>Tenant isolation</td><td>One or no owner-rights function</td><td>16</td><td>RS19-11</td></tr>
+<tr><td>Roles</td><td>Three database roles</td><td>Four, plus BI logins without site scope</td><td>RS19-12</td></tr>
+<tr><td>Identity</td><td>Badge limits divided across copies</td><td>Not divided in the kits</td><td>RF19-7, RS19-5</td></tr>
+<tr><td>Identity</td><td>Token-in-path routes for one release</td><td>Deprecated, Sunset 2027-05-01, two Deprecation instants</td><td>RF19-16, RS19-9</td></tr>
+<tr><td>Secrets</td><td>Intake QR taken once on any copy</td><td>Lost on a key-ring mismatch</td><td>RF19-10, RS19-20</td></tr>
+<tr><td>Secrets</td><td>Job failures log the error type only</td><td>Some log the full exception</td><td>RF19-29, RS19-23</td></tr>
+<tr><td>Retention (backups)</td><td>Backups write-once</td><td>On Azure enforced by code only</td><td>RF19-8, RS19-6</td></tr>
+<tr><td>External accounts</td><td>Push not built / real providers selectable</td><td>Fake provider only</td><td>RF19-15, RS19-8</td></tr>
+<tr><td>Calculation integrity</td><td>Cylinder records append-only</td><td>Cylinder master editable</td><td>RF19-5, RS19-4</td></tr>
+<tr><td>Identity, roles</td><td>Quarantine ageing notice to administrators</td><td>Not built</td><td>RF19-17, RS19-21</td></tr>
+<tr><td>Retention (legal hold)</td><td>A hold on an asset or user protects its records</td><td>Only that row is protected</td><td>RF19-30, RS19-24</td></tr>
+<tr><td>Retention</td><td>Report deliveries and webhook rows purgeable (Run 6)</td><td>Kept until a purge is enabled</td><td>RF19-31, RS19-25</td></tr>
+<tr><td>Tenant isolation</td><td>No owner path reads tenant rows without an organization</td><td>Six owner policies without the tenant filter serve the resolvers, the BI lookup and registry, and the restore date</td><td>RF19-32, RS19-26</td></tr>
+<tr><td>Supply chain, release, guards, constraints</td><td>Runtime 10.0.15 or later; release gate checks the security pack; guards cover every product role; constraints validated</td><td>Runtime image 10.0.14; no pack check; guards skip ww_reporting; five constraints NOT VALID</td><td>RF19-35, RF19-36, RF19-37, RF19-38</td></tr>
+<tr><td>Lower items</td><td>Earlier runs closed them</td><td>Still open (intake confirm delay, comment post limits, print frame sandbox, window bound, Run 7 items)</td><td>RF19-40</td></tr>
+<tr><td>Identity (CSRF)</td><td>One CSRF exemption</td><td>Five; a cookieless Bearer request is exempt even with an invalid token</td><td>RF19-33, RS19-27</td></tr>
+<tr><td>Audit</td><td>Audit verify is read-only</td><td>Writes a chain seal before verifying; needs only audit.view</td><td>RF19-39</td></tr>
+</table></div>
+<h2 id="mobile">8. Mobile and offline</h2>
+<p>v1 and v2 said the mobile app and offline use were deferred. Both are built (Run 8, Module E).</p>
+<ul>
+<li><b>Native app</b> (Expo, iOS and Android) with an encrypted local store. The server address is fixed when the app is built. Build and distribution: <a href="../install/mobile-build-guide.md">mobile-build-guide.md</a>.</li>
+<li><b>Works offline.</b> Changes wait in a queue on the phone and sync when the network returns. The server checks every change again.</li>
+<li><b>Conflicts and quarantine.</b> A change that cannot apply becomes a conflict, which staff resolve, or a quarantined item, which staff accept or reject. A signature or closeout is never replayed from quarantine. Quarantine intake is limited per device across all API copies (M295).</li>
+<li><b>Devices</b> are registered and can be revoked, wiped, or set to personal or shared mode by an administrator. Badge sign-in serves shared devices.</li>
+<li><b>Offline signing grant.</b> The app can carry a signed grant for offline work; offline Part 11 style signing is deferred (REC-56).</li>
+<li><b>Not built:</b> live push (MR8-32), store submission (MR8-31), native passkey and SAML sign-in (MR8-33), pack offline rows (MR8-30), voice notes (MOB-13), location on user action (MOB-16) (all Deferred, chapter 11); the ageing notice for held quarantine items (RF19-17, RS19-21).</li>
+</ul>
+<p>Detail: <a href="Wrenchwell_Technical_Architecture_v3.html#s15">TA v3 ch. 15</a>; picture <a href="Wrenchwell_Architecture_Diagram_v3.html#d5">Architecture Diagram v3, diagram 5</a>.</p>
+<h2 id="integ">9. Notifications and integration</h2>
+<div class="wrap"><table><tr><th>Channel</th><th>What the user gets</th><th>State</th></tr>
+<tr><td>In-app inbox</td><td>Notifications by type and audience; escalations and job alerts. 151 notification types in the run database (V19)</td><td><span class="chip ok">built</span></td></tr>
+<tr><td>Email</td><td>Opt-in per organization through its own SMTP server; plain text; requester mail with retry</td><td><span class="chip ok">built</span></td></tr>
+<tr><td>Push</td><td>Registrations, settings and the dispatch job exist; the only sender is a fake that delivers nothing. No real push sender ships (RF19-15, RS19-8)</td><td><span class="chip warn">partial</span></td></tr>
+<tr><td>Webhooks</td><td>Pull only: a service account pulls signed events with <code>GET /api/v1/events?after=</code>. 6 event types: work order created, status changed, closed; request created; PM overdue; KPI alert (V18). Webhook push is a disabled seam</td><td><span class="chip ok">built (pull)</span></td></tr>
+<tr><td>API</td><td>Documented REST API v1: 1168 paths, 1350 operations (V16); 771 operations allow an API key (T1). Operator routes are not in the document (V17)</td><td><span class="chip ok">built</span></td></tr>
+<tr><td>BI</td><td>Per-organization BI logins read five BI views and 10 app tables; organization-wide, no site scope (V32, RS19-12)</td><td><span class="chip ok">built</span></td></tr>
+<tr><td>Imports</td><td>CSV imports with template, dry run and error report, in the foreground; an import can never write a regulated record</td><td><span class="chip ok">built</span></td></tr>
+<tr><td>Automation</td><td>Rules with a trigger, conditions and actions from a fixed list, acting as a named system actor that can never sign, approve or close a regulated record. PLT-56 (the fixed event and action catalog) is still Open in the register</td><td><span class="chip ok">built</span></td></tr>
+</table></div>
+<p>Detail: <a href="Wrenchwell_Technical_Architecture_v3.html#s12">TA v3 ch. 12</a>, <a href="Wrenchwell_Technical_Architecture_v3.html#s13">TA v3 ch. 13</a>, <a href="Wrenchwell_Technical_Architecture_v3.html#s16">TA v3 ch. 16</a>; API map <a href="Wrenchwell_Technical_Architecture_v3.html#s5">TA v3 ch. 5</a>.</p>
+<h2 id="deploy">10. Deployment and operation options</h2>
+<div class="wrap"><table><tr><th>Option</th><th>What the licensee gets</th><th>State</th><th>Read</th></tr>
+<tr><td>Installed, Docker Compose</td><td>Database, API, Worker, web and tools containers on the licensee's server; TLS by the licensee's certificate, an internal certificate, or behind an edge (RS19-19)</td><td><span class="chip ok">built, walked</span></td><td><a href="../install/README.md">install README</a>, <a href="Wrenchwell_Technical_Architecture_v3.html#s18">TA v3 ch. 18</a></td></tr>
+<tr><td>Managed PostgreSQL</td><td>Bootstrap without a superuser (<code>bootstrap-managed</code>); tenant import needs a superuser, so not on managed PostgreSQL (F1972)</td><td><span class="chip ok">built</span></td><td><a href="../install/database-bootstrap.md">database-bootstrap.md</a></td></tr>
+<tr><td>Azure kit</td><td>Container Apps, Front Door, Key Vault, PostgreSQL (flexible server or VM), storage</td><td><span class="chip warn">dry run only; live proof owed</span></td><td><a href="../install/azure.md">azure.md</a>, <a href="../install/kit-verification.md">kit-verification.md</a></td></tr>
+<tr><td>AWS kit</td><td>ECS, load balancer, RDS or EC2 PostgreSQL, S3, EFS, Secrets Manager</td><td><span class="chip warn">dry run only; live proof owed</span></td><td><a href="../install/aws.md">aws.md</a>, <a href="../install/kit-verification.md">kit-verification.md</a></td></tr>
+<tr><td>Hosted mode</td><td>Same code; organization marked hosted. Operator support access not built</td><td><span class="chip neu">code ready; no hosted service described</span></td><td>chapter 2</td></tr>
+<tr><td>Backup, restore, upgrade, rollback</td><td>Scripts and runbooks; cloud-provider backup and restore carry known issues (CR-F1, CR-F2, CR-F4)</td><td><span class="chip ok">built</span></td><td><a href="Wrenchwell_Technical_Architecture_v3.html#s19">TA v3 ch. 19</a>, <a href="../release/known-issues.md">known-issues.md</a></td></tr>
+<tr><td>Scaling</td><td>Several API copies; request limits per copy, durable lockouts shared; BI may use a read replica</td><td><span class="chip ok">documented</span></td><td><a href="../install/scaling.md">scaling.md</a>, <a href="Wrenchwell_Technical_Architecture_v3.html#s20">TA v3 ch. 20</a></td></tr>
+<tr><td>File storage</td><td>Local disk, Azure Blob or S3 of the licensee</td><td><span class="chip ok">built</span></td><td><a href="../install/storage.md">storage.md</a>, <a href="Wrenchwell_Technical_Architecture_v3.html#s14">TA v3 ch. 14</a></td></tr>
+</table></div>
+<p>Picture: <a href="Wrenchwell_Architecture_Diagram_v3.html#d2">Architecture Diagram v3, diagram 2</a>.</p>
+<h2 id="trace">11. Traceability to requirements</h2>
+<p>The register is the folder <code>docs/requirements/entries</code>: one file per requirement, and its first <code>status:</code> line is the single source of requirement status. Counted by script (P25), equal to V20: <b>987 entries</b>: Closed 275, Resolved 659, Open 6, Deferred 33, Carried 12, Accepted 1, Withdrawn 1.</p>
+<div class="note"><b>What Resolved means.</b> Resolved = built, tested and marked done by the Developer at task-complete. The Orchestrator flips Resolved to Closed after the merge, in a separate close-out PR. Close-out PRs exist for Runs 1 to 6 only (P32), so every entry of Runs 7 to 18 that is built is still Resolved. The Resolved-to-Closed close-out PR is a separate item; this documentation run does not change any status (F2040).</div>
+<h3>By family (id prefix)</h3>
+<div class="wrap"><table><tr><th>Family</th><th>Entries</th><th>Closed</th><th>Resolved</th><th>Open</th><th>Deferred</th><th>Carried</th><th>Accepted</th><th>Withdrawn</th></tr>
+<tr><td><b>FX</b></td><td>169</td><td></td><td>153</td><td>3</td><td></td><td>12</td><td>1</td><td></td></tr>
+<tr><td><b>REF</b></td><td>69</td><td></td><td>69</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>SAF</b></td><td>67</td><td></td><td>59</td><td></td><td>8</td><td></td><td></td><td></td></tr>
+<tr><td><b>PLT</b></td><td>59</td><td>54</td><td>4</td><td>1</td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>FDA</b></td><td>58</td><td></td><td>45</td><td></td><td>13</td><td></td><td></td><td></td></tr>
+<tr><td><b>REC</b></td><td>58</td><td></td><td>52</td><td></td><td>6</td><td></td><td></td><td></td></tr>
+<tr><td><b>WOM</b></td><td>56</td><td>53</td><td>3</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>PEN</b></td><td>53</td><td></td><td>53</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>FLT</b></td><td>50</td><td></td><td>50</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>HCF</b></td><td>43</td><td></td><td>43</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>CO</b></td><td>39</td><td>20</td><td>19</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>INV</b></td><td>34</td><td>25</td><td>9</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>MOB</b></td><td>33</td><td>7</td><td>24</td><td></td><td>2</td><td></td><td></td><td></td></tr>
+<tr><td><b>MR</b></td><td>33</td><td></td><td>29</td><td></td><td>4</td><td></td><td></td><td></td></tr>
+<tr><td><b>AST</b></td><td>26</td><td>26</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>AM</b></td><td>25</td><td></td><td>25</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>RPT</b></td><td>24</td><td>24</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>PMS</b></td><td>22</td><td>22</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>WRQ</b></td><td>14</td><td>13</td><td></td><td></td><td></td><td></td><td></td><td>1</td></tr>
+<tr><td><b>PLN</b></td><td>13</td><td>13</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>C</b></td><td>11</td><td>10</td><td></td><td>1</td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>FR</b></td><td>8</td><td></td><td>8</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>ONB</b></td><td>8</td><td></td><td>8</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>L</b></td><td>7</td><td>7</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>REL</b></td><td>7</td><td></td><td>6</td><td>1</td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>E</b></td><td>1</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Total</b></td><td><b>987</b></td><td><b>275</b></td><td><b>659</b></td><td><b>6</b></td><td><b>33</b></td><td><b>12</b></td><td><b>1</b></td><td><b>1</b></td></tr>
+</table></div>
+<h3>By run (the <code>phase</code> field; 1a and 1a-S are Run 1; P27)</h3>
+<div class="wrap"><table><tr><th>Run</th><th>Entries</th><th>Closed</th><th>Resolved</th><th>Open</th><th>Deferred</th><th>Carried</th><th>Accepted</th><th>Withdrawn</th></tr>
+<tr><td><b>Run 1</b></td><td>67</td><td>67</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Run 2</b></td><td>20</td><td>19</td><td></td><td>1</td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Run 3</b></td><td>74</td><td>73</td><td></td><td></td><td></td><td></td><td></td><td>1</td></tr>
+<tr><td><b>Run 3 and 9</b></td><td>4</td><td></td><td>4</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Run 4</b></td><td>49</td><td>48</td><td></td><td>1</td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Run 5</b></td><td>32</td><td>32</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Run 6</b></td><td>36</td><td>36</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Run 7</b></td><td>42</td><td></td><td>41</td><td>1</td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Run 8</b></td><td>66</td><td></td><td>60</td><td></td><td>6</td><td></td><td></td><td></td></tr>
+<tr><td><b>Run 9</b></td><td>74</td><td></td><td>74</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Run 12</b></td><td>67</td><td></td><td>59</td><td></td><td>8</td><td></td><td></td><td></td></tr>
+<tr><td><b>Run 13</b></td><td>55</td><td></td><td>55</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Run 13b</b></td><td>55</td><td></td><td>55</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Run 14</b></td><td>82</td><td></td><td>80</td><td>2</td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Run 15</b></td><td>137</td><td></td><td>112</td><td></td><td>13</td><td>12</td><td></td><td></td></tr>
+<tr><td><b>Run 16</b></td><td>64</td><td></td><td>56</td><td>1</td><td>6</td><td></td><td>1</td><td></td></tr>
+<tr><td><b>Run 17</b></td><td>29</td><td></td><td>29</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Run 18</b></td><td>34</td><td></td><td>34</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Total</b></td><td><b>987</b></td><td><b>275</b></td><td><b>659</b></td><td><b>6</b></td><td><b>33</b></td><td><b>12</b></td><td><b>1</b></td><td><b>1</b></td></tr>
+</table></div>
+<p class="small">No entry has phase Run 10, Run 11 or Run 19; no Run 10 or Run 11 branch was merged (P32). Four PEN entries carry phase "run3, run9".</p>
+<h3>Open entries (not built, or a container or ruling still open): 6</h3>
+<div class="wrap"><table><tr><th>Id</th><th>Run</th><th>Title (short)</th></tr>
+<tr><td><code>C-05</code></td><td>Run 2</td><td>[HUMAN] Confirm defaults: qualification expiry warning 30 days, API key lifetime 365 days</td></tr>
+<tr><td><code>FX14-10</code></td><td>Run 14</td><td>K11 (CS13-11 residual): no PM work order for the one due colliding with the frozen cycle key (deferred, disclosed)</td></tr>
+<tr><td><code>FX14-9</code></td><td>Run 14</td><td>K1 (F1295): release route for an out-of-service episode after an order&#x27;s vehicle correction (ruling, deferred)</td></tr>
+<tr><td><code>FX16-51</code></td><td>Run 16</td><td>Mobile: patch cross-spawn, ws, node-forge and terser in the lockfile (F1734 stage 1)</td></tr>
+<tr><td><code>PLT-56</code></td><td>Run 4</td><td>Fixed event and action catalog</td></tr>
+<tr><td><code>REL-R7-7</code></td><td>Run 7</td><td>Whole-core security review fix round (placeholder: High and Medium findings at the stable head)</td></tr>
+</table></div>
+<h3>Deferred entries (decided not to build in 1.0): 33</h3>
+<div class="wrap"><table><tr><th>Id</th><th>Run</th><th>Title (short)</th></tr>
+<tr><td><code>FDA-12</code></td><td>Run 15</td><td>Lubrication points with approved lubricant per point</td></tr>
+<tr><td><code>FDA-19</code></td><td>Run 16</td><td>Cleaning and sanitizing agents: supplier assurance document with expiry and SDS link</td></tr>
+<tr><td><code>FDA-20</code></td><td>Run 15</td><td>Toxic material storage flag and location check on receipt</td></tr>
+<tr><td><code>FDA-22</code></td><td>Run 15</td><td>Backflow and drain assets with inspection templates</td></tr>
+<tr><td><code>FDA-23</code></td><td>Run 16</td><td>Cold storage device check (data-quality list)</td></tr>
+<tr><td><code>FDA-29</code></td><td>Run 16</td><td>Impact list since last good calibration (pack records, imports, as-of export)</td></tr>
+<tr><td><code>FDA-30</code></td><td>Run 16</td><td>Reference standards traceability: expired standard warns and needs a reason</td></tr>
+<tr><td><code>FDA-37</code></td><td>Run 15</td><td>Reanalysis trigger notice</td></tr>
+<tr><td><code>FDA-38</code></td><td>Run 15</td><td>Food safety plan as a document</td></tr>
+<tr><td><code>FDA-43</code></td><td>Run 15</td><td>No written procedure found flag on a corrective action</td></tr>
+<tr><td><code>FDA-44</code></td><td>Run 15</td><td>Changeover record</td></tr>
+<tr><td><code>FDA-45</code></td><td>Run 15</td><td>Link to the production schedule through the API</td></tr>
+<tr><td><code>FDA-58</code></td><td>Run 15</td><td>Offline use of calibration, sanitation and release checklists</td></tr>
+<tr><td><code>MOB-13</code></td><td>Run 8</td><td>Voice notes converted to text (deferred: cannot be verified without a device)</td></tr>
+<tr><td><code>MOB-16</code></td><td>Run 8</td><td>Location only on a user action; never tracked in the background</td></tr>
+<tr><td><code>MR8-30</code></td><td>Run 8</td><td>Pack offline rows: DVIR, refrigerant transactions and pack-specific offline items (deferred)</td></tr>
+<tr><td><code>MR8-31</code></td><td>Run 8</td><td>Store submission and a live iOS build (deferred: needs egress, accounts and DE8b)</td></tr>
+<tr><td><code>MR8-32</code></td><td>Run 8</td><td>Live push delivery through a real provider (deferred: no egress)</td></tr>
+<tr><td><code>MR8-33</code></td><td>Run 8</td><td>Native passkey and SAML sign-in, universal links, crash reporting (deferred)</td></tr>
+<tr><td><code>REC-23</code></td><td>Run 15</td><td>Biometric signatures are not supported</td></tr>
+<tr><td><code>REC-42</code></td><td>Run 15</td><td>Clock health alert against a named time source</td></tr>
+<tr><td><code>REC-54</code></td><td>Run 16</td><td>Protected exports required by the customer</td></tr>
+<tr><td><code>REC-55</code></td><td>Run 15</td><td>Signed export manifest (digital signature, licensee key)</td></tr>
+<tr><td><code>REC-56</code></td><td>Run 15</td><td>Offline Part 11 style signing</td></tr>
+<tr><td><code>REC-58</code></td><td>Run 16</td><td>Controlled documents with author, reviewer and approver signatures</td></tr>
+<tr><td><code>SAF-06</code></td><td>Run 12</td><td>Management of change record (deferred: Could, release 1.1)</td></tr>
+<tr><td><code>SAF-45</code></td><td>Run 12</td><td>Lock and tag custody (deferred: Could, release 1.1)</td></tr>
+<tr><td><code>SAF-46</code></td><td>Run 12</td><td>Temporary removal for testing or positioning (deferred: Could, release 1.1)</td></tr>
+<tr><td><code>SAF-54</code></td><td>Run 12</td><td>Entrant tracking (record only) (deferred: Could, release 1.1)</td></tr>
+<tr><td><code>SAF-55</code></td><td>Run 12</td><td>Reclassification certification (deferred: Could, release 1.1)</td></tr>
+<tr><td><code>SAF-56</code></td><td>Run 12</td><td>Circuit tagging record for construction customers (deferred: Could, release 1.1)</td></tr>
+<tr><td><code>SAF-63</code></td><td>Run 12</td><td>PPE item register (deferred: Could, release 1.1)</td></tr>
+<tr><td><code>SAF-72</code></td><td>Run 12</td><td>Electrical lockout flag (deferred: Could, release 1.1)</td></tr>
+</table></div>
+<h3>Carried entries (Run 15 follow-ons carried forward): 12</h3>
+<div class="wrap"><table><tr><th>Id</th><th>Run</th><th>Title (short)</th></tr>
+<tr><td><code>FX15-10</code></td><td>Run 15</td><td>External-account access log shows hidden record types to administrators</td></tr>
+<tr><td><code>FX15-11</code></td><td>Run 15</td><td>Clock satisfaction instant can be back-dated within its window</td></tr>
+<tr><td><code>FX15-21</code></td><td>Run 15</td><td>Run 9 seed class: dev seed lacks the Run 9 fixtures</td></tr>
+<tr><td><code>FX15-23</code></td><td>Run 15</td><td>Release route for an out-of-service episode after a vehicle correction</td></tr>
+<tr><td><code>FX15-24</code></td><td>Run 15</td><td>No PM work order for the one due that collides with the frozen cycle key</td></tr>
+<tr><td><code>FX15-26</code></td><td>Run 15</td><td>Mobile real-API contract subset (owed check)</td></tr>
+<tr><td><code>FX15-27</code></td><td>Run 15</td><td>Owed human checks (counsel and practitioner review, F6 questions, F5 Q1 to Q20, live Healthcare menu for the driver role...</td></tr>
+<tr><td><code>FX15-4</code></td><td>Run 15</td><td>Impairment board filters applied after the 5000-row bound</td></tr>
+<tr><td><code>FX15-5</code></td><td>Run 15</td><td>Impairment elapsed floors to whole seconds while the clock breaches on the sub-second instant</td></tr>
+<tr><td><code>FX15-7</code></td><td>Run 15</td><td>Door exceptions: step attribution for multi-asset work orders</td></tr>
+<tr><td><code>FX15-8</code></td><td>Run 15</td><td>doors.ts resolves the Door class by label, not by pack code</td></tr>
+<tr><td><code>FX15-9</code></td><td>Run 15</td><td>Site-file packet by a holder without records.export answers 403 not 404</td></tr>
+</table></div>
+<h3>Accepted: 1</h3>
+<div class="wrap"><table><tr><th>Id</th><th>Run</th><th>Title (short)</th></tr>
+<tr><td><code>FX16-19</code></td><td>Run 16</td><td>Offline mark of a restricted document answers 404 by a slightly different path (accepted)</td></tr>
+</table></div>
+<h3>Withdrawn: 1</h3>
+<div class="wrap"><table><tr><th>Id</th><th>Run</th><th>Title (short)</th></tr>
+<tr><td><code>WRQ-05</code></td><td>Run 3</td><td>Duplicate view before submit (WITHDRAWN, merged into WRQ-15)</td></tr>
+</table></div>
+<h3>Do the traceability files agree with the register?</h3>
+<div class="wrap"><table><tr><th>File</th><th>What it says</th><th>Register says</th><th>Verdict</th></tr>
+<tr><td><a href="../traceability/requirements.md">docs/traceability/requirements.md</a></td><td>A generated closure workbook. Its totals line says "68 entries (68 Resolved, 0 Open)"; its index has 100 rows for 99 entries (AST-20 twice), all "Resolved". Last changed in Run 5 (commit b4b1790a) (P30; RF19-41)</td><td>Those 99 entries are all Closed; the register has 987 entries</td><td><span class="chip bad">disagrees: stale since Run 5</span> The register wins. The workbook covers only the Run 1 and some Run 2 to 5 entries and was not regenerated after the close-outs</td></tr>
+<tr><td><a href="../traceability/obligations.md">docs/traceability/obligations.md</a></td><td>Run 1 trigger-spec obligations O1 to O12, all Satisfied or Satisfied with deviation (P31)</td><td>Not a requirement count; Run 1 entries are Closed</td><td><span class="chip neu">different scope</span> Agrees for Run 1; says nothing about Runs 2 to 18</td></tr>
+<tr><td><a href="../release/known-issues.md">docs/release/known-issues.md</a></td><td>Says FX16-51 (mobile lockfile patches) was done in Run 17 as FX17-25 (P39)</td><td>FX16-51 is still Open</td><td><span class="chip warn">disagrees</span> The register wins: FX16-51 is counted Open; the close-out should settle it</td></tr>
+</table></div>
+<p class="small">FX14-9 and FX14-10 are Open, and their Run 15 copies FX15-23 and FX15-24 are Carried: the same two items are counted twice (P28).</p>
+<h2 id="notbuilt">12. Not built, deferred, and owed</h2>
+<h3>Not built (decisions or findings)</h3>
+<div class="wrap"><table><tr><th>Item</th><th>State</th><th>Source</th></tr>
+<tr><td>AI features (Module I)</td><td>None in the code; structural tests keep any AI or rule path away from regulated writes</td><td><a href="Wrenchwell_Technical_Architecture_v3.html#s25">TA v3 ch. 25</a></td></tr>
+<tr><td>Support access for the operator (PLT-48, hosted)</td><td>Not built; default deny</td><td>RF19-13</td></tr>
+<tr><td>Real push sender</td><td>Fake provider only</td><td>RF19-15</td></tr>
+<tr><td>Webhook push</td><td>Disabled seam; pull feed only</td><td><a href="../security/webhook-push-design.md">webhook-push-design.md</a></td></tr>
+<tr><td>Malware scanner product</td><td>Hook only; anonymous uploads refused without a scanner</td><td><a href="Wrenchwell_Technical_Architecture_v3.html#s14">TA v3 ch. 14</a></td></tr>
+<tr><td>Quarantine ageing notice</td><td>Not built, no deferral record</td><td>RF19-17</td></tr>
+<tr><td>External anchoring of the audit chain</td><td>Not built</td><td><a href="Wrenchwell_Technical_Architecture_v3.html#s9">TA v3 ch. 9</a></td></tr>
+<tr><td>PDF library</td><td>None; an own minimal writer for procedures and revisions</td><td><a href="Wrenchwell_Technical_Architecture_v3.html#s23">TA v3 ch. 23</a></td></tr>
+<tr><td>Key ring certificate in the cloud kits (C-15)</td><td>Not wired (F2002)</td><td><a href="../release/known-issues.md">known-issues.md</a></td></tr>
+</table></div>
+<h3>Deferred requirement rows</h3>
+<p>33 entries (chapter 11): Safety Could rows (release 1.1), Food and Regulated records rows of Run 15 (PD30) and round R9 of Run 16 (Pack-2 Should rows), and six mobile rows of Run 8. Open known issues F1691, F1704 and F1622 are in <a href="../release/known-issues.md">known-issues.md</a>.</p>
+<h3>Owed before or at release</h3>
+<div class="wrap"><table><tr><th>Owed item</th><th>Owner</th><th>Source</th></tr>
+<tr><td>Root <code>LICENSE</code> file (FSL variant, licensor name and verbatim text). The repository has none (P33). The licensor name is CascadingWave's to supply; it is not written here</td><td>CascadingWave</td><td>RF19-19; known-issues.md (F1924)</td></tr>
+<tr><td>The pack/FIFO scope ruling</td><td>Owner</td><td>known-issues.md; RS19-15</td></tr>
+<tr><td>Live proof of the Azure kit and the AWS kit (dry run only so far)</td><td>Owner (needs a real subscription and account)</td><td><a href="../install/kit-verification.md">kit-verification.md</a></td></tr>
+<tr><td>Human checks HC1 to HC12 (counsel, metrologist, practitioner, customer validation, QA lead, Orchestrator): not done by AI personas and not a compliance sign-off</td><td>named in the table</td><td><a href="../release/Run15_ReleaseNotes.md">Run15_ReleaseNotes.md</a></td></tr>
+<tr><td>RF19-1 dependency bump: the plain backend build fails the NuGet audit on two packages (advisory published after Run 18)</td><td>a later run</td><td>RF19-1</td></tr>
+<tr><td>Offline decrypt procedure for protected exports</td><td>a later run or R4 if allowed</td><td>RF19-2, RS19-1</td></tr>
+<tr><td>Product version 0.2.0 to 1.0.0</td><td>a later run</td><td>RF19-6</td></tr>
+<tr><td>The Resolved-to-Closed close-out PR for Runs 7 to 18</td><td>Orchestrator</td><td>chapter 11</td></tr>
+</table></div>
+<h2 id="rulings">13. Rulings for Owner</h2>
+<p>One line each. The full text (what the documents say, what the code does, the v3 wording and the question) is in <a href="run19-drift-record.md#3-rulings-for-owner-rs19-n">drift record section 3</a>. Findings are in <a href="run19-drift-record.md#2-product-findings-rf19-n-recorded-not-fixed">section 2</a>. Nothing here blocks the run.</p>
+<div class="wrap"><table><tr><th>Id</th><th>Area</th><th>Question in one line</th></tr>
+<tr><td>RS19-1</td><td>export</td><td>Write the offline decrypt procedure for protected exports (RF19-2)?</td></tr>
+<tr><td>RS19-2</td><td>audit</td><td>Add a database guard on the audit chain head, or accept detection by seals (RF19-3)?</td></tr>
+<tr><td>RS19-3</td><td>audit, export</td><td>Freeze the export manifest after completion (RF19-4)?</td></tr>
+<tr><td>RS19-4</td><td>calculation integrity</td><td>Audit or freeze the refrigerant cylinder tare (RF19-5)?</td></tr>
+<tr><td>RS19-5</td><td>identity</td><td>Divide badge limits by copies in the cloud kits (RF19-7)?</td></tr>
+<tr><td>RS19-6</td><td>retention, external accounts</td><td>Take delete off the Azure backups role (RF19-8)?</td></tr>
+<tr><td>RS19-7</td><td>tenant isolation, roles</td><td>Revoke the dormant support-grant write (RF19-13)?</td></tr>
+<tr><td>RS19-8</td><td>external accounts</td><td>Accept "no real push sender" for 1.0 (RF19-15)?</td></tr>
+<tr><td>RS19-9</td><td>identity</td><td>Confirm Sunset 2027-05-01 and the one Deprecation instant (RF19-16)</td></tr>
+<tr><td>RS19-10</td><td>documentation</td><td>Fix the data dictionary generator in a separate run (RF19-20)?</td></tr>
+<tr><td>RS19-11</td><td>tenant isolation</td><td>Confirm each of the 16 owner-rights functions is intended</td></tr>
+<tr><td>RS19-12</td><td>roles</td><td>Confirm four database roles and BI logins without site scope</td></tr>
+<tr><td>RS19-13</td><td>retention</td><td>Confirm the 61 seeded retention defaults are wanted</td></tr>
+<tr><td>RS19-14</td><td>identity</td><td>Confirm the identity chapter as built (SAML, passkeys, key format)</td></tr>
+<tr><td>RS19-15</td><td>calculation integrity</td><td>Confirm costing as built (pack/FIFO ruling still owed)</td></tr>
+<tr><td>RS19-16</td><td>external accounts</td><td>Confirm the egress list as built</td></tr>
+<tr><td>RS19-17</td><td>signatures</td><td>Confirm two signature stores with six and five subjects</td></tr>
+<tr><td>RS19-18</td><td>secrets</td><td>Confirm the encrypted refresh grace response</td></tr>
+<tr><td>RS19-19</td><td>secrets</td><td>Confirm the three TLS modes, including edge</td></tr>
+<tr><td>RS19-20</td><td>secrets, identity</td><td>Fix the intake QR failure path (RF19-10)?</td></tr>
+<tr><td>RS19-21</td><td>identity, roles</td><td>Build or defer the quarantine ageing notice (RF19-17)?</td></tr>
+<tr><td>RS19-22</td><td>retention</td><td>Keep document revisions forever, or allow approved purges (RF19-28)?</td></tr>
+<tr><td>RS19-23</td><td>secrets (logging)</td><td>Log the error type only in Worker failures (RF19-29)?</td></tr>
+<tr><td>RS19-24</td><td>retention (legal hold)</td><td>Widen asset and user holds to their records, or relabel the scope (RF19-30)?</td></tr>
+<tr><td>RS19-25</td><td>retention</td><td>Restore the Run 6 purge periods for report deliveries and webhook rows (RF19-31)?</td></tr>
+<tr><td>RS19-26</td><td>tenant isolation, roles</td><td>Confirm the six owner policies without an organization filter (RF19-32)</td></tr>
+<tr><td>RS19-27</td><td>identity (CSRF)</td><td>Narrow or document the five CSRF exemptions (RF19-33)?</td></tr>
+</table></div>
+<h2 id="assume">14. Assumptions and open items</h2>
+<ol>
+<li>The run database (two seeded installed organizations, no sandbox, no BI login) is taken as representative of a fresh installation for the counts of roles and role permissions. A licensee can change role permissions after installation; the matrix in chapter 6 shows the baseline only.</li>
+<li>The capability status "built" means the code and the requirement entries say built (Closed or Resolved). It is not a live walk of every capability in this documentation run; the Run 17 and Run 18 regressions of record are the runtime evidence (V22).</li>
+<li>"Delivered in" uses the <code>phase</code> field of the entries. An entry built across several runs shows the run its field names.</li>
+<li>The pack list in chapter 5 counts content versions in the run database; a licensee installation loads the shipped folder the same way.</li>
+<li>Hosted mode is a code path (organization deployment mode). No hosted service, contract or operator procedure is described here.</li>
+<li>The traceability workbook disagreement (chapter 11) is recorded, not fixed: regenerating it is part of the close-out, not of this run.</li>
+<li>No licensor name is written; the root LICENSE stays owed to CascadingWave.</li>
+<li>All rulings RS19-1 to RS19-27 are open; until Owner rules, the conservative wording in this document stands.</li>
+</ol>
+<p class="small">Wrenchwell Product Architecture v3, Run 19 R4, 2026-12-10. Companion files: <a href="Wrenchwell_Technical_Architecture_v3.html">Technical Architecture v3</a>, <a href="Wrenchwell_PDM_v3.html">PDM v3</a>, <a href="Wrenchwell_Logical_Data_Model_v3.md">Logical Data Model v3</a>, <a href="Wrenchwell_Architecture_Diagram_v3.html">Architecture Diagram v3</a>, <a href="run19-drift-record.md">drift record</a>, <a href="run19-verification.md">verification record</a>. Previous version: <a href="Wrenchwell_Product_Architecture_v2.html">v2</a>.</p>
+</main></body></html>

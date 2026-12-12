@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- ROUTE: /work-orders/:id/verify -->
+<!-- SCREEN: scr-wom-verify | kind: form | requirements: WOM-28 WOM-29 WOM-30 WOM-31 WOM-51 | roles: SUP CE (verifier); PLN C (types that allow); ADM C | permission: work_orders.verify (reopen: work_orders.reopen) | Run 3 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify work order - Wrenchwell mockup scr-wom-verify</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-wom-verify" data-module="wom" data-route="/work-orders/:id/verify" data-kind="form">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Work orders" data-group="workorders"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-wom-verify - Run 3</span>
+  <span><b>Viewing as:</b> Supervisor (SUP)</span>
+  <span><b>Route:</b> <code>/work-orders/WO-2026-000412/verify</code></span>
+  <span><b>Permission:</b> <code>work_orders.verify</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-wom-list.html">Work orders</a></li><li><a href="scr-wom-detail.html">WO-2026-000412</a></li><li aria-current="page">Verify</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Verify WO-2026-000412</h1><p class="ww-sub">Check the completed work. Verifying closes and locks the work order. Rejecting sends it back to the technician.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default</a><a href="#s-same">Same person blocked</a><a href="#s-reject">Reject (reason)</a><a href="#s-validation">Validation</a><a href="#s-closed">Closed (toast)</a><a href="#s-reopen">Reopen a Closed work order</a><a href="#s-denied">Denied</a><a href="#s-error">Error</a></div>
+
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: default">
+<div class="ww-state-title">State: default</div>
+<div class="ww-card"><h2>Completed work</h2><dl class="ww-kv"><dt>Completed by</dt><dd>Tess Technician on 2026-11-01 12:25</dd><dt>Steps</dt><dd>4 of 4 done, 1 failed then retested and passed</dd><dt>Time</dt><dd>4.25 h (estimate 3.0 h)</dd><dt>Failure</dt><dd>Leak - normal wear</dd><dt>Downtime</dt><dd>4 h 20 min, unplanned repair</dd><dt>Safety flag</dt><dd><span class="ww-status ww-status--warning"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Safety</span> Verifier must be someone other than the completer.</dd></dl><a class="ww-btn" href="scr-wom-detail.html">Open full detail</a></div>
+<form class="ww-form" data-ww-form="wom-verify" aria-label="Verify work order" onsubmit="return false">
+<fieldset class="ww-field"><legend>Decision <span class="ww-req">(required)</span></legend><div class="ww-radio"><input type="radio" name="vd" id="vd1" checked><label for="vd1">Verify and close</label></div><div class="ww-radio"><input type="radio" name="vd" id="vd2"><label for="vd2">Reject and send back</label></div></fieldset>
+<div class="ww-field"><label for="vn">Comment <span class="ww-req">(optional)</span></label><textarea class="ww-input" id="vn" rows="3"></textarea></div>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Verify and close</button><a class="ww-btn" href="scr-wom-list.html">Cancel</a></div></form>
+</section>
+
+<section class="ww-state" id="s-same" aria-label="State: same person blocked">
+<div class="ww-state-title">State: same person blocked (safety-critical type, WOM-29)</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You cannot verify work you completed</h2><p>This type is safety-critical, so another user must verify it. Ask a different supervisor.</p></div></div>
+<button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="same-why">Verify and close</button><span class="ww-btn-why" id="same-why">Unavailable: you completed this work order.</span>
+</section>
+
+<section class="ww-state" id="s-reject" aria-label="State: reject">
+<div class="ww-state-title">State: reject (reason required)</div>
+<form class="ww-form" data-ww-form="wom-verify" aria-label="Reject work order" onsubmit="return false">
+<div class="ww-field is-invalid"><label for="rj">Reason for rejection <span class="ww-req">(required)</span></label><textarea class="ww-input" id="rj" rows="3" aria-invalid="true" aria-describedby="rj-e"></textarea><span class="ww-error" id="rj-e">Say what must be redone.</span></div>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--danger" type="submit">Reject and send back</button></div></form>
+</section>
+
+<section class="ww-state" id="s-validation" aria-label="State: validation">
+<div class="ww-state-title">State: validation (signature missing)</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>A signature is required to verify</h2><p>This type requires a signed verification.</p><div class="ww-actions"><a class="ww-btn ww-btn--primary" href="scr-sig-dialog.html">Sign and verify</a></div></div></div>
+</section>
+
+<section class="ww-state" id="s-closed" aria-label="State: closed">
+<div class="ww-state-title">State: closed (toast)</div>
+<div class="ww-toastregion is-static"><div class="ww-toast" role="status">WO-2026-000412 verified and Closed. It is now locked. <a href="scr-wom-detail.html#s-closed">Open</a></div></div>
+</section>
+
+<section class="ww-state" id="s-reopen" aria-label="State: reopen">
+<div class="ww-state-title">State: reopen a Closed work order (within the admin-set window, with a reason; audited)</div>
+<div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span><div><h2>Closed 2026-10-21. Reopen is allowed until 2026-11-04.</h2><p>Reopening is audited (workorders.workorder.reopened) and returns it to In progress.</p></div></div>
+<form class="ww-form" data-ww-form="wom-reopen" aria-label="Reopen work order" onsubmit="return false">
+<div class="ww-field"><label for="ro">Reason <span class="ww-req">(required)</span></label><textarea class="ww-input" id="ro" rows="3">Leak returned after restart.</textarea></div>
+<div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Reopen</button></div></form>
+</section>
+
+<section class="ww-state" id="s-denied" aria-label="State: denied">
+<div class="ww-state-title">State: permission denied</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You cannot verify work orders</h2><p>Needs <code>work_orders.verify</code>. Reopen needs <code>work_orders.reopen</code>.</p></div></div>
+</section>
+
+<section class="ww-state" id="s-error" aria-label="State: error">
+<div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Verification was not saved</h2><p>Your entries are still here. Reference: ERR-5B13.</p></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

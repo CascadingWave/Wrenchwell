@@ -1,0 +1,689 @@
+/* Wrenchwell design system (UI Standard v2): built from design/ui-spec/assets/mockups.css and wizard.css by
+   dev_scratch/ux1/build_ww_css.mjs; mockup-only scaffolding removed (rule 9.9). Tokens: Standard sections 1 and 1b. */
+:root,.ww-light-scope{
+  --ww-font:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;
+  --ww-brand:#C7C4F0; --ww-brand-dark:#2A2970; --ww-brand-strong:#3F3D9E; --ww-tint:#F1F0FB; --ww-nav-active:#D9D6F6;
+  --ww-page:#FAFAFD; --ww-surface:#FFFFFF; --ww-sidebar:#E9E7F8; --ww-border:#DCDCE4; --ww-control-border:#6E6C9A;
+  --ww-ink:#1F1F2E; --ww-mid:#4B4B60; --ww-muted:#62627A;
+  --ww-success:#1E7A45; --ww-warning:#9A4F00; --ww-danger:#B3261E; --ww-info:#1F5FA8;
+  --ww-chip-success-fg:#14532D; --ww-chip-success-bg:#DDF3E4;
+  --ww-chip-warning-fg:#6B3A00; --ww-chip-warning-bg:#FFF0D1;
+  --ww-chip-danger-fg:#7A1712;  --ww-chip-danger-bg:#FBDDDA;
+  --ww-chip-info-fg:#17497F;    --ww-chip-info-bg:#DCEAFB;
+  --ww-chip-neutral-fg:#3C3C52; --ww-chip-neutral-bg:#ECECF3;
+  --ww-focus:#2A2970;
+  --ww-r1:6px; --ww-r2:10px; --ww-elev:0 1px 4px rgba(42,41,112,.12);
+  --ww-s1:4px; --ww-s2:8px; --ww-s3:12px; --ww-s4:16px; --ww-s5:24px; --ww-s6:32px;
+  --ww-sidebar-w:248px;
+  /* v2 (section 9): menu tiles t1-t6 (icon in ink), primary button, unread badge, toast, view options */
+  --ww-tile-1:#D8E8FF; --ww-tile-2:#FFE3C8; --ww-tile-3:#D6F2E0; --ww-tile-4:#F6D9EE; --ww-tile-5:#FFF1B8; --ww-tile-6:#E3DCFF;
+  --ww-primary-bg:#C7C4F0; --ww-primary-fg:#2A2970; --ww-primary-border:#6E6C9A; --ww-primary-hover:#D9D6F6;
+  --ww-count-bg:#B3261E; --ww-count-fg:#FFFFFF;
+  --ww-toast-bg:#2A2970; --ww-toast-fg:#FFFFFF; --ww-toast-link:#D4CFFF;
+  --ww-rail-w:64px;
+  --ww-row-h:44px;   /* density: comfortable 44px, compact 32px (:root.ww-compact) */
+  --ww-fs:16px;      /* text size: 5 steps 14 / 15 / 16 / 18 / 20 px, default 16 (set by the view options) */
+}
+/* ---------- dark mode (Standard section 1b, values exactly as listed; applied as class ww-dark on <html>) ---------- */
+/* .ww-dark-scope / .ww-light-scope: the same tokens on one element, for side-by-side previews in spec pages */
+:root.ww-dark,.ww-dark-scope{
+  color-scheme:dark;
+  --ww-page:#141232; --ww-surface:#1B1840; --ww-tint:#241F52; --ww-sidebar:#1E1A46; --ww-brand:#2C2766; --ww-nav-active:#34306F;
+  --ww-border:#3A3578; --ww-control-border:#8C86C9;
+  --ww-ink:#EDEBFF; --ww-mid:#D2CEF5; --ww-muted:#B6B0E6; --ww-brand-strong:#B9B2FF; --ww-brand-dark:#D4CFFF;
+  --ww-focus:#D4CFFF;
+  --ww-success:#6FD39A; --ww-warning:#F2B65C; --ww-danger:#FF8A80; --ww-info:#8DB8FF;
+  --ww-chip-success-fg:#C9F3D8; --ww-chip-success-bg:#1E4D33;
+  --ww-chip-warning-fg:#FFEDA8; --ww-chip-warning-bg:#5A4A12;
+  --ww-chip-danger-fg:#FFD2CC;  --ww-chip-danger-bg:#5E2424;
+  --ww-chip-info-fg:#CFE2FF;    --ww-chip-info-bg:#1F3C6E;
+  --ww-chip-neutral-fg:#E3E1F5; --ww-chip-neutral-bg:#3A3758;
+  --ww-primary-bg:#B9B2FF; --ww-primary-fg:#141232; --ww-primary-border:#B9B2FF; --ww-primary-hover:#D4CFFF;
+  --ww-count-bg:#FF8A80; --ww-count-fg:#141232;
+  --ww-toast-bg:#D4CFFF; --ww-toast-fg:#141232; --ww-toast-link:#141232;
+  --ww-tile-1:#1F3C6E; --ww-tile-2:#5A3A1C; --ww-tile-3:#1E4D33; --ww-tile-4:#5A2450; --ww-tile-5:#5A4A12; --ww-tile-6:#3D3380;
+  --ww-elev:0 1px 4px rgba(0,0,0,.4);
+}
+:root.ww-compact{--ww-row-h:32px}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:var(--ww-fs)}
+body{margin:0;background:var(--ww-page);color:var(--ww-ink);font-family:var(--ww-font);font-size:1rem;line-height:1.5}
+h1,h2,h3,h4{color:var(--ww-brand-dark);font-weight:600;margin:0 0 var(--ww-s3);line-height:1.25}
+/* Run 12 R6b (R6-D5, 600 kB budget): the px heading sizes left here were always overridden by the rem block of section v2 (same selectors, later) */
+p{margin:0 0 var(--ww-s3);max-width:110ch}
+a{color:var(--ww-brand-strong)}
+.ww-mono,code{font-family:Consolas,'Courier New',monospace;font-size:14px}
+.ww-num{font-weight:700}
+.ww-muted{color:var(--ww-muted);font-size:14px}
+.ww-sr{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ww-skip{position:absolute;inset-inline-start:8px;top:-60px;background:var(--ww-surface);color:var(--ww-brand-dark);padding:8px 16px;border:2px solid var(--ww-brand-dark);border-radius:var(--ww-r1);z-index:100}
+.ww-skip:focus{top:8px}
+
+/* focus ring: every interactive element, never removed */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--ww-focus);outline-offset:2px}
+:target{scroll-margin-top:72px}
+
+/* ---------- app shell ---------- */
+.ww-app{display:grid;grid-template-columns:var(--ww-sidebar-w) minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}
+.ww-top{grid-column:1/-1;display:flex;align-items:center;gap:var(--ww-s4);padding:0 var(--ww-s4);min-height:56px;background:var(--ww-brand);color:var(--ww-brand-dark);border-bottom:1px solid var(--ww-control-border);position:sticky;top:0;z-index:20}
+.ww-top .ww-brandname{font-weight:700;font-size:18px;color:var(--ww-brand-dark);text-decoration:none}
+.ww-top .ww-spacer{flex:1}
+.ww-top a,.ww-top button{color:var(--ww-brand-dark)}
+.ww-site-pick,.ww-user{display:flex;align-items:center;gap:var(--ww-s2);font-size:15px;color:var(--ww-brand-dark)}
+.ww-top .ww-iconbtn{background:transparent;border:1px solid transparent;min-width:44px;min-height:44px;border-radius:var(--ww-r1);font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.ww-top .ww-iconbtn:hover{background:var(--ww-nav-active)}
+.ww-badge{display:inline-block;min-width:22px;padding:0 6px;border-radius:11px;background:var(--ww-brand-dark);color:var(--ww-surface);font-size:13px;font-weight:700;text-align:center}
+.ww-side{background:var(--ww-sidebar);padding:var(--ww-s3) 0;border-inline-end:1px solid var(--ww-border);overflow-y:auto}
+.ww-nav{list-style:none;margin:0;padding:0}
+.ww-nav>li>a,.ww-nav>li>span.ww-navgroup{display:flex;align-items:center;gap:var(--ww-s2);min-height:44px;padding:0 var(--ww-s4);color:var(--ww-ink);text-decoration:none;font-size:16px}
+.ww-nav>li>a:hover{background:var(--ww-tint)}
+.ww-nav a[aria-current="page"]{background:var(--ww-nav-active);color:var(--ww-brand-dark);font-weight:600;border-inline-start:4px solid var(--ww-brand-dark);padding-inline-start:12px}
+.ww-nav .ww-navgroup{font-weight:600;color:var(--ww-brand-dark)}
+.ww-subnav{list-style:none;margin:0 0 var(--ww-s2);padding:0}
+.ww-subnav a{display:flex;align-items:center;min-height:44px;padding:0 var(--ww-s4) 0 var(--ww-s6);color:var(--ww-ink);text-decoration:none;font-size:15px}
+.ww-subnav a:hover{background:var(--ww-tint)}
+.ww-subnav a[aria-current="page"]{background:var(--ww-nav-active);color:var(--ww-brand-dark);font-weight:600}
+.ww-nav-label{padding:var(--ww-s2) var(--ww-s4);font-size:13px;color:var(--ww-mid);text-transform:uppercase;letter-spacing:.04em}
+.ww-main{padding:var(--ww-s5);min-width:0}
+.ww-foot{margin-top:var(--ww-s6);padding-top:var(--ww-s3);border-top:1px solid var(--ww-border);color:var(--ww-mid);font-size:14px}
+/* operator console: separate area, same tokens, distinct heavy bar and area tag */
+.ww-operator .ww-top{border-bottom:4px solid var(--ww-brand-dark)}
+.ww-area-tag{border:1px solid var(--ww-brand-dark);border-radius:var(--ww-r1);padding:2px 8px;font-size:13px;font-weight:600;color:var(--ww-brand-dark);background:var(--ww-surface)}
+/* bare shell: public flows, requester portal, technician phone views - single column */
+.ww-bare{min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.ww-bare .ww-top{width:100%}
+.ww-bare .ww-main{width:100%;max-width:520px;padding:var(--ww-s5) var(--ww-s4)}
+.ww-phone .ww-btn{min-height:48px;font-size:18px}
+.ww-top .ww-menu-toggle{display:none;white-space:nowrap}
+
+/* ---------- page header, breadcrumb ---------- */
+.ww-crumbs{font-size:14px;color:var(--ww-mid);margin-bottom:var(--ww-s2)}
+.ww-crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--ww-s1)}
+.ww-crumbs li+li::before{content:"/";margin-inline:var(--ww-s2);color:var(--ww-mid)}
+.ww-pagehead{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--ww-s3);margin-bottom:var(--ww-s4)}
+.ww-pagehead h1{margin:0}
+.ww-pagehead .ww-sub{color:var(--ww-mid);font-size:15px;margin:var(--ww-s1) 0 0}
+.ww-actions{display:flex;flex-wrap:wrap;gap:var(--ww-s2);align-items:center}
+.ww-card{position:relative;background:var(--ww-surface);border:1px solid var(--ww-border);border-radius:var(--ww-r2);box-shadow:var(--ww-elev);padding:var(--ww-s4);margin-bottom:var(--ww-s4)}
+.ww-card>h2:first-child,.ww-card>h3:first-child{margin-bottom:var(--ww-s3)}
+.ww-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--ww-s4)}
+.ww-kv{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:var(--ww-s2) var(--ww-s4);margin:0}
+.ww-kv dt{color:var(--ww-mid);font-size:14px}.ww-kv dd{margin:0;overflow-wrap:anywhere}
+.ww-kpi{border:1px solid var(--ww-border);border-radius:var(--ww-r2);background:var(--ww-surface);padding:var(--ww-s3) var(--ww-s4)}
+.ww-kpi .ww-kpi-val{font-size:24px;font-weight:700;color:var(--ww-ink)}
+.ww-kpi .ww-kpi-def{font-size:13px;color:var(--ww-mid)}
+
+/* ---------- buttons (mat-button family) ---------- */
+.ww-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--ww-s2);min-height:44px;min-width:44px;padding:0 var(--ww-s4);border:1px solid var(--ww-control-border);border-radius:var(--ww-r1);background:var(--ww-surface);color:var(--ww-brand-dark);font:inherit;font-weight:500;text-decoration:none;cursor:pointer}
+.ww-btn:hover{background:var(--ww-tint)}
+.ww-btn--primary{background:var(--ww-primary-bg);color:var(--ww-primary-fg);border-color:var(--ww-primary-border);font-weight:600}
+.ww-btn--primary:hover{background:var(--ww-primary-hover)}
+.ww-btn--danger{background:var(--ww-surface);color:var(--ww-danger);border-color:var(--ww-danger)}
+.ww-btn--text{border-color:transparent;background:transparent;color:var(--ww-brand-strong)}
+.ww-btn[disabled],.ww-btn[aria-disabled="true"]{background:var(--ww-tint);color:var(--ww-mid);border-color:var(--ww-border);cursor:not-allowed}
+.ww-btn-why{display:block;font-size:14px;color:var(--ww-mid);margin-top:var(--ww-s1)} /* disabled state explained in text */
+.ww-btn-sm{min-height:32px;padding:0 var(--ww-s3);font-size:14px}
+
+/* ---------- forms (mat-form-field) ---------- */
+/* Run 12 R6b (R6-D5): one column that may shrink below its content (a grid item min-width auto is its min-content width; a wide control must not widen a dialog past a phone) */
+.ww-form{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ww-s4);max-width:720px}
+.ww-form--wide{max-width:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.ww-field{display:flex;flex-direction:column;gap:var(--ww-s1)}
+.ww-field>label,.ww-field>.ww-label{font-weight:500;color:var(--ww-ink)}
+.ww-req{color:var(--ww-mid);font-weight:400;font-size:14px}
+.ww-hint{font-size:14px;color:var(--ww-mid)}
+.ww-input,.ww-select,.ww-textarea{min-height:44px;padding:8px 12px;border:1px solid var(--ww-control-border);border-radius:var(--ww-r1);background:var(--ww-surface);color:var(--ww-ink);font:inherit;width:100%}
+.ww-textarea{min-height:96px}
+.ww-input[readonly]{background:var(--ww-tint)}
+.ww-field.is-invalid .ww-input,.ww-field.is-invalid .ww-select{border-color:var(--ww-danger);border-width:2px}
+.ww-error{display:flex;gap:var(--ww-s1);color:var(--ww-danger);font-size:14px}
+.ww-error::before{content:"\26A0"}
+.ww-check,.ww-radio{display:flex;align-items:center;gap:var(--ww-s2);min-height:44px}
+.ww-check input,.ww-radio input{width:24px;height:24px;accent-color:var(--ww-brand-strong)}
+fieldset.ww-fieldset{border:1px solid var(--ww-border);border-radius:var(--ww-r1);padding:var(--ww-s3) var(--ww-s4);margin:0}
+fieldset.ww-fieldset legend{font-weight:600;color:var(--ww-brand-dark);padding:0 var(--ww-s2)}
+.ww-formfoot{display:flex;flex-wrap:wrap;gap:var(--ww-s2);align-items:center;margin-top:var(--ww-s2)}
+.ww-filters{display:flex;flex-wrap:wrap;gap:var(--ww-s3);align-items:flex-end;margin-bottom:var(--ww-s3)}
+.ww-filters .ww-field{min-width:160px;flex:1 1 160px}
+.ww-filters .ww-search{flex:2 1 240px}
+
+/* ---------- chips ---------- */
+.ww-chip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:12px;font-size:13px;font-weight:500;white-space:nowrap}
+.ww-chip::before{font-weight:700;font-size:13px}
+.ww-chip--success{color:var(--ww-chip-success-fg);background:var(--ww-chip-success-bg)}.ww-chip--success::before{content:"\2713";color:var(--ww-success)}
+.ww-chip--warning{color:var(--ww-chip-warning-fg);background:var(--ww-chip-warning-bg)}.ww-chip--warning::before{content:"\25B2";color:var(--ww-warning)}
+.ww-chip--danger{color:var(--ww-chip-danger-fg);background:var(--ww-chip-danger-bg)}.ww-chip--danger::before{content:"\2716";color:var(--ww-danger)}
+.ww-chip--info{color:var(--ww-chip-info-fg);background:var(--ww-chip-info-bg)}.ww-chip--info::before{content:"\24D8";color:var(--ww-info)}
+.ww-chip--neutral{color:var(--ww-chip-neutral-fg);background:var(--ww-chip-neutral-bg)}.ww-chip--neutral::before{content:"\25CF";color:var(--ww-chip-neutral-fg)}
+.ww-chip-set{display:flex;flex-wrap:wrap;gap:var(--ww-s2)}
+.ww-filter-chip{display:inline-flex;align-items:center;gap:var(--ww-s2);min-height:32px;padding:0 var(--ww-s3);border:1px solid var(--ww-control-border);border-radius:16px;background:var(--ww-surface);font-size:14px}
+
+/* ---------- table (mat-table) ---------- */
+.ww-tablewrap{position:relative;overflow-x:auto;border:1px solid var(--ww-border);border-radius:var(--ww-r2);background:var(--ww-surface)}
+table.ww-table{width:100%;border-collapse:collapse;font-size:15px}
+.ww-table caption{text-align:start;padding:var(--ww-s3) var(--ww-s4);font-weight:600;color:var(--ww-brand-dark)}
+.ww-table th{background:var(--ww-tint);color:var(--ww-brand-dark);text-align:start;font-weight:600;font-size:14px;padding:0 var(--ww-s3);height:44px;white-space:nowrap;border-bottom:1px solid var(--ww-border)}
+.ww-table th button{all:unset;cursor:pointer;display:inline-flex;gap:var(--ww-s1);align-items:center;min-height:44px;color:var(--ww-brand-dark);font-weight:600}
+.ww-table th button:focus-visible{outline:2px solid var(--ww-focus);outline-offset:2px}
+.ww-table td{padding:0 var(--ww-s3);height:var(--ww-row-h);border-bottom:1px solid var(--ww-border);vertical-align:middle}
+.ww-table tbody tr:hover{background:var(--ww-tint)}
+.ww-table tr.is-selected{background:var(--ww-nav-active)}
+.ww-table td.ww-r,.ww-table th.ww-r{text-align:end}
+.ww-table .ww-rec{color:var(--ww-brand-strong);font-weight:600}
+.ww-rowact{display:flex;gap:var(--ww-s1)}
+.ww-paginator{display:flex;flex-wrap:wrap;gap:var(--ww-s3);align-items:center;justify-content:flex-end;padding:var(--ww-s2) var(--ww-s3);font-size:14px;color:var(--ww-mid)}
+.ww-asof{font-size:13px;color:var(--ww-mid)}
+
+/* ---------- banners ---------- */
+.ww-banner{display:flex;gap:var(--ww-s3);align-items:flex-start;padding:var(--ww-s3) var(--ww-s4);border-radius:var(--ww-r1);border:1px solid;border-inline-start-width:6px;margin-bottom:var(--ww-s4)}
+.ww-banner .ww-banner-ico{font-weight:700;font-size:18px;line-height:1.3}
+.ww-banner h2,.ww-banner h3{font-size:16px;margin:0 0 var(--ww-s1);color:inherit}
+.ww-banner p{margin:0}
+.ww-banner .ww-actions{margin-top:var(--ww-s2)}
+.ww-banner--error{background:var(--ww-chip-danger-bg);color:var(--ww-chip-danger-fg);border-color:var(--ww-danger)}
+.ww-banner--error .ww-banner-ico{color:var(--ww-danger)}
+.ww-banner--unavailable{background:var(--ww-chip-neutral-bg);color:var(--ww-chip-neutral-fg);border-color:var(--ww-control-border)}
+.ww-banner--locked{background:var(--ww-chip-info-bg);color:var(--ww-chip-info-fg);border-color:var(--ww-info)}
+.ww-banner--locked .ww-banner-ico{color:var(--ww-info)}
+.ww-banner--hold{background:var(--ww-chip-warning-bg);color:var(--ww-chip-warning-fg);border-color:var(--ww-warning)}
+.ww-banner--hold .ww-banner-ico{color:var(--ww-warning)}
+.ww-banner--stale{background:var(--ww-chip-warning-bg);color:var(--ww-chip-warning-fg);border-color:var(--ww-warning)}
+.ww-banner--stale .ww-banner-ico{color:var(--ww-warning)}
+.ww-banner--success{background:var(--ww-chip-success-bg);color:var(--ww-chip-success-fg);border-color:var(--ww-success)}
+.ww-banner--success .ww-banner-ico{color:var(--ww-success)}
+.ww-banner--info{background:var(--ww-chip-info-bg);color:var(--ww-chip-info-fg);border-color:var(--ww-info)}
+.ww-banner--info .ww-banner-ico{color:var(--ww-info)}
+.ww-banner a{color:inherit;font-weight:600}
+.ww-sessionwarn{max-width:420px}
+
+/* ---------- empty / no-results ---------- */
+.ww-empty{text-align:center;padding:var(--ww-s6) var(--ww-s4);background:var(--ww-surface);border:1px dashed var(--ww-control-border);border-radius:var(--ww-r2)}
+.ww-empty h2{margin-bottom:var(--ww-s2)}
+.ww-empty p{margin-inline:auto;color:var(--ww-mid)}
+
+/* ---------- dialog (MatDialog) ---------- */
+.ww-scrim{background:rgba(31,31,46,.45);border-radius:var(--ww-r2);padding:var(--ww-s5) var(--ww-s3);display:flex;justify-content:center;margin-bottom:var(--ww-s4)}
+/* Run 12 R6b (R6-D5): min-width 0 - the dialog is a flex item of .ww-overlay and must shrink to the viewport, never to its content */
+.ww-dialog{background:var(--ww-surface);border-radius:var(--ww-r2);box-shadow:0 8px 24px rgba(42,41,112,.3);width:100%;min-width:0;max-width:520px;padding:var(--ww-s5)}
+.ww-dialog .ww-dialog-actions{display:flex;flex-wrap:wrap;gap:var(--ww-s2);justify-content:flex-end;margin-top:var(--ww-s4)}
+
+/* ---------- tabs (mat-tab-nav-bar) ---------- */
+.ww-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--ww-border);margin-bottom:var(--ww-s4)}
+.ww-tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--ww-s4);color:var(--ww-ink);text-decoration:none;border-bottom:3px solid transparent}
+.ww-tabs a:hover{background:var(--ww-tint)}
+.ww-tabs a[aria-current="page"]{color:var(--ww-brand-dark);font-weight:600;border-bottom-color:var(--ww-brand-dark)}
+
+/* ---------- tree ---------- */
+.ww-tree{list-style:none;margin:0;padding:0}
+.ww-tree ul{list-style:none;margin:0 0 0 12px;padding-inline-start:var(--ww-s5);border-inline-start:1px solid var(--ww-border)}
+.ww-tree li>.ww-node{display:flex;align-items:center;flex-wrap:wrap;gap:var(--ww-s2);min-height:44px;padding:0 var(--ww-s2);border-radius:var(--ww-r1)}
+.ww-tree .ww-node:hover{background:var(--ww-tint)}
+.ww-tree .ww-node[aria-current="true"]{background:var(--ww-nav-active);font-weight:600;color:var(--ww-brand-dark)}
+.ww-tree .ww-twisty{all:unset;cursor:pointer;min-width:24px;min-height:24px;text-align:center;color:var(--ww-brand-strong);font-weight:700}
+.ww-tree .ww-twisty:focus-visible{outline:2px solid var(--ww-focus);outline-offset:2px}
+
+/* ---------- timeline ---------- */
+.ww-timeline{list-style:none;margin:0 0 0 12px;padding:0;border-inline-start:3px solid var(--ww-control-border)}
+.ww-timeline li{position:relative;padding:0 0 var(--ww-s4) var(--ww-s5)}
+.ww-timeline li::before{content:"";position:absolute;inset-inline-start:-10px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--ww-surface);border:3px solid var(--ww-brand-dark)}
+.ww-timeline time{display:block;font-size:14px;color:var(--ww-mid)}
+.ww-timeline .ww-ev{font-weight:600}
+
+/* ---------- scan panel ---------- */
+.ww-scan{background:var(--ww-surface);border:1px solid var(--ww-border);border-radius:var(--ww-r2);padding:var(--ww-s4)}
+.ww-viewfinder{aspect-ratio:4/3;max-width:420px;margin:0 auto var(--ww-s3);border:2px dashed var(--ww-control-border);border-radius:var(--ww-r2);background:var(--ww-tint);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ww-mid);padding:var(--ww-s3)}
+.ww-scan .ww-fallback{border-top:1px solid var(--ww-border);padding-top:var(--ww-s3)}
+
+/* ---------- label sheet preview (black and white safe) ---------- */
+.ww-sheet{background:#fff;border:1px solid var(--ww-control-border);padding:var(--ww-s3);display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--ww-s3)}
+.ww-label-tile{border:2px solid #000;border-radius:var(--ww-r1);padding:var(--ww-s2);display:grid;grid-template-columns:84px 1fr;gap:var(--ww-s2);align-items:center;color:#000;background:#fff;break-inside:avoid}
+.ww-qr{width:84px;height:84px;background:conic-gradient(#000 25%,#fff 0 50%,#000 0 75%,#fff 0) 0 0/14px 14px;border:4px solid #fff;outline:2px solid #000}
+.ww-label-tile .ww-lt-code{font-family:Consolas,monospace;font-weight:700;font-size:15px}
+.ww-label-tile .ww-lt-name{font-size:13px}
+
+/* ---------- stepper / wizard ---------- */
+.ww-stepper{display:flex;flex-wrap:wrap;gap:var(--ww-s2);list-style:none;margin:0 0 var(--ww-s4);padding:0;counter-reset:ww}
+.ww-stepper li{counter-increment:ww;display:flex;align-items:center;gap:var(--ww-s2);min-height:44px;padding:0 var(--ww-s3);border:1px solid var(--ww-border);border-radius:var(--ww-r1);background:var(--ww-surface);color:var(--ww-mid);font-size:15px}
+.ww-stepper li::before{content:counter(ww);display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--ww-chip-neutral-bg);color:var(--ww-chip-neutral-fg);font-weight:700;font-size:13px}
+.ww-stepper li[aria-current="step"]{background:var(--ww-nav-active);color:var(--ww-brand-dark);font-weight:600;border-color:var(--ww-brand-dark)}
+.ww-stepper li[aria-current="step"]::before{background:var(--ww-brand-dark);color:var(--ww-surface)}
+.ww-stepper li.is-done{color:var(--ww-ink)}
+.ww-stepper li.is-done::before{content:"\2713";background:var(--ww-chip-success-bg);color:var(--ww-chip-success-fg)}
+
+/* ---------- permission matrix ---------- */
+.ww-matrix th,.ww-matrix td{text-align:center}
+.ww-matrix th:first-child,.ww-matrix td:first-child{text-align:start}
+.ww-matrix td .ww-yes{font-weight:700;color:var(--ww-chip-success-fg)}
+.ww-matrix td .ww-no{color:var(--ww-mid)}
+.ww-matrix input[type=checkbox]{width:24px;height:24px;accent-color:var(--ww-brand-strong)}
+
+.ww-loading{display:flex;align-items:center;gap:var(--ww-s3);padding:var(--ww-s4);color:var(--ww-mid)}
+.ww-progress{height:4px;background:var(--ww-chip-neutral-bg);border-radius:2px;overflow:hidden;margin-bottom:var(--ww-s3)}
+.ww-progress i{display:block;width:40%;height:100%;background:var(--ww-brand-strong)}
+/* ---------- responsive: usable at 320 CSS px; tables scroll inside .ww-tablewrap ---------- */
+@media (max-width:900px){
+  .ww-app{grid-template-columns:minmax(0,1fr)}
+  .ww-side{display:none}
+  .ww-app.ww-menu-open .ww-side{display:block}
+  .ww-top .ww-menu-toggle{display:inline-flex}
+  .ww-main{padding:var(--ww-s4)}
+  .ww-kv{grid-template-columns:1fr}
+  .ww-user .ww-uname{display:none}
+}
+@media (max-width:480px){
+  .ww-top{gap:var(--ww-s2);padding:0 var(--ww-s2)}
+  .ww-site-pick{display:none}
+  .ww-actions .ww-btn,.ww-formfoot .ww-btn,.ww-dialog .ww-dialog-actions .ww-btn{flex:1 1 100%}
+  .ww-sheet{grid-template-columns:1fr}
+}
+/* Run 2 AST-30 (custody spec common behaviour 6): at 320 CSS px no page scrolls sideways. The top bar may wrap onto a
+   second row, and the Sign out label is visually hidden but stays the button's accessible name. Run 12 R6b (R6-D5): from 480 px
+   down (was 360): at 412 px the label pushed the bar to 438 px, which widened the phone's layout viewport and every dialog in it. */
+@media (max-width:480px){
+  .ww-top{flex-wrap:wrap;row-gap:var(--ww-s1);padding-block:var(--ww-s1)}
+  .ww-top .ww-signout-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- print: labels, work orders, audit packet; readable in black and white ---------- */
+@media print{
+  body{background:#fff;color:#000;font-size:12pt}
+  .ww-top,.ww-side,.ww-meta,.ww-statebar,.ww-actions,.ww-filters,.ww-paginator,.ww-skip,.ww-noprint,.ww-crumbs{display:none!important}
+  .ww-app{display:block}.ww-main{padding:0}
+  .ww-card,.ww-tablewrap{box-shadow:none;border:1px solid #000}
+  .ww-sheet{border:none;padding:0;gap:6mm;grid-template-columns:repeat(2,1fr)}
+  .ww-label-tile{border:1.5pt solid #000;page-break-inside:avoid}
+  .ww-chip{border:1px solid #000;background:#fff!important;color:#000!important}
+  .ww-chip::before{color:#000!important}
+  a{color:#000;text-decoration:underline}
+  @page{margin:12mm}
+}
+
+/* =====================================================================================================
+   v2 - USABILITY STANDARD (Wrenchwell_UI_Standard.md section 9). Drawn by assets/shell.js; see its header.
+   ===================================================================================================== */
+
+/* ---------- text size: rem versions of the v1 sizes (identical at the default 16px; 12px floor kept) ---------- */
+h1{font-size:1.375rem} h2{font-size:1.125rem} h3{font-size:1rem}
+.ww-mono,code,.ww-muted,.ww-crumbs,.ww-hint,.ww-req,.ww-error,.ww-btn-why,.ww-btn-sm,.ww-paginator,.ww-foot,.ww-filter-chip,.ww-kv dt,.ww-meta,.ww-statebar strong,.ww-statebar a,.ww-timeline time,.ww-table th{font-size:.875rem}
+.ww-site-pick,.ww-user,.ww-pagehead .ww-sub,.ww-subnav a,table.ww-table,.ww-stepper li{font-size:.9375rem}
+.ww-nav>li>a,.ww-nav>li>span.ww-navgroup,.ww-banner h2,.ww-banner h3{font-size:1rem}
+.ww-top .ww-brandname,.ww-banner .ww-banner-ico{font-size:1.125rem}
+.ww-dialog h2{font-size:1.25rem} .ww-kpi .ww-kpi-val{font-size:1.5rem}
+.ww-badge,.ww-nav-label,.ww-area-tag,.ww-kpi .ww-kpi-def,.ww-chip,.ww-chip::before,.ww-asof,.ww-state>.ww-state-title,.ww-sample{font-size:max(12px,.8125rem)}
+
+/* ---------- dark mode fixes for v1 classes: glyphs on chip fills use the chip text colour (a listed pair) ---------- */
+:root.ww-dark .ww-chip::before,:root.ww-dark .ww-banner .ww-banner-ico,.ww-dark-scope .ww-chip::before,.ww-dark-scope .ww-banner .ww-banner-ico{color:inherit}
+:root.ww-dark .ww-matrix td .ww-yes,.ww-dark-scope .ww-matrix td .ww-yes{color:var(--ww-success)}
+.ww-dark-scope,.ww-light-scope{background:var(--ww-page);color:var(--ww-ink)}
+
+[hidden]{display:none!important} /* the hidden attribute always wins (shell popovers, toasts, bands, demo toggles) */
+
+/* ---------- icons (one line-icon set, 24px grid, shipped inline by shell.js; rule 9.13) ---------- */
+.ww-ico{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.ww-ico--sm{width:16px;height:16px}
+.ww-ico--md{width:18px;height:18px}
+.ww-ico--lg{width:40px;height:40px;stroke-width:1.5}
+.ww-sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ---------- standard shell: grid and top bar (rules 9.1, 9.2, 9.8, 9.11) ---------- */
+.ww-app.ww-std.is-rail{--ww-sidebar-w:var(--ww-rail-w)}
+.ww-std .ww-top{gap:var(--ww-s2);padding:0 var(--ww-s3)}
+.ww-top .ww-menubtn{flex:none}
+.ww-top.ww-top--demo{position:relative;top:auto;z-index:5;border-radius:var(--ww-r1) var(--ww-r1) 0 0}
+.ww-top .ww-iconbtn[aria-expanded="true"]{background:var(--ww-nav-active);border-color:var(--ww-control-border)}
+.ww-find{flex:0 1 440px;min-width:0;display:flex;align-items:center;gap:var(--ww-s2);min-height:40px;padding:0 var(--ww-s3);margin-inline-start:var(--ww-s3);
+  background:var(--ww-surface);border:1px solid var(--ww-control-border);border-radius:20px;font:inherit;font-size:.9375rem;cursor:pointer;text-align:start}
+.ww-top .ww-find,.ww-find{color:var(--ww-mid)}
+.ww-find:hover{background:var(--ww-tint)}
+.ww-find .ww-find-txt{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ww-kbd{font-family:var(--ww-font);font-size:max(12px,.75rem);border:1px solid var(--ww-control-border);border-radius:4px;padding:0 6px;color:var(--ww-mid);background:var(--ww-surface);white-space:nowrap}
+.ww-popwrap{position:relative;display:inline-flex}
+.ww-count{position:absolute;top:2px;inset-inline-end:2px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--ww-count-bg);color:var(--ww-count-fg);font-size:max(12px,.75rem);font-weight:700;line-height:18px;text-align:center}
+.ww-count[hidden]{display:none}
+
+/* popovers: bell and view options */
+.ww-pop{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:40;width:min(360px,92vw);background:var(--ww-surface);color:var(--ww-ink);border:1px solid var(--ww-border);border-radius:var(--ww-r2);box-shadow:0 8px 24px rgba(42,41,112,.3);padding:var(--ww-s3);text-align:start}
+.ww-pop[hidden]{display:none}
+.ww-pop.is-static{position:relative;top:auto;inset-inline-end:auto;z-index:auto}
+.ww-pop-head{display:flex;align-items:center;justify-content:space-between;gap:var(--ww-s2);margin-bottom:var(--ww-s2)}
+.ww-pop-head h2{font-size:1rem;margin:0}
+.ww-pop-foot{border-top:1px solid var(--ww-border);margin-top:var(--ww-s2);padding-top:var(--ww-s2);font-size:.875rem}
+.ww-top .ww-pop a{color:var(--ww-brand-strong)}
+.ww-top .ww-pop .ww-btn{color:var(--ww-brand-dark)}
+.ww-top .ww-pop .ww-btn--text{color:var(--ww-brand-strong)}
+.ww-notif{list-style:none;margin:0;padding:0;max-height:320px;overflow-y:auto}
+.ww-notif li{display:flex;gap:var(--ww-s2);padding:var(--ww-s2);border-radius:var(--ww-r1);border-inline-start:4px solid transparent}
+.ww-notif li+li{margin-top:2px}
+.ww-notif li.is-unread{background:var(--ww-tint);border-inline-start-color:var(--ww-brand-strong)}
+.ww-notif li.is-unread .ww-notif-t{font-weight:600}
+.ww-top .ww-notif a,.ww-notif a{color:var(--ww-ink);text-decoration:none}
+.ww-notif a:hover{text-decoration:underline}
+.ww-notif .ww-notif-when{display:block;font-size:.875rem;color:var(--ww-mid)}
+.ww-pop-empty{text-align:center;padding:var(--ww-s5) var(--ww-s3);color:var(--ww-mid)}
+.ww-pop-empty .ww-ico{color:var(--ww-mid)}
+.ww-pop-empty b{display:block;color:var(--ww-ink);margin:var(--ww-s2) 0 var(--ww-s1)}
+.ww-viewopts fieldset{border:0;margin:0 0 var(--ww-s3);padding:0}
+.ww-viewopts legend{font-weight:600;color:var(--ww-brand-dark);font-size:.9375rem;margin-bottom:var(--ww-s1)}
+.ww-seg{display:flex;flex-wrap:wrap;border:1px solid var(--ww-control-border);border-radius:var(--ww-r1);overflow:hidden}
+.ww-seg label{position:relative;flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 var(--ww-s2);cursor:pointer;font-size:.9375rem;color:var(--ww-ink);background:var(--ww-surface)}
+.ww-seg label+label{border-inline-start:1px solid var(--ww-control-border)}
+.ww-seg input{position:absolute;opacity:0;width:1px;height:1px}
+.ww-seg label:has(input:checked){background:var(--ww-nav-active);color:var(--ww-brand-dark);font-weight:600}
+.ww-seg label:has(input:focus-visible){outline:2px solid var(--ww-focus);outline-offset:-3px}
+
+/* ---------- menu (rules 9.1, 9.7) ---------- */
+.ww-std .ww-side,.ww-side.ww-side--demo{padding:var(--ww-s2) 0;position:relative;z-index:15}
+.ww-menu,.ww-menu ul{list-style:none;margin:0;padding:0}
+.ww-menu-sec{display:block;padding:var(--ww-s3) var(--ww-s4) var(--ww-s1);font-size:max(12px,.8125rem);font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ww-mid)}
+.ww-menu-row{position:relative}
+.ww-mi{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 44px 0 var(--ww-s4);border:0;background:transparent;color:var(--ww-ink);font:inherit;font-size:1rem;font-weight:600;text-decoration:none;text-align:start;cursor:pointer;position:relative}
+.ww-mi:hover{background:var(--ww-tint)}
+.ww-mi--sub{font-weight:400;font-size:.9375rem;padding-inline-start:26px;gap:12px}
+.ww-mi--sub .ww-ico{width:18px;height:18px}
+.ww-mi[aria-current="page"]{background:var(--ww-nav-active);color:var(--ww-brand-dark);font-weight:600;box-shadow:inset 4px 0 0 var(--ww-brand-strong)}
+.ww-mi--later{cursor:default;color:var(--ww-mid)}
+.ww-mi--later:hover{background:transparent}
+.ww-later{margin-inline-start:auto;font-size:max(12px,.75rem);font-weight:400;color:var(--ww-mid);white-space:nowrap}
+.ww-mi-lbl{flex:1;min-width:0}
+.ww-mi .ww-chev{margin-inline-start:auto;width:18px;height:18px;transition:transform .15s}
+.ww-mi[aria-expanded="true"] .ww-chev{transform:rotate(90deg)}
+.ww-mi--group,.ww-mi--later{padding-inline-end:var(--ww-s3)}
+.ww-tile{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;flex:none;color:var(--ww-ink)}
+.ww-tile .ww-ico{width:20px;height:20px}
+.ww-tile--t1{background:var(--ww-tile-1)}.ww-tile--t2{background:var(--ww-tile-2)}.ww-tile--t3{background:var(--ww-tile-3)}
+.ww-tile--t4{background:var(--ww-tile-4)}.ww-tile--t5{background:var(--ww-tile-5)}.ww-tile--t6{background:var(--ww-tile-6)}
+.ww-menu-sub[hidden]{display:none}
+/* star: shown on hover and focus, always shown when on (aria-pressed="true") */
+.ww-star{position:absolute;top:50%;inset-inline-end:6px;transform:translateY(-50%);display:inline-grid;place-items:center;width:32px;height:32px;border:0;border-radius:var(--ww-r1);background:transparent;color:var(--ww-brand-strong);cursor:pointer;opacity:0}
+.ww-menu-row:hover .ww-star,.ww-menu-row:focus-within .ww-star,.ww-star[aria-pressed="true"]{opacity:1}
+.ww-star[aria-pressed="true"] .ww-ico{fill:currentColor}
+.ww-star:hover{background:var(--ww-nav-active)}
+.ww-menu-empty{padding:var(--ww-s1) var(--ww-s4) var(--ww-s2);font-size:.875rem;color:var(--ww-mid)}
+.ww-menu-note{margin:var(--ww-s3) var(--ww-s4) 0}
+.ww-menu-secgap{display:none}
+/* icon rail (64px): labels become tooltips on hover and focus; the label text stays the accessible name */
+@media (min-width:761px){
+  .ww-side.is-rail{overflow:visible}
+  .ww-side.is-rail .ww-menu-sec,.ww-side.is-rail .ww-star,.ww-side.is-rail .ww-chev,.ww-side.is-rail .ww-later,.ww-side.is-rail .ww-menu-empty,.ww-side.is-rail .ww-menu-note{display:none}
+  .ww-side.is-rail .ww-menu-secgap{display:block;border-top:1px solid var(--ww-border);margin:var(--ww-s2) var(--ww-s3)}
+  .ww-side.is-rail .ww-mi{justify-content:center;padding:0;gap:0}
+  .ww-side.is-rail .ww-mi--sub{min-height:40px}
+  .ww-side.is-rail .ww-mi-lbl{position:absolute;inset-inline-start:calc(100% + 8px);top:50%;transform:translateY(-50%);z-index:50;flex:none;width:max-content;max-width:240px;
+    padding:4px 10px;border-radius:var(--ww-r1);background:var(--ww-toast-bg);color:var(--ww-toast-fg);font-size:.875rem;font-weight:600;
+    clip-path:inset(50%);opacity:0;pointer-events:none}
+  .ww-side.is-rail .ww-mi:hover .ww-mi-lbl,.ww-side.is-rail .ww-mi:focus-visible .ww-mi-lbl,.ww-side.is-rail .ww-mi.is-tip .ww-mi-lbl{clip-path:none;opacity:1}
+}
+
+/* ---------- quick find dialog (rule 9.2) ---------- */
+.ww-overlay{position:fixed;inset:0;z-index:60;background:rgba(31,31,46,.45);display:flex;align-items:flex-start;justify-content:center;padding:12vh var(--ww-s3) var(--ww-s3)}
+.ww-overlay[hidden]{display:none}
+.ww-overlay.is-static{position:relative;inset:auto;z-index:auto;padding:var(--ww-s5) var(--ww-s3);border-radius:var(--ww-r2);margin-bottom:var(--ww-s4)}
+.ww-overlay .ww-dialog{margin-top:0}
+.ww-qf{width:min(600px,100%);background:var(--ww-surface);color:var(--ww-ink);border-radius:var(--ww-r2);box-shadow:0 8px 24px rgba(42,41,112,.3);overflow:hidden}
+.ww-qf-in{display:flex;align-items:center;gap:var(--ww-s2);padding:0 var(--ww-s3);border-bottom:1px solid var(--ww-border)}
+.ww-qf-in .ww-ico{color:var(--ww-mid)}
+.ww-qf-in input{flex:1;min-width:0;min-height:52px;border:0;background:transparent;color:var(--ww-ink);font:inherit;font-size:1.0625rem}
+.ww-qf-in input:focus-visible{outline:none}
+.ww-qf-in:focus-within{box-shadow:inset 0 -2px 0 var(--ww-focus)}
+.ww-qf-res{max-height:52vh;overflow-y:auto;padding:var(--ww-s2)}
+.ww-qf-grp{margin:var(--ww-s2) var(--ww-s2) var(--ww-s1);font-size:max(12px,.8125rem);font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ww-mid)}
+.ww-qf-opt{display:flex;align-items:center;gap:var(--ww-s3);min-height:44px;padding:0 var(--ww-s3);border-radius:var(--ww-r1);cursor:pointer;color:var(--ww-ink)}
+.ww-qf-opt:hover,.ww-qf-opt[aria-selected="true"]{background:var(--ww-nav-active)}
+.ww-qf-opt[aria-selected="true"]{box-shadow:inset 3px 0 0 var(--ww-brand-strong)}
+.ww-qf-opt .ww-qf-meta{margin-inline-start:auto;font-size:.875rem;color:var(--ww-mid)}
+.ww-qf-all{display:block;padding:var(--ww-s1) var(--ww-s3) var(--ww-s2);font-size:.875rem}
+.ww-qf-none{padding:var(--ww-s5) var(--ww-s3);text-align:center;color:var(--ww-mid)}
+.ww-qf-foot{display:flex;flex-wrap:wrap;gap:var(--ww-s3);padding:var(--ww-s2) var(--ww-s3);border-top:1px solid var(--ww-border);font-size:.875rem;color:var(--ww-mid)}
+
+/* ---------- session warning band (rule 9.5) ---------- */
+.ww-sessionband{position:fixed;top:56px;inset-inline:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:var(--ww-s3);padding:var(--ww-s2) var(--ww-s4);
+  background:var(--ww-chip-warning-bg);color:var(--ww-chip-warning-fg);border-bottom:2px solid var(--ww-warning);font-weight:600}
+.ww-sessionband[hidden]{display:none}
+.ww-sessionband.is-inmain{position:sticky;top:64px;inset-inline:auto;border:1px solid var(--ww-warning);border-radius:var(--ww-r1);margin-bottom:var(--ww-s3)}
+.ww-sessionband.is-static{position:relative;top:auto;inset-inline:auto;z-index:auto;border:1px solid var(--ww-warning);border-radius:var(--ww-r1);margin-bottom:var(--ww-s3)}
+.ww-sessionband .ww-cd{font-weight:700;font-variant-numeric:tabular-nums}
+.ww-sessionband .ww-btn{margin-inline-start:auto}
+.ww-sessionband.is-failed{background:var(--ww-chip-danger-bg);color:var(--ww-chip-danger-fg);border-color:var(--ww-danger)}
+
+/* ---------- toast with Undo (rule 9.10) ---------- */
+.ww-toastregion{position:fixed;inset-inline:0;bottom:24px;z-index:70;display:flex;justify-content:center;pointer-events:none;padding:0 var(--ww-s3)}
+.ww-toastregion.is-static{position:static;display:block;padding:0;margin-bottom:var(--ww-s3)}
+.ww-toast{display:inline-flex;align-items:center;gap:var(--ww-s4);max-width:min(640px,100%);padding:10px var(--ww-s4);border-radius:var(--ww-r2);background:var(--ww-toast-bg);color:var(--ww-toast-fg);box-shadow:0 8px 24px rgba(42,41,112,.3);pointer-events:auto}
+.ww-toast[hidden]{display:none}
+.ww-toast-undo{display:inline-flex;align-items:center;gap:6px;min-height:36px;border:0;background:transparent;color:var(--ww-toast-link);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0 var(--ww-s1)}
+.ww-toast-undo:focus-visible{outline-color:var(--ww-toast-link)}
+.ww-toast-undo[hidden]{display:none}
+
+/* ---------- unsaved changes (rule 9.10): dialog is .ww-overlay + .ww-dialog; the page shows a tag ---------- */
+.ww-dirty{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:12px;background:var(--ww-chip-warning-bg);color:var(--ww-chip-warning-fg);font-size:max(12px,.8125rem);font-weight:600}
+.ww-dirty[hidden]{display:none}
+
+/* ---------- page head: main action fixed top right, disabled with the reason beside it (rule 9.4) ---------- */
+.ww-mainaction{margin-inline-start:auto;display:flex;flex-direction:column;align-items:flex-end;gap:var(--ww-s1);max-width:360px}
+.ww-why{display:flex;align-items:flex-start;gap:6px;margin:0;font-size:.875rem;color:var(--ww-mid);text-align:end}
+.ww-why .ww-ico{width:16px;height:16px;margin-top:2px}
+
+/* ---------- status badges: icon plus word, never colour alone (rule 9.3) ---------- */
+.ww-status{display:inline-flex;align-items:center;gap:5px;padding:2px 10px 2px 8px;border-radius:12px;font-size:max(12px,.8125rem);font-weight:600;white-space:nowrap}
+.ww-status .ww-ico{width:16px;height:16px}
+.ww-status--success{color:var(--ww-chip-success-fg);background:var(--ww-chip-success-bg)}
+.ww-status--warning{color:var(--ww-chip-warning-fg);background:var(--ww-chip-warning-bg)}
+.ww-status--danger{color:var(--ww-chip-danger-fg);background:var(--ww-chip-danger-bg)}
+.ww-status--info{color:var(--ww-chip-info-fg);background:var(--ww-chip-info-bg)}
+.ww-status--neutral{color:var(--ww-chip-neutral-fg);background:var(--ww-chip-neutral-bg)}
+
+/* ---------- tables: sticky header in its own scroll container, sort buttons with aria-sort, list footer (rule 9.3) ---------- */
+.ww-table thead th{position:sticky;top:0;z-index:1}
+.ww-tablewrap--scroll{max-height:min(60vh,520px);overflow:auto}
+.ww-table th[aria-sort] button .ww-ico{width:16px;height:16px;color:var(--ww-mid)}
+.ww-table th[aria-sort="ascending"] button .ww-ico,.ww-table th[aria-sort="descending"] button .ww-ico{color:var(--ww-brand-dark)}
+.ww-table time{white-space:nowrap}
+.ww-listfoot{display:flex;flex-wrap:wrap;gap:var(--ww-s2) var(--ww-s4);align-items:center;justify-content:space-between;padding:var(--ww-s2) var(--ww-s3);border-top:1px solid var(--ww-border);font-size:.875rem;color:var(--ww-mid)}
+.ww-listfoot .ww-paginator{padding:0}
+.ww-empty .ww-ico--lg{color:var(--ww-mid);margin-bottom:var(--ww-s2)}
+.ww-tablewrap .ww-empty{border:0;border-radius:0}
+
+/* ---------- filters: removable chips, Clear all, saved filters (rule 9.6) ---------- */
+.ww-chipbar{display:flex;flex-wrap:wrap;gap:var(--ww-s2);align-items:center;margin-bottom:var(--ww-s3)}
+.ww-chipbar-lbl{font-size:.875rem;color:var(--ww-mid)}
+.ww-fchip{display:inline-flex;align-items:center;gap:var(--ww-s1);min-height:32px;padding:0 4px 0 var(--ww-s3);border:1px solid var(--ww-control-border);border-radius:16px;background:var(--ww-surface);color:var(--ww-ink);font-size:.875rem}
+.ww-fchip button{display:inline-grid;place-items:center;width:24px;height:24px;border:0;border-radius:12px;background:transparent;color:var(--ww-brand-dark);cursor:pointer;padding:0}
+.ww-fchip button:hover{background:var(--ww-tint)}
+.ww-filter-chip button{all:unset;cursor:pointer;display:inline-grid;place-items:center;min-width:24px;min-height:24px;color:var(--ww-brand-dark)}
+.ww-savedfilters{display:flex;flex-wrap:wrap;gap:var(--ww-s2);align-items:flex-end;margin-inline-start:auto}
+.ww-savedfilters .ww-field{min-width:200px}
+
+/* ---------- standard shell: responsive (below 760px the menu becomes a top panel; rule 9.1) ---------- */
+@media (max-width:900px){
+  .ww-app.ww-std{grid-template-columns:var(--ww-sidebar-w) minmax(0,1fr)}
+  .ww-app.ww-std .ww-side{display:block}
+}
+@media (max-width:760px){
+  .ww-app.ww-std,.ww-app.ww-std.is-rail{grid-template-columns:minmax(0,1fr)}
+  .ww-app.ww-std .ww-side{display:none;max-height:70vh;overflow-y:auto;border-inline-end:0;border-bottom:1px solid var(--ww-border)}
+  .ww-app.ww-std.is-menu-open .ww-side,.ww-app.ww-std.ww-menu-open .ww-side{display:block}
+  .ww-find{flex:0 0 auto;margin-inline-start:0;min-width:44px;min-height:44px;justify-content:center;padding:0 10px}
+  .ww-find .ww-find-txt,.ww-find .ww-kbd{display:none}
+  .ww-mainaction{margin-inline-start:0;align-items:flex-start;max-width:none}
+  .ww-why{text-align:start}
+  .ww-savedfilters{margin-inline-start:0}
+  .ww-sessionband{top:0}
+}
+@media (max-width:480px){
+  .ww-std .ww-top .ww-uname{display:none}
+}
+@media print{
+  .ww-sessionband,.ww-toastregion,.ww-overlay,.ww-pop{display:none!important}
+}
+
+/* ===== Contrast pairs used (all from Wrenchwell_UI_Standard.md section 1; ratios as computed there) =====
+ ink on white 16.23 | page 15.58 | tint 14.38 | sidebar 13.33 | brand 9.73
+ mid on white 8.49 | page 8.15 | tint 7.52 | sidebar 6.97 | brand 5.08
+ muted on white 5.92 | page 5.68 | tint 5.24 (never on sidebar or brand; .ww-muted is used on page/white/tint only)
+ brand-strong on white 8.85 | page 8.50 | tint 7.84 | sidebar 7.27 (links, record numbers, twisty, text buttons)
+ brand-dark on white 12.73 | page 12.22 | tint 11.27 | sidebar 10.46 | brand 7.63 ; brand-dark on nav-active 9.03 ; ink on nav-active 11.52
+ danger on white 6.54 (danger button, inline error text, on white/page/tint only)
+ chip pairs (text on tint): success 7.82 | warning 8.36 | danger 8.40 | info 7.49 | neutral 9.11 (also banners)
+ solid status icons on their own chip tint: success 4.59 | danger 5.12 | warning 5.34 | info 5.28
+ control border #6E6C9A on white 4.91 | page 4.72 | tint 4.35 (needs 3.0)
+ focus ring #2A2970 on white 12.73 | brand 7.63 | sidebar 10.46
+ Count badge: white on brand-dark placed on the brand top bar - white on #2A2970 is the inverse of brand-dark on white, 12.73.
+ Label tile and print output: #000 on #fff.
+ mid on tint (disabled buttons, hints): 7.52.  Mid on nav-active (step numbers use chip-neutral pair).
+ Pairings NOT in the table are not used. Muted text is never placed on sidebar or brand fill.
+ v2 additions (light, sections 1 and 9.1): tiles t1-t6 with ink icon 13.07 / 13.20 / 13.63 / 12.43 / 14.32 / 12.33 ;
+ unread badge white on #B3261E 6.54, badge vs top bar 3.92 ; toast and rail tooltip white on #2A2970 12.73, Undo #D4CFFF 8.59 ;
+ active menu item brand-dark on nav-active 9.03 (active bar brand-strong, non-text) ; star brand-strong on sidebar 7.27 ;
+ quick-find box mid on white 8.49 ; selected result ink on nav-active 11.52 ; unread row ink / mid on tint 14.38 / 7.52 ;
+ session band and dirty tag: warning chip pair 8.36 ; failed keep-alive: danger chip pair 8.40 ; status badges: chip pairs, icon in the chip text colour.
+ Dark (section 1b, :root.ww-dark): every surface/text pair from the 1b table, e.g. ink on surface 14.33, mid on sidebar 10.75,
+ brand-dark on active 7.88, brand-strong on tint 7.81 ; chips 7.99 / 7.40 / 8.75 / 8.28 / 8.76 (chip glyphs use the chip text colour) ;
+ primary #141232 on #B9B2FF 9.36 (hover #141232 on #D4CFFF 12.19) ; badge #141232 on #FF8A80 7.9, vs top bar 5.79 ;
+ toast and rail tooltip #141232 on #D4CFFF 12.19 (Undo in the same colour, underlined) ; tiles with ink icon 9.29 / 8.72 / 8.28 / 9.94 / 7.40 / 9.04 ;
+ focus ring #D4CFFF on surface 11.32, on brand 8.92 ; control border #8C86C9 on surface 5.09 ; success text (matrix yes) on surface 9.16.
+*/
+
+/* ---------- app adaptations (not in the mockups) ---------- */
+.ww-top{background:var(--ww-top-bg,var(--ww-brand))}
+:root.ww-dark .ww-top{background:var(--ww-brand)}
+/* text size (rule 9.11): the view options put one ww-text-N class on <html> */
+:root.ww-text-14{--ww-fs:14px}
+:root.ww-text-15{--ww-fs:15px}
+:root.ww-text-16{--ww-fs:16px}
+:root.ww-text-18{--ww-fs:18px}
+:root.ww-text-20{--ww-fs:20px}
+/* the indicator list carries both wz-steps (component contract) and wz-steplist; the outer nav keeps the margin */
+ol.wz-steps.wz-steplist{margin:0}
+
+/* ============ wizard, step indicator, status tracker (Standard section 10; from wizard.css) ============ */
+/* ---------- wizard frame (container for the phone collapse) ---------- */
+.wz-frame{container-type:inline-size;container-name:wz}
+.wz-frame.is-phone{max-width:375px;margin-inline:auto;border:1px dashed var(--ww-control-border);border-radius:var(--ww-r2,10px);padding:12px;background:var(--ww-page)}
+.wz-view[hidden]{display:none!important}
+.wz-steph{margin:0 0 12px;font-size:18px;color:var(--ww-brand-dark)}
+.wz-steph:focus{outline:2px solid var(--ww-focus);outline-offset:2px}
+.wz-steph .wz-stepof{display:block;font-size:14px;font-weight:500;color:var(--ww-mid)}
+
+/* ---------- step indicator (10.2) and status tracker (10.8): shared visual ---------- */
+.wz-steps,.wz-tracker{margin:0 0 16px}
+.wz-steplist{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.wz-step{flex:1 1 150px;min-width:0}
+.wz-step>.wz-step-in,.wz-step>button.wz-step-in{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;width:100%;min-height:56px;padding:8px 12px;border:1px solid var(--ww-border);border-radius:var(--ww-r1,6px);background:var(--ww-surface);color:var(--ww-ink);font-family:var(--ww-font);font-size:15px;line-height:1.3}
+.wz-step>button.wz-step-in{cursor:pointer}
+.wz-step>button.wz-step-in:hover{background:var(--ww-tint)}
+.wz-step>button.wz-step-in:focus-visible{outline:2px solid var(--ww-focus);outline-offset:2px}
+.wz-ico{grid-row:1/3;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%}
+.wz-ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wz-ico svg .wz-fill{fill:currentColor;stroke:none}
+.wz-line1{display:flex;gap:6px;align-items:baseline;min-width:0}
+.wz-num{font-weight:700}
+.wz-num::after{content:"."}
+.wz-label{font-weight:600;overflow-wrap:anywhere}
+.wz-word{font-size:13px;font-weight:600;justify-self:start;padding:0 8px;border-radius:10px}
+.wz-when{grid-column:2;font-size:13px;color:var(--ww-mid)}
+.wz-step.is-done .wz-ico,.wz-step.is-done .wz-word{background:var(--ww-chip-success-bg);color:var(--ww-chip-success-fg)}
+.wz-step.is-current>.wz-step-in{background:var(--ww-nav-active);color:var(--ww-brand-dark);border:2px solid var(--ww-brand-dark)}
+.wz-step.is-current .wz-ico{background:var(--ww-brand-dark);color:var(--ww-nav-active)}
+.wz-step.is-current .wz-word{background:var(--ww-surface);color:var(--ww-brand-dark);border:1px solid var(--ww-brand-dark)}
+.wz-step.is-current .wz-when{color:var(--ww-brand-dark)}
+.wz-step.is-upcoming>.wz-step-in{color:var(--ww-mid)}
+.wz-step.is-upcoming .wz-ico{color:var(--ww-control-border);border:0}
+.wz-step.is-upcoming .wz-word{color:var(--ww-mid);background:transparent;padding:0}
+.wz-step.is-attention>.wz-step-in{border:2px solid var(--ww-warning)}
+.wz-step.is-attention .wz-ico,.wz-step.is-attention .wz-word{background:var(--ww-chip-warning-bg);color:var(--ww-chip-warning-fg)}
+.wz-step.is-notneeded>.wz-step-in{color:var(--ww-mid);border-style:dashed}
+.wz-step.is-notneeded .wz-ico,.wz-step.is-notneeded .wz-word{background:var(--ww-chip-neutral-bg);color:var(--ww-chip-neutral-fg)}
+.wz-step.is-stopped>.wz-step-in{border:2px solid var(--ww-danger)}
+.wz-step.is-stopped .wz-ico,.wz-step.is-stopped .wz-word{background:var(--ww-chip-danger-bg);color:var(--ww-chip-danger-fg)}
+
+/* phone collapse: "Step 2 of 5: label" with an expandable list (button with aria-expanded) */
+.wz-phoneline{display:none}
+.wz-phoneline button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:8px 12px;border:2px solid var(--ww-brand-dark);border-radius:var(--ww-r1,6px);background:var(--ww-nav-active);color:var(--ww-brand-dark);font-family:var(--ww-font);font-weight:600;font-size:16px;cursor:pointer}
+.wz-phoneline button:focus-visible{outline:2px solid var(--ww-focus);outline-offset:2px}
+.wz-phoneline svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wz-phoneline button[aria-expanded="true"] svg{transform:rotate(180deg)}
+@container wz (max-width:480px){
+  .wz-steps .wz-phoneline{display:block}
+  .wz-steps .wz-steplist{display:none;flex-direction:column;margin-top:8px}
+  .wz-steps.is-open .wz-steplist{display:flex}
+  .wz-tracker .wz-steplist{flex-direction:column}
+  .wz-step{flex:1 1 auto}
+}
+@media (max-width:600px){
+  .wz-steps .wz-phoneline{display:block}
+  .wz-steps .wz-steplist{display:none;flex-direction:column;margin-top:8px}
+  .wz-steps.is-open .wz-steplist{display:flex}
+  .wz-tracker .wz-steplist{flex-direction:column}
+}
+
+/* ---------- action bar (10.3): Cancel, Back, primary ---------- */
+.wz-bar{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-top:16px;padding:12px 0;border-top:1px solid var(--ww-border)}
+.wz-bar .wz-bar-end{display:flex;flex-wrap:wrap;gap:8px;margin-inline-start:auto;align-items:flex-start}
+.wz-bar .ww-btn{min-height:44px}
+.wz-bar .wz-primary-wrap{display:flex;flex-direction:column;align-items:flex-end;max-width:36ch}
+.ww-btn--primary{background:var(--ww-primary-bg);color:var(--ww-primary-fg);border-color:var(--ww-control-border)}
+.ww-btn--primary:hover{background:var(--ww-primary-hover)}
+.ww-dark .ww-btn{background:var(--ww-surface);color:var(--ww-brand-dark);border-color:var(--ww-control-border)}
+.ww-dark .ww-btn--primary{background:var(--ww-primary-bg);color:var(--ww-primary-fg)}
+.ww-dark .ww-btn[disabled],.ww-dark .ww-btn[aria-disabled="true"]{background:var(--ww-tint);color:var(--ww-mid);border-color:var(--ww-border)}
+.wz-why{display:flex;gap:6px;align-items:flex-start;font-size:14px;color:var(--ww-mid);margin-top:4px;text-align:start}
+.wz-why svg{width:16px;height:16px;flex:none;margin-top:2px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@container wz (max-width:480px){
+  .wz-bar{position:sticky;bottom:0;z-index:5;background:var(--ww-surface);padding:8px;margin-inline:-12px;border-top:1px solid var(--ww-control-border)}
+  .wz-bar .ww-btn{min-height:48px;font-size:18px}
+  .wz-bar .wz-bar-end{margin-inline-start:0;flex:1 1 100%}
+  .wz-bar .wz-bar-end>*{flex:1 1 0}
+  .wz-bar .wz-primary-wrap{align-items:stretch;max-width:none}
+}
+@media (max-width:600px){
+  .wz-bar{position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--ww-surface);padding:8px;margin:0;border-top:1px solid var(--ww-control-border)}
+  .wz-bar .ww-btn{min-height:48px;font-size:18px}
+  .wz-bar .wz-bar-end{margin-inline-start:0;flex:1 1 100%}
+  .wz-bar .wz-bar-end>*{flex:1 1 0}
+  .wz-frame{padding-bottom:120px}
+}
+
+/* ---------- error summary after a failed Next (takes focus) ---------- */
+.wz-errsum{border:1px solid var(--ww-danger);border-inline-start-width:6px;border-radius:var(--ww-r1,6px);background:var(--ww-chip-danger-bg);color:var(--ww-chip-danger-fg);padding:12px 16px;margin-bottom:16px}
+.wz-errsum:focus{outline:2px solid var(--ww-focus);outline-offset:2px}
+.wz-errsum h3{color:inherit;margin:0 0 4px;font-size:16px;display:flex;gap:8px;align-items:center}
+.wz-errsum svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wz-errsum ul{margin:0;padding-inline-start:20px}
+.wz-errsum a{color:inherit;font-weight:600}
+
+/* ---------- summary step with Change links (10.6) ---------- */
+.wz-summary{display:grid;gap:12px;margin:0 0 16px}
+.wz-sumsec{background:var(--ww-surface);border:1px solid var(--ww-border);border-radius:var(--ww-r2,10px);padding:12px 16px}
+.wz-sumhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.wz-sumhead h3{margin:0;font-size:16px;color:var(--ww-brand-dark)}
+.wz-change{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 8px;color:var(--ww-brand-strong);font-weight:600}
+.wz-sumsec dl{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:4px 16px;margin:0}
+.wz-sumsec dt{color:var(--ww-mid);font-size:14px}
+.wz-sumsec dd{margin:0;color:var(--ww-ink);overflow-wrap:anywhere}
+.wz-sumsec.is-notneeded{border-style:dashed}
+.wz-willhappen{display:flex;gap:8px;align-items:flex-start;background:var(--ww-tint);border-inline-start:4px solid var(--ww-brand-strong);border-radius:var(--ww-r1,6px);padding:12px 16px;margin:0 0 8px;color:var(--ww-ink);max-width:110ch}
+.wz-willhappen svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--ww-brand-strong);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@container wz (max-width:480px){.wz-sumsec dl{grid-template-columns:1fr}}
+
+/* ---------- confirmation view after commit (10.6) ---------- */
+.wz-confirm{background:var(--ww-surface);border:1px solid var(--ww-border);border-inline-start:6px solid var(--ww-success);border-radius:var(--ww-r2,10px);padding:16px 20px;margin-bottom:16px}
+.wz-confirm h2{display:flex;gap:10px;align-items:center;margin:0 0 8px}
+.wz-confirm h2 .wz-ico{background:var(--ww-chip-success-bg);color:var(--ww-chip-success-fg)}
+.wz-confirm .wz-recno{font-size:20px;font-weight:700;color:var(--ww-brand-strong)}
+.wz-confirm h3{font-size:16px;margin:12px 0 4px}
+.wz-confirm ul{margin:0 0 12px;padding-inline-start:20px}
+
+/* ---------- list badge: Draft - step 3 of 5, with Resume (10.4) ---------- */
+.wz-draft{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:12px;font-size:13px;font-weight:600;white-space:nowrap;background:var(--ww-chip-neutral-bg);color:var(--ww-chip-neutral-fg)}
+.wz-draft svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wz-draftrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+
+/* ---------- status tracker (10.8): read-only, no navigation ---------- */
+.wz-tracker .wz-step>.wz-step-in{cursor:default}
+.wz-tracker-cap{font-size:14px;color:var(--ww-mid);margin:0 0 6px}
+
+/* ---------- dialog inside a mockup (uses mockups.css .ww-scrim/.ww-dialog) ---------- */
+.ww-dark .ww-dialog,.ww-dark .ww-card{background:var(--ww-surface);color:var(--ww-ink)}
+.ww-dark .ww-input,.ww-dark .ww-select,.ww-dark .ww-textarea{background:var(--ww-surface);color:var(--ww-ink);border-color:var(--ww-control-border)}

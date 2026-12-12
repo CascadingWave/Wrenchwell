@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- ROUTE: /assets/:id (Custody tab) -->
+<!-- SCREEN: SCR-AST-022 scr-ast-asset-detail-custody | kind: edit-detail | roles: ADM VCE; PLN VCE; SUP VCE; TEC V; AUD V | Run 2 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset AST-000231: custody - Wrenchwell mockup scr-ast-asset-detail-custody</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-ast-asset-detail-custody" data-screen-no="SCR-AST-022" data-module="ast" data-route="/assets/:id (Custody tab)" data-kind="edit-detail">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Assets" data-group="assets"></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-ast-asset-detail-custody (SCR-AST-022) - Run 2</span>
+  <span><b>Viewing as:</b> Supervisor (SUP)</span>
+  <span><b>Route:</b> <code>/assets/:id (Custody tab)</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-ast-asset-list.html">Assets</a></li><li><a href="scr-ast-asset-detail.html">AST-000231</a></li><li aria-current="page">Asset AST-000231: custody</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Asset AST-000231: custody</h1><p class="ww-sub">Custody panel on the asset detail page (tab).</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-out">checked out</a><a href="#s-overdue">overdue</a><a href="#s-available">not checked out</a><a href="#s-loading">loading</a><a href="#s-empty">never checked out</a><a href="#s-not-portable">class not portable</a><a href="#s-blocked-retire">retire refused: checked out</a><a href="#s-blocked-transfer">transfer refused: checked out</a><a href="#s-denied">read only role</a><a href="#s-unavailable">unavailable</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-out" aria-label="State: checked out">
+<div class="ww-state-title">State: checked out</div>
+<nav class="ww-tabs" aria-label="Sections"><a href="scr-ast-asset-detail.html">Overview</a><a href="scr-ast-asset-detail.html">Status history</a><a href="#s-out" aria-current="page">Custody</a><a href="scr-ast-asset-detail.html">Documents</a></nav><div class="ww-card"><h2>Custody</h2><dl class="ww-kv"><dt>Current holder</dt><dd>Tess Technician</dd><dt>Checked out</dt><dd>2026-10-30 by Sam Supervisor</dd><dt>Due back</dt><dd>2026-11-06 <span class="ww-status ww-status--info">On time</span></dd><dt>Condition out</dt><dd>Good</dd></dl><div class="ww-actions"><a class="ww-btn ww-btn--primary" href="scr-ast-custody-checkin.html">Check in</a><button class="ww-btn" type="button">Change due date</button></div><h3>History</h3><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Custody history</caption><thead><tr><th scope="col">Holder</th><th scope="col">Out</th><th scope="col">Back</th><th scope="col">Condition out</th><th scope="col">Condition in</th><th scope="col">State</th></tr></thead><tbody><tr><td>Tess Technician</td><td>2026-10-30</td><td>(not yet)</td><td>Good</td><td>-</td><td><span class="ww-status ww-status--info">Out</span></td></tr><tr><td>Sam Supervisor</td><td>2026-10-02</td><td>2026-10-09</td><td>Good</td><td>Good</td><td><span class="ww-status ww-status--success">Returned</span></td></tr><tr><td>Dana Driver</td><td>2026-09-14</td><td>2026-09-30</td><td>Good</td><td>Worn</td><td><span class="ww-status ww-status--warning">Returned late</span></td></tr></tbody></table></div></div>
+</section>
+<section class="ww-state" id="s-overdue" aria-label="State: overdue">
+<div class="ww-state-title">State: overdue</div>
+<nav class="ww-tabs" aria-label="Sections"><a href="scr-ast-asset-detail.html">Overview</a><a href="scr-ast-asset-detail.html">Status history</a><a href="#s-out" aria-current="page">Custody</a><a href="scr-ast-asset-detail.html">Documents</a></nav><div class="ww-banner ww-banner--warning" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Overdue by 5 days</h2><p>Due back 2026-10-27. Tess Technician and Sam Supervisor were notified on 2026-10-28.</p></div></div><div class="ww-card"><h2>Custody</h2><dl class="ww-kv"><dt>Current holder</dt><dd>Tess Technician</dd><dt>Checked out</dt><dd>2026-10-30 by Sam Supervisor</dd><dt>Due back</dt><dd>2026-10-27 <span class="ww-status ww-status--danger">Overdue by 5 days</span></dd><dt>Condition out</dt><dd>Good</dd></dl><div class="ww-actions"><a class="ww-btn ww-btn--primary" href="scr-ast-custody-checkin.html">Check in</a><button class="ww-btn" type="button">Change due date</button></div><h3>History</h3><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Custody history</caption><thead><tr><th scope="col">Holder</th><th scope="col">Out</th><th scope="col">Back</th><th scope="col">Condition out</th><th scope="col">Condition in</th><th scope="col">State</th></tr></thead><tbody><tr><td>Tess Technician</td><td>2026-10-30</td><td>(not yet)</td><td>Good</td><td>-</td><td><span class="ww-status ww-status--info">Out</span></td></tr><tr><td>Sam Supervisor</td><td>2026-10-02</td><td>2026-10-09</td><td>Good</td><td>Good</td><td><span class="ww-status ww-status--success">Returned</span></td></tr><tr><td>Dana Driver</td><td>2026-09-14</td><td>2026-09-30</td><td>Good</td><td>Worn</td><td><span class="ww-status ww-status--warning">Returned late</span></td></tr></tbody></table></div></div>
+</section>
+<section class="ww-state" id="s-available" aria-label="State: not checked out">
+<div class="ww-state-title">State: not checked out</div>
+<nav class="ww-tabs" aria-label="Sections"><a href="scr-ast-asset-detail.html">Overview</a><a href="scr-ast-asset-detail.html">Status history</a><a href="#s-out" aria-current="page">Custody</a><a href="scr-ast-asset-detail.html">Documents</a></nav><div class="ww-card"><h2>Custody</h2><p><span class="ww-status ww-status--success">Available</span> Not checked out.</p><div class="ww-actions"><a class="ww-btn ww-btn--primary" href="scr-ast-custody-checkout.html">Check out</a></div><h3>History</h3><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Custody history</caption><thead><tr><th scope="col">Holder</th><th scope="col">Out</th><th scope="col">Back</th><th scope="col">Condition out</th><th scope="col">Condition in</th><th scope="col">State</th></tr></thead><tbody><tr><td>Tess Technician</td><td>2026-10-30</td><td>(not yet)</td><td>Good</td><td>-</td><td><span class="ww-status ww-status--info">Out</span></td></tr><tr><td>Sam Supervisor</td><td>2026-10-02</td><td>2026-10-09</td><td>Good</td><td>Good</td><td><span class="ww-status ww-status--success">Returned</span></td></tr><tr><td>Dana Driver</td><td>2026-09-14</td><td>2026-09-30</td><td>Good</td><td>Worn</td><td><span class="ww-status ww-status--warning">Returned late</span></td></tr></tbody></table></div></div>
+</section>
+<section class="ww-state" id="s-loading" aria-label="State: loading">
+<div class="ww-state-title">State: loading</div>
+<nav class="ww-tabs" aria-label="Sections"><a href="scr-ast-asset-detail.html">Overview</a><a href="scr-ast-asset-detail.html">Status history</a><a href="#s-out" aria-current="page">Custody</a><a href="scr-ast-asset-detail.html">Documents</a></nav><div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading custody...</div></div>
+</section>
+<section class="ww-state" id="s-empty" aria-label="State: never checked out">
+<div class="ww-state-title">State: never checked out</div>
+<nav class="ww-tabs" aria-label="Sections"><a href="scr-ast-asset-detail.html">Overview</a><a href="scr-ast-asset-detail.html">Status history</a><a href="#s-out" aria-current="page">Custody</a><a href="scr-ast-asset-detail.html">Documents</a></nav><div class="ww-card"><h2>Custody</h2><div class="ww-empty"><h2>No custody history</h2><p>This asset has not been checked out.</p></div></div>
+</section>
+<section class="ww-state" id="s-not-portable" aria-label="State: class not portable">
+<div class="ww-state-title">State: class not portable</div>
+<nav class="ww-tabs" aria-label="Sections"><a href="scr-ast-asset-detail.html">Overview</a><a href="scr-ast-asset-detail.html">Status history</a><a href="#s-out" aria-current="page">Custody</a><a href="scr-ast-asset-detail.html">Documents</a></nav><div class="ww-card"><h2>Custody</h2><p class="ww-muted">Custody applies to portable assets. The class Centrifugal pump is not portable.</p></div>
+</section>
+<section class="ww-state" id="s-blocked-retire" aria-label="State: retire refused: checked out">
+<div class="ww-state-title">State: retire refused: checked out</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>This asset cannot be retired while it is checked out</h2><p>Tess Technician has had it since 2026-10-30. Check it in first, then retire it. Nothing was changed.</p><div class="ww-actions"><a class="ww-btn" href="scr-ast-custody-checkin.html">Check in first</a></div></div></div><div class="ww-card"><h2>Retire AST-000231</h2><div class="ww-actions"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-r">Retire</button></div><p class="ww-why" id="why-r"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Unavailable: checked out to Tess Technician.</p></div>
+</section>
+<section class="ww-state" id="s-blocked-transfer" aria-label="State: transfer refused: checked out">
+<div class="ww-state-title">State: transfer refused: checked out</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>A transfer cannot be requested or completed while the asset is checked out</h2><p>The transfer for AST-000231 was refused (conflict). Check the asset in first.</p><div class="ww-actions"><a class="ww-btn" href="scr-ast-custody-checkin.html">Check in first</a></div></div></div>
+</section>
+<section class="ww-state" id="s-denied" aria-label="State: read only role">
+<div class="ww-state-title">State: read only role</div>
+<nav class="ww-tabs" aria-label="Sections"><a href="scr-ast-asset-detail.html">Overview</a><a href="scr-ast-asset-detail.html">Status history</a><a href="#s-out" aria-current="page">Custody</a><a href="scr-ast-asset-detail.html">Documents</a></nav><div class="ww-card"><h2>Custody</h2><dl class="ww-kv"><dt>Current holder</dt><dd>Tess Technician</dd><dt>Checked out</dt><dd>2026-10-30 by Sam Supervisor</dd><dt>Due back</dt><dd>2026-11-06 <span class="ww-status ww-status--info">On time</span></dd><dt>Condition out</dt><dd>Good</dd></dl><p><span class="ww-chip ww-chip--info">Read only for this role</span></p><h3>History</h3><div class="ww-tablewrap"><table class="ww-table"><caption class="ww-sr">Custody history</caption><thead><tr><th scope="col">Holder</th><th scope="col">Out</th><th scope="col">Back</th><th scope="col">Condition out</th><th scope="col">Condition in</th><th scope="col">State</th></tr></thead><tbody><tr><td>Tess Technician</td><td>2026-10-30</td><td>(not yet)</td><td>Good</td><td>-</td><td><span class="ww-status ww-status--info">Out</span></td></tr><tr><td>Sam Supervisor</td><td>2026-10-02</td><td>2026-10-09</td><td>Good</td><td>Good</td><td><span class="ww-status ww-status--success">Returned</span></td></tr><tr><td>Dana Driver</td><td>2026-09-14</td><td>2026-09-30</td><td>Good</td><td>Worn</td><td><span class="ww-status ww-status--warning">Returned late</span></td></tr></tbody></table></div></div>
+</section>
+<section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+<div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Custody is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly.</p></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

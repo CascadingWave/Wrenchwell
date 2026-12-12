@@ -1,0 +1,13 @@
+{
+  "name": "wrenchwell-e2e-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Run 8 Playwright phone project against the static web export of the technician app (port 8082, API proxied to 5422 - K8-67 3). Red scaffold authored at R3b; goes green in the build's runtime validation.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^24.0.0"
+  }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- ROUTE: /admin/delegations/new and /admin/delegations/:id -->
+<!-- SCREEN: SCR-IDN-011 scr-idn-delegation-form | kind: add (single-section form) | roles: SUP C own; PLN C own; ADM C E -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delegation - Wrenchwell mockup scr-idn-delegation-form</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-idn-delegation-form" data-screen-no="SCR-IDN-011" data-module="idn" data-route="/admin/delegations/new and /admin/delegations/:id" data-kind="add (single-section form)">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="Users and roles" data-group="admin"></div><script src="assets/shell.js"></script>
+
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-idn-delegation-form (SCR-IDN-011)</span>
+  <span><b>Viewing as:</b> Supervisor (SUP), Sam Supervisor</span>
+  <span><b>Route:</b> <code>/admin/delegations/new and /admin/delegations/:id</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-idn-user-list.html">Users and roles</a></li><li><a href="scr-idn-delegation-list.html">Delegations</a></li><li aria-current="page">Delegation</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Delegation</h1><p class="ww-sub">Add and edit share this form.</p></div><div class="ww-mainaction"><span class="ww-dirty" data-ww-dirty-tag hidden><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Unsaved changes</span><button class="ww-btn ww-btn--primary" type="submit" form="mf">Save delegation</button></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-default">Default (edit)</a><a href="#s-add">Add delegation</a><a href="#s-loading">Loading</a><a href="#s-validation">Validation</a><a href="#s-notfound">Not found</a><a href="#s-locked">Locked (ended)</a><a href="#s-conflict">Conflict</a><a href="#s-error">Error</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-default" aria-label="State: default (edit)">
+<div class="ww-state-title">State: default (edit)</div>
+<form class="ww-form" id="mf" onsubmit="return false"><div class="ww-field"><label for="dd">Delegate <span class="ww-req">(required)</span></label><select class="ww-select" id="dd"><option selected>Pat Planner</option><option>Tess Technician</option><option>Avery Auditor</option></select></div><div class="ww-field"><label for="ds">Starts on <span class="ww-req">(required)</span></label><input class="ww-input" id="ds" type="date" value="2026-11-02"></div><div class="ww-field"><label for="de">Ends on <span class="ww-req">(required)</span></label><input class="ww-input" id="de" type="date" value="2026-11-13"></div><div class="ww-field"><label for="dc">Scope of approvals <span class="ww-req">(required)</span></label><select class="ww-select" id="dc"><option selected>Asset transfer approvals</option><option>Status change approvals</option><option>All approvals I hold</option></select></div><div class="ww-field"><label for="dr">Reason <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="dr">Annual leave</textarea></div><dl class="ww-kv"><dt>Delegator</dt><dd>Sam Supervisor</dd><dt>Status</dt><dd><span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></dd><dt>Record version</dt><dd>v1 (checked on save)</dd></dl><p class="ww-hint">Ends automatically on its end date. The delegate cannot approve their own work or exceed your permissions. Creation, use and revocation are logged.</p><div class="ww-formfoot"><a class="ww-btn" href="scr-idn-delegation-list.html">Cancel</a></div></form>
+</section>
+<section class="ww-state" id="s-add" aria-label="State: add delegation">
+<div class="ww-state-title">State: add delegation</div>
+<form class="ww-form" onsubmit="return false"><div class="ww-field"><label for="dd">Delegate <span class="ww-req">(required)</span></label><select class="ww-select" id="dd"><option selected>Pat Planner</option><option>Tess Technician</option><option>Avery Auditor</option></select></div><div class="ww-field"><label for="ds">Starts on <span class="ww-req">(required)</span></label><input class="ww-input" id="ds" type="date" value=""></div><div class="ww-field"><label for="de">Ends on <span class="ww-req">(required)</span></label><input class="ww-input" id="de" type="date" value=""></div><div class="ww-field"><label for="dc">Scope of approvals <span class="ww-req">(required)</span></label><select class="ww-select" id="dc"><option selected>Asset transfer approvals</option><option>Status change approvals</option><option>All approvals I hold</option></select></div><div class="ww-field"><label for="dr">Reason <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="dr"></textarea></div><dl class="ww-kv"><dt>Delegator</dt><dd>Sam Supervisor</dd><dt>Status</dt><dd><span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></dd><dt>Record version</dt><dd>v1 (checked on save)</dd></dl><p class="ww-hint">Ends automatically on its end date. The delegate cannot approve their own work or exceed your permissions. Creation, use and revocation are logged.</p><div class="ww-formfoot"><a class="ww-btn" href="scr-idn-delegation-list.html">Cancel</a></div></form>
+</section>
+<section class="ww-state" id="s-loading" aria-label="State: loading">
+<div class="ww-state-title">State: loading</div>
+<div class="ww-card" role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Loading delegation...</div></div>
+</section>
+<section class="ww-state" id="s-validation" aria-label="State: validation">
+<div class="ww-state-title">State: validation</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Please fix 2 problems before continuing</h2><p>Ends on must be after Starts on.<br>Delegate cannot be yourself.</p></div></div><form class="ww-form" onsubmit="return false"><div class="ww-field is-invalid"><label for="dd">Delegate <span class="ww-req">(required)</span></label><select class="ww-select" id="dd" aria-invalid="true" aria-describedby="dd-e"><option>Pat Planner</option><option>Tess Technician</option><option>Avery Auditor</option></select><span class="ww-error" id="dd-e">Delegate cannot be yourself.</span></div><div class="ww-field"><label for="ds">Starts on <span class="ww-req">(required)</span></label><input class="ww-input" id="ds" type="date" value="2026-11-13"></div><div class="ww-field is-invalid"><label for="de">Ends on <span class="ww-req">(required)</span></label><input class="ww-input" id="de" type="date" value="2026-11-02" aria-invalid="true" aria-describedby="de-e"><span class="ww-error" id="de-e">Ends on must be after Starts on.</span></div><div class="ww-field"><label for="dc">Scope of approvals <span class="ww-req">(required)</span></label><select class="ww-select" id="dc"><option selected>Asset transfer approvals</option><option>Status change approvals</option><option>All approvals I hold</option></select></div><div class="ww-field"><label for="dr">Reason <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="dr">Annual leave</textarea></div><dl class="ww-kv"><dt>Delegator</dt><dd>Sam Supervisor</dd><dt>Status</dt><dd><span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></dd><dt>Record version</dt><dd>v1 (checked on save)</dd></dl><p class="ww-hint">Ends automatically on its end date. The delegate cannot approve their own work or exceed your permissions. Creation, use and revocation are logged.</p><div class="ww-formfoot"><a class="ww-btn" href="scr-idn-delegation-list.html">Cancel</a></div></form>
+</section>
+<section class="ww-state" id="s-notfound" aria-label="State: not found">
+<div class="ww-state-title">State: not found</div>
+<div class="ww-empty"><h2>This record does not exist or was removed</h2><p>Return to the delegation list.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="scr-idn-delegation-list.html">Back to delegations</a></div></div>
+</section>
+<section class="ww-state" id="s-locked" aria-label="State: locked (ended)">
+<div class="ww-state-title">State: locked (ended)</div>
+<div class="ww-pagehead"><div class="ww-muted">Page head in this state</div><div class="ww-mainaction"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-lk">Save delegation</button><p class="ww-why" id="why-lk"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Unavailable: This delegation has ended.</p></div></div><div class="ww-banner ww-banner--locked" role="status"><span class="ww-banner-ico" aria-hidden="true">&#128274;</span><div><h2>This delegation has ended</h2><p>It ended automatically on 2026-09-05. Fields are disabled; history stays in the log.</p></div></div><form class="ww-form" onsubmit="return false"><div class="ww-field"><label for="dd">Delegate <span class="ww-req">(required)</span></label><select class="ww-select" id="dd"><option>Pat Planner</option><option selected>Tess Technician</option><option>Avery Auditor</option></select></div><div class="ww-field"><label for="ds">Starts on <span class="ww-req">(required)</span></label><input class="ww-input" id="ds" type="date" value="2026-09-01" readonly></div><div class="ww-field"><label for="de">Ends on <span class="ww-req">(required)</span></label><input class="ww-input" id="de" type="date" value="2026-09-05" readonly></div><div class="ww-field"><label for="dc">Scope of approvals <span class="ww-req">(required)</span></label><select class="ww-select" id="dc"><option>Asset transfer approvals</option><option selected>Status change approvals</option><option>All approvals I hold</option></select></div><div class="ww-field"><label for="dr">Reason <span class="ww-req">(optional)</span></label><textarea class="ww-textarea" id="dr" readonly>Cover</textarea></div><dl class="ww-kv"><dt>Delegator</dt><dd>Sam Supervisor</dd><dt>Status</dt><dd><span class="ww-status ww-status--info"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Active</span></dd><dt>Record version</dt><dd>v1 (checked on save)</dd></dl><p class="ww-hint">Ends automatically on its end date. The delegate cannot approve their own work or exceed your permissions. Creation, use and revocation are logged.</p><div class="ww-formfoot"><a class="ww-btn" href="scr-idn-delegation-list.html">Cancel</a></div></form>
+</section>
+<section class="ww-state" id="s-conflict" aria-label="State: conflict">
+<div class="ww-state-title">State: conflict</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>This delegation was changed by someone else</h2><p>Ada Admin saved v2 at 2026-10-30 11:02 CDT. Reload or overwrite.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Reload</a><a class="ww-btn ww-btn--danger" href="#s-default">Overwrite</a></div></div></div>
+</section>
+<section class="ww-state" id="s-error" aria-label="State: error">
+<div class="ww-state-title">State: error</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The delegation could not be saved</h2><p>Nothing was changed. Reference: ERR-7F3A.</p><div class="ww-actions"><a class="ww-btn" href="#s-default">Try again</a></div></div></div>
+</section>
+</div>
+<div class="mock-aid" role="note" aria-label="Design aid (mockup only)"><p><b>Save feedback and the unsaved-changes guard (rule 9.10).</b> Type in any field: the Unsaved changes tag beside the main action appears. Leaving the page with edits asks first. After a successful save a toast confirms it; there is no Undo here because saving a delegation is not reversed by one click.</p><div class="ww-toastregion is-static"><div class="ww-toast" role="status"><span>Delegation saved.</span></div></div><div class="ww-scrim"><div class="ww-dialog" role="dialog" aria-label="Leave this page? (sample)"><h2>Leave this page?</h2><p>Your changes will be lost.</p><div class="ww-dialog-actions"><button type="button" class="ww-btn ww-btn--primary">Keep editing</button><button type="button" class="ww-btn ww-btn--danger">Leave and discard</button></div></div></div></div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+<script>/* mockup-only: a submit shows the save toast and clears the unsaved tag (rule 9.10) */document.addEventListener("submit",function(e){if(window.WWShell){WWShell.saved("Delegation saved.");}});</script>
+</body>
+</html>

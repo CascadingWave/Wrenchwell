@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- ROUTE: /unlock -->
+<!-- SCREEN: scr-mob-unlock | kind: public-flow | entries: MOB-19, MOB-21 | roles: TEC | permission: signed in (locked) | data shown: Biometric or PIN unlock after the app has been in the background. | Run 8 | ui_reviewed: auto -->
+<!-- PHONE: this IS the phone design, drawn at 390 x 844 CSS px (React Native on the Expo web target). One column, no 2-D scroll; body 16 px, critical actions 18 px; touch targets min 48 px (glove mode 56 px); sync state always visible in text. -->
+<!-- NOTES: Local unlock plus an unexpired offline grant (Addendum security section). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unlock - Wrenchwell mockup scr-mob-unlock</title>
+<link rel="stylesheet" href="assets/mockups.css">
+<link rel="stylesheet" href="assets/mobile.css">
+</head>
+<body data-screen="scr-mob-unlock" data-module="mob" data-route="/unlock" data-kind="public-flow">
+<a class="ww-skip" href="#main">Skip to content</a>
+<main class="mm-wrap" id="main" tabindex="-1">
+<div class="ww-meta" role="note"><span><b>Mockup:</b> scr-mob-unlock - Run 8</span><span><b>Viewing as:</b> TEC</span><span><b>Route:</b> <code>/unlock</code></span><span><b>Permission:</b> <code>signed in (locked)</code></span><span><b>Requirements:</b> MOB-19, MOB-21</span><span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span><a href="index.html">Index</a></div>
+<div class="ww-pagehead"><div><h1>Unlock</h1><p class="ww-sub">Biometric or PIN unlock after the app has been in the background.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s1">Biometric prompt</a><a href="#s2">PIN entry</a><a href="#s3">Wrong PIN</a><a href="#s4">Too many tries</a></div>
+<div class="mm-frames">
+<section class="mm-state" id="s1" aria-label="State: Biometric prompt"><p class="mm-cap"><b>State: Biometric prompt.</b> Platform prompt; PIN is always offered. Key is in the platform keystore.</p><div class="mm-phone" role="group" aria-label="Phone screen 390 by 844"><div class="mm-status"><span>7:42</span><span>LTE &#9646;&#9646;&#9646; 78%</span></div><div class="mm-sync mm-sync--off" role="status"><span>No connection: 5 saved on this device</span><a href="scr-mob-sync.html">Details</a></div><div class="mm-body"><div class="mm-center" style="display:flex;flex-direction:column;gap:16px;padding-top:80px"><div style="font-size:64px" aria-hidden="true">&#9758;</div><h2>Use your fingerprint or face</h2><p class="mm-meta">Signed in as Tess Technician. 5 entries are saved on this device.</p></div></div><div class="mm-bar"><button class="mm-btn" type="button">Use PIN instead</button></div></div></section>
+<section class="mm-state" id="s2" aria-label="State: PIN entry"><p class="mm-cap"><b>State: PIN entry.</b> Keys are 56 px. Digits are hidden after entry.</p><div class="mm-phone" role="group" aria-label="Phone screen 390 by 844"><div class="mm-status"><span>7:42</span><span>LTE &#9646;&#9646;&#9646; 78%</span></div><div class="mm-sync mm-sync--pend" role="status"><span>3 waiting to send</span><a href="scr-mob-sync.html">Details</a></div><div class="mm-body"><h2 class="mm-center">Enter your PIN</h2><div class="mm-dots" aria-label="3 of 4 digits entered">&#9679; &#9679; &#9679; &#9675;</div><div class="mm-keys"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>Use fingerprint</span><span>0</span><span>&#9003;</span></div></div></div></section>
+<section class="mm-state" id="s3" aria-label="State: Wrong PIN"><p class="mm-cap"><b>State: Wrong PIN.</b> Counts attempts; the limit is admin set (PLT-53).</p><div class="mm-phone" role="group" aria-label="Phone screen 390 by 844"><div class="mm-status"><span>7:42</span><span>LTE &#9646;&#9646;&#9646; 78%</span></div><div class="mm-sync mm-sync--pend" role="status"><span>3 waiting to send</span><a href="scr-mob-sync.html">Details</a></div><div class="mm-body"><h2 class="mm-center">Enter your PIN</h2><div class="mm-dots">&#9675; &#9675; &#9675; &#9675;</div><div class="mm-err mm-center" role="alert">That PIN is not right. 2 tries left.</div><div class="mm-keys"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>Use fingerprint</span><span>0</span><span>&#9003;</span></div></div></div></section>
+<section class="mm-state" id="s4" aria-label="State: Too many tries"><p class="mm-cap"><b>State: Too many tries.</b> Locked until the person signs in with a password; saved entries are kept.</p><div class="mm-phone" role="group" aria-label="Phone screen 390 by 844"><div class="mm-status"><span>7:42</span><span>LTE &#9646;&#9646;&#9646; 78%</span></div><div class="mm-sync mm-sync--off" role="status"><span>No connection: 5 saved on this device</span><a href="scr-mob-sync.html">Details</a></div><div class="mm-body"><div class="mm-center" style="display:flex;flex-direction:column;gap:16px;padding-top:80px"><div class="ww-banner ww-banner--error" role="status" style="margin:0"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>PIN locked</h2><p>Too many wrong PINs. Sign in with your password to continue. Your 5 saved entries are still here.</p></div></div></div></div><div class="mm-bar"><button class="mm-btn mm-btn--primary" type="button">Sign in with password</button></div></div></section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: React Native core components with StyleSheet (mockup is plain HTML styled by assets/mockups.css and assets/mobile.css). Touch targets 48 px, glove mode 56 px (MOB-15 usability baseline; WCAG N/A). Times in the site time zone (Northgate Plant, America/Chicago). ui_reviewed: auto.</p>
+</main>
+</body>
+</html>

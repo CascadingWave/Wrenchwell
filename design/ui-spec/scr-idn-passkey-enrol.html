@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- ROUTE: /account/passkeys/new -->
+<!-- SCREEN: SCR-IDN-020 scr-idn-passkey-enrol | kind: flow | roles: ANY (own) | Run 2 | ui_reviewed: auto -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a passkey - Wrenchwell mockup scr-idn-passkey-enrol</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-idn-passkey-enrol" data-screen-no="SCR-IDN-020" data-module="idn" data-route="/account/passkeys/new" data-kind="flow">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+<div data-ww-shell data-active="" data-group=""></div><script src="assets/shell.js"></script>
+
+<main class="ww-main" id="main" tabindex="-1">
+<div class="ww-meta" role="note">
+  <span><b>Mockup:</b> scr-idn-passkey-enrol (SCR-IDN-020) - Run 2</span>
+  <span><b>Viewing as:</b> Any signed-in person</span>
+  <span><b>Route:</b> <code>/account/passkeys/new</code></span>
+  <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+</div>
+<nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-idn-account.html">My account</a></li><li><a href="scr-idn-account-passkeys.html">Passkeys</a></li><li aria-current="page">Add a passkey</li></ol></nav>
+<div class="ww-pagehead"><div><h1>Add a passkey</h1><p class="ww-sub">A passkey is a second step after your password.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s-name">name it</a><a href="#s-prompt">waiting for browser</a><a href="#s-success">success: recovery codes shown once</a><a href="#s-success-added">success (later passkey)</a><a href="#s-cancelled">cancelled at prompt</a><a href="#s-not-supported">not supported</a><a href="#s-failed">failed</a><a href="#s-duplicate">already added</a><a href="#s-validation">validation</a><a href="#s-limit">limit reached</a><a href="#s-unavailable">unavailable</a></div>
+<div class="ww-statebox">
+<section class="ww-state is-default" id="s-name" aria-label="State: name it">
+<div class="ww-state-title">State: name it</div>
+<div class="ww-card"><h2>Add a passkey</h2><form class="ww-form" data-ww-form="idn-passkey-enrol" aria-label="Add a passkey" onsubmit="return false"><div class="ww-field"><label for="n">Passkey name <span class="ww-req">(required)</span></label><input class="ww-input" id="n" type="text" value="Work laptop" aria-describedby="n-h"><span class="ww-hint" id="n-h">Pick a name you will recognise, for example the device. Up to 40 characters.</span></div><p class="ww-hint">A passkey is a second step after your password. It does not replace your password. Your device asks for your fingerprint, face or screen lock.</p><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Continue</button><a class="ww-btn" href="scr-idn-account-passkeys.html">Cancel</a></div></form></div>
+</section>
+<section class="ww-state" id="s-prompt" aria-label="State: waiting for browser">
+<div class="ww-state-title">State: waiting for browser</div>
+<div class="ww-card"><h2>Add a passkey: Work laptop</h2><div role="status" aria-live="polite"><div class="ww-progress"><i></i></div><div class="ww-loading">Waiting for your device...</div></div><p>Follow the prompt from your browser or device. This page waits for up to 2 minutes.</p><a class="ww-btn" href="#s-name">Cancel</a></div>
+</section>
+<section class="ww-state" id="s-success" aria-label="State: success: recovery codes shown once">
+<div class="ww-state-title">State: success: recovery codes shown once</div>
+<div class="ww-banner ww-banner--success" role="status"><span class="ww-banner-ico" aria-hidden="true">&#10004;</span><div><h2>Passkey Work laptop added</h2><p>It is now a second step when you sign in.</p></div></div><div class="ww-banner ww-banner--warning" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Save your recovery codes now. They are shown only once.</h2><p>These are your first recovery codes, issued because this is your first passkey. Each works one time if you lose your passkey and authenticator app. They cannot be shown again; making new ones from your account cancels these.</p></div></div><div class="ww-card"><h2>Recovery codes</h2><ul class="ww-codes" aria-label="Recovery codes"><li><code>K7QF-29XM</code></li><li><code>B3TD-85WA</code></li><li><code>M9LC-41ZP</code></li><li><code>R2HV-67NE</code></li><li><code>J8YS-03GQ</code></li><li><code>X5UB-72DK</code></li><li><code>T4NW-19FC</code></li><li><code>C6PA-58VR</code></li></ul><div class="ww-actions"><button class="ww-btn" type="button">Copy codes</button><button class="ww-btn" type="button">Download codes</button><button class="ww-btn" type="button">Print</button></div><div class="ww-check"><input type="checkbox" id="saved"><label for="saved">I have saved these codes somewhere safe</label></div><div class="ww-actions"><button class="ww-btn ww-btn--primary" type="button" disabled aria-describedby="why-c">Done</button></div><p class="ww-why" id="why-c"><svg class="ww-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Unavailable until you confirm you saved the codes.</p></div>
+</section>
+<section class="ww-state" id="s-success-added" aria-label="State: success (later passkey)">
+<div class="ww-state-title">State: success (later passkey)</div>
+<div class="ww-banner ww-banner--success" role="status"><span class="ww-banner-ico" aria-hidden="true">&#10004;</span><div><h2>Passkey Phone added</h2><p>You now have 2 passkeys. Recovery codes were issued earlier and are unchanged.</p><div class="ww-actions"><a class="ww-btn ww-btn--primary" href="scr-idn-account-passkeys.html">Back to my passkeys</a></div></div></div>
+</section>
+<section class="ww-state" id="s-cancelled" aria-label="State: cancelled at prompt">
+<div class="ww-state-title">State: cancelled at prompt</div>
+<div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#8505;</span><div><h2>Nothing was added</h2><p>You closed the prompt, so no passkey was created. You can try again.</p><div class="ww-actions"><a class="ww-btn" href="#s-name">Try again</a></div></div></div>
+</section>
+<section class="ww-state" id="s-not-supported" aria-label="State: not supported">
+<div class="ww-state-title">State: not supported</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>This browser or device cannot create passkeys</h2><p>Use a current browser on a device with a screen lock or a security key, or keep using your authenticator app.</p><div class="ww-actions"><a class="ww-btn" href="scr-idn-account.html">Back to my account</a></div></div></div>
+</section>
+<section class="ww-state" id="s-failed" aria-label="State: failed">
+<div class="ww-state-title">State: failed</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>The passkey could not be added</h2><p>Your device did not complete the request, or the answer could not be verified. Nothing was saved. Reference: ERR-3E77.</p><div class="ww-actions"><a class="ww-btn" href="#s-name">Try again</a></div></div></div>
+</section>
+<section class="ww-state" id="s-duplicate" aria-label="State: already added">
+<div class="ww-state-title">State: already added</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>This device already has a passkey here</h2><p>Choose a different device or security key, or remove the old passkey first.</p><div class="ww-actions"><a class="ww-btn" href="scr-idn-account-passkeys.html">See my passkeys</a></div></div></div>
+</section>
+<section class="ww-state" id="s-validation" aria-label="State: validation">
+<div class="ww-state-title">State: validation</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>Fix 1 field before continuing</h2><p>Passkey name is required.</p></div></div><div class="ww-card"><h2>Add a passkey</h2><form class="ww-form" data-ww-form="idn-passkey-enrol" aria-label="Add a passkey" onsubmit="return false"><div class="ww-field is-invalid"><label for="v">Passkey name <span class="ww-req">(required)</span></label><input class="ww-input" id="v" type="text" value="" aria-describedby="v-e" aria-invalid="true"><span class="ww-error" id="v-e">Passkey name is required.</span></div><p class="ww-hint">A passkey is a second step after your password. It does not replace your password. Your device asks for your fingerprint, face or screen lock.</p><div class="ww-formfoot"><button class="ww-btn ww-btn--primary" type="submit">Continue</button><a class="ww-btn" href="scr-idn-account-passkeys.html">Cancel</a></div></form></div>
+</section>
+<section class="ww-state" id="s-limit" aria-label="State: limit reached">
+<div class="ww-state-title">State: limit reached</div>
+<div class="ww-banner ww-banner--error" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#10006;</span><div><h2>You have reached 10 passkeys</h2><p>Remove one before adding another.</p><div class="ww-actions"><a class="ww-btn" href="scr-idn-account-passkeys.html">See my passkeys</a></div></div></div>
+</section>
+<section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+<div class="ww-state-title">State: unavailable</div>
+<div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Passkey setup is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly.</p></div></div>
+</section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago). ui_reviewed: auto.</p>
+</main>
+</div>
+</body>
+</html>

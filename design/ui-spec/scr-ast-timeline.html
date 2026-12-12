@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- ROUTE: /assets/:id/timeline and /locations/:id/timeline -->
+<!-- SCREEN: SCR-AST-009 scr-ast-timeline | kind: viewer | roles: ADM V; PLN V; SUP V; TEC V; AUD VX; limited to site scope -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline - Wrenchwell mockup scr-ast-timeline</title>
+<link rel="stylesheet" href="assets/mockups.css">
+</head>
+<body data-screen="scr-ast-timeline" data-screen-no="SCR-AST-009" data-module="ast" data-route="/assets/:id/timeline and /locations/:id/timeline" data-kind="viewer">
+<a class="ww-skip" href="#main">Skip to content</a>
+<div class="ww-app">
+
+<div data-ww-shell data-active="Assets" data-group="assets"></div><script src="assets/shell.js"></script>
+
+
+<main class="ww-main" id="main" tabindex="-1">
+
+  <div class="ww-meta" role="note">
+    <span><b>Mockup:</b> scr-ast-timeline (SCR-AST-009)</span>
+    <span><b>Viewing as:</b> Planner (PLN)</span>
+    <span><b>Route:</b> <code>/assets/:id/timeline and /locations/:id/timeline</code></span>
+    <span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span>
+  </div>
+
+  <nav class="ww-crumbs" aria-label="Breadcrumb"><ol><li><a href="scr-ast-asset-list.html">Assets</a></li><li><a href="scr-ast-asset-detail.html">AST-000142</a></li><li aria-current="page">Timeline</li></ol></nav>
+  <div class="ww-pagehead">
+    <div><h1>Timeline and history</h1><p class="ww-sub">Status changes, transfers, moves, readings, documents, warranties and imports in time order.</p></div>
+    <div class="ww-mainaction"><a class="ww-btn ww-btn--primary" href="scr-ast-asset-detail.html">Open source record</a></div>
+  </div>
+  <p><span class="ww-chip ww-chip--info">Role note</span> Events outside your site scope or permission are not shown. Auditors can export.</p>
+
+  <div class="ww-statebar" role="navigation" aria-label="Mockup states">
+    <strong>States shown:</strong>
+    <a href="#s-default">Default (asset)</a><a href="#s-location">Location level</a><a href="#s-empty">Empty</a><a href="#s-noresults">No results</a><a href="#s-notfound">Not found</a><a href="#s-unavailable">Unavailable</a>
+  </div>
+
+  <div class="ww-statebox">
+
+    <section class="ww-state is-default" id="s-default" aria-label="State: default (asset)">
+      <div class="ww-state-title">State: default (asset) (route /assets/:id/timeline)</div>
+      <form class="ww-filters" role="search" aria-label="Filter timeline"><div class="ww-field"><label for="tlvl">Level <span class="ww-req">(optional)</span></label><select class="ww-select" id="tlvl"><option selected>This item only</option><option>This item and everything below</option></select></div><div class="ww-field"><label for="tbasis">Tree basis <span class="ww-req">(optional)</span></label><select class="ww-select" id="tbasis"><option selected>Current</option><option>As at event</option></select></div><div class="ww-field"><label for="tet">Filter: event type <span class="ww-req">(optional)</span></label><select class="ww-select" id="tet"><option selected>Any</option><option>Status change</option><option>Transfer</option><option>Location move</option><option>Meter reading</option><option>Document</option><option>Warranty</option><option>Import</option></select></div><div class="ww-field"><label for="tdr">Filter: date range <span class="ww-req">(optional)</span></label><input class="ww-input" id="tdr" type="text" value="2026-01-01 to 2026-10-30"></div><button class="ww-btn" type="button">Apply filters</button><div class="ww-savedfilters"><div class="ww-field"><label for="sf4">Saved filters</label><select class="ww-select" id="sf4"><option>None</option><option>Saved view</option></select></div><button class="ww-btn" type="button">Save filter</button></div></form><div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9432;</span><div><h2>Some sources are not yet available</h2><p>Work orders, inspections, downtime from work, parts and certifications appear here when they register. Until then their absence does not mean there were none.</p></div></div><div class="ww-card"><h2>Timeline for AST-000142 (this item only, current tree)</h2><ol class="ww-timeline"><li><time datetime="2026-10-29">2026-10-29 14:30 CDT</time><span class="ww-ev">Status change</span><div>In service (Repaired) <span class="ww-muted">by Tess Technician</span> <a href="scr-ast-asset-detail.html">Open source record</a></div></li><li><time datetime="2026-10-29">2026-10-29 08:00 CDT</time><span class="ww-ev">Status change</span><div>Out of service (Seal leak) <span class="ww-muted">by Tess Technician</span> <a href="scr-ast-asset-detail.html">Open source record</a></div></li><li><time datetime="2026-10-28">2026-10-28</time><span class="ww-ev">Meter readings (daily aggregate)</span><div>Run hours: 6 readings, last 4,120 h <span class="ww-muted">by Manual</span> <a href="scr-ast-asset-detail.html">Open source record</a></div></li><li><time datetime="2026-08-14">2026-08-14 10:05 CDT</time><span class="ww-ev">Location move</span><div>Building B to Building A <span class="ww-muted">by Pat Planner</span> <a href="scr-ast-location-detail.html">Open source record</a></div></li><li><time datetime="2026-05-02">2026-05-02 09:00 CDT</time><span class="ww-ev">Document revised</span><div>Pump manual Rev 2 <span class="ww-muted">by Pat Planner</span> <a href="scr-ast-asset-detail.html">Open source record</a></div></li><li><time datetime="2026-03-01">2026-03-01 08:00 CDT</time><span class="ww-ev">Created by import</span><div>Batch IMP-0007 <span class="ww-muted">by Ada Admin</span> <a href="scr-ast-import-detail.html">Open source record</a></div></li></ol></div>
+    </section>
+
+    <section class="ww-state" id="s-location" aria-label="State: location level">
+      <div class="ww-state-title">State: location level</div>
+      <form class="ww-filters" role="search" aria-label="Filter timeline"><div class="ww-field"><label for="tlvl-x2">Level <span class="ww-req">(optional)</span></label><select class="ww-select" id="tlvl-x2"><option selected>This item and everything below</option><option>This item and everything below</option></select></div><div class="ww-field"><label for="tbasis-x2">Tree basis <span class="ww-req">(optional)</span></label><select class="ww-select" id="tbasis-x2"><option selected>Current</option><option>As at event</option></select></div><div class="ww-field"><label for="tet-x2">Filter: event type <span class="ww-req">(optional)</span></label><select class="ww-select" id="tet-x2"><option selected>Any</option><option>Status change</option><option>Transfer</option><option>Location move</option><option>Meter reading</option><option>Document</option><option>Warranty</option><option>Import</option></select></div><div class="ww-field"><label for="tdr-x2">Filter: date range <span class="ww-req">(optional)</span></label><input class="ww-input" id="tdr-x2" type="text" value="2026-01-01 to 2026-10-30"></div><button class="ww-btn" type="button">Apply filters</button><div class="ww-savedfilters"><div class="ww-field"><label for="sf5">Saved filters</label><select class="ww-select" id="sf5"><option>None</option><option>Saved view</option></select></div><button class="ww-btn" type="button">Save filter</button></div></form><p class="ww-hint">Tree basis: current tree. Includes components, equipment, systems and the location below.</p><div class="ww-card"><h2>Timeline for Pump room (route /locations/:id/timeline)</h2><ol class="ww-timeline"><li><time datetime="2026-10-29">2026-10-29 14:30 CDT</time><span class="ww-ev">Status change</span><div>In service (Repaired) <span class="ww-muted">by Tess Technician</span> <a href="scr-ast-asset-detail.html">Open source record</a></div></li><li><time datetime="2026-10-29">2026-10-29 08:00 CDT</time><span class="ww-ev">Status change</span><div>Out of service (Seal leak) <span class="ww-muted">by Tess Technician</span> <a href="scr-ast-asset-detail.html">Open source record</a></div></li><li><time datetime="2026-08-14">2026-08-14 10:05 CDT</time><span class="ww-ev">Location move</span><div>Pump room moved to Line 1 <span class="ww-muted">by Pat Planner</span> <a href="scr-ast-location-detail.html">Open source record</a></div></li></ol></div>
+    </section>
+
+    <section class="ww-state" id="s-empty" aria-label="State: empty">
+      <div class="ww-state-title">State: empty (no events)</div>
+      <div class="ww-empty"><h2>No history yet</h2><p>Events appear here as this item changes.</p></div><div class="ww-banner ww-banner--info" role="status"><span class="ww-banner-ico" aria-hidden="true">&#9432;</span><div><h2>Some sources are not yet available</h2><p>Work orders, inspections, downtime from work, parts and certifications appear here when they register. Until then their absence does not mean there were none.</p></div></div>
+    </section>
+
+    <section class="ww-state" id="s-noresults" aria-label="State: no results">
+      <div class="ww-state-title">State: no results</div>
+      <div class="ww-chipbar" role="group" aria-label="Applied filters"><span class="ww-fchip">Event type: Warranty<button type="button" aria-label="Remove filter Event type: Warranty"><svg class="ww-ico ww-ico--sm" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span><a class="ww-btn ww-btn--text ww-btn-sm" href="#s-default">Clear all</a></div><div class="ww-empty"><h2>No events match these filters</h2><p>Try a wider date range or another event type.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="#s-default">Clear all filters</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-notfound" aria-label="State: not found">
+      <div class="ww-state-title">State: not found</div>
+      <div class="ww-empty"><h2>This record does not exist or was removed</h2><p>It may belong to another organization or no longer be available to you. Nothing further is disclosed.</p><div class="ww-actions" style="justify-content:center"><a class="ww-btn" href="scr-ast-asset-list.html">Back to assets</a></div></div>
+    </section>
+
+    <section class="ww-state" id="s-unavailable" aria-label="State: unavailable">
+      <div class="ww-state-title">State: unavailable (never shown as no history)</div>
+      <div class="ww-banner ww-banner--unavailable" role="alert"><span class="ww-banner-ico" aria-hidden="true">&#9888;</span><div><h2>Timeline data is unavailable</h2><p>The service did not respond. Values are not shown because they cannot be confirmed. Try again shortly.</p></div></div>
+    </section>
+
+  </div>
+
+  <p class="ww-foot">Wrenchwell mockup. Control library: Angular Material (mockup is plain HTML styled by assets/mockups.css). Times in site time zone (America/Chicago).</p>
+</main>
+</div>
+</body>
+</html>

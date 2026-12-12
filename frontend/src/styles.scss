@@ -1,0 +1,29 @@
+// Global styles: the Wrenchwell token set and ww-* classes (design/ui-spec/assets/mockups.css), plus the Angular
+// Material theme mapped to the same tokens. No hard-coded colours in components.
+@use '@angular/material' as mat;
+@import 'styles/ww.css';
+
+html {
+  @include mat.theme((
+    color: (theme-type: light, primary: mat.$violet-palette),
+    typography: var(--ww-font),
+    density: 0,
+  ));
+  // UX1 (UI Standard v2 1b): the dialog, the only Material component in use, is painted with the --ww-* tokens, so the
+  // light tokens of section 1 and the dark tokens of section 1b (switched by html.ww-dark) are the only colours it uses
+  @include mat.dialog-overrides((
+    container-shape: var(--ww-r2),
+    container-color: var(--ww-surface),
+    subhead-color: var(--ww-brand-dark),
+    supporting-text-color: var(--ww-ink),
+  ));
+}
+
+html.ww-dark { color-scheme: dark; }
+body { background: var(--ww-page); color: var(--ww-ink); }
+
+.ww-matrix-wrap { overflow-x: auto; }
+.ww-inline-form { display: flex; flex-wrap: wrap; gap: var(--ww-s2); align-items: flex-end; }
+.ww-codes { columns: 2; font-family: Consolas, 'Courier New', monospace; font-size: 16px; }
+.ww-qrbox svg { width: 200px; height: 200px; }
+.ww-site-select { width: auto; min-height: 36px; } // R6d top-bar site switcher (mockup inline style)

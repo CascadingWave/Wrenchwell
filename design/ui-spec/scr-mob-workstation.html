@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!-- ROUTE: /(app)/workstation -->
+<!-- SCREEN: scr-mob-workstation | kind: edit-detail | entries: MOB-22, PLT-53, MOB-18 | roles: TEC | permission: operator or technician; limited action set for operators | data shown: Workstation mode: the next user signs in with badge and PIN; each user has a separate partition. | Run 8 | ui_reviewed: auto -->
+<!-- PHONE: this IS the phone design, drawn at 390 x 844 CSS px (React Native on the Expo web target). One column, no 2-D scroll; body 16 px, critical actions 18 px; touch targets min 48 px (glove mode 56 px); sync state always visible in text. -->
+<!-- NOTES: Synthetic data only. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch user - Wrenchwell mockup scr-mob-workstation</title>
+<link rel="stylesheet" href="assets/mockups.css">
+<link rel="stylesheet" href="assets/mobile.css">
+</head>
+<body data-screen="scr-mob-workstation" data-module="mob" data-route="/(app)/workstation" data-kind="edit-detail">
+<a class="ww-skip" href="#main">Skip to content</a>
+<main class="mm-wrap" id="main" tabindex="-1">
+<div class="ww-meta" role="note"><span><b>Mockup:</b> scr-mob-workstation - Run 8</span><span><b>Viewing as:</b> TEC</span><span><b>Route:</b> <code>/(app)/workstation</code></span><span><b>Permission:</b> <code>operator or technician; limited action set for operators</code></span><span><b>Requirements:</b> MOB-22, PLT-53, MOB-18</span><span class="ww-sample"><b>Sample data:</b> synthetic; no real people, sites or vendors.</span><a href="index.html">Index</a></div>
+<div class="ww-pagehead"><div><h1>Switch user</h1><p class="ww-sub">Workstation mode: the next user signs in with badge and PIN; each user has a separate partition.</p></div></div>
+<div class="ww-statebar" role="navigation" aria-label="Mockup states"><strong>States shown:</strong><a href="#s1">Choose or scan badge</a><a href="#s2">Enter PIN</a><a href="#s3">Queue not empty for previous user</a></div>
+<div class="mm-frames">
+<section class="mm-state" id="s1" aria-label="State: Choose or scan badge"><p class="mm-cap"><b>State: Choose or scan badge.</b> Scan the badge QR; a typed badge number is the fallback.</p><div class="mm-phone" role="group" aria-label="Phone screen 390 by 844"><div class="mm-status"><span>7:42</span><span>LTE &#9646;&#9646;&#9646; 78%</span></div><div class="mm-head"><a class="mm-back" href="scr-mob-myday.html" aria-label="Back">&#8592; Back</a><h1>Switch user</h1></div><div class="mm-sync mm-sync--pend" role="status"><span>3 waiting to send</span><a href="scr-mob-sync.html">Details</a></div><div class="mm-body"><div class="mm-card"><div class="mm-meta">Signed in</div><div class="mm-title">Tess Technician</div><div class="mm-meta">2 entries waiting to send</div></div><div class="mm-view" style="aspect-ratio:2/1">Scan your badge</div><div class="mm-field"><span class="mm-label">Or type your badge number</span><div class="mm-input">B-20417</div></div></div><div class="mm-bar"><button class="mm-btn mm-btn--primary" type="button">Next</button></div></div></section>
+<section class="mm-state" id="s2" aria-label="State: Enter PIN"><p class="mm-cap"><b>State: Enter PIN.</b> QR alone gives nothing; PIN is required.</p><div class="mm-phone" role="group" aria-label="Phone screen 390 by 844"><div class="mm-status"><span>7:42</span><span>LTE &#9646;&#9646;&#9646; 78%</span></div><div class="mm-sync mm-sync--pend" role="status"><span>3 waiting to send</span><a href="scr-mob-sync.html">Details</a></div><div class="mm-body"><h2 class="mm-center">Rex Operator</h2><div class="mm-dots">&#9679; &#9679; &#9675; &#9675;</div><div class="mm-keys"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>Use fingerprint</span><span>0</span><span>&#9003;</span></div></div></div></section>
+<section class="mm-state" id="s3" aria-label="State: Queue not empty for previous user"><p class="mm-cap"><b>State: Queue not empty for previous user.</b> The previous user queue stays in its own partition under their name; the next user cannot see it (D32).</p><div class="mm-phone" role="group" aria-label="Phone screen 390 by 844"><div class="mm-status"><span>7:42</span><span>LTE &#9646;&#9646;&#9646; 78%</span></div><div class="mm-head"><a class="mm-back" href="scr-mob-myday.html" aria-label="Back">&#8592; Back</a><h1>Switch user</h1></div><div class="mm-sync mm-sync--pend" role="status"><span>3 waiting to send</span><a href="scr-mob-sync.html">Details</a></div><div class="mm-body"><div class="ww-banner ww-banner--info" role="status" style="margin:0"><span class="ww-banner-ico" aria-hidden="true">&#9432;</span><div><h2>Tess Technician has 2 entries waiting</h2><p>They stay on this device under her name and send when connected. You will not see them.</p></div></div><button class="mm-btn mm-btn--primary" type="button">Continue as Rex Operator</button></div></div></section>
+</div>
+<p class="ww-foot">Wrenchwell mockup. Control library: React Native core components with StyleSheet (mockup is plain HTML styled by assets/mockups.css and assets/mobile.css). Touch targets 48 px, glove mode 56 px (MOB-15 usability baseline; WCAG N/A). Times in the site time zone (Northgate Plant, America/Chicago). ui_reviewed: auto.</p>
+</main>
+</body>
+</html>
