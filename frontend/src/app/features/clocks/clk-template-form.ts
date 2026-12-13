@@ -525,7 +525,7 @@ export class ClkTemplateForm implements OnInit {
     if (len === null || len < 1) e['length'] = this.s.lengthRequired;
     if (this.isNew() && this.filterOf() === undefined) e['startEventFilter'] = this.r9.filterInvalid;
     for (const [k, v] of [['warnLeadHours', d.warnHours], ['escalationHours', d.escalationHours]] as const) {
-      if (v.trim() && !/^\s*\d+(\s*[,\s]\s*\d+)*\s*$/.test(v)) e[k] = this.r9.numbersInvalid;
+      if (v.trim() && !/^\d+(?:[,\s]+\d+)*$/.test(v.trim())) e[k] = this.r9.numbersInvalid;
     }
     return e;
   }
