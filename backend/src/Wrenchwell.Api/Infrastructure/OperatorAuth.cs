@@ -122,7 +122,7 @@ public sealed class OperatorBoundaryStartupFilter : IStartupFilter
                         detail: new { method = ctx.Request.Method, path = path.Value });
                     await PlatformStore.SaveAsync(db, operatorId, ctx.RequestAborted);
                     ctx.RequestServices.GetRequiredService<ILogger<OperatorBoundaryStartupFilter>>()
-                        .LogWarning("Operator session refused on a tenant route: {Method} {Path}", ctx.Request.Method, path.Value);
+                        .LogWarning("Operator session refused on a tenant route: {Method} {Path}", LogText.Clean(ctx.Request.Method), LogText.Clean(path.Value));
                     await Problems.WriteAsync(ctx, new ForbiddenException("The operator console has no access to tenant data."));
                     return;
                 }

@@ -215,7 +215,7 @@ public sealed class CalcParameterSetService(AppDbContext db, IAuditWriter audit,
         ArgumentNullException.ThrowIfNull(req);
         var errors = new Dictionary<string, string[]>();
         var code = req.Code?.Trim();
-        if (string.IsNullOrEmpty(code) || !System.Text.RegularExpressions.Regex.IsMatch(code, @"^[a-z][a-z0-9_]*(\.[a-z0-9_]+)*$") || code.Length > 120)
+        if (string.IsNullOrEmpty(code) || code.Length > 120 || !System.Text.RegularExpressions.Regex.IsMatch(code, @"^[a-z][a-z0-9_]*(\.[a-z0-9_]+)*$", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromMilliseconds(100)))
             errors["code"] = ["Enter a code of lower-case letters, digits, underscores and dots (at most 120 characters)."];
         var citation = req.Citation?.Trim();
         if (string.IsNullOrEmpty(citation)) errors["citation"] = ["Enter the source citation of these values."];
