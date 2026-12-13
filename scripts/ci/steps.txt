@@ -6,7 +6,7 @@ restore | restore backend packages | dotnet restore backend/Wrenchwell.sln
 build-backend | build the backend (warnings are errors) | dotnet build backend/Wrenchwell.sln --no-restore -nodeReuse:false
 test-unit | backend unit tests | dotnet test backend/tests/Wrenchwell.Tests.Unit --no-build --logger "trx;LogFileName=unit.trx" --results-directory "$CI_OUT"
 test-structural | backend structural tests (FORCE RLS guard, migration lock, no egress or licence check) | dotnet test backend/tests/Wrenchwell.Tests.Structural --no-build --logger "trx;LogFileName=structural.trx" --results-directory "$CI_OUT"
-test-integration | backend integration tests except the isolation classes | dotnet test backend/tests/Wrenchwell.Tests.Integration --no-build --filter "FullyQualifiedName!~Isolation" --logger "trx;LogFileName=integration.trx" --results-directory "$CI_OUT"
+test-integration | backend integration tests except the isolation classes | dotnet test backend/tests/Wrenchwell.Tests.Integration --no-build --filter "FullyQualifiedName!~Isolation${WW_IT_FILTER:+&($WW_IT_FILTER)}" --logger "trx;LogFileName=integration.trx" --results-directory "$CI_OUT"
 test-isolation | tenant isolation suite (PLT-10 AC5) | dotnet test backend/tests/Wrenchwell.Tests.Integration --no-build --filter "FullyQualifiedName~Isolation" --logger "trx;LogFileName=isolation.trx" --results-directory "$CI_OUT"
 isolation-negative-controls | the negative controls NC1 and NC2 ran and passed in the isolation result | bash scripts/ci/check-negative-controls.sh "$CI_OUT/isolation.trx" NC1 NC2
 frontend-install | install frontend packages from the lockfile | cd frontend && npm ci --no-audit --no-fund
