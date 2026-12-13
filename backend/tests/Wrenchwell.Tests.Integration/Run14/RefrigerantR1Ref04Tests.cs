@@ -156,7 +156,12 @@ public sealed class RefrigerantR1Ref04Tests(TestDatabase fx)
         var c2 = await CoordinatorAsync(fx, w, "CoordB");
         var both = await Task.WhenAll(SetAttrAsync(c1.Client, a, FullCharge, "18.5", Dy(6, 1)), SetAttrAsync(c2.Client, a, FullCharge, "19", Dy(6, 1)));
         Assert.Equal(1, both.Count(r => r.IsSuccessStatusCode));
-        await R9Calc.RefusedAsync(both.Single(r => !r.IsSuccessStatusCode), 409, DateTaken, null, "the second charge from the same date");
+        // The two requests race: the loser either hits the unique date (409 date_taken) or, when the winner has already committed, is refused as a
+        // changed value dated in the past (422, the test clock is later than the date). Both refuse the second charge; which one arrives depends on
+        // timing (seen on the slower CI runner), so either is accepted and the single stored row below is the real check.
+        var loser = both.Single(r => !r.IsSuccessStatusCode);
+        if ((int)loser.StatusCode == 409) await R9Calc.RefusedAsync(loser, 409, DateTaken, null, "the second charge from the same date");
+        else Assert.Equal(422, (int)loser.StatusCode);
         Assert.Single(await AttrRowsAsync(fx, w.Org, a, FullCharge));
     }
 }
