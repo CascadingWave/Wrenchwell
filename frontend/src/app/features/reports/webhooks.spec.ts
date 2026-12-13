@@ -126,7 +126,7 @@ describe('scr-wh-subscriptions (PLT-30)', () => {
     const r = await request(o, WEBHOOK_ACTION_URL('wh-1', 'rotate-secret'), 'POST');
     expect(opIdOf(r)).toBeTruthy();
     expect((r.request.body as { rowVersion: number }).rowVersion).toBe(2);
-    const rotated = 'whsec_NEW2ROTATED4SECRET7VALUE9ABCDEF';
+    const rotated = 'whsec_EXAMPLE_ROTATED_NOT_REAL';
     r.flush(secretShown({ id: 'wh-1', secret: rotated, secretVersion: 2, subscription: subscription({ secretVersion: 2, secretLast4: rotated.slice(-4), rowVersion: 3 }) }));
     await step(o);
     expect(visible(o.el)).toContain(rotated);
