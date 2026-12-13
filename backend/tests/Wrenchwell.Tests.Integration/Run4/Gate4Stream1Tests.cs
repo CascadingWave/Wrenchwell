@@ -39,8 +39,12 @@ public static class G4S1
         var names = await Sql.RowsAsync(conn,
             "SELECT name FROM pg_timezone_names WHERE name LIKE '%/%' AND name NOT LIKE 'posix/%' AND name NOT LIKE 'Etc/%' AND name NOT LIKE 'right/%' ORDER BY name");
         var bad = names.FirstOrDefault(n => !SiteDateMath.IsKnownZone(n));
-        Assert.True(bad is not null, "pre-condition: no database zone is unresolvable by SiteDateMath on this machine");
-        return bad!;
+        // Windows (invariant globalization, IANA to Windows map) has such zones. Linux with full tzdata (the CI runner) resolves every
+        // database zone, so there a made-up IANA-shaped name stands in: the tests that use it only need a zone SiteDateMath refuses,
+        // and the set-up SQL runs with triggers off, so the database does not check the name.
+        bad ??= "Test/Unresolvable_Zone";
+        Assert.False(SiteDateMath.IsKnownZone(bad), "pre-condition: the chosen zone is unresolvable by SiteDateMath");
+        return bad;
     }
 
     /// <summary>S3: the site's zone and every PM instance / inspection snapshot at that site set to <paramref name="zone"/> (set-up only).</summary>
