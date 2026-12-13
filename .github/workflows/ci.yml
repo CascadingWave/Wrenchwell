@@ -1,23 +1,70 @@
 # Wrenchwell CI (C-10, PLT-10 AC5, decision D11). MANUAL DISPATCH ONLY in Run 2: no push, pull request or schedule
 # trigger, so nothing runs (and nothing is spent) until the Orchestrator enables it after checking the free minutes.
-# The job runs the ONE shared step list scripts/ci/steps.txt through scripts/ci/run-steps.sh, exactly as
+# The jobs run the ONE shared step list scripts/ci/steps.txt through scripts/ci/run-steps.sh, exactly as
 # scripts/dev/ci-local does on a developer machine. E2E is not run here (manual, against a live stack).
-# Actions are pinned by full commit SHA (tag in the comment, read 2026-11-02). No secrets are used: the database
+# Sharding (2026-12-13): the backend integration tests need about 11 hours on one machine and a GitHub job stops at 6,
+# so the same job definition runs once per matrix entry, each on its own runner with its own database container:
+# "core" runs every step except the integration families; "it-*" run the integration tests of a group of Run folders
+# (a test name filter passed in WW_IT_FILTER); "isolation" runs the tenant isolation suite and its negative controls.
+# Every test is in exactly one entry. Locally, ci-local runs the whole list in one go (no filter).
+# Actions are pinned by full commit SHA (tag in the comment, read 2026-11-02). No credentials are used: the database
 # passwords below are throwaway values for the disposable service container of this job only.
 name: ci
 on:
   workflow_dispatch:
     inputs:
       only:
-        description: 'Optional: run only these step ids from scripts/ci/steps.txt, comma separated (empty runs all)'
+        description: 'Optional: run only these step ids from scripts/ci/steps.txt, comma separated (empty runs the entry default)'
+        required: false
+        default: ''
+      shard:
+        description: 'Optional: run only this matrix entry by name, for example it-run12 (empty runs all entries)'
         required: false
         default: ''
 permissions:
   contents: read
 jobs:
   ci:
+    name: ci (${{ matrix.name }})
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: core
+            only: "restore,build-backend,test-unit,test-structural,frontend-install,frontend-build,frontend-test,release-scan-harness,release-gate-harness,newer-backup-refusal,egress-scan"
+            filter: ""
+          - name: it-run12
+            only: "restore,build-backend,test-integration"
+            filter: "FullyQualifiedName~.Run12."
+          - name: it-run3
+            only: "restore,build-backend,test-integration"
+            filter: "FullyQualifiedName~.Run3."
+          - name: it-run9-17-18
+            only: "restore,build-backend,test-integration"
+            filter: "FullyQualifiedName~.Run9.|FullyQualifiedName~.Run17.|FullyQualifiedName~.Run18."
+          - name: it-run4-2
+            only: "restore,build-backend,test-integration"
+            filter: "FullyQualifiedName~.Run4.|FullyQualifiedName~.Run2."
+          - name: it-run14-13b
+            only: "restore,build-backend,test-integration"
+            filter: "FullyQualifiedName~.Run14.|FullyQualifiedName~.Run13b."
+          - name: it-run13-5
+            only: "restore,build-backend,test-integration"
+            filter: "FullyQualifiedName~.Run13.|FullyQualifiedName~.Run5."
+          - name: it-run15-16
+            only: "restore,build-backend,test-integration"
+            filter: "FullyQualifiedName~.Run15.|FullyQualifiedName~.Run16."
+          - name: it-run6-7-8
+            only: "restore,build-backend,test-integration"
+            filter: "FullyQualifiedName~.Run6.|FullyQualifiedName~.Run7.|FullyQualifiedName~.Run8."
+          - name: it-other
+            only: "restore,build-backend,test-integration"
+            filter: "FullyQualifiedName!~.Run2.&FullyQualifiedName!~.Run3.&FullyQualifiedName!~.Run4.&FullyQualifiedName!~.Run5.&FullyQualifiedName!~.Run6.&FullyQualifiedName!~.Run7.&FullyQualifiedName!~.Run8.&FullyQualifiedName!~.Run9.&FullyQualifiedName!~.Run12.&FullyQualifiedName!~.Run13.&FullyQualifiedName!~.Run13b.&FullyQualifiedName!~.Run14.&FullyQualifiedName!~.Run15.&FullyQualifiedName!~.Run16.&FullyQualifiedName!~.Run17.&FullyQualifiedName!~.Run18."
+          - name: isolation
+            only: "restore,build-backend,test-isolation,isolation-negative-controls"
+            filter: ""
     services:
       postgres:
         image: postgres:18
@@ -39,28 +86,43 @@ jobs:
       WW_DataProtection__KeyPath: ${{ github.workspace }}/../ci-keys
       CI_OUT: /home/runner/work/_temp/ci-out # the runner temp folder (the runner context is not available in job-level env)
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+      - name: Select this entry (the shard input runs one entry only)
+        id: sel
+        env:
+          SHARD_WANTED: ${{ inputs.shard }}
+          ENTRY_NAME: ${{ matrix.name }}
+        run: |
+          if [ -z "$SHARD_WANTED" ] || [ "$SHARD_WANTED" = "$ENTRY_NAME" ]; then echo "run=yes" >> "$GITHUB_OUTPUT"; else echo "run=no" >> "$GITHUB_OUTPUT"; echo "entry $ENTRY_NAME skipped (shard input is $SHARD_WANTED)"; fi
+      - if: steps.sel.outputs.run == 'yes'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - if: steps.sel.outputs.run == 'yes'
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
         with:
           global-json-file: backend/global.json
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - if: steps.sel.outputs.run == 'yes'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24"
       - name: Throwaway database role password files (generated per run, never stored)
+        if: steps.sel.outputs.run == 'yes'
         run: |
           mkdir -p "$GITHUB_WORKSPACE/../ci-secrets" "$GITHUB_WORKSPACE/../dev_scratch/files" "$GITHUB_WORKSPACE/../ci-keys" "$CI_OUT"
           printf '%s' ci-throwaway-superuser-password-0001 > "$WW_Db__SuperPasswordFile"
           for f in ww_owner ww_app ww_operator; do head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 24 > "$GITHUB_WORKSPACE/../ci-secrets/$f.pw"; done
       - name: The shared step list
+        if: steps.sel.outputs.run == 'yes'
         env:
-          ONLY_STEPS: ${{ inputs.only }}
+          ONLY_STEPS: ${{ inputs.only != '' && inputs.only || matrix.only }}
+          WW_IT_FILTER: ${{ matrix.filter }}
         run: bash scripts/ci/run-steps.sh scripts/ci/steps.txt ${ONLY_STEPS:+--only "$ONLY_STEPS"} --results "$CI_OUT/ci-result.json"
-      - name: Isolation result (PLT-10 AC5 artifact)
-        if: always()
+      - name: Results and step logs (isolation result is the PLT-10 AC5 artifact)
+        if: always() && steps.sel.outputs.run == 'yes'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: isolation-result
+          name: ci-result-${{ matrix.name }}
           path: |
-            ${{ runner.temp }}/ci-out/isolation.trx
-            ${{ runner.temp }}/ci-out/ci-result.json
+            ${{ runner.temp }}/ci-out/*.trx
+            ${{ runner.temp }}/ci-out/*.json
+            ${{ runner.temp }}/ci-out/step-*.log
+          retention-days: 14
           if-no-files-found: warn
