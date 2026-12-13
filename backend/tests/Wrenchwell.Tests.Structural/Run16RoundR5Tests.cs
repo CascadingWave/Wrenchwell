@@ -370,15 +370,17 @@ public sealed class Run16RoundR5Tests
         }
     }
 
-    [Fact] // FX16-51-AC1 / RS-R5-7 (pin): mobile/package.json is byte for byte unchanged (SHA-256 of the file at main 9601c810, LF endings), carries no overrides, expo 58.0.24 and jest 30.5.2; the lockfile root names the same dependency sets
+    [Fact] // FX16-51-AC1 / RS-R5-7 (pin): mobile/package.json is pinned byte for byte (SHA-256, LF endings; re-pinned 2026-12-13 when PR 2 added the css-what, glob and minimatch overrides), carries exactly those three overrides, expo 58.0.24 and jest 30.5.2; the lockfile root names the same dependency sets
     public void S7_FX16_51_GivenMobilePackage_WhenRead_ThenUnchanged()
     {
         var path = Path.Combine(RepoRoot, "mobile", "package.json");
         var bytes = File.ReadAllBytes(path);
         var lf = bytes.Where((b, i) => !(b == (byte)'\r' && i + 1 < bytes.Length && bytes[i + 1] == (byte)'\n')).ToArray(); // a CRLF checkout reads as LF
-        Assert.Equal("81c768ca1d8f5c288eab45df028881be45b72d6c2248fd47e226c25a411f9aa9", Convert.ToHexStringLower(SHA256.HashData(lf)));
+        Assert.Equal("328284889fa7e85b18f802e0f6d5fd39a43f75fd08ba39b2f469c3eeef8cdedb", Convert.ToHexStringLower(SHA256.HashData(lf)));
         var pkg = (JsonNode.Parse(File.ReadAllText(path)) as JsonObject)!;
-        Assert.Null(pkg["overrides"]);
+        var overrides = pkg["overrides"] as JsonObject; // 2026-12-13: the npm overrides below were added on purpose (PR 2) to clear the css-what, glob and minimatch Dependabot alerts; any other override still fails this pin by its hash
+        Assert.NotNull(overrides);
+        Assert.Equal(new[] { "css-what", "glob", "minimatch" }, overrides!.Select(o => o.Key).Order(StringComparer.Ordinal).ToArray());
         Assert.Equal("58.0.24", Str(pkg["dependencies"], "expo"));
         Assert.Equal("30.5.2", Str(pkg["devDependencies"], "jest"));
         var root = (MobileLock()["packages"] as JsonObject)![""] as JsonObject;
