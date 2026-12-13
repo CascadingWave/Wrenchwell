@@ -16,7 +16,10 @@ public sealed class AmendmentProofTests(TestDatabase fx)
     [Fact] // AM-01-AC2: 45 days from 2027-03-01 is due 04-15; 10 hours from 2027-03-13 23:00 CST is due 2027-03-14 10:00 CDT; fixed 1 March from 2026-12-10 is due 2027-03-01; capped (delivery 2027-02-01, cap 180 from 2027-01-04) is due 2027-03-03; the clock started 03-12 uses version 1 and the one started 03-15 version 2; the 45-day clock paused 03-11 to 03-21 moves by 10 days
     public async Task AM01_AC2_GivenTestPack_WhenClocksStartedPausedAndVersioned_ThenEveryDueAsStated()
     {
-        var x = await CtxAsync(fx, "am01-ac2", Utc(2026, 12, 10, 16));
+        // The entry starts the fixed-date clock on 2026-12-10; any start before 2027-03-01 gives the same due date. The test clock may not run
+        // behind the real date (users and role grants are stamped with the real time), so use the later of 2026-12-10 16:00 UTC and an hour from now.
+        var start = DateTimeOffset.UtcNow.AddHours(1) > Utc(2026, 12, 10, 16) ? DateTimeOffset.UtcNow.AddHours(1) : Utc(2026, 12, 10, 16);
+        var x = await CtxAsync(fx, "am01-ac2", start);
         var days45 = R1b.Id(await TemplateAsync(x.AdminA, Version(45, pauseAllowed: true)));
         var hours10 = R1b.Id(await TemplateAsync(x.AdminA, Version(10, unit: "hours")));
         var fixedMarch = R1b.Id(await TemplateAsync(x.AdminA, Version(1, kind: "fixed_date", fixedMonth: 3, fixedDay: 1)));
@@ -26,7 +29,7 @@ public sealed class AmendmentProofTests(TestDatabase fx)
         async Task<System.Text.Json.Nodes.JsonObject> StartAsync(Guid template, DateTimeOffset startAt, DateOnly? second = null) =>
             await StartOkAsync(x.AdminA, await OrderAsync(fx, x), template, startAt, second: second);
 
-        var fixedClock = await StartAsync(fixedMarch, Utc(2026, 12, 10, 16));
+        var fixedClock = await StartAsync(fixedMarch, start);
         Assert.Equal(D(2027, 3, 1), LocalDate(fixedClock["dueLocalDate"]));
 
         Now = Utc(2027, 2, 1, 16);
