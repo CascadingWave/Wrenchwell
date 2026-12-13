@@ -77,5 +77,10 @@
     "transformIgnorePatterns": [
       "node_modules/(?!((jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|native-base|react-native-svg|@noble/.*))"
     ]
+  },
+  "overrides": {
+    "css-what": "^8.1.0",
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8"
   }
 }
