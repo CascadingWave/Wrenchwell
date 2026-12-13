@@ -19,7 +19,7 @@ paths = [
 ]
 regexes = [
   '''4633458b-17de-408a-b874-0445c86b69e6''',
-  '''whsec_7F3C1A9E5D22B6048A1C9D3EQ4PLMN2X''',
+  '''whsec_EXAMPLE_NOT_A_REAL_SECRET''',
   '''AKIA[A-Z]{16}''',
   '''AKIAIOSFODNN7EXAMPLE''',
   '''tokSecret(Inv|Rst)1''',

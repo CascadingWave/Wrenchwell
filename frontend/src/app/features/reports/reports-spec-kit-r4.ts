@@ -56,7 +56,7 @@ export const RECIPIENT_INVALID = (id: string) => `Every recipient must be an act
 export const URL_REFUSED = 'Enter an https address of a public host (it is stored for your own tooling; Wrenchwell does not call it).';
 export const CONFIRM_MISMATCH = "Type the sandbox's short code to confirm the reset.";
 export const SANDBOX_TAKEN = 'That name or short code is already in use. Names and short codes must be unique across the installation.';
-export const SECRET = 'whsec_7F3C1A9E5D22B6048A1C9D3EQ4PLMN2X';
+export const SECRET = 'whsec_EXAMPLE_NOT_A_REAL_SECRET';
 
 // ------------------------------------------------------------------------------------------------ schedules and deliveries
 
