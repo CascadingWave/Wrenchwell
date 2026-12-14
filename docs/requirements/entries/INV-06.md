@@ -113,7 +113,7 @@ Model-level bill of materials and inheritance; reserving or issuing from a sugge
 
 ## Open questions
 
-- Model-level bill of materials: not built; confirm with Scott.
+- Model-level bill of materials: not built; confirm with Owner.
 - Widening the BOM quantity to `numeric(18,4)`: lean yes in M060 (additive; applied files frozen).
 
 ## Test notes

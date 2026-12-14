@@ -19,11 +19,11 @@
 | 5 | **Built versus planned:** differences between this model and the database that Run 1 built (121 tables through migration M024, against 114 planned in the Physical Data Model) | 14.10 |
 | 6 | **Scope for 1.0** (every Must and Should: 662 of 733 requirements) and which entities each run builds | 14.9 |
 | 7 | **Decisions** added since v1: PK1 to PK12, FD1 to FD7, RD1 to RD9, RF1 to RF12, SFD1 to SFD7, FLD1 to FLD7, HD1 to HD6, JD1, JD2, DE8b, DE8c, DE9, RC1, RC2 | 14.11 |
-| 8 | **Assumptions** made because Scott was away, and open items | 14.12 |
+| 8 | **Assumptions** made because Owner was away, and open items | 14.12 |
 
 **Entity count.** v1 design: 91 entities (domains 1 to 6, all in the Run 1 design; built). v2 adds 28 planned entities (7 + 21), so the model now describes 119. Domain 9 adds no entity.
 
-**Assumptions (short; full list in 14.12).** (1) Run 2 scope is unchanged by this work, as Scott's standing instruction was to assume no change. (2) Where Module K says its phase is "Run 2" it means "before the first pack release"; the numbered run plan places all of Module K in Run 9, with four cheap hooks possibly in Run 3. (3) SFD1 to SFD7, FLD1 to FLD7 and HD1 to HD6 are treated as accepted (the decision register accepts them in its last paragraph, although an earlier line in the same file still says they are not).
+**Assumptions (short; full list in 14.12).** (1) Run 2 scope is unchanged by this work, as Owner's standing instruction was to assume no change. (2) Where Module K says its phase is "Run 2" it means "before the first pack release"; the numbered run plan places all of Module K in Run 9, with four cheap hooks possibly in Run 3. (3) SFD1 to SFD7, FLD1 to FLD7 and HD1 to HD6 are treated as accepted (the decision register accepts them in its last paragraph, although an earlier line in the same file still says they are not).
 
 ---
 
@@ -1324,7 +1324,7 @@ Module K proposed 25 wording changes to core rows and parked them (PK12). This f
 Result: **16 amendments applied in place in this model** (AM-04 to AM-16, AM-19 in part, AM-21, AM-22). The other 9 (AM-01 to AM-03, AM-17, AM-18, AM-20, AM-23, AM-24, AM-25) touch rows that this model never quotes; AM-01 to AM-03 are followed by the new clock and calculation entities, and all 9 are listed above as **still to apply to a requirements file**. All 25 carry their requirements file in the last column, and none of the requirements files was edited.
 
 ### 14.9 Scope for 1.0 and the runs that build these entities
-1.0 is every Must and Should item defined so far, **662 of 733**, accepted by Scott 2026-10-31. Coulds (71) and AI-W2 and AI-W3 move to 1.1.
+1.0 is every Must and Should item defined so far, **662 of 733**, accepted by Owner 2026-10-31. Coulds (71) and AI-W2 and AI-W3 move to 1.1.
 
 | Part | Items | Must | Should | Could |
 |---|---:|---:|---:|---:|
@@ -1361,7 +1361,7 @@ Source: `as-built-corrections.md` in the repository (docs/architecture), `Gate5_
 ### 14.11 Decisions added since v1
 | IDs | Subject | Status |
 |---|---|---|
-| DE8b, DE8c, DE9 | Seller identity for the stores; licensee-registered app is the default with an opt-in CascadingWave push relay as a documented exception; first release has no offline use | Decided by Scott 2026-10-31 |
+| DE8b, DE8c, DE9 | Seller identity for the stores; licensee-registered app is the default with an opt-in CascadingWave push relay as a documented exception; first release has no offline use | Decided by Owner 2026-10-31 |
 | JD1, JD2 | External requesters read visible comments only; rules emit webhooks only to endpoints already configured | Accepted 2026-10-31 |
 | RC1, RC2 | FIFO costing (INV-14) and light vendor invoices (INV-25) moved out of the first release (run 16 in the run plan); RFQ and bulk reorder stay Could | Accepted 2026-10-31 |
 | PK1 to PK12 | Core calculations; warn-or-block per record type; password aging ownership; sign-only accounts; retention floor acknowledgment; separate light hold; appliance on a trailer is its own asset; build four hooks early; site calendar for working days; Operator role scope; auditor accounts at most 14 days; amendments at the next requirements pass | Accepted 2026-10-31 |
@@ -1373,7 +1373,7 @@ Source: `as-built-corrections.md` in the repository (docs/architecture), `Gate5_
 | HD1 to HD6 | Healthcare facilities pack | Accepted; HD2 (10-hour clock counting) needs a practitioner and counsel |
 
 ### 14.12 Assumptions and open items
-**Assumptions (Scott was away; each is reversible):**
+**Assumptions (Owner was away; each is reversible):**
 1. **Run 2 scope does not change.** Nothing in v2 moves a Module K row into Run 2. The word "Run 2" inside Module K means "before the first pack release" (its own definition in Module J is "the post-Run-1 carry-over run"); the numbered run plan puts Module K in Run 9.
 2. **The accepted-decision list is complete as written in the decision register's closing paragraphs** (SFD, FLD, HD accepted), not as in its earlier "not yet seen" line.
 3. **Entity splits in 14.1 and 14.2 are mine** (for example Clock Template versus Deadline Clock); the requirement files do not name entities. Counts of 7 and 21 follow from that choice and may change at physical design.
@@ -1381,7 +1381,7 @@ Source: `as-built-corrections.md` in the repository (docs/architecture), `Gate5_
 5. **Counts are taken from the run plan** (733, 662, 71), not recounted.
 
 **Still open (not decided by this work):**
-- The run plan places a few Could items in early runs (AST-30 and INV-29 in Run 2; projects in Run 4; AIF-15 in AI-W1) and two Should items (AIF-16, AIF-17) in AI-W2, which goes to 1.1. The 662 figure is kept as accepted; Scott to confirm the exact line.
+- The run plan places a few Could items in early runs (AST-30 and INV-29 in Run 2; projects in Run 4; AIF-15 in AI-W1) and two Should items (AIF-16, AIF-17) in AI-W2, which goes to 1.1. The 662 figure is kept as accepted; Owner to confirm the exact line.
 - Counsel and practitioner items named in the pack files (for example F3 Q4 "continuous", F5 Q1 day counting, FLD5, HD2, SFD).
 - Personal-data erasure for deactivated users (counsel).
 - Trademark and domain for the name Wrenchwell are not cleared.

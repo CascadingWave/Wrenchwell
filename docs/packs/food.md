@@ -79,7 +79,7 @@ Who cannot act (FDA-56, PD10):
 Signing:
 
 - Every Food type ships at the `simple` level. A customer whose counsel decides a type needs the Part 11 style level sets it per type; the ceremony then comes from the regulated records pack (F2-Q10).
-- The level in force at signing time applies, and each signature stores the level it was made under (R8 RC1, a ruling for Scott).
+- The level in force at signing time applies, and each signature stores the level it was made under (R8 RC1, a ruling for Owner).
 - Separation of duties is fixed in the slot rules with `allow_override` false. A locking signature needs the fields its locked status requires (422 `required_fields_missing`).
 - The calibration record is the core record extended (PD26): occurred-at, procedure, reference standard, as-found and as-left, adjustment, environment when the setting asks. A correction of a calibration is a superseding record; both stay visible.
 

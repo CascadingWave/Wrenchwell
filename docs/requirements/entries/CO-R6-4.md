@@ -31,7 +31,7 @@ Three open items that touch audit truth and clock evidence. Re-read on main 0448
 
 ### RV-a - EnsureOrderOpen omits Closed (KEPT AS IS BY RULING RS10)
 
-- `DeadlineClocks.cs:217-223` `EnsureOrderOpen` refuses only Cancelled and Declined; `IsSealed` (`WorkOrderStateTable.cs:22`) also contains Closed. A running clock exists on a closed order only when started by the chained template at close (DC7). Using `IsSealed` would block extension requests on that follow-up deadline, which is its purpose. Ruling (Addendum D24, RS10): keep the behaviour, document it, pin it. Deliverables: a code comment on `EnsureOrderOpen` stating the deliberate omission and naming DC7; a sibling test that pins "a chained running clock on a closed order accepts an extension request and approval" and "a clock on a cancelled order refuses both (409)"; the item stays on the list for Scott (product ruling). No behaviour change.
+- `DeadlineClocks.cs:217-223` `EnsureOrderOpen` refuses only Cancelled and Declined; `IsSealed` (`WorkOrderStateTable.cs:22`) also contains Closed. A running clock exists on a closed order only when started by the chained template at close (DC7). Using `IsSealed` would block extension requests on that follow-up deadline, which is its purpose. Ruling (Addendum D24, RS10): keep the behaviour, document it, pin it. Deliverables: a code comment on `EnsureOrderOpen` stating the deliberate omission and naming DC7; a sibling test that pins "a chained running clock on a closed order accepts an extension request and approval" and "a clock on a cancelled order refuses both (409)"; the item stays on the list for Owner (product ruling). No behaviour change.
 
 ### CSE-27 - four state changes with no audit row (OPEN, Medium per Run 5, Low per Run 3)
 
@@ -81,7 +81,7 @@ AI persona lenses, not experts; no legal or compliance sign-off. Tags: [V] read,
 ### CO-R6-4-AC4: RV-a pinned
 - **Given** a closed order with a chained running clock started at close, and a cancelled order with a clock
 - **When** an extension is requested on each
-- **Then** the chained clock on the closed order accepts the request (200, decision flow works), the cancelled order answers 409 `invalid_transition`, a code comment names RV-a and DC7, and the item is listed for Scott
+- **Then** the chained clock on the closed order accepts the request (200, decision flow works), the cancelled order answers 409 `invalid_transition`, a code comment names RV-a and DC7, and the item is listed for Owner
 
 ### CO-R6-4-AC5: CSE-27 #1, over-limit timer audited once
 - **Given** a running timer past the limit rule and an order time sheet read twice
@@ -114,7 +114,7 @@ A new "withdrawn" notice for the close path unless the cancel path sends one; ch
 
 ## Open questions
 
-- RV-a for Scott: may a chained clock on a closed order take an extension (kept yes by RS10)?
+- RV-a for Owner: may a chained clock on a closed order take an extension (kept yes by RS10)?
 - Spec-accuracy note: grounding_C and the Run 5 report call O3 Medium and the CSE-27 line numbers drifted (RestoreSpam now 191-206); the Run 3 report rated CSE-27 Low. This entry follows the Run 5 rating.
 
 ## Test notes

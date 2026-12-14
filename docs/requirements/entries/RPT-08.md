@@ -119,7 +119,7 @@ The compute code of the KPI sets (RPT-09 to RPT-12, RPT-27 in R2); targets (RPT-
 
 ## Open questions
 
-- Single-administrator tenants cannot approve a definition change (RS2, no small-site exception chosen: conservative). Scott may rule an exception.
+- Single-administrator tenants cannot approve a definition change (RS2, no small-site exception chosen: conservative). Owner may rule an exception.
 - Spec-accuracy note: D4 lists statuses Draft, Approved, Superseded only and calls the table append-only; a status change needs a guarded UPDATE of the status columns (as the receipt-line trigger does) and a rejected draft is recorded as Superseded with a reason. Flagged, not silently decided.
 
 ## Test notes

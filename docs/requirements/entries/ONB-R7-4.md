@@ -83,7 +83,7 @@ Home page (one section), a read-only service reading several sets (performance: 
 
 ## Out of scope here
 
-Dismissing or hiding by choice (lean for Scott), per-person progress, emailing reminders, time-to-first-value, changing the Run 6 sequence.
+Dismissing or hiding by choice (lean for Owner), per-person progress, emailing reminders, time-to-first-value, changing the Run 6 sequence.
 
 ## Open questions
 

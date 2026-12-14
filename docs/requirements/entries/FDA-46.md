@@ -29,7 +29,7 @@ Pack records hold actual values and observations, are legible, are indelible aft
 
 ## Design
 
-- Every Food work-record layout carries an `occurrence` block with `margin_setting: food.late_margin_minutes`, future tolerance 5 minutes, a reason field and layout refusal codes (spec 3.1.1). Default margin 60 minutes is DATA in `food_quality.pack.json`, protected (second administrator), listed under Rulings for Scott (SME item, F2 disagreement 4).
+- Every Food work-record layout carries an `occurrence` block with `margin_setting: food.late_margin_minutes`, future tolerance 5 minutes, a reason field and layout refusal codes (spec 3.1.1). Default margin 60 minutes is DATA in `food_quality.pack.json`, protected (second administrator), listed under Rulings for Owner (SME item, F2 disagreement 4).
 - One table-driven structural test reads every Food record type and layout of every content file and fails with the list of types lacking a key; types added by later rounds are covered automatically.
 - Server time is the time of record. `X-Client-Time` and offset are stored only in the create audit row (PD20); they never move occurred-at, recorded-at or the late flag.
 - No request may carry recorded-at, the late flag or a late reason except the reason field of the layout (DTO scan).

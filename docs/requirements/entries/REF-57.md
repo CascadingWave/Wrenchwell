@@ -41,7 +41,7 @@ F5- findings (G4):
 - F5-REF-57-1: CG10 is STALE; what is missing is "only a holder of the official role signs".
 - F5-REF-57-2 (gap, Tier 1 candidate): `restrict_to_templates` is enforced at create (`PackRecordService.cs:157`), entries and links (`PackRecordLinksEntries.cs:300,389`), `LockoutRecordService.cs:784`, but NOT at the signing path: `SignLockedAsync` (`RecordSigning.cs:259-330`) calls no `EnsureTemplateAsync`. A planner holding `pack_records.sign` could sign an extension request. Fix: one `EnsureTemplateAsync(layout, row.SiteId)` call in the signing path behind an opt-in layout key, plus a structural test over every regulated layout.
 - F5-REF-57-3: the verb: `pack_records.approve` (template-only, S22) is the conservative choice (no migration, no CHECK widening, `AccessContracts.cs:158,218`); the template grants `pack_records.view`, `.sign`, `.approve`. This spec fixes it so; R7 plans a template named `refrigerant_authorized_official` and a verb `refrigerant.sign`: the template code here stays `authorized_company_official` and R7 maps its names to these grants (reconciliation), the enforcement does not change.
-- F5-REF-57-4: "signed copy attached" is weaker (the product cannot verify the scan): kept only as a `document_ref` on a record that the official ALSO signs in product as the attesting signature, and the packet line reads "uploaded copy" (Priya Nair). Never a substitute for the signature slot. This deviates from the F5 acceptance wording ("a signature or an attached signed copy") and is a ruling for Scott recorded in RR20.
+- F5-REF-57-4: "signed copy attached" is weaker (the product cannot verify the scan): kept only as a `document_ref` on a record that the official ALSO signs in product as the attesting signature, and the packet line reads "uploaded copy" (Priya Nair). Never a substitute for the signature slot. This deviates from the F5 acceptance wording ("a signature or an attached signed copy") and is a ruling for Owner recorded in RR20.
 
 ## Design
 
@@ -106,4 +106,4 @@ AI persona lenses, not experts; no legal or compliance sign-off.
 
 ## Deferred
 
-Delegated signing for an absent official (unsupported by design; a ruling for Scott); identity verification of an uploaded scan; a second approver for the official's own signature.
+Delegated signing for an absent official (unsupported by design; a ruling for Owner); identity verification of an uploaded scan; a second approver for the official's own signature.

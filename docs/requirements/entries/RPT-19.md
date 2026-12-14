@@ -122,7 +122,7 @@ Custom dashboard sharing (RPT-22), the operations leader page (RPT-20), schedule
 ## Open questions
 
 - Tile lists per role (lean: ship the table above and revise after the first practitioner walk).
-- Whether Technician and Storeroom may make a personal copy (lean: no, per D2 "own dashboard only"; Scott may widen).
+- Whether Technician and Storeroom may make a personal copy (lean: no, per D2 "own dashboard only"; Owner may widen).
 
 ## Test notes
 

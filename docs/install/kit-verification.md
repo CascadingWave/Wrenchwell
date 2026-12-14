@@ -1,6 +1,6 @@
 # Cloud install kit: verification record (Run 18)
 
-**What this is.** Every template and script of the cloud kits (`deploy/azure`, `deploy/aws`) with the check that proves it, the tool and version, the result and the date. **No cloud account was used:** no sign-in to Azure or AWS, no `az login`, no `aws configure`, no key, no token, no spend; no command reached a cloud API with credentials. Everything below is a build, a lint, a local behaviour test or a dry run with FAKE inputs. The lists "Not provable without a live account" say plainly what a real deployment must still prove (live-proof owed: it needs Scott's approval and a real subscription or account).
+**What this is.** Every template and script of the cloud kits (`deploy/azure`, `deploy/aws`) with the check that proves it, the tool and version, the result and the date. **No cloud account was used:** no sign-in to Azure or AWS, no `az login`, no `aws configure`, no key, no token, no spend; no command reached a cloud API with credentials. Everything below is a build, a lint, a local behaviour test or a dry run with FAKE inputs. The lists "Not provable without a live account" say plainly what a real deployment must still prove (live-proof owed: it needs Owner's approval and a real subscription or account).
 
 Tools were downloaded from their public releases without sign-in into a folder outside the repository (%LOCALAPPDATA%\ww-run18-tools, decision F1957); they are not part of the product.
 
@@ -80,7 +80,7 @@ Tools were downloaded from their public releases without sign-in into a folder o
 | Storage providers Local, AzureBlob, S3 (real SDKs against in-process fake endpoints), backups, About line | Run18RoundR2UnitTests, Run18RoundR2ProviderTests, Run18RoundR2HostingUnitTests, Run18RoundR2StorageMaintenanceTests, Run18RoundR2IsolationTests, Run18RoundR2AboutTests, Run18RoundR2Tests, about-storage-r18.spec.ts, run18-r2-storage.spec.ts |
 | Forwarded client address (Web:TrustedProxies networks, Web:ForwardLimit) and the web proxy edge mode | Run18RoundR3ForwardedTests; caddy probe (A11, A12) |
 
-## Live-proof owed (needs Scott's approval and a real subscription or account)
+## Live-proof owed (needs Owner's approval and a real subscription or account)
 
 One list for the approval; each item needs a real Azure subscription or AWS account: everything below was NOT proven by Run 18 and needs a live deployment. Details per cloud are in the two "not provable" lists above.
 1. Azure: the two-phase deployment (what-if and create), role assignment propagation, PostgreSQL 18.6 flexible server in the chosen region, bootstrap-managed with the real azure_pg_admin administrator, Container Apps secrets as files and the Azure Files key ring shared by several copies, the internal API address from the web app, Front Door certificate, X-Azure-FDID and X-Azure-ClientIP behaviour, blob storage through the managed identity, the VM fallback boot.

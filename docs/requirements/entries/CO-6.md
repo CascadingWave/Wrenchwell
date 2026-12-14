@@ -24,7 +24,7 @@ Closing work for Run 4 (round R8), recorded as one carry-over entry (Addendum D2
 2. Docs updates: security notes, runbooks, licence register, library-currency list, data dictionary entries for every new table (S1 to S12 additions), and the repo copy of UI Standard section 11 (state tables and the `module.entity.transition` pattern). NET-NEW text; REUSE the existing docs folders. No new library licence expected (Addendum D27); the register records that.
 3. Form-key re-base: the form-keys spec (frontend shell form-keys.spec.ts) has a hard count `MEASURED_FORMS = 189`; re-base it with a dated comment after the new screens' forms (each with a unique stable `data-ww-form` key, prefixes by feature) are added. The spec scans features only, so new Run 4 forms must carry unique keys (grounding_C).
 4. Seed: the Run 4 seed and walk add a Supervisor user and an approval rule (the Run 3 seed lacked both; a PM generated order that needs approval and a planner, supervisor and technician walk require them). Existing seed data is not rewritten; additions are idempotent.
-5. Bundle budget: the production initial bundle stays at or under 600 kB (last recorded 599.96 of 600 kB); all new routes are lazy-split and add no eager strings; the budget is not raised without a recorded fork for Scott.
+5. Bundle budget: the production initial bundle stays at or under 600 kB (last recorded 599.96 of 600 kB); all new routes are lazy-split and add no eager strings; the budget is not raised without a recorded fork for Owner.
 
 Also closes: the carry-over statuses of CO-1 to CO-5 are checked, and test edits to existing tests are disclosed per round.
 
@@ -81,7 +81,7 @@ Fixing deferred carry-overs (kept per the lean in grounding_C); real-device chec
 
 ## Open questions
 
-- Raise of the 600 kB budget if lazy-splitting is insufficient: Scott, only by a recorded fork.
+- Raise of the 600 kB budget if lazy-splitting is insufficient: Owner, only by a recorded fork.
 
 ## Test notes
 

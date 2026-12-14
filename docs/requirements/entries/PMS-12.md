@@ -53,7 +53,7 @@ AI persona lenses, not experts; no legal or compliance sign-off. Tags: [V] read 
 
 - **Given** a regulated annual PM, last done 1 Jun 2025, due 1 Jun 2026
 - **When** it is completed on 1 May 2026 with the default early rule
-- **Then** next due counts from the previous due date (1 Jun 2027), the hard maximum is measured per the PM's stored rule, the rule applied is recorded on the cycle, and it is flagged for Scott as an RS default
+- **Then** next due counts from the previous due date (1 Jun 2027), the hard maximum is measured per the PM's stored rule, the rule applied is recorded on the cycle, and it is flagged for Owner as an RS default
 
 ### PMS-12-AC4: Skip needs reason and permission (negative)
 
@@ -112,5 +112,5 @@ backend: advance table by mode, catch-up when next anchor already past, idempote
 
 ## Review fix round 3 (Run 4)
 
-- Evidence: Review fix round 3 commit (see the round 3 STOP IDLE) on branch feature/20261104-wrenchwell-run4. H3 (K183): a completed_at correction with no status history to anchor it is refused 422. C4 (K184, Ruling for Scott, RS): an imported order's correction cannot go before its imported completion. Tests: ReviewFix3Tests H3_*.
+- Evidence: Review fix round 3 commit (see the round 3 STOP IDLE) on branch feature/20261104-wrenchwell-run4. H3 (K183): a completed_at correction with no status history to anchor it is refused 422. C4 (K184, Ruling for Owner, RS): an imported order's correction cannot go before its imported completion. Tests: ReviewFix3Tests H3_*.
 - Disposition: resolved, verified by automated tests (red-first at d38e672 plus siblings, full regression at the round head); not yet live-verified in an orchestrator walk (Gate 5).

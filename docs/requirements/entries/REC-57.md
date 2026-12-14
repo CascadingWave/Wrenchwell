@@ -38,7 +38,7 @@ Tag: PARTIAL (tile and "not set up" REUSE; row sources NET-NEW). Re-read on main
 
 ## SME lens notes
 
-AI persona lenses, not experts; no compliance sign-off. Inspector lens (IB): an inspector asks "who can sign, were they trained, what failed, when was it last verified"; the signers and verification reports answer those without a spreadsheet [SME]. Privacy lens: credential event rows name people; limiting them to `audit.view` holders is a conservative ruling for Scott (RS-5).
+AI persona lenses, not experts; no compliance sign-off. Inspector lens (IB): an inspector asks "who can sign, were they trained, what failed, when was it last verified"; the signers and verification reports answer those without a spreadsheet [SME]. Privacy lens: credential event rows name people; limiting them to `audit.view` holders is a conservative ruling for Owner (RS-5).
 
 ## Acceptance
 

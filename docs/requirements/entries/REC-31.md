@@ -33,7 +33,7 @@ Tag: PARTIAL. Source: G2 REC-31, re-verified on main 6bc2978c.
 ## Design
 
 - Shared `CredentialState.BlockAsync(userId)` returns null, `must_change` or `expired`; with `security.credential_review_periodic` true aging is ignored. Sign-in uses it (outcome `password_expired`, existing ticket flow); the signing ceremony calls `ISignatureStepUp.CredentialBlockAsync` and refuses 403 `signature_credential_reset_pending`, audited, before the throttle check. `must_change` is enforced only while the pack is on (PD1).
-- Pack data: `identity.password_aging_default_days` = 90, labelled unverified, written only when the tenant value is unset (Ruling for Scott; the product fixes no number in code).
+- Pack data: `identity.password_aging_default_days` = 90, labelled unverified, written only when the tenant value is unset (Ruling for Owner; the product fixes no number in code).
 - Recall on events is the `password_recall` request (REC-32): verifier replaced by a hash nobody knows, `must_change = true`, sessions ended, reset link emailed. Periodic mode and the intervals change through the existing rule-set draft and approval, which forces a second person; that approval is the audited choice.
 - Counsel confirmation text for the periodic mode is a pack notice, not a statement of fact.
 

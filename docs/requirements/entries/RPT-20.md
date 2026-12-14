@@ -121,7 +121,7 @@ Editing the page's tiles, a personal copy, pack-based safety event tiles (Safety
 
 ## Open questions
 
-- DR3 (open question in the BR on leader tile choice): resolved here by default to the table above; Scott or Raymond's lens may trim.
+- DR3 (open question in the BR on leader tile choice): resolved here by default to the table above; Owner or Raymond's lens may trim.
 - Whether the safety-flag tile should link to a work order list or the Safety pack placeholder (lean: the list).
 
 ## Test notes

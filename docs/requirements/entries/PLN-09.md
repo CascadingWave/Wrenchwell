@@ -35,7 +35,7 @@ AI persona lenses, not experts; no legal or compliance sign-off. Tags: [V] read 
 - Walter Fontaine [SME]: server time is the time of record for regulated records, device time is also stored (DE4) [V grounding_B1 section 1].
 - DST gap and overlap rule for a wall-clock start time that does not exist or occurs twice: documented rule is "gap moves to the next valid minute, overlap takes the first occurrence" [INF], to confirm.
 - A site whose zone is later corrected after PMs were scheduled: existing local DATE due values stay, instants are not rewritten [INF]. Legal meaning of "the site's zone at the time of the work" is counsel's call [U].
-- Roles/audit/tenant isolation: RS (Ruling for Scott): zone change needs scheduling.administer and is audited with old and new zone and effective date.
+- Roles/audit/tenant isolation: RS (Ruling for Owner): zone change needs scheduling.administer and is audited with old and new zone and effective date.
 
 ## Acceptance
 

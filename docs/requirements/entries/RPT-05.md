@@ -34,7 +34,7 @@ New area `reports` with EXISTING verbs only (view, create, edit, approve, export
 
 Baseline grants (D2): Administrator all verbs; Supervisor/Approver view, create, export; Planner/Scheduler view, create; Read-only/Auditor view, export; Storeroom and Technician view; Requester none; Operator and Driver none (the Addendum does not list them: conservative, flagged). `reports.approve` approves KPI definition versions (RPT-08, RS); `reports.administer` edits role dashboards and drafts definitions.
 
-Interpretation of "Storeroom and Technician view (own dashboard only)" with existing verbs only (RS, stricter): `reports.view` alone opens the person's role dashboard and shared dashboards; the report catalog, report viewer, builder and saved reports need `reports.view` PLUS `reports.create` or `reports.export`; the KPI library page is readable with `reports.view`. Spec-accuracy note: the Addendum does not say how "own dashboard only" is enforced; this is the narrowest reading that needs no new verb and is a candidate for Scott's confirmation.
+Interpretation of "Storeroom and Technician view (own dashboard only)" with existing verbs only (RS, stricter): `reports.view` alone opens the person's role dashboard and shared dashboards; the report catalog, report viewer, builder and saved reports need `reports.view` PLUS `reports.create` or `reports.export`; the KPI library page is readable with `reports.view`. Spec-accuracy note: the Addendum does not say how "own dashboard only" is enforced; this is the narrowest reading that needs no new verb and is a candidate for Owner's confirmation.
 
 ### 2. Necessary, not sufficient (Addendum D2, D3, RS1)
 
@@ -132,7 +132,7 @@ The reports themselves and their columns (RPT-01, RPT-02, R2 KPI sets), dashboar
 
 ## Open questions
 
-- For Scott (RS1): confirm the "own dashboard only" reading, Operator/Driver none, and that cost in reports uses the per-site `work_orders.view_costs` gate rather than the org-wide inventory gate.
+- For Owner (RS1): confirm the "own dashboard only" reading, Operator/Driver none, and that cost in reports uses the per-site `work_orders.view_costs` gate rather than the org-wide inventory gate.
 - Whether a Supervisor should hold `reports.administer` for their own site's role dashboard (lean: no, administrator only).
 
 ## Test notes

@@ -41,7 +41,7 @@ Findings:
 - F4-FLT-29-a: "CORE GAP FG9: no generic rule": a data-driven rule exists for record slots; the gap that remains is applying it to certifications (`RecordSigning.cs:1020-1115`).
 - F4-FLT-29-b: "second person, not the reporting driver and not the first certifier": `record_creator` and `earlier_signer` fit only when certifications are slots of the DVIR record; here each is an `app.certification` on a hold, so the sets are extended for certifications.
 - F4-FLT-29-c: "recorded small-fleet exception as PD3": PD3 is the verifier remote rule for one-person shifts; the built analogue is `allow_override` with a reason and a supervisor notice.
-- F4-FLT-29-d: FLD6 says the reporting driver "never" certifies their own report while FLT-29(2) also allows a recorded small-fleet exception. Reading used (working default, ruling for Scott to confirm): the reporting driver is never allowed (no override); the small-fleet exception applies to the second-person rule (1) and, on low-risk vehicles, to the repairing technician certifying (FLT-28).
+- F4-FLT-29-d: FLD6 says the reporting driver "never" certifies their own report while FLT-29(2) also allows a recorded small-fleet exception. Reading used (working default, ruling for Owner to confirm): the reporting driver is never allowed (no override); the small-fleet exception applies to the second-person rule (1) and, on low-risk vehicles, to the repairing technician certifying (FLT-28).
 
 ## Design
 

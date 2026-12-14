@@ -18,7 +18,7 @@ components: []
 
 ## Requirement
 
-Two findings in one file, fixed together. CSE-12: the client chooses the signer role on a step signature (SignatureService lines 74 and 75). OBS-1: step signing checks the sign right at the site but not the execute right at the order's site (EnsureHolderAsync, near line 225). PM-generated checklists reuse step signing, so both become reachable for every routine order. Tier 1 behaviour change, listed for Scott [V grounding_C section 1b].
+Two findings in one file, fixed together. CSE-12: the client chooses the signer role on a step signature (SignatureService lines 74 and 75). OBS-1: step signing checks the sign right at the site but not the execute right at the order's site (EnsureHolderAsync, near line 225). PM-generated checklists reuse step signing, so both become reachable for every routine order. Tier 1 behaviour change, listed for Owner [V grounding_C section 1b].
 
 REUSE (confirmed path): `backend/src/Wrenchwell.Modules.Work/SignatureService.cs`; permissions `work_orders.sign` and `work_orders.execute` and `WorkAccess.HasForSiteAsync` in `backend/src/Wrenchwell.Modules.Work/WorkAccess.cs`; the signature rulings of Run 3 (simple level on a personal device, shared device needs fresh password or personal PIN, throttle, PIN pause) stay exactly as they are [V grounding_C section 3]. NET-NEW: the server-derived signer role (taken from the holder's effective roles and the step's required role, never from the request body), an execute-at-order-site check in the holder verification, the error codes.
 

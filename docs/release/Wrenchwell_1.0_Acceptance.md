@@ -62,7 +62,7 @@ Unless a row says otherwise, nothing below was exercised on a live stack after i
 | Criterion | Evidence | Status |
 |---|---|---|
 | D: complete security review in the ten named areas | Four C/S Engineer subagents; security-review-1.0.md | met |
-| D: Confirmed High/Medium product defects fixed in this run | No High. Medium Confirmed: S17-1 fixed, S17-2 fixed (10fba22a). S17-5 (Medium, Confirmed) and S17-6 (Medium/Low, Confirmed) carried (F1940). | carried for S17-5 and S17-6: Orchestrator tier ruling Tier 2, carried to Scott as RS rulings (legal hold coverage per record; audit occurred_at from the database clock with a floor trigger); not fixed in 1.0 because both need a test-clock redesign or a per-record-type mapping with the database guard; recommended for 1.0.1 |
+| D: Confirmed High/Medium product defects fixed in this run | No High. Medium Confirmed: S17-1 fixed, S17-2 fixed (10fba22a). S17-5 (Medium, Confirmed) and S17-6 (Medium/Low, Confirmed) carried (F1940). | carried for S17-5 and S17-6: Orchestrator tier ruling Tier 2, carried to Owner as RS rulings (legal hold coverage per record; audit occurred_at from the database clock with a floor trigger); not fixed in 1.0 because both need a test-clock redesign or a per-record-type mapping with the database guard; recommended for 1.0.1 |
 | D: lower findings | 12 more fixed in 10fba22a; S17-7 fixed in the R2 fix round; S17-9, S17-15, S17-17 carried (F1940); S17-21 fixed in R4 (licence register); S17-22 fixed at Gate 4 (G4-5) | met for the fixed; carried as listed |
 | D: dependency scans with numbers; accepted-risk lines with expiry | Backend 68 projects 0 vulnerable; frontend 0; mobile --omit=dev 20 moderate, 0 high, 0 critical; no active exception line (FX17-25 removed four: cross-spawn and ws from Run 16, expiry 2027-03-31, and node-forge and terser added for S17-2) | met |
 | D: SonarQube only if set up, else record not available | Not available; accepted by the Orchestrator | met |
@@ -162,5 +162,5 @@ Criteria: docs/requirements/run18-rounds.md; entries docs/requirements/entries/F
 | E (FX18-27..30) | AWS kit, scripts, guide, verification | Run18RoundR4KitTests, aws-kit-r18.test.mjs; terraform fmt/validate, tflint (kit-verification.md W1-W12) | met-static-only (deployment: live-proof owed) |
 | F (FX18-31..33) | E1d record, scaling guide, mobile build guide | docs/install/managed-postgres-versions.md, scaling.md, mobile-build-guide.md; Run18RoundR5DocsTests | met (documentation read on 2026-12-08, not verified by deployment) |
 | G (FX18-34) | release notes addendum, known issues, this part, kit-verification complete, install README | Run18RoundR5DocsTests | met |
-| OWED | root LICENSE; pack/FIFO scope ruling | release notes section 9 and 10, known issues | OWED (CascadingWave; Scott and the Orchestrator) |
+| OWED | root LICENSE; pack/FIFO scope ruling | release notes section 9 and 10, known issues | OWED (CascadingWave; Owner and the Orchestrator) |
 | Gate 4 | security review, code review, one full regression on the PR head | (filled at Gate 4) | pending |

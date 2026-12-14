@@ -87,4 +87,4 @@ AI persona lenses, not experts; no legal or compliance sign-off.
 
 ## Deferred
 
-Enforcing the AIF-12 draft hiding in a real assistant (AIF-14 not built); AI features of any kind for the pack. Ruling for Scott: none new (RR2 stands).
+Enforcing the AIF-12 draft hiding in a real assistant (AIF-14 not built); AI features of any kind for the pack. Ruling for Owner: none new (RR2 stands).

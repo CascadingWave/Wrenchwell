@@ -13,7 +13,7 @@ decisions: ["L-DD1 ruling", "R2-20"]
 owner-overlap: "PLT-22 owns the audit chain; the change is local to AuditChainService"
 screens: []
 components: []
-listed-for-scott: "Audit-trail ruling: a verify run before the first business day closes now writes no seal and no verification row (see Closure)."
+listed-for-owner: "Audit-trail ruling: a verify run before the first business day closes now writes no seal and no verification row (see Closure)."
 ---
 
 # L-DD1 - Verify chain now must never seal a business day that has not closed
@@ -48,5 +48,5 @@ Resolved by the Developer at task complete (the Orchestrator closes after merge)
 
 - Fix (fork R2-20): VerifyAsync seals the closed days through SealAsync and anchors on the latest seal. SealAsync takes "today" from the injected clock and skips every day that already has a seal, so it never touches or duplicates an existing seal.
 - With no closed day yet, verify recomputes the chain and answers (intact or break, with the first bad position) WITHOUT writing a verification row: audit_chain_verification.seal_id is NOT NULL, so "record against the chain head" would need a schema change.
-- **For Scott (audit-trail ruling):** a break found on an organization's first business day is answered to the person who pressed verify, and it is recorded by the failed nightly job (error log with organization id and sequence), not by a verification row; from the first closed day on, every verify writes its row as before. The existing PLT22_AC4 test was updated to this contract.
+- **For Owner (audit-trail ruling):** a break found on an organization's first business day is answered to the person who pressed verify, and it is recorded by the failed nightly job (error log with organization id and sequence), not by a verification row; from the first closed day on, every verify writes its row as before. The existing PLT22_AC4 test was updated to this contract.
 - Tests: Run2/AuditSealingTests LDD1_AC1, LDD1_AC2, LDD1_AC3 green; the existing Audit.* tests green (16 of 16).

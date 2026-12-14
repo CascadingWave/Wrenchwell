@@ -39,7 +39,7 @@ Tag: PARTIAL. F6 gap HG8 ("PLN-09 states date arithmetic only") is stale for clo
 
 ## SME lens notes
 
-AI persona lenses, not experts. Planner lens: a start at 00:30 and an end at 09:30 on the fall-back night read 9 hours on the wall clock and are 10 hours of real time [SME]. Life-safety lens: the literal "more than 10 hours" compares exact elapsed time; minute truncation is display only (Ruling for Scott).
+AI persona lenses, not experts. Planner lens: a start at 00:30 and an end at 09:30 on the fall-back night read 9 hours on the wall clock and are 10 hours of real time [SME]. Life-safety lens: the literal "more than 10 hours" compares exact elapsed time; minute truncation is display only (Ruling for Owner).
 
 ## Acceptance
 

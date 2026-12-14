@@ -32,7 +32,7 @@ Tag: REUSE (pack data). Re-read on main 6bc2978c.
 ## Design
 
 - Data: settings `regulated_records.esystem_classification` (choice `not_decided`, `closed`, `open`; default `not_decided`; protected) and `regulated_records.esystem_classification_note` (text, max 1000; protected); notice `regulated_records.system_definitions`, text status `placeholder`, two statements with `counsel_to_confirm true`, citations 21 CFR 11.3(b)(4) and 11.3(b)(9).
-- Difference from the row (RC2, ruling for Scott): the notice carries the citations and a pointer to the source, not the definition text, because the product ships no regulation text; the acceptance "definitions match the source text" becomes "each notice item names its citation and the statements are marked for counsel". Counsel may supply text in a later content version (`supplied`).
+- Difference from the row (RC2, ruling for Owner): the notice carries the citations and a pointer to the source, not the definition text, because the product ships no regulation text; the acceptance "definitions match the source text" becomes "each notice item names its citation and the statements are marked for counsel". Counsel may supply text in a later content version (`supplied`).
 - The wording scan covers every string of the regulated_records content: forbidden `compliant`, `complies`, `certified`, `meets part 11`, `audit ready`, `fda approved`.
 
 ## SME lens notes

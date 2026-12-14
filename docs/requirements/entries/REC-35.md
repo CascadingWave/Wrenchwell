@@ -36,7 +36,7 @@ Tag: PARTIAL. Source: G2 REC-35, re-verified on main 6bc2978c, with one correcti
 
 ## SME lens notes
 
-AI persona lenses, not experts; no legal or compliance sign-off. Security lens (Priya Nair persona): a small plant cannot keep the reviewer out of the reviewed set, so flag it rather than block [SME]. Records lens (Walter Fontaine persona): the completed review must say what changed, even if the answer is none [SME]. A security contact who is not an administrator cannot start the review (visibility rules name baseline roles only); this is a Ruling for Scott.
+AI persona lenses, not experts; no legal or compliance sign-off. Security lens (Priya Nair persona): a small plant cannot keep the reviewer out of the reviewed set, so flag it rather than block [SME]. Records lens (Walter Fontaine persona): the completed review must say what changed, even if the answer is none [SME]. A security contact who is not an administrator cannot start the review (visibility rules name baseline roles only); this is a Ruling for Owner.
 
 ## Acceptance
 

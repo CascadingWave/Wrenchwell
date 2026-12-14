@@ -34,7 +34,7 @@ Tag: REUSE (two mechanisms), with two premise corrections.
 
 - Data only: `protected: true` on the flag; `protected_fields` `class` and `flag:healthcare.life_safety` on each pack class (HCF-11).
 - Pinned by tests only (Run 14 shapes): import row, rule, API key, sync replay, AI each REFUSED with one `assets.packflag.refused` row; a PM import changing a regulated life-safety PM becomes a proposal; class change by an API key refused; person change writes `asset.pack_flag_set` with actor kind `human`. AI limit: `RegulatedActorGate` over life-safety writes and the `NeverSettable` pins of Run 14 (HR28) extended to the flag and PM attributes.
-- Refusal, not queue (ruling for Scott, same as Run 14 RR2): disclosed against F6 "approval".
+- Refusal, not queue (ruling for Owner, same as Run 14 RR2): disclosed against F6 "approval".
 - Audit: `asset.pack_flag_set`, `assets.packflag.refused`, `security.access_denied`. Permissions: `assets.edit` plus person-only. Foreign asset ids 404 (the guard runs after existence and tenant lookup in the same way as built; refusal for a foreign id is 404, not 403).
 - No migration.
 

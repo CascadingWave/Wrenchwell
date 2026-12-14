@@ -57,7 +57,7 @@ REUSE (confirmed paths): `backend/src/Wrenchwell.Modules.Work/WorkOrderPartLines
 
 AI persona lenses, not experts; no legal or compliance sign-off. Tags: [V] read this session, [SME] persona judgment, [INF] inferred, [U] unverified.
 
-- Walter Fontaine [SME]: a fix that changes who can export is a behavior change and is listed for Scott [INF].
+- Walter Fontaine [SME]: a fix that changes who can export is a behavior change and is listed for Owner [INF].
 - Gwendolyn Hebert [SME]: a new stock path that writes no audit event is the same gap CSE-27 names; the rule applies to every movement [V grounding_C 1b].
 - Lesson 22 [V grounding_C]: fix rounds introduce regressions; each fix stays local, exposes the exact server decision, and adds a test for the sibling path.
 - Whether O3 is reached by Run 5 is [U] until R2 shows the close and cancel helper; the entry records the decision at R4 either way.

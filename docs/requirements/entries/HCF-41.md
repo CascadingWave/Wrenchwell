@@ -73,7 +73,7 @@ Tag: REUSE account, PARTIAL scope and log. F6 gap HG5 is stale. `app.external_ac
 
 ## Deviations and open points
 
-Ruling for Scott: MFA enforcement on external accounts is verified at build and disclosed; if the platform policy already forces it, M310 is not created. Auditors never export (HR25).
+Ruling for Owner: MFA enforcement on external accounts is verified at build and disclosed; if the platform policy already forces it, M310 is not created. Auditors never export (HR25).
 
 ## Build notes (Run 13b R4)
 

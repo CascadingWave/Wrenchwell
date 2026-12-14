@@ -32,7 +32,7 @@ Revision approval with one signature, frozen and superseded revisions (`tg_docum
 - The kind validation names one meaning (`Packs.Contracts/PackManifestValidation.cs:939-950`); `header_record_type` is read by the loader (`Assets/PackContentHandlers.cs:88-94`), not validated there (RC-R9-1 confirmed).
 
 ## What would be needed (for a later run)
-A required-slots precondition in the approval (`ProcedureApprovalAsync`, `Documents.cs` near line 410), separation of the approver from the slot signers, a combined blocks view (header slot signatures plus the revision signature through view-as-signed), a revision page, and content (header type with author and reviewer slot rules, layout, kind). Alternative for Scott (RS-R6-3): keep the single approver signature as built.
+A required-slots precondition in the approval (`ProcedureApprovalAsync`, `Documents.cs` near line 410), separation of the approver from the slot signers, a combined blocks view (header slot signatures plus the revision signature through view-as-signed), a revision page, and content (header type with author and reviewer slot rules, layout, kind). Alternative for Owner (RS-R6-3): keep the single approver signature as built.
 
 ## SME lens notes
 AI persona lenses, not experts; no compliance sign-off. Document control lens: three blocks are what an inspector expects on a procedure; one approver alone is thin for validation documents [SME]. Wording would say "recorded signature", never "compliant".

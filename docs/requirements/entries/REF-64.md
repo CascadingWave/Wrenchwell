@@ -85,7 +85,7 @@ AI persona lenses, not experts; no legal or compliance sign-off.
 - **When** the administrator sets an organization period of 12 months for `refrigerant_transaction`, then 48 months, and 2030-03-02 passes for the 2027-03-01 transaction
 - **Then** 12 months is refused 422 `period_below_floor` (unless acknowledged as built), 48 months is accepted and the end becomes 2031-03-01, and after the end date the transaction is eligible but kept (default keep, purge unsupported) and, with the hold, not eligible at all
 
-> Amended 2026-11-26 (Developer decision F1455, RS, for the Orchestrator and Scott): `refrigerant_transaction` follows the appliance asset's retention, and an organization period is set on the type a record follows, never on a following type (as built). The periods of this AC are set on the parent the transaction follows; a period proposed for `refrigerant_transaction` itself is refused 422 (recordTypeId). Disclosed deviation from the wording 'for `refrigerant_transaction`'.
+> Amended 2026-11-26 (Developer decision F1455, RS, for the Orchestrator and Owner): `refrigerant_transaction` follows the appliance asset's retention, and an organization period is set on the type a record follows, never on a following type (as built). The periods of this AC are set on the parent the transaction follows; a period proposed for `refrigerant_transaction` itself is refused 422 (recordTypeId). Disclosed deviation from the wording 'for `refrigerant_transaction`'.
 
 ### REF-64-AC7: other organization, replay and concurrency (cross-org)
 - **Given** Alpha RA-114 and a Bravo administrator, and the slot pass run twice and by two workers

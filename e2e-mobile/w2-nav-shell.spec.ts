@@ -11,7 +11,7 @@
 //
 // RULING-PENDING tests are titled "[ruling]": scr-mob-settings shows NO entry point to scr-mob-download, scr-mob-device or
 // scr-mob-privacy. The built settings screen already has rows "Downloads", "This device", "Privacy" (R4b, not from the
-// mockup). Those tests use the built labels, which equal the target screens' mockup h1s; Scott rules whether they stand.
+// mockup). Those tests use the built labels, which equal the target screens' mockup h1s; Owner rules whether they stand.
 import { expect, test, type Page } from '@playwright/test';
 import { skipUnlessServedAsync } from './support';
 import { TechEmail, adminAsync, ensureEnrolledAsync, mobileSignInAsync, revokeWebInstallsAsync, userIdAsync } from './support-w1';

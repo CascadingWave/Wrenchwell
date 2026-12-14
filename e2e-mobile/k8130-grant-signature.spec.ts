@@ -1,5 +1,5 @@
 // Run 8 K8-130 / K8-134 (QA Engineer rules; Developer evidence round): MOB-21-AC3 LIVE on the REAL screens of the web export.
-// Ruling (Scott, K8-130): the server signs the offline grant (ES256); the device verifies it and REFUSES a tampered grant,
+// Ruling (Owner, K8-130): the server signs the offline grant (ES256); the device verifies it and REFUSES a tampered grant,
 // including iat and exp edited together.
 //   G-1 (a) online sign-in pins the key from GET /api/v1/mobile/config; offline, the PIN unlocks on the GENUINE grant;
 //       (b) the stored grant's iat AND exp are moved +2 days together (signature kept), the app idles into the lock, and

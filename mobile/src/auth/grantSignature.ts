@@ -1,4 +1,4 @@
-// Run 8 K8-130 (MOB-21-AC3; ruling Scott; Developer forks (1)-(4)): the device VERIFIES the offline grant the server signs
+// Run 8 K8-130 (MOB-21-AC3; ruling Owner; Developer forks (1)-(4)): the device VERIFIES the offline grant the server signs
 // with ES256 (ECDSA P-256 / SHA-256, IEEE P1363 r||s over the ASCII bytes of the payload segment) and refuses an edited
 // grant. The verifier is @noble/curves (audited, pure JS) so it runs on Hermes, which has no WebCrypto subtle (fork (1)).
 // The public key comes from the bearer-authenticated GET /mobile/config `grantKey` and is pinned in the keystore under

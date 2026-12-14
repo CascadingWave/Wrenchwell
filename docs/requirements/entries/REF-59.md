@@ -40,7 +40,7 @@ Design decisions in this entry:
 - Stored statuses: `valid` (shown "Active"), `suspended`, `revoked`, `expired`. Reinstate only from suspended. Revoke stays terminal (Q-R6-2).
 - One holding rule `QualificationStatus.Holds` used by every reader (structural grep test).
 - `app.qualification_status_history` (append-only; effective-dated; carries number, issuer, expiry as they were) written by add, update, suspend, reinstate, revoke. M273 backfills existing rows (reconstructed, labelled).
-- `qualification_type.person_only`: the five refrigerant types are person-only for add, update, suspend, reinstate, revoke (API key, import, rule, sync, AI refused and audited). Conservative; ruling for Scott.
+- `qualification_type.person_only`: the five refrigerant types are person-only for add, update, suspend, reinstate, revoke (API key, import, rule, sync, AI refused and audited). Conservative; ruling for Owner.
 - K4 (shared with Fleet): `ended_on` within [issued_on, today plus 1 day] or 422.
 - Pack content: five types by name (Type I, II, III, Universal, Apprentice (supervised)), optional expiry, no validity cap, citation property only (unverified).
 

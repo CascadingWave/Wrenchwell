@@ -58,7 +58,7 @@ Code: `OpenRegulatedRecordPackBlocker : IPackSwitchBlocker` in Retention over `a
 
 ## Deviations and open points
 
-Ruling for Scott: an impairment opened in error still blocks until closed by addendum (HR16). O2 (typed record types, M292) in the round spec.
+Ruling for Owner: an impairment opened in error still blocks until closed by addendum (HR16). O2 (typed record types, M292) in the round spec.
 
 ## Deferred
 

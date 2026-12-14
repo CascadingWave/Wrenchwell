@@ -12,7 +12,7 @@ namespace Wrenchwell.Tests.Unit.Run8;
 /// <summary>
 /// Run 8 K8-130 (QA Engineer, RED first) - MOB-21-AC3 server half: the offline grant is signed with ES256 (ECDSA P-256 /
 /// SHA-256) and the PUBLISHED public key verifies it; any edited claim fails; the private key is sealed under the Data
-/// Protection key ring and never reaches a response, a ToString or a log line. Ruling: Scott, K8-130 (Developer forks (1)-(4)).
+/// Protection key ring and never reaches a response, a ToString or a log line. Ruling: Owner, K8-130 (Developer forks (1)-(4)).
 ///
 /// CONTRACT the implementer must match (the device side is mobile/src/auth/__tests__/k8130-grant-signature.test.ts):
 ///   Wrenchwell.Modules.Mobile.Contracts.OfflineGrantClaims(Guid UserId, Guid DeviceId, Guid OrgId, DateTimeOffset IssuedAt,

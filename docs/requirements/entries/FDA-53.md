@@ -32,7 +32,7 @@ Records kept elsewhere (a monitoring system, a lab, a paper log) are not duplica
 - `fda_outside_record` (reference only: location, owner, reference, description; statuses listed, retired; no slot) and `fda_imported_record` (source system, original record date, description, payload text; status imported only; never a slot; `create_by_service_account` true), both `regulated: false`; banners "reference only; held elsewhere" and "imported, unsigned".
 - Template `food_outside_records` v1: columns `external_key`, `site_code`, `record_kind`, `location`, `owner`, `reference`, `source_system`, `original_record_date`, `description`; permission `pack_records.create`; Food pack on at the site; cap `food.import_max_rows` (5000 default, data). Writes only through `GetOrCreateAsync` with `source_ref = batch:<id>:<row>`.
 - A row naming a regulated Food type is a dry-run row error `regulated_type_not_importable`; one `food.import.row_refused` audit row per batch with counts. Imported rows are excluded from Food KPIs, reports and every review-task trigger filter.
-- Ruling for Scott (PD29): direct flagged non-regulated rows, no staging with acceptance; regulated Food records are never imported.
+- Ruling for Owner (PD29): direct flagged non-regulated rows, no staging with acceptance; regulated Food records are never imported.
 
 ## SME lens notes
 

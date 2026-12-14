@@ -38,7 +38,7 @@ Tag: PARTIAL. Source: G4 FDA-14, re-verified.
 
 ## SME lens notes
 
-AI persona lenses, not experts; no legal or compliance sign-off. Safety and records lens (Walter Fontaine persona): a skipped release step on a food-contact surface needs a second person to see it before the asset runs; accepted as the default only because FDA-15 exists [SME]. Planner and floor lens (Marcus Delacroix and Rosalie Thibodeaux personas): never block finished work; skip with a reason is enough on its own for most plants [SME]. The disagreement is recorded, not merged (Rulings for Scott).
+AI persona lenses, not experts; no legal or compliance sign-off. Safety and records lens (Walter Fontaine persona): a skipped release step on a food-contact surface needs a second person to see it before the asset runs; accepted as the default only because FDA-15 exists [SME]. Planner and floor lens (Marcus Delacroix and Rosalie Thibodeaux personas): never block finished work; skip with a reason is enough on its own for most plants [SME]. The disagreement is recorded, not merged (Rulings for Owner).
 
 ## Acceptance
 

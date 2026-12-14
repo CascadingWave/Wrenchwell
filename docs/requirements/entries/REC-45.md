@@ -36,7 +36,7 @@ Tag: PARTIAL. Source: G3 REC-45, re-verified on main 6bc2978c.
 
 ## SME lens notes
 
-AI persona lenses, not experts; no legal or compliance sign-off. Platform lens (Priya Nair persona): a frozen version hides every upgrade from the upgrade log, so the version must move with the release [SME]. Records lens (Walter Fontaine persona): the risk note is the author's judgement and is recorded, not computed [SME]. The 0.2.0 number is a Ruling for Scott.
+AI persona lenses, not experts; no legal or compliance sign-off. Platform lens (Priya Nair persona): a frozen version hides every upgrade from the upgrade log, so the version must move with the release [SME]. Records lens (Walter Fontaine persona): the risk note is the author's judgement and is recorded, not computed [SME]. The 0.2.0 number is a Ruling for Owner.
 
 ## Acceptance
 

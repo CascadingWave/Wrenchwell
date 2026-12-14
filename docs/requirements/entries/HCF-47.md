@@ -61,7 +61,7 @@ D5 in the round spec (bare `certified` not forbidden).
 
 ## Deferred
 
-A runtime wording filter on licensee free text; core labels such as Safety and compliance (ruling for Scott, G1).
+A runtime wording filter on licensee free text; core labels such as Safety and compliance (ruling for Owner, G1).
 
 ## Build notes (Run 13b R3)
 

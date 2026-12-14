@@ -36,7 +36,7 @@ Tag: PARTIAL. Re-verified on main 6bc2978c.
 - `PackRecordPrintView.Signatures: [{SlotNo, SignerName, MeaningLabel, Meaning, SignedAt, Level, RecordVersion, VersionCurrent}]` (additive; `SignerName` and `SignedAt` remain for old clients); the print page renders one block per signature, in slot order then time.
 - Packet signature columns add `meaning_label`; the export carries `meaning_label` and `content_version_id` through the row (no code: the follower exports the whole row).
 - `SignedRecordRenderers`: one static list of the renderer names; one structural test scans every C# file that reads `RecordSignature` or `app.record_signature` into a view or output and requires `signer_name_printed` (or `SignerNamePrinted`) and `meaning` in the same file, with a planted-omission control. A new renderer must be added to the list or the test fails.
-- Deferred with reason (RC6, ruling for Scott): a readable form for work-order signatures (print, single export, packet).
+- Deferred with reason (RC6, ruling for Owner): a readable form for work-order signatures (print, single export, packet).
 
 ## SME lens notes
 

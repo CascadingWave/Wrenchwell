@@ -29,7 +29,7 @@ Open question (F5 file): none
 
 Acceptance (F5 file): an import row that changes a full charge stops at an approval queue; an AI call to edit a category is refused and logged.
 
-DEVIATION (Addendum RR2, a ruling for Scott): there is no approval queue. The built guard REFUSES every non-person path with an audited refusal; a person changes a protected attribute directly, with a reason, audited. The F5 words "stops at an approval queue" are read as "is refused and audited".
+DEVIATION (Addendum RR2, a ruling for Owner): there is no approval queue. The built guard REFUSES every non-person path with an audited refusal; a person changes a protected attribute directly, with a reason, audited. The F5 words "stops at an approval queue" are read as "is refused and audited".
 
 ## Grounding
 

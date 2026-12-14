@@ -43,7 +43,7 @@ Deferred by Run 15 Architecture Addendum PD30; not built, and nothing in 0.2.0 d
 
 ## Deferred: round R9 not built (Pack-2 Should rows)
 
-Deferred by Scott's answer DEFER (chat, 2026-12-01 19:54 CST; F1714): round R9 was built only on a GO at the R8 boundary (PD30). Candidates for a later 1.1.x pack release.
+Deferred by Owner's answer DEFER (chat, 2026-12-01 19:54 CST; F1714): round R9 was built only on a GO at the R8 boundary (PD30). Candidates for a later 1.1.x pack release.
 
 - REC-54 (protected exports required by the customer, one setting).
 - REC-58 (controlled documents with author, reviewer and approver signatures, as data).
@@ -122,7 +122,7 @@ Deferred by Scott's answer DEFER (chat, 2026-12-01 19:54 CST; F1714): round R9 w
 
 ## Run 18: cloud install kit (dry run only)
 
-- **Live-proof owed:** the Azure and AWS kits were never deployed (no cloud account); docs/install/kit-verification.md lists every item a live deployment must prove. Needs Scott's approval and a real subscription or account.
+- **Live-proof owed:** the Azure and AWS kits were never deployed (no cloud account); docs/install/kit-verification.md lists every item a live deployment must prove. Needs Owner's approval and a real subscription or account.
 - **Key ring certificate protection (C-15) is not wired in the cloud kits** (F2002, Medium, RS secrets): the key ring sits on the platform-encrypted Azure Files share or EFS. Suggested fix: accept a base64 PFX (as Key Vault and Secrets Manager hand it over) in the key ring protection, or decode it in the image start.
 - **Per-copy request limits** (F1954): request limits are counted per API copy: with N copies a client can reach N times a per-address limit; the kits divide the totals by the maximum copies; the per-account and per-badge lockouts stay in the database.
 - **tenant-import needs a superuser** (session_replication_role), so it does not run on managed PostgreSQL (F1972); import before moving to the managed service or use the container fallback.

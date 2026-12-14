@@ -8,7 +8,7 @@ slice: S5
 status: Closed
 resolved: 2026-11-09
 resolution: "Run 6 R1, commit a2312f5 (K272): scrap leg at the issued cost, KeepAverage removed; red then green RF2ReviewFixTests D1 + siblings; AC7 and AC9 held by the existing cost-visibility and isolation tests (Run 5 regression 596/596); AC8 KPI note owed with the scrap-cost KPI definition text (R2). Disposition: resolved, statically and integration verified; live-auth-owed: none."
-source: "Runs/Run6/work/grounding_C.md section 2.1; Runs/Run5/work/reviews/verify_1d8b578.md (finding 3); Run 5 Gate 5 report s.2-3; Overseer ruling 5.1 (Scott, 2026-11-09); scope.md 'MUST CARRY IN'; code Work/WorkOrderPartLinesR2.cs:104-139, Inventory/StockLedger.cs:141-153, Inventory.Contracts/InventoryContracts.cs:195-197"
+source: "Runs/Run6/work/grounding_C.md section 2.1; Runs/Run5/work/reviews/verify_1d8b578.md (finding 3); Run 5 Gate 5 report s.2-3; Overseer ruling 5.1 (Owner, 2026-11-09); scope.md 'MUST CARRY IN'; code Work/WorkOrderPartLinesR2.cs:104-139, Inventory/StockLedger.cs:141-153, Inventory.Contracts/InventoryContracts.cs:195-197"
 parent: "Run 5 carry-over (review fix round 2 D1). Round R1, FIRST item, test-first. Feeds RPT-11 (cost KPIs) and RPT-12 (stock value, scrap cost)."
 decisions: ["Addendum D24", "Addendum D6", "Addendum D7", "RS12"]
 owner-overlap: "Run 5 part-line, return, scrap and moving-average rows (Module D and the WOM part-line rows), RPT-11, RPT-12, CO-R6-2 (same ledger file region untouched), CSV ledger export (Unit cost column)"
@@ -31,7 +31,7 @@ components: ["StockLedger.PostAsync", "PartLineService.ReturnAsync (WorkOrderPar
 - `Wrenchwell.Modules.Work/WorkOrderPartLinesR2.cs:134` the line is credited with `StockMath.LineCostUsd(qty, c)` where `c` is the RETURN row's unit cost.
 - `Wrenchwell.Modules.Inventory/StockService.cs:46` the manual route passes a cost only for `kind == LedgerKinds.Receive && CanSeeCostsAsync`; `StockService.cs:39` `ScrapAsync` therefore posts scrap with no cost and must keep booking at the average.
 
-**Ruling (closing line for the Run 6 register).** "The scrap leg of a work-order return books the return's cost; the moving average is untouched by the pair." Scott's ruling 5.1 (2026-11-09) already says carry into Run 6 with the scrap row at the issued cost; this entry records the closing form. Spec 7.5 is inconsistent for the pair (verify_1d8b578): this entry is the resolution.
+**Ruling (closing line for the Run 6 register).** "The scrap leg of a work-order return books the return's cost; the moving average is untouched by the pair." Owner's ruling 5.1 (2026-11-09) already says carry into Run 6 with the scrap row at the issued cost; this entry records the closing form. Spec 7.5 is inconsistent for the pair (verify_1d8b578): this entry is the resolution.
 
 **Required behaviour.**
 1. The return row (+qty) and the scrap row (-qty) of one scrap-mode return carry the SAME unit cost (the line's weighted average issued cost, 4 decimals, half away from zero), so the pair sums to zero in value.

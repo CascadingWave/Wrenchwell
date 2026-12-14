@@ -1,5 +1,5 @@
 # UI Standard - Wrenchwell
-**Template version:** 1.0 (Podium 2 baseline) | **Instance:** v2 (2026-11-01: adds section 9 "Usability standard (all screens)" and the dark-mode palette, decided by Scott on 2026-11-01 after reviewing the usability sample screen; v1 2026-10-30 at onboarding)
+**Template version:** 1.0 (Podium 2 baseline) | **Instance:** v2 (2026-11-01: adds section 9 "Usability standard (all screens)" and the dark-mode palette, decided by Owner on 2026-11-01 after reviewing the usability sample screen; v1 2026-10-30 at onboarding)
 **Date:** 2026-11-01 (v2); 2026-10-30 (v1)
 **Author:** Orchestrator (Claude-assisted, Podium 2 onboarding)
 **Status:** Approved by the Orchestrator at onboarding on 2026-10-30: the pastel indigo palette below was shown on a rendered work-orders mockup and accepted. Structure follows LiftWell's UI Standard as a format reference (Orchestrator ruling); the palette is Wrenchwell's own. A change is a v2 of this file, never a silent restyle.
@@ -45,7 +45,7 @@ Chips (text on tint): success 7.82 | warning 8.36 | danger 8.40 | info 7.49 | ne
 - Pairings not in the table must be computed before use.
 - Status is conveyed by **label and icon plus colour**: work order status, overdue, out of service, permit expired, low stock. Indigo brand and info blue are close in hue, so info always carries its label and icon.
 - A pastel primary button needs its visible control border (`#6E6C9A`) so it does not vanish on a white page; one primary action per view.
-- Dark mode is in scope from v2 (Scott, 2026-11-01): a per-person view option; it uses only the dark tokens and the contrast table in section 1b.
+- Dark mode is in scope from v2 (Owner, 2026-11-01): a per-person view option; it uses only the dark tokens and the contrast table in section 1b.
 
 ### 1b. Dark mode palette (tokens - same `--ww-*` names, values swapped under `:root.ww-dark`)
 - **Surfaces:** page `#141232` | surface `#1B1840` | tint (table headers, hover) `#241F52` | sidebar `#1E1A46` | brand fill (top bar) `#2C2766` | active-nav fill `#34306F` | border (decorative hairline) `#3A3578` | control-border `#8C86C9`
@@ -140,14 +140,14 @@ Version as `_v[n]`; visual changes land as change runs, never silent restyles.
 
 | Role | Name | Date | Status |
 |---|---|---|---|
-| Orchestrator | Scott Goodin | 2026-10-30 | **approved** (palette shown on a rendered mockup and accepted; structure follows LiftWell's standard) |
-| Orchestrator | Scott Goodin | 2026-11-01 | **decided** all 11 usability enhancements and dark mode after reviewing `wrenchwell_usability_sample_screen.html` (relayed by the overseer); v2 text confirmed at the Gate 5 of the change that builds it |
+| Orchestrator | Owner Goodin | 2026-10-30 | **approved** (palette shown on a rendered mockup and accepted; structure follows LiftWell's standard) |
+| Orchestrator | Owner Goodin | 2026-11-01 | **decided** all 11 usability enhancements and dark mode after reviewing `wrenchwell_usability_sample_screen.html` (relayed by the overseer); v2 text confirmed at the Gate 5 of the change that builds it |
 
 ---
 
 ## 9. Usability standard (all screens)
 
-Decided by Scott on 2026-11-01 for the built app and **every later run**. These are rules: a screen that breaks one is a finding. The approved look and behaviour is `Claude outputs/wrenchwell_usability_sample_screen.html` and `wrenchwell_menu_icons_sample.html`; the shared shell mockup is `design/ui-spec/scr-shell-usability.html`. Where the sample's colours differ from section 1, section 1 and 1b govern (the sample shows behaviour, the tokens are this file's).
+Decided by Owner on 2026-11-01 for the built app and **every later run**. These are rules: a screen that breaks one is a finding. The approved look and behaviour is `Claude outputs/wrenchwell_usability_sample_screen.html` and `wrenchwell_menu_icons_sample.html`; the shared shell mockup is `design/ui-spec/scr-shell-usability.html`. Where the sample's colours differ from section 1, section 1 and 1b govern (the sample shows behaviour, the tokens are this file's).
 
 ### 9.1 Menu
 - Every top-level module has an icon on a **tinted tile** (30x30, radius 8, tiles t1 to t6 in section 1b order: Requests t1, Work orders t2, Assets t3, Planned work t4, Parts t5, Reports t6, Admin t1); every sub-item has a **line icon** (18 to 20px). The **text label is always shown** in the full menu; icons never replace words.
@@ -216,7 +216,7 @@ Decided by Scott on 2026-11-01 for the built app and **every later run**. These 
 
 ## 10. Wizard standard (multi-step flows)
 
-Folded in on 2026-11-01 from `Pre-Build/Level2_Wizard_Candidates_Wrenchwell_v1.md` section 1 (rules W1 to W9), after Scott approved the Level 2 process flows. The step names of every built wizard match the Level 2 diagrams (`Pre-Build/Level2ProcessFlows_Wrenchwell_v1.html`). Rules for every run:
+Folded in on 2026-11-01 from `Pre-Build/Level2_Wizard_Candidates_Wrenchwell_v1.md` section 1 (rules W1 to W9), after Owner approved the Level 2 process flows. The step names of every built wizard match the Level 2 diagrams (`Pre-Build/Level2ProcessFlows_Wrenchwell_v1.html`). Rules for every run:
 
 ### 10.1 When to use a wizard (W1, W2, W9)
 - A flow is a wizard only if **all** hold: it is linear; it has **3 to 7 steps**; each step asks for one decision or one small group of fields that belong together (about 5 fields at most); a later step depends on an earlier one; one record or action results at the end. More than 7 steps: split the flow or move fields to a record page.

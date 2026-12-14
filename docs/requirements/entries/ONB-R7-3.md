@@ -86,7 +86,7 @@ Labels module (a second service beside the asset one), locations list page, onbo
 
 ## Out of scope here
 
-A print record or reprint tracking for locations (lean for Scott), asset label changes, camera decode, PDF, label designer.
+A print record or reprint tracking for locations (lean for Owner), asset label changes, camera decode, PDF, label designer.
 
 ## Open questions
 

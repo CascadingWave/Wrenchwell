@@ -9,7 +9,7 @@ using Wrenchwell.Modules.Mobile.Contracts;
 namespace Wrenchwell.Modules.Identity;
 
 /// <summary>
-/// Run 8 K8-130 (MOB-21-AC3, ruling Scott; Developer forks (1)-(4)): the offline grant is signed with ES256 (ECDSA P-256 /
+/// Run 8 K8-130 (MOB-21-AC3, ruling Owner; Developer forks (1)-(4)): the offline grant is signed with ES256 (ECDSA P-256 /
 /// SHA-256, IEEE P1363 r||s) so the DEVICE can verify it with the public key from GET /mobile/config and refuse an edited
 /// grant. One installation-wide key pair (organization-independent), created on first use and SEALED in the key folder
 /// with Data Protection under <see cref="KeyPurpose"/> - the file holds Protect(base64(PKCS#8)), never the plain key. A

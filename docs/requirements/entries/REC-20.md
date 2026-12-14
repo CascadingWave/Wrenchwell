@@ -39,7 +39,7 @@ Tag: PARTIAL.
 - Holder with an empty pool (a sole administrator): applied at once, `flagged_single_admin = true`, `credential_reset_flagged` to the security contact role and administrators, listed through `GET /credential-resets?flagged=true` for the R3 access review.
 - Apply second factor: factors inactive, unused recovery codes voided, sessions ended; apply password: `must_change = true`, sessions ended, a single-use link issued to the person only (never shown to the administrator). The person is notified in-app and by email.
 - `must_change`: `SignInService` returns `password_expired` with a change ticket, `ChangeExpiredPasswordAsync` accepts the change when aged OR `must_change`; both ceremonies refuse 403 `signature_credential_reset_pending` while it is true (not a failed attempt).
-- The self-service forgot-password link for a signer stays (the person sets the secret; the second factor still stands in the way at signing); recorded as a ruling for Scott.
+- The self-service forgot-password link for a signer stays (the person sets the secret; the second factor still stands in the way at signing); recorded as a ruling for Owner.
 
 ## SME lens notes
 

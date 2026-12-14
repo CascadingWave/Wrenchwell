@@ -30,7 +30,7 @@ Each pack record stores who did the activity (name, and initials as a display op
 ## Design
 
 - Every Food record type ships `signature_level: simple`; the structural test (spec 3.1.1) fails a type without it.
-- No new level code. The row wording "applies to new records only" is amended to "applies to signatures made on or after the effective date; a signature keeps the level it was made under" (RC1, ruling for Scott).
+- No new level code. The row wording "applies to new records only" is amended to "applies to signatures made on or after the effective date; a signature keeps the level it was made under" (RC1, ruling for Owner).
 - Initials display option: setting `food.show_initials` (default false); when on, the print view shows the initials derived at render from the stored printed name (first letter of the first given name and of the family name, upper case) beside the full name; never stored, never replaces the name (RC7).
 - A Food type switched to `part11` uses the ceremony of the Regulated records pack (PD1); the level screen says so; the Food pack does not state when Part 11 applies (counsel, Q10).
 

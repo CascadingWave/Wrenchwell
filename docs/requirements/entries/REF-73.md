@@ -21,7 +21,7 @@ components: ["system-seed.json permission_areas and area_actions", "AccessContra
 
 Separate permissions (PLT-16): post a transaction; correct a transaction; set rule set or covered status; edit full charge or category; edit pack content; approve a clock migration (REF-35); decide a corrected start record (REF-36); sign as authorized company official; record a release from the inspection schedule (REF-48); accept imported history (REF-69). The technician baseline can post transactions and tests. Acceptance: a technician cannot edit the full charge; a planner cannot sign as authorized official.
 
-Priority (F5 file): Should (Pack-1). Source: PLT-16; PLT-17; SME:PN, WF. Open question: none. Ruling for Scott (RR27): the new area and the additive verbs.
+Priority (F5 file): Should (Pack-1). Source: PLT-16; PLT-17; SME:PN, WF. Open question: none. Ruling for Owner (RR27): the new area and the additive verbs.
 
 ## Grounding
 

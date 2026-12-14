@@ -98,7 +98,7 @@ AI persona lenses, not experts; no legal or compliance sign-off, no certificatio
 ## Spec-accuracy notes
 - G:35 lists the out-of-service log; D14's report list omits it. It is included (report 7) because the data and sign-off reference exist; the orchestrator should confirm.
 - grounding_B says the legal-hold record belongs to Module K and is unbuilt; the disk has `rules.legal_hold` and `/records/holds` (Retention), so report 8 is real and only the Module K workflow items are "not set up".
-- Qualification and permit lists carry personal data; the conservative gates above are RS and may be relaxed by Scott.
+- Qualification and permit lists carry personal data; the conservative gates above are RS and may be relaxed by Owner.
 
 ## Out of scope here
 Interpretation of REG 482.41, 1910.146 or 396.21; permit register of the Safety pack; hold custodian workflows; vehicle and permit audit packets (packs); certification wording; PDF.

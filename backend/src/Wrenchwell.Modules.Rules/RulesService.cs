@@ -293,7 +293,7 @@ public static class PackLoader
     {
         foreach (var s in sets)
         {
-            // Run 14 R1 (F1305, RS rules integrity; Rulings for Scott): a cumulative content file re-ships the rule sets of earlier versions. A
+            // Run 14 R1 (F1305, RS rules integrity; Rulings for Owner): a cumulative content file re-ships the rule sets of earlier versions. A
             // (name, version) already loaded for the pack with the same values is skipped; the same (name, version) with other values is refused
             // (registration_failed, the whole load rolls back): a changed value needs a new rule-set version, never a silent overwrite
             if (await Scalar(conn, "SELECT id FROM rules.rule_set WHERE org_id IS NULL AND name = @n AND version = @v", ct, ("n", s.Name), ("v", s.Version)) is Guid existingId)

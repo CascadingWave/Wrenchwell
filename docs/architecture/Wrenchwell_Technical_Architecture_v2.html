@@ -90,7 +90,7 @@ td.id{white-space:nowrap;font-weight:600;color:var(--ww-brand-strong)}
 <tr><td>3</td><td><b>Amendments AM-01 to AM-25</b> applied to the wording of sections 5, 6, 8, 9, 12 and 28 where they bear on it; the rest recorded as still to apply to a named requirements file</td><td>30</td></tr>
 <tr><td>4</td><td><b>Built versus planned</b>, honest against the Run 1 build: nginx became Caddy, 18 modules, 121 tables, no seeded retention periods, synchronous import, SAML and passkeys not built, and 53 differences from v1</td><td>31 and the [v2] notes</td></tr>
 <tr><td>5</td><td><b>Scope for 1.0</b> (662 of 733 requirements; Coulds and AI-W2, AI-W3 go to 1.1), the run plan, and the decisions added since v1</td><td>32</td></tr>
-<tr><td>6</td><td><b>Assumptions</b> made while Scott was away, and open items</td><td>33</td></tr>
+<tr><td>6</td><td><b>Assumptions</b> made while Owner was away, and open items</td><td>33</td></tr>
 </table></div>
 <div class="callout"><b>Run 2 scope.</b> This work assumes Run 2 scope does not change. Module K is in run 9 of the run plan, and nothing in v2 moves a row into Run 2.</div>
 <p class="small">Short assumptions: (1) Run 2 scope unchanged. (2) Where Module K says its phase is "Run 2" it means "before the first pack release". (3) The module names in section 28.1 are working names. Full list in section 33.</p>
@@ -829,7 +829,7 @@ CREATE POLICY org_isolation ON app.asset
 </section>
 
 <section id="s28"><h2>28. Version 1.0 additions: Module J and Module K (v2, planned, not built)</h2>
-<p class="note"><b>Status.</b> Everything in this section is a <b>proposal for runs that have not started</b>. Run 1 built none of it. Where this section says "proposed", the choice is mine (Scott was away) and the run that builds it re-checks it at its architecture gate. Nothing here changes the tiers, ports, isolation model or stack of sections 1 to 27.</p>
+<p class="note"><b>Status.</b> Everything in this section is a <b>proposal for runs that have not started</b>. Run 1 built none of it. Where this section says "proposed", the choice is mine (Owner was away) and the run that builds it re-checks it at its architecture gate. Nothing here changes the tiers, ports, isolation model or stack of sections 1 to 27.</p>
 
 <h3>28.1 Where the new parts sit in the modular monolith</h3>
 <p>The same rules as section 4 apply: one module project per area with a <code>.Contracts</code> sibling, a module reaches another only through <code>.Contracts</code>, only <code>Wrenchwell.Data</code> opens connections, hosts register modules through <code>Wrenchwell.Hosting</code>. Proposed new module projects (names are working names):</p>
@@ -994,7 +994,7 @@ CREATE POLICY org_isolation ON app.asset
 </section>
 <section id="s32"><h2>32. Scope for 1.0, runs and decisions (v2)</h2>
 <h3>Scope for version 1.0 and the run plan</h3>
-<p>Version 1.0 is every Must and Should requirement defined so far: <b>662 of 733</b>, accepted by Scott on 2026-10-31 (source: <code>Wrenchwell_V1_Run_Plan.md</code>). The 71 Could items and the AI items AI-W2 and AI-W3 move to version 1.1. The plan has 18 numbered runs; Run 1 is built and merged (PR 1, 2026-10-31).</p>
+<p>Version 1.0 is every Must and Should requirement defined so far: <b>662 of 733</b>, accepted by Owner on 2026-10-31 (source: <code>Wrenchwell_V1_Run_Plan.md</code>). The 71 Could items and the AI items AI-W2 and AI-W3 move to version 1.1. The plan has 18 numbered runs; Run 1 is built and merged (PR 1, 2026-10-31).</p>
 <div class="tblwrap"><table>
 <tr><th>Part</th><th>Items</th><th>Must</th><th>Should</th><th>Could</th></tr>
 <tr><td>Core (Modules A to E, G, H, I, J)</td><td>322</td><td>174</td><td>110</td><td>38</td></tr>
@@ -1016,7 +1016,7 @@ CREATE POLICY org_isolation ON app.asset
 <h3>Decisions added since v1</h3>
 <div class="tblwrap"><table>
 <tr><th>IDs</th><th>Subject</th><th>Status</th></tr>
-<tr><td class="id">DE8b, DE8c, DE9</td><td>Seller identity for the app stores; licensee-registered app is the default with an opt-in CascadingWave push relay as a documented exception; the first release has no offline use</td><td><span class="chip ok">Decided by Scott 2026-10-31</span></td></tr>
+<tr><td class="id">DE8b, DE8c, DE9</td><td>Seller identity for the app stores; licensee-registered app is the default with an opt-in CascadingWave push relay as a documented exception; the first release has no offline use</td><td><span class="chip ok">Decided by Owner 2026-10-31</span></td></tr>
 <tr><td class="id">JD1, JD2</td><td>External requesters read visible comments only and reply through the request; automation rules emit webhooks only to endpoints already configured</td><td><span class="chip ok">Accepted 2026-10-31</span></td></tr>
 <tr><td class="id">RC1, RC2</td><td>FIFO costing (INV-14) and light vendor invoices (INV-25) leave the first release (run 16); RFQ and bulk reorder stay Could</td><td><span class="chip ok">Accepted 2026-10-31</span></td></tr>
 <tr><td class="id">PK1 to PK12</td><td>PK1 arithmetic is core code driven by pack parameters; PK2 warn or block per record type; PK3 password aging; PK4 sign-only accounts; PK5 retention floor acknowledgment; PK6 separate light hold; PK7 an appliance on a trailer is its own asset; PK8 four hooks early; PK9 working days use the site calendar; PK10 Operator role scope; PK11 auditor accounts at most 14 days; PK12 amendments applied at the next requirements pass</td><td><span class="chip ok">Accepted 2026-10-31</span></td></tr>
@@ -1029,19 +1029,19 @@ CREATE POLICY org_isolation ON app.asset
 </table></div>
 </section>
 <section id="s33"><h2>33. Assumptions and open items (v2)</h2>
-<p><b>Assumptions (Scott was away; each is reversible):</b></p>
+<p><b>Assumptions (Owner was away; each is reversible):</b></p>
 <ol>
 <li><b>Run 2 scope does not change.</b> Module K stays in run 9; the four early hooks (PEN-01, 13, 16, 31) stay optional in run 3 (PK8).</li>
 <li>"Run 2" inside Module K's own phase column means "before the first pack release"; the numbered run plan governs.</li>
 <li>The decisions SFD, FLD and HD are treated as accepted (the decision register accepts them in its closing paragraph, although an earlier line in the same file still says they are not).</li>
 <li>The module names and splits in section 28.1 are mine. The requirement files do not name modules.</li>
-<li>Pack extension assemblies stay supported but are not used for arithmetic (PK1). If Scott wants the extension seams removed, that is a separate decision.</li>
+<li>Pack extension assemblies stay supported but are not used for arithmetic (PK1). If Owner wants the extension seams removed, that is a separate decision.</li>
 <li>Counts (733, 662, 71, 358, 53) are taken from the run plan and requirement files, not recounted. The built counts (121 tables, M024, 18 modules, 53 differences) come from the repository and its as-built list.</li>
 <li>Sections 1 to 27 are otherwise left as the v1 text. Where the build differs, the [v2] notes and section 31 say so; v1 text is not silently rewritten.</li>
 </ol>
 <p><b>Still open (not decided by this work):</b></p>
 <ul>
-<li>The run plan places a few Could items early (AST-30 and INV-29 in Run 2, projects in Run 4, AIF-15 in AI-W1) and two Should items (AIF-16, AIF-17) in AI-W2, which goes to 1.1. The 662 figure is kept as accepted; Scott to confirm the line.</li>
+<li>The run plan places a few Could items early (AST-30 and INV-29 in Run 2, projects in Run 4, AIF-15 in AI-W1) and two Should items (AIF-16, AIF-17) in AI-W2, which goes to 1.1. The 662 figure is kept as accepted; Owner to confirm the line.</li>
 <li>The run plan still shows Gate 5 as pending, and the decision register has one stale "not yet seen" line.</li>
 <li>Counsel and practitioner questions named in the pack files (for example RD3, RF4, FLD5, HD2, FD3); personal-data erasure for deactivated users; trademark and domain for the name Wrenchwell.</li>
 <li>Orchestrator re-approval of the isolation change M10, the generator-as-DDL-source S1, no seeded retention S13, synchronous import M7 and the other items listed in section 31.</li>

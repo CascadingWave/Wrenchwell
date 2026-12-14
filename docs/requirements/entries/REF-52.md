@@ -29,7 +29,7 @@ Open question (F5 file): none (the "(120)" next to the 30 days is read as the in
 
 ## Grounding
 
-Tag: PARTIAL. RR19: the `ald_alert` record type is NON-regulated (an observation), so an API import can create it with actor type API; the 30-day clock it starts is regulated; the conservative alternative (a person-only alert) is recorded for Scott.
+Tag: PARTIAL. RR19: the `ald_alert` record type is NON-regulated (an observation), so an API import can create it with actor type API; the 30-day clock it starts is regulated; the conservative alternative (a person-only alert) is recorded for Owner.
 
 - Clock engine: `duration` in days, months, hours, `fixed_date`, `capped`, counting keys, warn leads, escalation, pause and resume (`M046`, `M085`, `DeadlineClocksRun9.cs:181,196`); start by an event with a payload filter and `repeat_event_policy`; `pack_record_created` is an allowed start code (`ClockRun9Contracts.cs:204`). Pack hook `review_task_templates` with `create_on_event_code`, `subject_kinds [pack_record]`, `assignee_role_template` (`PackClockReviewTemplates.cs:101-139`, Fleet precedent).
 - `RegulatedActorGate` refuses every non-person, non-UI source for a regulated type (`PackRecordR12Support.cs:290-312`); a non-regulated type is open to a service account with `pack_records.create`; the actor kind is audited (`records.packrecord.created`).

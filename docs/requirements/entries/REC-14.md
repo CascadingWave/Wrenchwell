@@ -27,7 +27,7 @@ Tag: REUSE; CG9 refuted. Re-verified on main 6bc2978c.
 
 - `GET /signatures/{id}/as-signed` and `GET /record-signatures/{id}/as-signed` (`Api/Endpoints/SigningR3Endpoints.cs:30-35`, permission `audit.view`) return the stored content text, the signed `recordVersion` and `hashAlg`; a legacy signature answers `content_not_stored` with a notice; fields hidden from the reader are stripped from a copy only, the stored text and hash untouched (`Retention/RecordSigning.cs:821-831`). The live record is shown beside it; addenda are listed on the record. The screen is `frontend/.../signing/sig-verify.ts`.
 - The only gap is D1: for a switched-off pack the route answers 404 (`RecordSigning.cs:844`); fixed under REC-04.
-- Permission: `audit.view` is the gate (D38); an author viewing their own record's as-signed copy needs it too: ruling for Scott (RC9), no change.
+- Permission: `audit.view` is the gate (D38); an author viewing their own record's as-signed copy needs it too: ruling for Owner (RC9), no change.
 
 ## Design
 

@@ -30,7 +30,7 @@ A read-only auditor role can see all pack records for the facility and nothing e
 ## Design
 
 - No new code beyond appending the area if R5 did not. Structure tests only.
-- Ruling for Scott (PD29): keep external auditors view-only; the staff Auditor role satisfies the F2 word "export"; a person delivers a staff-requested packet, or a staff-assisted screen share is the documented default. The 24-hour source limit is the customer's, the product target is the packet budget (foreground at 2,000 rows or fewer, 60 s target for three years at one site, 250 MB cap).
+- Ruling for Owner (PD29): keep external auditors view-only; the staff Auditor role satisfies the F2 word "export"; a person delivers a staff-requested packet, or a staff-assisted screen share is the documented default. The 24-hour source limit is the customer's, the product target is the packet budget (foreground at 2,000 rows or fewer, 60 s target for three years at one site, 250 MB cap).
 - Records stay readable and exportable after the Food pack is off (HR16).
 
 ## SME lens notes

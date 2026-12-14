@@ -11,7 +11,7 @@ namespace Wrenchwell.Tests.Integration.Run8;
 /// Run 8 K8-130 (QA Engineer, RED first; AUTHORED, not yet run - the shared test database was in use) - MOB-21-AC3 over the
 /// real host: a real mobile sign-in returns an offline grant whose ES256 signature verifies with the public key GET
 /// /api/v1/mobile/config returns; the key is stable across sign-ins (one installation key, a stable kid); the grant binds
-/// its organization, so organization B's device cannot use organization A's grant. Ruling: Scott, K8-130.
+/// its organization, so organization B's device cannot use organization A's grant. Ruling: Owner, K8-130.
 ///
 /// CONTRACT (same as backend/tests/Wrenchwell.Tests.Unit/Run8/K8130GrantSignatureTests.cs and the mobile Jest file):
 ///   tokens.offlineGrant = "&lt;seg&gt;.&lt;sig&gt;"; seg = base64url(UTF-8 JSON {u, d, o, iat, exp, ph, kid}) - u the user id, d the

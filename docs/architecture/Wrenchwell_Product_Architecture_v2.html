@@ -22,7 +22,7 @@ p,li{max-width:110ch}table{border-collapse:collapse;width:100%;background:var(--
 <tr><td>4</td><td>Amendments AM-01 to AM-25: applied to the wording below where this document cites the row; every one is listed with the requirements file still to be updated</td><td>11</td></tr>
 <tr><td>5</td><td>What is built and what is planned, honestly against the Run 1 build</td><td>12 and the [v2] notes in 3, 4 and 6</td></tr>
 <tr><td>6</td><td>Scope for 1.0 (662 of 733 requirements), the 18-run plan, and decisions added since v1</td><td>13</td></tr>
-<tr><td>7</td><td>Assumptions made while Scott was away, and open items. <b>Run 2 scope is assumed unchanged.</b></td><td>14</td></tr>
+<tr><td>7</td><td>Assumptions made while Owner was away, and open items. <b>Run 2 scope is assumed unchanged.</b></td><td>14</td></tr>
 </table></div></section>
 <div class="note">Product shape: a licensed maintenance-management product, installed and operated by the licensee by default, with a hosted mode from the same code. One installation can serve several customer organizations (the organization is the customer holding the licence; its business units are sites). English and US dollars only. Optional packs (Safety, Food, Regulated records, Fleet, HVAC and refrigerant, Healthcare) are switched on per organization or site.</div>
 
@@ -321,7 +321,7 @@ p,li{max-width:110ch}table{border-collapse:collapse;width:100%;background:var(--
 <p class="small">Between the Gate 1 architecture and the build there were 53 recorded differences (61 comparison rows, 8 of them consistency notes); 10 have no recorded decision. The Orchestrator is asked to re-approve, not just edit, six of them: how the operator console applies changes to a customer's data, how the database definition is produced, the missing pre-loaded retention periods, foreground import, QR and barcode scanning libraries, and the packaging choices.</p>
 
 <h2 id="scope">13. Scope for 1.0, runs and decisions</h2><h3>Scope for version 1.0 and the run plan</h3>
-<p>Version 1.0 is every Must and Should requirement defined so far: <b>662 of 733</b>, accepted by Scott on 2026-10-31 (source: <code>Wrenchwell_V1_Run_Plan.md</code>). The 71 Could items and the AI items AI-W2 and AI-W3 move to version 1.1. The plan has 18 numbered runs; Run 1 is built and merged (PR 1, 2026-10-31).</p>
+<p>Version 1.0 is every Must and Should requirement defined so far: <b>662 of 733</b>, accepted by Owner on 2026-10-31 (source: <code>Wrenchwell_V1_Run_Plan.md</code>). The 71 Could items and the AI items AI-W2 and AI-W3 move to version 1.1. The plan has 18 numbered runs; Run 1 is built and merged (PR 1, 2026-10-31).</p>
 <div class="tblwrap"><table>
 <tr><th>Part</th><th>Items</th><th>Must</th><th>Should</th><th>Could</th></tr>
 <tr><td>Core (Modules A to E, G, H, I, J)</td><td>322</td><td>174</td><td>110</td><td>38</td></tr>
@@ -343,7 +343,7 @@ p,li{max-width:110ch}table{border-collapse:collapse;width:100%;background:var(--
 <h3>Decisions added since v1</h3>
 <div class="tblwrap"><table>
 <tr><th>IDs</th><th>Subject</th><th>Status</th></tr>
-<tr><td class="id">DE8b, DE8c, DE9</td><td>Seller identity for the app stores; licensee-registered app is the default with an opt-in CascadingWave push relay as a documented exception; the first release has no offline use</td><td><span class="chip ok">Decided by Scott 2026-10-31</span></td></tr>
+<tr><td class="id">DE8b, DE8c, DE9</td><td>Seller identity for the app stores; licensee-registered app is the default with an opt-in CascadingWave push relay as a documented exception; the first release has no offline use</td><td><span class="chip ok">Decided by Owner 2026-10-31</span></td></tr>
 <tr><td class="id">JD1, JD2</td><td>External requesters read visible comments only and reply through the request; automation rules emit webhooks only to endpoints already configured</td><td><span class="chip ok">Accepted 2026-10-31</span></td></tr>
 <tr><td class="id">RC1, RC2</td><td>FIFO costing (INV-14) and light vendor invoices (INV-25) leave the first release (run 16); RFQ and bulk reorder stay Could</td><td><span class="chip ok">Accepted 2026-10-31</span></td></tr>
 <tr><td class="id">PK1 to PK12</td><td>PK1 arithmetic is core code driven by pack parameters; PK2 warn or block per record type; PK3 password aging; PK4 sign-only accounts; PK5 retention floor acknowledgment; PK6 separate light hold; PK7 an appliance on a trailer is its own asset; PK8 four hooks early; PK9 working days use the site calendar; PK10 Operator role scope; PK11 auditor accounts at most 14 days; PK12 amendments applied at the next requirements pass</td><td><span class="chip ok">Accepted 2026-10-31</span></td></tr>
@@ -356,5 +356,5 @@ p,li{max-width:110ch}table{border-collapse:collapse;width:100%;background:var(--
 </table></div>
 
 <h2 id="assume">14. Assumptions and open items</h2>
-<div class="callout"><b>Assumptions (Scott was away; each is reversible).</b> (1) Run 2 scope does not change; Module K stays in run 9. (2) "Run 2" in Module K's phase column means "before the first pack release". (3) SFD, FLD and HD decisions are treated as accepted, as the decision register's closing paragraph says. (4) Capability group numbers CG12 to CG15 and the Module J grouping are mine. (5) Counts are taken from the run plan, not recounted. (6) Sections 1 to 7 are the v1 text plus [v2] notes; nothing was silently rewritten.</div>
-<p><b>Still open:</b> a few Could items sit in early runs of the plan and two Should AI items sit in a 1.1 wave (Scott to confirm the 662 figure); counsel and practitioner questions in the pack files; personal-data erasure; trademark and domain for the name; the executive summary's port statement for the operator console (it runs in the main application, not on 5402).</p></main></body></html>
+<div class="callout"><b>Assumptions (Owner was away; each is reversible).</b> (1) Run 2 scope does not change; Module K stays in run 9. (2) "Run 2" in Module K's phase column means "before the first pack release". (3) SFD, FLD and HD decisions are treated as accepted, as the decision register's closing paragraph says. (4) Capability group numbers CG12 to CG15 and the Module J grouping are mine. (5) Counts are taken from the run plan, not recounted. (6) Sections 1 to 7 are the v1 text plus [v2] notes; nothing was silently rewritten.</div>
+<p><b>Still open:</b> a few Could items sit in early runs of the plan and two Should AI items sit in a 1.1 wave (Owner to confirm the 662 figure); counsel and practitioner questions in the pack files; personal-data erasure; trademark and domain for the name; the executive summary's port statement for the operator console (it runs in the main application, not on 5402).</p></main></body></html>

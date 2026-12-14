@@ -42,7 +42,7 @@ Disclosed deviations:
 - REF-41 AC3 keeps the existing 409 closeout refusal (F1408); entry text amended with a dated note.
 - REF-35 AC6: a second version-change proposal while the first waits is refused 409 (F1400).
 
-## 3. Rulings for Scott
+## 3. Rulings for Owner
 
 Each line: the ruling, the conservative default in force, and the reversal cost (a Developer estimate, not a measurement).
 

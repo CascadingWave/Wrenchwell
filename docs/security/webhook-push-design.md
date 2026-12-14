@@ -2,7 +2,7 @@
 
 Status: **not built, by decision.** Wrenchwell makes no outbound HTTP call (RS6, Addendum D17, `docs/security/egress.md`,
 `NoEgressAndNoLicenceTests`). Webhook events are written to a signed outbox (`app.webhook_event`) and **pulled** by the
-subscriber's own service account through `GET /api/v1/events?after=`. Allowing a push worker is an egress decision listed for Scott.
+subscriber's own service account through `GET /api/v1/events?after=`. Allowing a push worker is an egress decision listed for Owner.
 
 ## What exists now
 

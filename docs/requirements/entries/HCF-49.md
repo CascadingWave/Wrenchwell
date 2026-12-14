@@ -31,7 +31,7 @@ Tag: REUSE. Basis main 09ddf9dd, paths relative to `backend/src/<Project>`.
 
 ## Design
 
-Tests only, no code. Table-driven: for each regulated Healthcare record type (impairment, response, restoration slot, test record, fire watch entry, agency records as they land) and each operation (end, respond, sign, mark passed, close, addendum) times sources rule, import_batch, sync, ai, system, API key: 403 `regulated_action_person_only` with exactly one `records.regulatedaction.refused` row and no row change; person with the verb succeeds (control); person without the verb 403 `forbidden`. Closed-set pin: `ActionKinds` has exactly the four. A rule created through the API with `set_field` on a Healthcare protected field is 422, a stored one is `denied_regulated`. Positive control: a notify rule and a create-work-order rule still work. Ruling for Scott (recorded): an impairment is opened by a person.
+Tests only, no code. Table-driven: for each regulated Healthcare record type (impairment, response, restoration slot, test record, fire watch entry, agency records as they land) and each operation (end, respond, sign, mark passed, close, addendum) times sources rule, import_batch, sync, ai, system, API key: 403 `regulated_action_person_only` with exactly one `records.regulatedaction.refused` row and no row change; person with the verb succeeds (control); person without the verb 403 `forbidden`. Closed-set pin: `ActionKinds` has exactly the four. A rule created through the API with `set_field` on a Healthcare protected field is 422, a stored one is `denied_regulated`. Positive control: a notify rule and a create-work-order rule still work. Ruling for Owner (recorded): an impairment is opened by a person.
 
 ## Acceptance
 

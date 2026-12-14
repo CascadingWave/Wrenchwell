@@ -34,12 +34,12 @@ Tag: REUSE with two audit gaps found on disk. Re-read on main 6bc2978c.
 
 - Data: every Pack D record type is `regulated: true` with a layout `lock_on_signing true` and a default `signature_level`; the customer may raise at once and lower with a second person. No code for the types.
 - Code (small): one `records.regulatedaction.refused` row (action `edit`, code `record_locked`, actor kind, source, record type) in its own unit before `Locked()` is thrown, one row per attempt; one refusal row for a non-person on level change or approval (subject kind `record_type_level`, added to `RegulatedSubjects.All` and its pin). Refusal codes and statuses stay as they are.
-- Signed addendum (the R1 pointer for REC-11, "signed too if the record type requires it"): optional layout key `addendum_signature {required, meaning}`, default off. For such a type the addendum route also takes the ceremony fields, and the addendum and a `record_signature` row of subject kind `pack_record_addendum` (content schema `addendum_v1`, `sha256-jcs`, DB-clock time) are written in one transaction (M291 adds the column and the subject kind). Without the ceremony: 422 `addendum_signature_required`, nothing stored. The signed record and its signatures are untouched. Deferrable with a reason if the schedule threatens (ruling for Scott).
+- Signed addendum (the R1 pointer for REC-11, "signed too if the record type requires it"): optional layout key `addendum_signature {required, meaning}`, default off. For such a type the addendum route also takes the ceremony fields, and the addendum and a `record_signature` row of subject kind `pack_record_addendum` (content schema `addendum_v1`, `sha256-jcs`, DB-clock time) are written in one transaction (M291 adds the column and the subject kind). Without the ceremony: 422 `addendum_signature_required`, nothing stored. The signed record and its signatures are untouched. Deferrable with a reason if the schedule threatens (ruling for Owner).
 - Tests re-point the Run 12 patterns at the Pack D types.
 
 ## SME lens notes
 
-AI persona lenses, not experts; no compliance sign-off. Workflow lens (WF): a technician who finds a typo after signing needs the addendum path named in the refusal, which the built text does [SME]. Inspector lens: a refused attempt with no row is an attempt nobody can show; the added rows close that gap. A sole administrator cannot lower a level alone (built); that is a conservative ruling for Scott (RS).
+AI persona lenses, not experts; no compliance sign-off. Workflow lens (WF): a technician who finds a typo after signing needs the addendum path named in the refusal, which the built text does [SME]. Inspector lens: a refused attempt with no row is an attempt nobody can show; the added rows close that gap. A sole administrator cannot lower a level alone (built); that is a conservative ruling for Owner (RS).
 
 ## Acceptance
 

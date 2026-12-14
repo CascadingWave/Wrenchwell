@@ -39,7 +39,7 @@ Tag: PARTIAL. Source: G4 FDA-15, re-verified.
 
 ## SME lens notes
 
-AI persona lenses, not experts; no legal or compliance sign-off. Safety lens (Walter Fontaine persona): wants this as the default on food-contact surfaces [SME]. Floor lens (Rosalie Thibodeaux persona): on a one-person night shift this stalls the line, so the fallback must be a reason, not a block [SME]. Working default stays off; the choice is a ruling for Scott.
+AI persona lenses, not experts; no legal or compliance sign-off. Safety lens (Walter Fontaine persona): wants this as the default on food-contact surfaces [SME]. Floor lens (Rosalie Thibodeaux persona): on a one-person night shift this stalls the line, so the fallback must be a reason, not a block [SME]. Working default stays off; the choice is a ruling for Owner.
 
 ## Acceptance
 

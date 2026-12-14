@@ -112,7 +112,7 @@ AI lenses, not experts; no legal or compliance sign-off.
 
 ## Deferred
 
-Applying the migration to pack content other than clock templates and calculation parameter sets (for example a pack rule set read by another module) is the owner module's row; R1 delivers the as-of rule for these two. The counsel question stays open and is listed in the Rulings for Scott.
+Applying the migration to pack content other than clock templates and calculation parameter sets (for example a pack rule set read by another module) is the owner module's row; R1 delivers the as-of rule for these two. The counsel question stays open and is listed in the Rulings for Owner.
 
 ## Resolution (Run 9 R1)
 

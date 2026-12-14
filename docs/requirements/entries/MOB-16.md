@@ -74,4 +74,4 @@ REOPENED (Developer, 2026-11-13, end-to-end wiring audit K8-85, Runs/Run8/work/a
 
 ## Deferred (Gate 4, 2026-11-13)
 
-Deferred per K8-100: MOB-16 is a SHOULD and location is in the D43 cut order; expo-location is not a dependency and no "Use my location" control is built, so AC1 and AC3 are not built (AC2 holds only because app.json declares no location permission; the prebuild-generated manifests are not checked). Deferred to a later run with this reason, for Scott's eye - not a silent drop.
+Deferred per K8-100: MOB-16 is a SHOULD and location is in the D43 cut order; expo-location is not a dependency and no "Use my location" control is built, so AC1 and AC3 are not built (AC2 holds only because app.json declares no location permission; the prebuild-generated manifests are not checked). Deferred to a later run with this reason, for Owner's eye - not a silent drop.

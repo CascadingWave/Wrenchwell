@@ -29,7 +29,7 @@ Detail: `docs/release/ReleaseNotes_1.0_core.md` (Part 1 and the appendix of ever
 | Regulated electronic records and Food (Run 15) | `docs/release/Run15_ReleaseNotes.md` |
 | FIFO inventory costing and vendor invoices (Run 16) | `docs/release/Run16_ReleaseNotes.md` |
 
-Scope note: Part 2 of the core notes was written in Run 7. It lists the Healthcare, HVAC, Food and Regulated records packs and FIFO costing as release 1.1. Those were later built and merged (Runs 13b to 16). Ruling 2026-12-12 (Scott): all built packs and FIFO costing are part of 1.0 (the owed checks in section 7 still apply). They are built, merged and covered by the full regression of record.
+Scope note: Part 2 of the core notes was written in Run 7. It lists the Healthcare, HVAC, Food and Regulated records packs and FIFO costing as release 1.1. Those were later built and merged (Runs 13b to 16). Ruling 2026-12-12 (Owner): all built packs and FIFO costing are part of 1.0 (the owed checks in section 7 still apply). They are built, merged and covered by the full regression of record.
 
 ### What Run 17 changed
 

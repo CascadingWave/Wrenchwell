@@ -85,7 +85,7 @@ public sealed record WebhookEmitResult(int Subscriptions, int Emitted, int Suppr
 /// <summary>
 /// The push seam (C-09, P 10.1): a pushed delivery would POST a signed event to the subscription's target URL. This installation makes
 /// no outbound call (RS6), so the only implementation is <c>DisabledWebhookPushDispatcher</c>, which refuses every push and reports
-/// itself unavailable. Allowing egress is a decision listed for Scott (docs/security/webhook-push-design.md).
+/// itself unavailable. Allowing egress is a decision listed for Owner (docs/security/webhook-push-design.md).
 /// </summary>
 public interface IWebhookPushDispatcher
 {

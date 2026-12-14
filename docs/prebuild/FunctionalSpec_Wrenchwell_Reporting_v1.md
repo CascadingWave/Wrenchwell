@@ -4,7 +4,7 @@
 **Module:** Reporting (slug `rpt`; new module pair `Wrenchwell.Modules.Reporting` + `.Reporting.Contracts`, addendum D1; logical domain "Reporting", LDM v2 plus addendum section 3). It reads other modules only through their Contracts and reads data through `AppDbContext` and the `reporting.v_*` views (`ModuleReferenceTests` holds).
 **Extends (existing specs, named so nothing is re-specified):** Assets (`FunctionalSpec_Wrenchwell_Assets_v1.md`: assets, downtime cost rate, data quality), Work Orders (`..._WorkOrders_v1.md`: order facts, cost roll-up, view_costs), Preventive Maintenance (`..._PreventiveMaintenance_v1.md`: `pm_cycle`, `pm_kpi_definition`, PM compliance), Inventory (`..._Inventory_v1.md`: ledger, average cost, counts, calibration), Purchasing (`..._Purchasing_v1.md`: orders, receipts, lead times, export cap and `PurchasingEvents` pattern), Audit and Records (`..._AuditAndRecords_v1.md`: audit writer, retention registry, legal hold, audit packet), Clocks (`..._Clocks_v1.md`: clock breach facts for response and compliance reports), Identity and Access (`..._IdentityAndAccess_v1.md` and `_v2_Addendum.md`: permission areas in four places, baseline roles, service accounts and API keys), Notifications and Intake (`..._NotificationsAndIntake_v1.md`: `INotifier`, outbox, notification types). Companion specs that also exist and are only read: Requests, Planning, Projects, Closeout, Inspections, Automation, Platform and Tenancy.
 **Binding inputs (read in this order):** `Runs\Run6\work\stage3_brief.md`, `Architecture\Wrenchwell_Run6_Architecture_Addendum_v1.md` (D1 to D15, D21 to D23, D26 to D28 are built here; D16 to D20 are platform decisions cited only as seams; RS1 to RS12), `Runs\Run6\work\stage3_registry.md` (screen ids, rounds), `grounding_A.md` (code on disk at main 04482a9), `grounding_B.md` (29 S5 rows, KPI catalogue section 5, gaps section 6), `grounding_C.md` (carry-overs), `Business_Requirements\...G-reporting-and-kpis.md`, `Personas\` (AI lenses), `Wrenchwell_UI_Standard.md` sections 9 to 11, `Podium2_Modeling_Standard.md` section 6 and 7 (control check), precedents `FunctionalSpec_Wrenchwell_Inventory_v1.md` and `_Purchasing_v1.md` (structure only).
-**Claim tags:** REUSE (path; B = `backend\src`, F = `frontend\src\app`, T = `backend\tests`, all in `C:\REPOS\Wrenchwell_run6`, read this session through grounding_A unless stated), NET-NEW, `[V]` read, `[SME]` persona judgment (AI lens, not a practitioner; no legal or compliance sign-off), `[INF]` inferred, `[U]` unverified, grounded by search only (terms named). **RS** = Ruling for Scott (tenant isolation, roles, audit, retention, export, cost disclosure: the stricter option is built). Values marked "orchestrator default, to confirm" live in rule data or KPI version parameters, never in code (`[RuleGoverned]`, `RuleGovernedLiteralTests`).
+**Claim tags:** REUSE (path; B = `backend\src`, F = `frontend\src\app`, T = `backend\tests`, all in `C:\REPOS\Wrenchwell_run6`, read this session through grounding_A unless stated), NET-NEW, `[V]` read, `[SME]` persona judgment (AI lens, not a practitioner; no legal or compliance sign-off), `[INF]` inferred, `[U]` unverified, grounded by search only (terms named). **RS** = Ruling for Owner (tenant isolation, roles, audit, retention, export, cost disclosure: the stricter option is built). Values marked "orchestrator default, to confirm" live in rule data or KPI version parameters, never in code (`[RuleGoverned]`, `RuleGovernedLiteralTests`).
 **Registry size (this spec):** 22 screens (`scr-rpt-*` 16 and `scr-kpi-*` 6, section 20), 7 state tables (KPI version, KPI alert rule, snapshot, budget, saved report and dashboard, report schedule, delivery), 16 tables, 18 datasets, 50 KPI definitions, 30 catalogue reports, 26 audit event names, 67 business rules, 45 error codes, 6 processes with a control check.
 
 ## 0. Plain statements that bind this spec
@@ -835,7 +835,7 @@ Declare-and-register notes (Modeling Standard 6.3): `scr-kpi-version`, `scr-rpt-
 - **scr-rpt-packet:** Given a work order with 20 events and 5 attachments, then the packet is ready within one minute and the manifest lists 5 hashes.
 - **scr-rpt-exec-summary:** Given a Supervisor, then cost tiles show and the figures equal the dashboard's snapshot figures for the same as-of.
 
-## 21. Business rules grid (BR-RPT-nn; RS tags = rulings for Scott)
+## 21. Business rules grid (BR-RPT-nn; RS tags = rulings for Owner)
 | BR | Rule | Source | RS |
 |---|---|---|---|
 | BR-RPT-01 | Report access is necessary, not sufficient: every row, tile, export, delivery and API read needs the dataset's source verb at the row's site | D2, D3, RPT-05 | RS1 |
@@ -1117,7 +1117,7 @@ All rows read yes after the fixes; no "no" remains.
 | CO-R6-6 K244 streaming, CSE-R5-48 | carry-over | yes | 15 | existing export routes |
 Count: 29 S5 rows (19 Must, 10 Should); 24 are built or extended here (RPT rows 24 incl. RPT-24 API half), 5 platform rows are seams here. Non-S5 and out of scope: RPT-16, RPT-25, RPT-26.
 
-## 26. Persona lenses, rulings for Scott and spec-accuracy notes
+## 26. Persona lenses, rulings for Owner and spec-accuracy notes
 ### 26.1 Persona lenses (AI personas, not experts; no certification claims)
 | Persona | Lens applied | Tag |
 |---|---|---|
@@ -1128,7 +1128,7 @@ Count: 29 S5 rows (19 Must, 10 Should); 24 are built or extended here (RPT rows 
 | Walter Fontaine (safety and records) | compliance reports are record-keeping aids; packet with hashes; permit log honestly "not set up" | [SME]; no compliance claim |
 | Priya Nair (platform and security) | recipient-evaluated delivery, no cost for keys, cross-org negative controls, no operator path | [SME] |
 | Rosalie Thibodeaux (technician) | own-data Home tiles only | [INF] |
-### 26.2 Rulings for Scott (conservative option built; autonomous; reversible before build)
+### 26.2 Rulings for Owner (conservative option built; autonomous; reversible before build)
 | # | Ruling | Option taken | RS |
 |---|---|---|---|
 | R-RP1 | Report access | necessary not sufficient; cost columns absent; API keys never see costs (RS1) | RS1 |

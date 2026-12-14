@@ -31,7 +31,7 @@ The Food pack cannot be switched off for a site while open corrective actions, o
 
 - Mark `blocks_switch_off: true` on `fda_corrective_action`, `fda_correction`, `fda_record_review` and any open-status regulated Food draft (the conformance test enumerates them); the Food 7-working-day and calibration review clock templates are `regulated: true`.
 - New blocker `OpenReviewTaskPackBlocker` (module Work, registered beside `ClockPackBlocker`): open `app.review_task` rows whose template `pack_code` is the pack, site filtered; new kind `PackBlockKinds.OpenReviewTask` appended to `All`.
-- Reassign is not offered (PD29): close, or cancel with a reason (ruling for Scott). After switch-off records stay readable and exportable; creation answers 404 (HR16).
+- Reassign is not offered (PD29): close, or cancel with a reason (ruling for Owner). After switch-off records stay readable and exportable; creation answers 404 (HR16).
 
 ## SME lens notes
 

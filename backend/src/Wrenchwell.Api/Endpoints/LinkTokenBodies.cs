@@ -33,7 +33,7 @@ public static class LinkTokenDeprecation
 {
     /// <summary>
     /// The C-16 deprecation instant: the Run 2 release (merged to main 2026-11-02), taken as the start of that day in UTC. Confirmed by
-    /// Scott (Run 7 fix round 3, FR-R7-4 b; K365); the one place the value lives.
+    /// Owner (Run 7 fix round 3, FR-R7-4 b; K365); the one place the value lives.
     /// </summary>
     public static readonly DateTimeOffset DeprecatedSince = new(2026, 11, 2, 0, 0, 0, TimeSpan.Zero);
 

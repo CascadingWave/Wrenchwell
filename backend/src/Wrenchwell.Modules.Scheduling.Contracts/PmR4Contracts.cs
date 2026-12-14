@@ -88,7 +88,7 @@ public sealed record PmImportReport(Guid BatchId, string State, int Rows, int Cr
 /// <summary>
 /// The fixed allow-list of event codes a PM event trigger may listen to (PMS-05, Addendum D8, K59), each mapped to an EXISTING audit event name.
 /// One registry shared later with the rule engine. Admin-defined free events are not allowed (contradiction C6).
-/// Omitted because no audit event exists today: meter reading threshold crossed (listed for Scott). Inspection failed added in R5 (K84).
+/// Omitted because no audit event exists today: meter reading threshold crossed (listed for Owner). Inspection failed added in R5 (K84).
 /// </summary>
 public static class PmEventCodes
 {

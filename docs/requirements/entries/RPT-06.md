@@ -95,7 +95,7 @@ Commercial packaging, pricing and licence text; pack-specific reports (RPT-16, P
 
 ## Open questions
 
-- For Scott: confirm the 50 000 row default and the wording "no export quota; one per-job row cap equal for all" as the meaning of "unlimited exports".
+- For Owner: confirm the 50 000 row default and the wording "no export quota; one per-job row cap equal for all" as the meaning of "unlimited exports".
 - Spec-accuracy note: the requirement says unlimited exports and the Run 5 rule says 50 000 rows per export; this entry resolves the conflict as above (grounding_B gap 7) and does not remove the cap.
 
 ## Test notes

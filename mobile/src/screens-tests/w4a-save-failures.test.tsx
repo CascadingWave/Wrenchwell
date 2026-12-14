@@ -2,7 +2,7 @@
 // "9 entry screens await enqueue without try/catch, so a failed save or QueueFullError at 5000 is never shown" -
 // readings.tsx:57, parts.tsx:39, checklist.tsx:48, closeout.tsx:63, sign.tsx:82, status.tsx:80, time.tsx:77/132,
 // request-new.tsx:78, countsheet/[id].tsx:50; only notes.tsx shows a message).
-// Jest, not Playwright (Scott's ruling K8-87: Jest only where a browser cannot reach): a store write failure between the
+// Jest, not Playwright (Owner's ruling K8-87: Jest only where a browser cannot reach): a store write failure between the
 // entry write and the op write, and a queue holding 5000 unsent entries, cannot be produced through the live web export.
 //
 // REAL: each screen, the queue (createQueue), the MemoryStore (its atomic saveEntry + the failNextWrite seam, MR8-11-AC3).

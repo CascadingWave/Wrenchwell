@@ -6,7 +6,7 @@ priority: Must
 phase: run7
 slice: S6
 status: Resolved
-source: "Runs/Run6/Gate5_Report_Run6.md s1.0-1, s2, s3; Runs/Run6/work/dev_status.md 'Not fixed'; Runs/Run2/Overseer_Rulings_For_Scott.md (Run 6 ruling 9, 'Carry to Run 7'); K344; Runs/Run7/work/carryover_candidates.md A1 (SB-F1), A2 (F6, F7/F8, F159, F160/F118, F167, F3, two weak tests); code Wrenchwell.Modules.Platform/SandboxService.cs:90-184, :186; TenantRegistryService.cs:261, :362; Wrenchwell.Data/Generated/GeneratedModel.g.cs (row_version IsConcurrencyToken); Platform/PlatformCore.cs:73-90; tests Run6/G4CseTests.cs:1242-1380, Structural/Run6G4CseTests.cs:65-78"
+source: "Runs/Run6/Gate5_Report_Run6.md s1.0-1, s2, s3; Runs/Run6/work/dev_status.md 'Not fixed'; Runs/Run2/Overseer_Rulings_For_Owner.md (Run 6 ruling 9, 'Carry to Run 7'); K344; Runs/Run7/work/carryover_candidates.md A1 (SB-F1), A2 (F6, F7/F8, F159, F160/F118, F167, F3, two weak tests); code Wrenchwell.Modules.Platform/SandboxService.cs:90-184, :186; TenantRegistryService.cs:261, :362; Wrenchwell.Data/Generated/GeneratedModel.g.cs (row_version IsConcurrencyToken); Platform/PlatformCore.cs:73-90; tests Run6/G4CseTests.cs:1242-1380, Structural/Run6G4CseTests.cs:65-78"
 parent: "Run 6 Gate 5 carry-overs SB-F1 and Lows; Run 7 round R1 (flakiness and tenant-scope-adjacent Mediums)."
 decisions: ["Addendum D19 (revised by A8: reset is a replacement)", "K344", "Overseer Run 6 ruling 9", "RS (audit; reset gate F3)", "RS7 (operator creates sandboxes)"]
 owner-overlap: "PLT-32 (sandbox organizations), PLT-46/PLT-47 (offboarding), operator action log"
@@ -112,7 +112,7 @@ F160/F118 audit wording and a tenant lifecycle event for a retired half replacem
 
 ## Open questions
 
-- F160/F118 for Scott: should a retry write `organization.offboarding_started` again for an already-offboarded sandbox (kept as is, flagged retry=true), and should a retired half-built replacement get a tenant lifecycle event (not built)?
+- F160/F118 for Owner: should a retry write `organization.offboarding_started` again for an already-offboarded sandbox (kept as is, flagged retry=true), and should a retired half-built replacement get a tenant lifecycle event (not built)?
 - F159 retire-versus-reuse is an orchestrator default (retire; reversible); confirm.
 - Spec-accuracy notes: the candidate list gives the catch-all at ~:163-182 and the first save at ~:120; on main the catch is `:163-183`, the claim-equivalent first saves are `:128` and `:144` (the state assignment is `:118`). Finding numbers F4/F5/F6/F7/F8 are verify_c06a325 numbers; F159, F160, F118 and F167 exist only in the Gate 5 report and were mapped by description (F159 = c06a325 F2, F167 = c06a325 F5). The candidate list's A1 row quotes "Operator-only, synthetic data"; that holds.
 

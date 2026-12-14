@@ -49,7 +49,7 @@ Tag: PARTIAL. Dry run, batch id and recompute are reused; the staging table, the
 AI persona lenses, not experts; no legal or compliance sign-off.
 - Refrigerant coordinator [SME:CL, INF]: a missing or wrong old addition changes the current answer, so nothing imported should count until someone has looked at it.
 - Data engineer [SME, INF]: an engineer deletes a mistaken line in a spreadsheet before import; show the sum of pounds by appliance against the previous import so a missing line is visible. KPIs stay free of imported rows.
-- Compliance manager [SME:WF, INF, U]: one person importing and accepting their own file defeats the purpose; ask Scott whether that needs a second person (R7-Q1).
+- Compliance manager [SME:WF, INF, U]: one person importing and accepting their own file defeats the purpose; ask Owner whether that needs a second person (R7-Q1).
 
 ## Acceptance
 

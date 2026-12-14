@@ -38,7 +38,7 @@ Tag: PARTIAL (modelled in the inspection record; NET-NEW only if a whole-applian
 F5- findings (G4):
 - F5-REF-51-1: the F5 text assumes a per-portion schedule; the schedule is per appliance (REF-48), and only the record can say which parts were not inspected. Resolution: the category "not inspected: covered by ALD" is accepted at the final signature only when an ALD is coupled to the appliance on the inspection date and the content `relief_requires` PM definitions of that ALD are both current (not past `HardMaxDueLocalDate`). A lapse becomes "category refused, inspection due as usual" with the reason text from data. No PM pause.
 - F5-REF-51-2: the wording conflict is RF10: both-current is data (`relief_requires [audit, calibration]`), flagged in the notice, Q9 recorded.
-- Risk (RS): if counsel requires a whole-appliance pause, a PM suspend reason `ald_relief` on a regulated PM without a proposal would be needed; recorded as a ruling for Scott.
+- Risk (RS): if counsel requires a whole-appliance pause, a PM suspend reason `ald_relief` on a regulated PM without a proposal would be needed; recorded as a ruling for Owner.
 
 ## Design
 
@@ -91,4 +91,4 @@ AI persona lenses, not experts; no legal or compliance sign-off.
 
 ## Deferred
 
-A whole-appliance relief pause (ruling for Scott, needs counsel); automatic restoration of a paused schedule (not needed: nothing pauses); the text of the covered portion beyond the coupling note.
+A whole-appliance relief pause (ruling for Owner, needs counsel); automatic restoration of a paused schedule (not needed: nothing pauses); the text of the covered portion beyond the coupling note.

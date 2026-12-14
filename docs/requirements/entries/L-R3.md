@@ -19,7 +19,7 @@ components: []
 
 ## Requirement
 
-Defect lead: retire (modes "retire" and "detach") and transfer completion with "children follow" change child assets without checking that the caller may edit each child at the child's own site; mode "detach" checks nothing; a failure part-way leaves earlier children already saved [V leads.md section 1]. Decision D13: before anything changes, pre-check ALL children for Assets.Edit at their site plus the edit restriction; refuse the whole action with 403. Applies to retire, transfer request and transfer complete. Local helper in AssetService; the shared EnsureEditableAsync is not changed. Visible behaviour change (users who succeeded across sites now get 403): listed for Scott.
+Defect lead: retire (modes "retire" and "detach") and transfer completion with "children follow" change child assets without checking that the caller may edit each child at the child's own site; mode "detach" checks nothing; a failure part-way leaves earlier children already saved [V leads.md section 1]. Decision D13: before anything changes, pre-check ALL children for Assets.Edit at their site plus the edit restriction; refuse the whole action with 403. Applies to retire, transfer request and transfer complete. Local helper in AssetService; the shared EnsureEditableAsync is not changed. Visible behaviour change (users who succeeded across sites now get 403): listed for Owner.
 
 ## SME lens notes
 
@@ -57,7 +57,7 @@ AI persona lenses, not experts; no legal or compliance sign-off. Tags: [V] read 
 
 ## Out of scope here
 
-Not in scope / deferred: changing the shared EnsureEditableAsync, AssetTree, GrantCeiling; who may complete a transfer (UX1 question 9 stays open for Scott). Block mode and block-on-live-children are unchanged [V leads.md section 1].
+Not in scope / deferred: changing the shared EnsureEditableAsync, AssetTree, GrantCeiling; who may complete a transfer (UX1 question 9 stays open for Owner). Block mode and block-on-live-children are unchanged [V leads.md section 1].
 
 ## Open questions
 

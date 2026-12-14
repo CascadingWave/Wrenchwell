@@ -22,7 +22,7 @@ so under **Residual**.
 
 STRIDE: **S**poofing, **T**ampering, **R**epudiation, **I**nformation disclosure, **D**enial of service, **E**levation
 of privilege. Fork numbers (K186 to K240) point to `docs/requirements/run5-decision-register.md`. "RS" marks a ruling for
-Scott: the conservative option was taken. These are AI-persona leans, not an expert or compliance sign-off, and nothing
+Owner: the conservative option was taken. These are AI-persona leans, not an expert or compliance sign-off, and nothing
 here is a legal, audit or accounting opinion.
 
 ## 1. Stock quantity integrity and concurrency (INV-10, INV-11, INV-12, INV-15)

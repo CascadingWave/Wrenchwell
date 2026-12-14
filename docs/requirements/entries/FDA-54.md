@@ -31,7 +31,7 @@ Each report shows its formula and rules: (1) calibration due, overdue and out-of
 - Six sources: `pack_fda_sanitation_vs_due`, `pack_fda_corrective_actions`, `pack_fda_review_tasks`, `pack_fda_release_skips`, `pack_fda_lubricant_exceptions`, `pack_fda_part_suitability_approvals`; core reports 1 and 2 extended (a `latest_result` text column and filter, the appended facility columns).
 - Every definition carries `definition_version` and `formula_text`; no report states a verdict.
 - Report 5 computes due and late from instants at read and prints the clock label with its citation and the tag `unverified` (PD27). Report 3 shows cancelled and consolidated orders in their own columns and states the counting rule; optional setting `food.sanitation_report_counts` (no default).
-- Report 4 age bands are data `food.report_age_bands` (ruling for Scott). Imported rows are excluded (`include_imported` false).
+- Report 4 age bands are data `food.report_age_bands` (ruling for Owner). Imported rows are excluded (`include_imported` false).
 
 ## SME lens notes
 

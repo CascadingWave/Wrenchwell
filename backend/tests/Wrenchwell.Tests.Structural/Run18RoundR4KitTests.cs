@@ -326,7 +326,7 @@ public sealed class Run18RoundR4KitTests
         Assert.Contains(TfvarsProblems(good.Replace("cmms.example.com", "cmms.contoso.com", StringComparison.Ordinal)), p => p.Contains("contoso", StringComparison.Ordinal));
         Assert.Contains(TfvarsProblems(good.Replace("000000000000", "1234" + "56789012", StringComparison.Ordinal)), p => p.StartsWith("account id", StringComparison.Ordinal));
         Assert.Contains(TfvarsProblems(good.Replace("10.42.0.0/16", "172.16.0.0/16", StringComparison.Ordinal)), p => p.Contains("172.16", StringComparison.Ordinal));
-        Assert.Contains(TfvarsProblems(good.Replace("FAKE-owner", "Scott", StringComparison.Ordinal)), p => p.Contains("tags", StringComparison.Ordinal));
+        Assert.Contains(TfvarsProblems(good.Replace("FAKE-owner", "Owner", StringComparison.Ordinal)), p => p.Contains("tags", StringComparison.Ordinal));
         Assert.NotEmpty(TfvarsProblems("{ not json"));
         Assert.NotEmpty(TfvarsProblems("[]"));
     }

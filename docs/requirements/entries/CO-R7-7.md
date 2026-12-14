@@ -39,7 +39,7 @@ Five small disclosure gaps, all re-read on main aa4bbb2 (2026-11-11) and all sti
 ### S1 - cmp_legal_holds lacks the all-sites check (OPEN, Low, below the bar; verifier: Confirmed Low)
 
 - The compliance report definition `ComplianceReports.cs:79-82` is `new(LegalHolds, "Records on legal hold", Family, [...], RecordsView, "...", OrgWide: true)` with NO `AllSites: true`, while the same data as a dataset (`ReportDatasets.cs:437-441`, `LegalHolds` ... `AllSites: true, OrgWide: true`) has it, and `ReportBuilder.cs:165` enforces `ds.AllSites && !scope.AllSitesVisible`. Qualifications in the same file has it (`ComplianceReports.cs:68`). A holder of `records.view` at one site reads the org-wide hold list through the compliance route.
-- Fix: add `AllSites: true` to the `LegalHolds` definition (`ComplianceReports.cs:82`), enforcing the same refusal the builder already gives for the dataset. Ruling (RS1, conservative): legal holds are org-wide records, so the report needs the source at every site. Note the candidate's remark "no new exposure; `/records/holds` is already org-wide for `records.view`": that holds, so this aligns the report with RS1 and does not change `/records/holds`; whether `/records/holds` itself should need all sites is a ruling for Scott (Open questions).
+- Fix: add `AllSites: true` to the `LegalHolds` definition (`ComplianceReports.cs:82`), enforcing the same refusal the builder already gives for the dataset. Ruling (RS1, conservative): legal holds are org-wide records, so the report needs the source at every site. Note the candidate's remark "no new exposure; `/records/holds` is already org-wide for `records.view`": that holds, so this aligns the report with RS1 and does not change `/records/holds`; whether `/records/holds` itself should need all sites is a ruling for Owner (Open questions).
 
 ### S2 - shared dashboard report tile shows the report NAME without a site check (OPEN, Low)
 
@@ -102,8 +102,8 @@ CSE-R6-31 (`canRequestPacket` without reports.view) and CSE-R6-48 (downtime rate
 
 ## Open questions
 
-- Scott: should the on-screen inventory cost reads (parts list, stock, ledger, count sheets, transfers) also use an every-site rule? Today they are per-row at the site; CSE-R6-45 names only the exports. Default: no change.
-- Scott: should `/records/holds` itself require `records.view` at all sites, matching RS1 for the report? Default: no change, only the report aligns.
+- Owner: should the on-screen inventory cost reads (parts list, stock, ledger, count sheets, transfers) also use an every-site rule? Today they are per-row at the site; CSE-R6-45 names only the exports. Default: no change.
+- Owner: should `/records/holds` itself require `records.view` at all sites, matching RS1 for the report? Default: no change, only the report aligns.
 - Spec-accuracy notes: the candidate cites `InventoryAccess.cs:50` (confirmed) and says "inventory exports gate cost on view_costs at ANY site" (confirmed for the three CSV exports at `InventoryExports.cs:27, :67, :101`; the same helper also drives six on-screen reads). The candidate cites `RecordPacketService.cs:341 (:312-316), :159-172, :126-138`: on main the PM parts are `:309-336` (`costs` at `:312`, cycles SQL `:315-319`), visibility `:338-349`, run `:159-172`, download `:126-138`. The candidate cites `ComplianceReports.cs:79-82; ReportDatasets.cs:441` for S1: confirmed (definition `:79-82` without `AllSites`; dataset `:441` with it). S2 cited only as "dashboards / role-share": the code is `DashboardService.cs:565-592`.
 
 ## Test notes

@@ -34,7 +34,7 @@ AI persona lenses, not experts; no legal or compliance sign-off. Tags: [V] read 
 - Marcus Delacroix [SME]: planners get schedule-change notices, but a PM generated after the freeze is not a break-in [V].
 - Walter Fontaine [SME]: regulated overdue escalation is not optional [V].
 - Priya Nair [SME]: restart-safe and idempotent; addresses never in logs [V CSE-17].
-- Quiet hours: none in 1a, listed for Scott [U].
+- Quiet hours: none in 1a, listed for Owner [U].
 
 ## Acceptance
 

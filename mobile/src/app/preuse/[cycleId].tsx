@@ -1,5 +1,5 @@
 // Run 8 WIRING ROUND W5b (PLT-53-R8-AC4, K8-102 (2)): the operator's pre-use (daily vehicle) report from the device.
-// MISSING MOCKUP (K8-102 (2), for Scott's eye): no scr-mob-preuse exists, so the screen reuses existing mobile words - each
+// MISSING MOCKUP (K8-102 (2), for Owner's eye): no scr-mob-preuse exists, so the screen reuses existing mobile words - each
 // step offers "Pass" / "Fail" / "N/A" (scr-mob-checklist s2), "Done at" in the hand-entry format of scr-mob-time
 // ("YYYY-MM-DD HH:MM"), the late prompt "Late entry" + one reason field (scr-mob-time), "Submit", then "Saved on this
 // device". The check's steps are read ONLINE when it opens (GET /scheduling/inspections/preuse/{cycleId}) and kept in the

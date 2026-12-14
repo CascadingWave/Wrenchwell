@@ -2,7 +2,7 @@
 
 **Updated:** 2026-10-30 (after the competitive review and Module I). **Total defined requirements: 308** (counted by script; no duplicate IDs; Must 161, Should 110, Could 37; WOM-43 was reserved and is covered by RPT-08).
 
-**Run 2 (change run R2, 2026-11-01):** 19 further entries (C-01 to C-16 carry-overs, AST-30, INV-29, lead fixes) are listed in `README.md` section "Run 2"; decisions D1 to D13 in `run2-decision-register.md`. The phase file is not changed by this authoring step (the AST-13 and INV-31 ruling waits for Scott).
+**Run 2 (change run R2, 2026-11-01):** 19 further entries (C-01 to C-16 carry-overs, AST-30, INV-29, lead fixes) are listed in `README.md` section "Run 2"; decisions D1 to D13 in `run2-decision-register.md`. The phase file is not changed by this authoring step (the AST-13 and INV-31 ruling waits for Owner).
 **All files are in** `<WW_PRIVATE_WORK_DIR>\Business_Requirements\` (moved there from `Documents\CMMS\` on 2026-10-30). The handoff (`CW_CMMS_Handoff_v2.md`), `Wrenchwell_SME_Agent_Prompt.md` and `Personas\` sit one level up, in `<WW_PRIVATE_WORK_DIR>\`. The repo `CascadingWave/Wrenchwell` gets a requirements folder at onboarding.
 
 ## 1. Where each module's requirements are stored

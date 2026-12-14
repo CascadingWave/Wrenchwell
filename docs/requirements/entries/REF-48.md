@@ -29,7 +29,7 @@ Open question (F5 file): Anniversary or calendar year; early completion; how to 
 
 ## Grounding
 
-Tag: PARTIAL. The regulated PM engine is built; the start and the release are new generic glue. Run 14 rulings: RR18 (activate at the follow-up test date, not at generation; release is a signed person-only record that reads the calculation history and refuses before four quarters or one year; the PM keeps running while the asset is mothballed, a ruling for Scott), RR12, RR13.
+Tag: PARTIAL. The regulated PM engine is built; the start and the release are new generic glue. Run 14 rulings: RR18 (activate at the follow-up test date, not at generation; release is a signed person-only record that reads the calculation history and refuses before four quarters or one year; the PM keeps running while the asset is mothballed, a ruling for Owner), RR12, RR13.
 
 - Regulated PM with hard maximum: `PmScheduleSupport.cs:90-101` (needs `hardMaxValue`, `sourceCitation`, `intervalEffectiveDate`; never consolidated, never floating `:149-151`); activation by a different person with `scheduling.approve` (`:182-189`); the latest allowed date is last completion plus the hard maximum, so an early inspection moves the next due earlier (`Scheduling/PmProgress.cs:40-54`, `PmCalendar.LatestAllowed`); F5 default RF11 is the `reset_from_completion` rule (`Scheduling.Contracts/PmContracts.cs:74-78`).
 - Pack data creates the PM: `PackPmDefinitions.cs:21-140` items `regulated`, `hard_max_*`, `interval_*`, `early_completion_rule`, `target_flag`, `completion_sources`, `regulatory`, `citation`; flag-targeted instances by `PmShared.SyncInstancesAsync` (`PmShared.cs:101-137`); completion by a signed record (`PmRecordCompletion.cs:15-27`, Run 13 FL15).

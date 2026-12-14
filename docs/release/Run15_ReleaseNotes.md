@@ -26,7 +26,7 @@ Rows in scope: REC-01 to REC-58 (F3 file) and FDA-01 to FDA-58 (F2 file), 116 ro
 | R7 scan status, instrument use, control equipment, review tasks, corrective actions | FDA-31 to FDA-36, FDA-39 to FDA-42 | 10 |
 | R8 record quality, retention, packet, outside records, reports, floor, automation limits, pack-off | FDA-46 to FDA-57 | 12 |
 
-Built: 97 rows (52 REC, 45 FDA). Deferred by PD30: 13 rows (REC-23, 42, 55, 56; FDA-12, 20, 22, 37, 38, 43, 44, 45, 58). Deferred, round R9 not built (Scott DEFER, 2026-12-01 19:54 CST, F1714): 6 rows (REC-54, REC-58, FDA-19, FDA-23, FDA-29, FDA-30). The status of each row lives only in the requirements folder.
+Built: 97 rows (52 REC, 45 FDA). Deferred by PD30: 13 rows (REC-23, 42, 55, 56; FDA-12, 20, 22, 37, 38, 43, 44, 45, 58). Deferred, round R9 not built (Owner DEFER, 2026-12-01 19:54 CST, F1714): 6 rows (REC-54, REC-58, FDA-19, FDA-23, FDA-29, FDA-30). The status of each row lives only in the requirements folder.
 
 Migrations on disk for Run 15, in order (all additive or relaxing, each disclosed in the register): M264_SignatureContentVersionAndLabel, M265_SignatureVerificationRun, M266_CredentialResetRequest, M267_CredentialResetNonSignerApply, M268_SigningLock, M269_CredentialCheck, M270_PolicyAcknowledgment, M271_RecordSignatureAddendumSubject, M272_ChecklistStepNotifyOnSkip, M273_PartFlagCheckPackItemNotice, M274_FoodReclassifyVerb, M275_CalibrationRecordExtension, M276_CalibrationPointToleranceRuns, M277_StatusEventCalibrationSource, M278_PmScheduleCompletesCalibrationKind, M279_PackRecordLinkCalibrationStep, M280_ReviewSubjectCalibrationRecord, M281_ReviewCompleteByRecordVendorCertificate, M282_AuditPartitionDefaultRowsSkip, M283_ImportTemplateFoodOutsideRecords. The PD31 proposed ranges were replaced by dense numbers from M264 (F1600).
 
@@ -57,7 +57,7 @@ Risk is a Developer estimate of what a defect in the change could do, not a meas
 - The packet route is `POST /exports`, not the spec's packet route (SA37).
 - The no-negation rule for banned words reworded the regulated records scope statement in place (F1665).
 
-## 5. Rulings for Scott and Tier 1 candidates
+## 5. Rulings for Owner and Tier 1 candidates
 
 Conservative defaults are built for every RS ruling of the addendum (PD1 to PD5, PD8 to PD14, PD16 to PD20, PD22 to PD24, PD26 to PD29) and the Developer RS forks in the register (F1602 to F1735 marked RS). Tier 1 candidates found and fixed during the run, for the Orchestrator's tiering at Gate 4:
 

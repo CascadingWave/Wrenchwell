@@ -82,7 +82,7 @@ Not in scope / deferred, with reasons from D12 [V Addendum D12]: badge QR plus P
 
 ## Open questions
 
-- Class default due-back period (days) and the permission names: Developer proposes and records; Scott may adjust.
+- Class default due-back period (days) and the permission names: Developer proposes and records; Owner may adjust.
 - Whether the deferred out-of-calibration block should move to the PMS-22 run: lean yes [INF].
 
 ## Test notes

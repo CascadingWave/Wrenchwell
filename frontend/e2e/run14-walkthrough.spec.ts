@@ -102,7 +102,7 @@ async function call<T = unknown>(page: Page, method: 'GET' | 'POST' | 'PUT', url
 
 /** AC5: no screen the script visits says "compliant", "certified" or "approved by EPA". */
 async function labels(page: Page): Promise<void> {
-  // Run 15 K FX15-16 (Scott OK 2026-12-01 21:20 CST): on /refrigerant/plans only, the plan list items (customer record data: title and
+  // Run 15 K FX15-16 (Owner OK 2026-12-01 21:20 CST): on /refrigerant/plans only, the plan list items (customer record data: title and
   // status, data-testid="ref-plan-list") are not product wording; everything else on that page and every other page is scanned in full
   const path = new URL(page.url()).pathname;
   const data = path === PLANS_PATH ? await page.locator('[data-testid="ref-plan-list"] > li').allInnerTexts() : [];

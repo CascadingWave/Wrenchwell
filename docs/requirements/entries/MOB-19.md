@@ -78,7 +78,7 @@ unit (mobile): PIN rules, lock timer, failure counter. RNTL: lock screen. owed d
 
 ## Gate 4 evidence check (2026-11-13)
 
-REOPENED by this Gate 4 evidence check (status Resolved -> Open): the R5b Resolution rests on Jest/RNTL only, and Scott's ruling needs live or end-to-end evidence through the real screens for every AC.
+REOPENED by this Gate 4 evidence check (status Resolved -> Open): the R5b Resolution rests on Jest/RNTL only, and Owner's ruling needs live or end-to-end evidence through the real screens for every AC.
 - MOB-19-AC1 (111111 and 123456 refused with the reason, 482915 accepted, verifier only): NOT-PROVEN live - every live run sets an accepted PIN on scr-mob-pin-setup (support-w1.ts), but no live spec enters the two refused PINs; verifier-only storage is Jest only.
 - MOB-19-AC2 (auto-lock after 121 s, blank app switcher, queued sync continues): auto-lock half NOT-PROVEN live (browser-reachable: idle 121 s, then the unlock screen); app-switcher snapshot DEVICE-OWED (OS snapshot / FLAG_SECURE on a phone).
 - MOB-19-AC3 (five wrong PINs -> online sign-in, queue and store intact): NOT-PROVEN live - browser-reachable on scr-mob-unlock; Jest only.
@@ -86,7 +86,7 @@ REOPENED by this Gate 4 evidence check (status Resolved -> Open): the R5b Resolu
 
 ## Resolution (Gate 4, 2026-11-14)
 
-Status Open -> **Resolved** (register K8-129). Every acceptance criterion has the evidence below. Rule: Scott's Gate 4 rule (K8-87; gate4_evidence.md header) - every AC proved live or end to end through the real screens, Jest only where a browser cannot reach, backend integration only for a server-only AC, device-only checks marked owed, never faked. Disposition markers: "verified live"; "verified (integration, server-only AC)"; "verified (test deliverable)" for a harness/suite AC whose deliverable is the test; "resolved, device-owed: <reason>" for a half only a real phone build can show.
+Status Open -> **Resolved** (register K8-129). Every acceptance criterion has the evidence below. Rule: Owner's Gate 4 rule (K8-87; gate4_evidence.md header) - every AC proved live or end to end through the real screens, Jest only where a browser cannot reach, backend integration only for a server-only AC, device-only checks marked owed, never faked. Disposition markers: "verified live"; "verified (integration, server-only AC)"; "verified (test deliverable)" for a harness/suite AC whose deliverable is the test; "resolved, device-owed: <reason>" for a half only a real phone build can show.
 
 Paths are under Runs/Run8/work/. Live: regression/20261114-0357/10-e2e-mobile.log is the Gate 4 full regression on the phone web export (head 242e3a9; 90 passed, 3 failed, 3 skipped - the three failures and the offline-time skip were fixed or set up and rerun green, one spec at a time, in dev_scratch/k8127/, register K8-127). "[n/96]" is the test's line in that log.
 

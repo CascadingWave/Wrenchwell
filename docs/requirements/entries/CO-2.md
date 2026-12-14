@@ -18,7 +18,7 @@ components: []
 
 ## Requirement
 
-Two small, local fixes on regulated closeout records. CSE-16: the remote verification time entered by a user has no lower bound, so it can be back-dated. I-6 (ruled): removing an asset line from an order can lower the verification mode; the mode set at start stays for the life of the order. PM generation makes multi-asset orders common, which makes I-6 reachable [V grounding_C section 1b]. Both are Tier 1 behaviour changes listed for Scott. Each fix stays local to its defect, and the server exposes the exact decision to the client (lesson 1: fix rounds introduce regressions) [V grounding_C section 2].
+Two small, local fixes on regulated closeout records. CSE-16: the remote verification time entered by a user has no lower bound, so it can be back-dated. I-6 (ruled): removing an asset line from an order can lower the verification mode; the mode set at start stays for the life of the order. PM generation makes multi-asset orders common, which makes I-6 reachable [V grounding_C section 1b]. Both are Tier 1 behaviour changes listed for Owner. Each fix stays local to its defect, and the server exposes the exact decision to the client (lesson 1: fix rounds introduce regressions) [V grounding_C section 2].
 
 REUSE (confirmed paths): `backend/src/Wrenchwell.Modules.Work/CloseoutService.cs` (remote verification time, near line 466); `backend/src/Wrenchwell.Modules.Work/WorkOrderAssetLines.cs` (asset line removal, lines 117 to 141); audit writer; permission `work_orders.verify_remote` (Supervisor and Administrator only). NET-NEW: the lower bound rule (rule data, not a literal), a stored verification-mode-at-start on the order if it is not already persisted (Developer checks; no new column if it is), the server error codes.
 

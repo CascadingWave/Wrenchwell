@@ -109,7 +109,7 @@ KPI values and snapshots (RPT-07, R2 KPI sets); per-site overrides; changing the
 
 ## Open questions
 
-- Spec-accuracy note on D8: the Addendum lists "downtime rate" as a setting changed by draft and approval. The rate already lives in `app.downtime_cost_rate` (customer-entered, effective-dated, edited in Assets). This entry keeps the rate there and makes only the KPI's choice of rate source a versioned setting; if Scott wants the rate itself approved by a second person, that changes the Assets area and is a separate ruling.
+- Spec-accuracy note on D8: the Addendum lists "downtime rate" as a setting changed by draft and approval. The rate already lives in `app.downtime_cost_rate` (customer-entered, effective-dated, edited in Assets). This entry keeps the rate there and makes only the KPI's choice of rate source a versioned setting; if Owner wants the rate itself approved by a second person, that changes the Assets area and is a separate ruling.
 - Should the daily overdue notice adopt the grace setting? Lean no (a notification must not change silently); confirm.
 - The hours basis uses estimated hours; if no estimated hours are filled in practice the basis is unusable until they are (listed for a practitioner).
 

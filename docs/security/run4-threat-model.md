@@ -10,7 +10,7 @@ log is the one exception, and it can only be purged through the retention engine
 STRIDE: **S**poofing, **T**ampering, **R**epudiation, **I**nformation disclosure, **D**enial of service, **E**levation
 of privilege. Fork numbers (K1 to K153) point to `docs/requirements/run4-decision-register.md`. Decisions D1 to D27 and
 amendments A1 to A8 point to `docs/architecture/Wrenchwell_Run4_Architecture_Addendum_v1.md`. "RS" marks a ruling for
-Scott: the conservative option was taken. These are AI-persona leans, not an expert or compliance sign-off.
+Owner: the conservative option was taken. These are AI-persona leans, not an expert or compliance sign-off.
 
 ## 1. Automation rule engine (PLT-55 to PLT-61, Addendum D14)
 

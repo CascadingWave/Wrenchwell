@@ -15,7 +15,7 @@ Tags over the 53 PEN rows (counted from the six reports): REUSE 5 (PEN-01, 08, 2
 8. No egress allowed (NoEgressTests): PEN-51 cannot reach an NTP server from the product.
 9. Run 8 (native mobile) runs in parallel; PEN-22 and PEN-53 client halves depend on its device-attested signing and store.
 
-## 2. Rulings (D1 to D40; all reversible unless stated; those marked RS go to "Rulings for Scott")
+## 2. Rulings (D1 to D40; all reversible unless stated; those marked RS go to "Rulings for Owner")
 D1 Registries are tenant tables (composite PK org_id,id; UUIDv7; FORCE RLS; no DELETE grant), filled by a pack's seed content when the pack is switched on. No platform-level pack catalog is added. Tests use a fixture pack named test_pack, never shipped content.
 D2 Calculations are core code: ICalculation implementations registered by name and version; pack data supplies parameter sets (calc_parameter_set: citation, effective dates, parameters). Every run is stored append-only (calc_run: calculation and version, input list, parameter set id, result list, actor, supersedes_run_id for an addendum correction). No customer-written or AI-written calculation. A structural test proves the Automation and AI modules and the rule interpreter have no reference path to the calculation module (RS).
 D3 Decimals: PEN-08 stays as built; JSON inputs and results carry decimals as strings with a declared scale; float and double banned in the calculation module by the existing structural test pattern.

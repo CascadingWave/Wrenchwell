@@ -24,7 +24,7 @@ Screens: scr-ins-tracker-list (expiring in 30/60/90 filter), scr-ins-tracker-det
 
 REUSE: `app.escalation_rule`, `INotifier.NotifyAsync` (`backend\src\Wrenchwell.Modules.Notifications` contracts) with its dedupe key and the outbox, notification types in `Data\Seed\system-seed.json`; the per-org job loop `Hosting\OrganizationJobs.cs`; existing expiry jobs as precedent (`WarrantyAlert`, `PermitExpiry`); the claim-send-record pattern CR-7 (see CO-4). NET-NEW: the generic service API (register item, update date, cancel), the reminder event log with unique key (item, threshold, due date), catch-up and digest logic, notification types for PM and inspection notices.
 
-Decision (D13): ONE service for PM due notices, inspection expiries, clock warnings and planner notices; channels in-app and email only; one digest per recipient per day, immediate only for overdue regulated items; quiet hours none in 1a (listed for Scott); recipients are active users with view at the site (PD12), an inactive user falls back to the role; recipient addresses are never logged (CSE-17). RS (disclosure). Audit: `scheduling.inspection.reminded` and `scheduling.inspection.expired` for tracker items; other adopters use the notification delivery log.
+Decision (D13): ONE service for PM due notices, inspection expiries, clock warnings and planner notices; channels in-app and email only; one digest per recipient per day, immediate only for overdue regulated items; quiet hours none in 1a (listed for Owner); recipients are active users with view at the site (PD12), an inactive user falls back to the role; recipient addresses are never logged (CSE-17). RS (disclosure). Audit: `scheduling.inspection.reminded` and `scheduling.inspection.expired` for tracker items; other adopters use the notification delivery log.
 
 ## SME lens notes
 
@@ -79,7 +79,7 @@ Adopters (calibration, insurance, shelf life, warranty) wire in later; no push, 
 
 ## Open questions
 
-- Quiet hours (none in 1a; listed for Scott). Fallback for deactivated recipients.
+- Quiet hours (none in 1a; listed for Owner). Fallback for deactivated recipients.
 
 ## Test notes
 

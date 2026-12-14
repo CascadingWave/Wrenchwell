@@ -18,7 +18,7 @@ components: []
 
 ## Requirement
 
-docs/podium/domain-rules.md rule 3 (Scott approved editing this rule for this purpose only) names the hard-delete exceptions of configuration and scratch rows (ClientOperations, Restrictions, AssetClassService, LocationTypeService, SiteCalendarService, the closure tables) and the eight person and work join tables exempted from their own retention record type in docs/audit/table-registration.md; every other rule is unchanged and the two documents name the same list.
+docs/podium/domain-rules.md rule 3 (Owner approved editing this rule for this purpose only) names the hard-delete exceptions of configuration and scratch rows (ClientOperations, Restrictions, AssetClassService, LocationTypeService, SiteCalendarService, the closure tables) and the eight person and work join tables exempted from their own retention record type in docs/audit/table-registration.md; every other rule is unchanged and the two documents name the same list.
 
 ## Acceptance
 

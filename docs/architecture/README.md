@@ -2,7 +2,7 @@
 
 **Verified against:** main `6507b61f` (code, 2026-12-10). Every v3 file opens with its own "Verified against" line; every number in it comes from a command recorded in [run19-verification.md](run19-verification.md). Documentation only: no product code, migration, test or dependency changed in Run 19.
 
-## For Scott: read in this order (about one hour)
+## For Owner: read in this order (about one hour)
 
 | # | File | Why read it | Time |
 |---|---|---|---|

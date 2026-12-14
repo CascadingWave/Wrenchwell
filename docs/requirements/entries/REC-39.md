@@ -31,7 +31,7 @@ Tag: REUSE with one filter nuance. Source: G3 REC-39, re-verified on main 6bc297
 ## Design
 
 - Add optional `RelatedToRecordId` to `AuditQuery` (route parameter `relatedToRecordId`): expands set-based to the record id plus the ids of its signatures, addenda, entries and links, with the existing hidden-type and hidden-field visibility.
-- Do not add a retention stamp or an audit purge dry run (PD17): the acceptance is satisfied by construction (nothing purgeable) and pinned by the scan and the refusal test, both re-run, plus a planted-DROP control. Any future audit purge needs its own ruling from Scott.
+- Do not add a retention stamp or an audit purge dry run (PD17): the acceptance is satisfied by construction (nothing purgeable) and pinned by the scan and the refusal test, both re-run, plus a planted-DROP control. Any future audit purge needs its own ruling from Owner.
 
 ## SME lens notes
 

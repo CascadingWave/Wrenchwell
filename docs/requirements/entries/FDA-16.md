@@ -33,7 +33,7 @@ Tag: PARTIAL. Source: G4 FDA-16, re-verified.
 
 - No automatic status change (PD23): a person records the hold with the tenant reason "Awaiting clean-and-release"; the Food settings help names that text.
 - Flag data: the food-contact-surface flag item carries `class_config_fallback.return_with_overdue` (warn with a reason, no block flag) and `return_confirmation_template "food.clean_release"`. Seam extension: `ReturnToServiceGate.ConfirmationsAsync` takes the asset id and, when the class item names none, reads the flag fallback key, so the clean-and-release checklist is the sign-off confirmation of the downtime order.
-- Keep-running stays an opt-in tick on the sanitation PM; the default-on alternative (Marcus) is a ruling for Scott.
+- Keep-running stays an opt-in tick on the sanitation PM; the default-on alternative (Marcus) is a ruling for Owner.
 
 ## SME lens notes
 

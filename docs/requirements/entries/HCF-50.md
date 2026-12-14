@@ -58,7 +58,7 @@ Data on each life-safety class (R1): `retire_guards ["open_regulated_clock","ope
 
 ## Deviations and open points
 
-D4 (warn with reason, not block) is a ruling for Scott; O6 (R2 field names) in the round spec.
+D4 (warn with reason, not block) is a ruling for Owner; O6 (R2 field names) in the round spec.
 
 ## Deferred
 

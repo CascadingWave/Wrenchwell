@@ -18,7 +18,7 @@ components: []
 
 ## Requirement
 
-Run 3 built a 7 day reopen window that restarts at every close and counts exactly 168 hours in UTC. The ruling (Run 3 ruling 3) is: count from the FIRST close, and compare business dates, not exact UTC hours. This is a Tier 1 behaviour change and is listed for Scott. The window length stays 7 days (Scott asked to confirm it; do not change it here) [V grounding_C section 1a].
+Run 3 built a 7 day reopen window that restarts at every close and counts exactly 168 hours in UTC. The ruling (Run 3 ruling 3) is: count from the FIRST close, and compare business dates, not exact UTC hours. This is a Tier 1 behaviour change and is listed for Owner. The window length stays 7 days (Owner asked to confirm it; do not change it here) [V grounding_C section 1a].
 
 REUSE (confirmed): `ReopenRules.Check(ReopenFacts, windowDays, now)` and `ReopenFacts(..., LastClosedAt)` in `backend/src/Wrenchwell.Modules.Work.Contracts/AddendumContracts.cs`; the site date helper `WorkOrderNotices.SiteDateAsync` in `backend/src/Wrenchwell.Modules.Work/WorkOrderNotices.cs`; the audit event for reopen already in `WorkOrderEvents`. NET-NEW: a first-closed-at fact (derived from the status history, not a new column if the history suffices; Developer decides), the business-date comparison using the site zone from the PLN-09 date class, the "last allowed date" shown to the user (the verdict already returns `LastAllowedDate`). Why Run 4: clock and time handling work in R1 touches the same arithmetic; a window that restarts at each close lets an order be reopened indefinitely.
 
@@ -30,7 +30,7 @@ AI persona lenses, not experts; no legal or compliance sign-off. Tags: [V] read 
 
 - Walter Fontaine [SME]: a closed record that can be reopened forever is not closed; the window must not restart [V grounding_C 1b].
 - Marcus Delacroix [SME]: planners think in dates ("until next Tuesday"), not hours; the screen shows the last allowed date with the site zone label [INF].
-- Whether 7 days is the right length remains Scott's confirmation [V grounding_C 1a]; the entry does not change it.
+- Whether 7 days is the right length remains Owner's confirmation [V grounding_C 1a]; the entry does not change it.
 - Orders closed before Run 4 with only their last close time known: first close is read from status history; where history is absent the existing last close is used and the case is listed [INF].
 - Roles/audit: RS. Reopen audit already records actor and reason; no new permission.
 
@@ -68,11 +68,11 @@ AI persona lenses, not experts; no legal or compliance sign-off. Tags: [V] read 
 
 ## Out of scope here
 
-Changing the window length (stays 7 days pending Scott), the reopen UI redesign, the display of comments after close.
+Changing the window length (stays 7 days pending Owner), the reopen UI redesign, the display of comments after close.
 
 ## Open questions
 
-- Backfill for orders closed before this fix (history-based first close; listed for Scott).
+- Backfill for orders closed before this fix (history-based first close; listed for Owner).
 
 ## Test notes
 

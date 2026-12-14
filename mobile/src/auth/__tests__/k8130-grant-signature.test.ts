@@ -1,5 +1,5 @@
 // Run 8 K8-130 (QA Engineer, RED first) - MOB-21-AC3 "the stored grant edited -> the signature check fails and the app
-// treats it as expired". Ruling (Scott, K8-130): the server signs the offline grant with a PUBLIC-KEY signature and the
+// treats it as expired". Ruling (Owner, K8-130): the server signs the offline grant with a PUBLIC-KEY signature and the
 // device verifies it. These tests sign grants with a real P-256 key made here (Node webcrypto) exactly the way the
 // server will, then drive the REAL device read the lock uses (session.offlineGrantPayloadAsync() -> unlock.grantState).
 //

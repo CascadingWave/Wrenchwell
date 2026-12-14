@@ -16,7 +16,7 @@ namespace Wrenchwell.Modules.Config;
 /// Run 14 R1 (REF-02, RR4, F6, RS-9; spec R1 3.2, 4.2): moving an organization or a site to a newer content version of a pack that is on.
 /// The preview lists what changes by manifest key, the notices to confirm, what this build applies and what it does not yet apply, and the
 /// open regulated clocks (they keep their start-date template version and due date: adopt never moves a running clock) with a preview hash.
-/// The adopt is one person's act (configuration.edit as the switch; RS-9, Rulings for Scott), refused 409 preview_stale when the hash
+/// The adopt is one person's act (configuration.edit as the switch; RS-9, Rulings for Owner), refused 409 preview_stale when the hash
 /// recomputed under the pack lock differs, 409 already_on_version, 409 pack_not_active, 422 version_not_newer; it closes the open switch row
 /// and opens one pinned to the newer version (the switch history keeps both), audited config.pack_content.adopted, and runs the observers'
 /// additive OnContentAdoptedAsync hooks in the same unit of work. Pack-neutral: no pack branch.

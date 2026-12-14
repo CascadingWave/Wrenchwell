@@ -18,7 +18,7 @@ components: []
 
 ## Requirement
 
-Full source text: "Printable and exportable schedules (PDF, CSV)". There is no PDF engine in this build: the deliverable is a print-ready view plus CSV, and a true PDF waits for an approved library (open for Scott, RS).
+Full source text: "Printable and exportable schedules (PDF, CSV)". There is no PDF engine in this build: the deliverable is a print-ready view plus CSV, and a true PDF waits for an approved library (open for Owner, RS).
 
 Screen: scr-pln-print. Permission area: scheduling.view to see, scheduling.export for CSV (Auditor and Supervisor, addendum A1, RS).
 
@@ -71,7 +71,7 @@ True PDF generation; cost columns for users without the cost permission.
 
 ## Open questions
 
-- PDF library approval: Scott.
+- PDF library approval: Owner.
 
 ## Test notes
 

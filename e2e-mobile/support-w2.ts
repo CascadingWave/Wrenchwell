@@ -1,6 +1,6 @@
 // Run 8 WIRING ROUND W2 (QA Engineer, tests first, RED): navigation helpers for the w2-*.spec.ts files.
 //
-// Scott's ruling (K8-87): wiring is proved ONLY by a live check or an end-to-end test through the REAL screens. W2 is the
+// Owner's ruling (K8-87): wiring is proved ONLY by a live check or an end-to-end test through the REAL screens. W2 is the
 // navigation step (K8-85 item 1 / audit NAV-1): every hop in a W2 spec is a TAP on the real UI. These helpers therefore
 // never call page.goto or softNavigateAsync after sign-in; they only locate what the mockups show and tap it.
 //

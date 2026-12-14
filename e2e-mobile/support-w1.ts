@@ -1,6 +1,6 @@
 // Run 8 WIRING ROUND W1 (QA Engineer, tests first, RED): the live harness for the w1-*.spec.ts files.
 //
-// Scott's ruling (K8-87): wiring is proved ONLY by a live check or an end-to-end test through the REAL screens. These
+// Owner's ruling (K8-87): wiring is proved ONLY by a live check or an end-to-end test through the REAL screens. These
 // helpers therefore drive the REAL mobile screens (sign-in, MFA, PIN set-up, notes, closeout, settings) on the web export
 // (8082, /api proxied to the Run 8 API 5422) and use the REAL web app (4430) only for what the phone cannot do: the
 // one-time authenticator enrolment (frontend/e2e convention: support.ts totp + stateFile, support-r6b invited()) and the

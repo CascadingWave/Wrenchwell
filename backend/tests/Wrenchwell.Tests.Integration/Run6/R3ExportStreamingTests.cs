@@ -251,7 +251,7 @@ public sealed class R3ExportStreamingTests(TestDatabase fx)
         await StreamedCsvAsync(b.Admin, $"{A}/work-orders/export.csv?siteId={b.SiteA}");
     }
 
-    [Fact] // contract section 0 (F-48 listed for Scott): the planning CSV keeps truncate-with-header (csv_max_rows 1, two rows: one row and X-Export-Notice) but now streams
+    [Fact] // contract section 0 (F-48 listed for Owner): the planning CSV keeps truncate-with-header (csv_max_rows 1, two rows: one row and X-Export-Notice) but now streams
     public async Task CO_R6_6_GivenPlanningCsvOverCsvMaxRows_WhenExported_ThenTruncatedWithNoticeAndStreamed()
     {
         var c = await R6a.CtxAsync(fx, "r3x-planning");

@@ -63,14 +63,14 @@ REOPENED (Developer, 2026-11-13, end-to-end wiring audit K8-85, Runs/Run8/work/a
 
 ## Gate 4 evidence check (2026-11-13)
 
-Rule (Scott, Gate 4): Resolved only when every AC is proven live or end to end through the real screens (Jest only where a browser cannot reach); device checks owed, not faked. Status stays **Open**.
+Rule (Owner, Gate 4): Resolved only when every AC is proven live or end to end through the real screens (Jest only where a browser cannot reach); device checks owed, not faked. Status stays **Open**.
 - Proven: AC1 PROVEN-JEST (process AC - `npm test` inside /mobile green, 126 suites / 764 passed + 8 skipped, dev_scratch/w5cdev/jest_full.log; exact versions in mobile/package.json).
 - NOT-PROVEN AC2: no live spec asserts the "Test target, not for field use" banner, 16 px body text or the 48x48 primary button (every live spec renders sign-in, none checks these); my-day.spec.ts has no run log.
 - NOT-PROVEN AC3: ports.spec.ts (only-host check) has no kept run log (K8-87 cites it, no log); no live spec asserts the "Offline" text with the network off.
 
 ## Resolution (Gate 4, 2026-11-14)
 
-Status Open -> **Resolved** (register K8-129). Every acceptance criterion has the evidence below. Rule: Scott's Gate 4 rule (K8-87; gate4_evidence.md header) - every AC proved live or end to end through the real screens, Jest only where a browser cannot reach, backend integration only for a server-only AC, device-only checks marked owed, never faked. Disposition markers: "verified live"; "verified (integration, server-only AC)"; "verified (test deliverable)" for a harness/suite AC whose deliverable is the test; "resolved, device-owed: <reason>" for a half only a real phone build can show.
+Status Open -> **Resolved** (register K8-129). Every acceptance criterion has the evidence below. Rule: Owner's Gate 4 rule (K8-87; gate4_evidence.md header) - every AC proved live or end to end through the real screens, Jest only where a browser cannot reach, backend integration only for a server-only AC, device-only checks marked owed, never faked. Disposition markers: "verified live"; "verified (integration, server-only AC)"; "verified (test deliverable)" for a harness/suite AC whose deliverable is the test; "resolved, device-owed: <reason>" for a half only a real phone build can show.
 
 Paths are under Runs/Run8/work/. Live: regression/20261114-0357/10-e2e-mobile.log is the Gate 4 full regression on the phone web export (head 242e3a9; 90 passed, 3 failed, 3 skipped - the three failures and the offline-time skip were fixed or set up and rerun green, one spec at a time, in dev_scratch/k8127/, register K8-127). "[n/96]" is the test's line in that log. Jest: dev_scratch/k8127/jest_full.log (156 suites, 846 passed + 8 skipped).
 

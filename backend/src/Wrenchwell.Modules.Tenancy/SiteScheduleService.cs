@@ -61,7 +61,7 @@ public sealed class SiteScheduleService(AppDbContext db, IAuditWriter audit, IAc
         else if (reason.Length > ReasonMax) errors["reason"] = [$"Keep the reason to {ReasonMax} characters."];
         if (request.EffectiveDate is { } day && day != SiteDateMath.Today(clock, site.TimeZone))
         {
-            // fork K30: the change takes effect today; a scheduled future switch is not built in this run (listed for Scott)
+            // fork K30: the change takes effect today; a scheduled future switch is not built in this run (listed for Owner)
             errors["effectiveDate"] = [day < SiteDateMath.Today(clock, site.TimeZone)
                 ? "The effective date cannot be in the past."
                 : "The change takes effect today. A later switch date is not available yet: change the zone on that day."];

@@ -77,7 +77,7 @@ The requester half of CSE-R5-27 (done in Run 6); a split rule across POs or vend
 ## Open questions
 
 - Spec-accuracy notes: the candidate list cites `RequisitionApprovals.cs:226` (confirmed: the `continue` for non-"any" rows is at `:226`) and `ReceivingService.cs:260` (confirmed: `HeldLevelAsync` at `:260-263`; Run 5's `:217-226` is the older location of the same check, now `:235-251`). The candidate says "evaluate sum under the order lock": on main the lock is taken at `:199`, after the level check at `:184`/`:250`, so moving the check is part of the fix. "PO line category" is not a column of `purchase_order_line`: the category comes through `requisition_line_id` to `requisition_line.category_id`.
-- Scott: summing by PO line only (not PO or vendor) is the conservative minimum and an orchestrator default (RS11); confirm.
+- Owner: summing by PO line only (not PO or vendor) is the conservative minimum and an orchestrator default (RS11); confirm.
 
 ## Test notes
 

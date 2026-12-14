@@ -61,7 +61,7 @@ public sealed class RefrigerantR5Ref57Tests(TestDatabase fx)
             delegatorId = (Guid?)null, delegateId = dev.Id, startsOn = Date(6, 1), endsOn = Date(6, 30), areas = new[] { area }, allSites = false, siteIds = new[] { p.L.W.Plant1 },
             reason = "Annual leave in June",
         });
-        // F1431 (Developer decision, disclosed test alignment; F1418, Rulings for Scott): authorized_company_official grants no pack_records.approve,
+        // F1431 (Developer decision, disclosed test alignment; F1418, Rulings for Owner): authorized_company_official grants no pack_records.approve,
         // so Rita has no approval to delegate: the delegation is refused and nothing is granted; Dev, named on the request, still cannot sign
         Assert.True((int)del.StatusCode >= 400 && (int)del.StatusCode < 500, $"F1431: Rita's delegation is refused: {(int)del.StatusCode} {await BodyAsync(del)}");
         var dels = await R9Calc.OkAsync(await p.Official.Client.GetAsync($"{R14.V1}/delegations"), "Rita's delegations");

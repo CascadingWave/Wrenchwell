@@ -42,7 +42,7 @@ F4- findings:
 - F4-FLT-57-1: eight "separate permissions" map to existing verbs unless a new area is added: DVIR submit and driver review use `checklists.execute` through Fleet routes (FL8, built in R2); certify = `pack_records.approve`; periodic sign = `pack_records.sign`; out-of-service record and clear, identification and ownership edit, dispose all share `assets.edit` today; qualifications use the classic verbs; packet uses the export verb.
 - F4-FLT-57-2: FG8 "operator scope to be confirmed": the code answer today is five grants and no DVIR submit. FL8 keeps the baseline and gives submit through `checklists.execute` routes, so badge sign-in keeps working.
 - F4-FLT-57-3: FLT-24 (badge login) and this row conflict through `BadgeService.cs:342` unless the DVIR right stays on the baseline role itself; FL8 resolves it that way.
-- F4-FLT-57-4: a supervisor PIN reset is not granted (FL8, ruling for Scott); PIN reset stays `users.administer`.
+- F4-FLT-57-4: a supervisor PIN reset is not granted (FL8, ruling for Owner); PIN reset stays `users.administer`.
 
 ## Design
 
@@ -93,4 +93,4 @@ AI persona lenses, not experts; no legal or compliance sign-off.
 
 ## Deferred
 
-DVIR submit, view hold, view last and acknowledge by the driver, with PIN re-authentication, are FLT-24 and FLT-31 (R2) through `checklists.execute` Fleet routes; certification verbs and separation are FLT-28 and FLT-29 (R2); periodic sign FLT-35 (R3); out-of-service record and clear, qualification management and packet production FLT-44, FLT-48 and FLT-50 (R4). A supervisor PIN reset is not granted (FL8, recorded as a ruling for Scott). Practitioner confirmation of the driver scope (FG8) is an owed human check.
+DVIR submit, view hold, view last and acknowledge by the driver, with PIN re-authentication, are FLT-24 and FLT-31 (R2) through `checklists.execute` Fleet routes; certification verbs and separation are FLT-28 and FLT-29 (R2); periodic sign FLT-35 (R3); out-of-service record and clear, qualification management and packet production FLT-44, FLT-48 and FLT-50 (R4). A supervisor PIN reset is not granted (FL8, recorded as a ruling for Owner). Practitioner confirmation of the driver scope (FG8) is an owed human check.

@@ -34,7 +34,7 @@ AI persona lenses, not experts; no legal or compliance sign-off. Tags: [V] read 
 - Marcus Delacroix [SME]: overdue stays visible; consolidation is optional and per PM [V DB3].
 - Walter Fontaine [SME]: regulated overdue escalates and cannot be cancelled by consolidation or by rules (PLT-58) [V].
 - Colette Landry [SME]: a due date is a local date; completion at 00:30 on 1 Apr in Pacific/Auckland is late even if UTC says 31 Mar [V grounding_B1].
-- Counting of cancelled, skipped, suspended, consolidated and the default grace values are [U] until a practitioner confirms; listed for Scott.
+- Counting of cancelled, skipped, suspended, consolidated and the default grace values are [U] until a practitioner confirms; listed for Owner.
 
 ## Acceptance
 

@@ -107,7 +107,7 @@ Reviewed: legal holds, purge policies, queued export retention, the tenant expor
 
 | Id | Sev | Conf | Amplified | Where | Finding | Status | Test |
 |---|---|---|---|---|---|---|---|
-| S17-5 | Medium | Confirmed | yes (retention, legal hold) | RetentionService.cs:1013-1019; M001:111-113 | A hold on an asset or a user protects only that row, not the records of that asset or user. | Carried (F1940, RS ruling for Scott). PLT-23-AC7 names the row. A correct fix needs a per-record-type mapping in the service and the database guard. Purges already need an approved two-person policy, and the default after expiry is keep. | none |
+| S17-5 | Medium | Confirmed | yes (retention, legal hold) | RetentionService.cs:1013-1019; M001:111-113 | A hold on an asset or a user protects only that row, not the records of that asset or user. | Carried (F1940, RS ruling for Owner). PLT-23-AC7 names the row. A correct fix needs a per-record-type mapping in the service and the database guard. Purges already need an approved two-person policy, and the default after expiry is keep. | none |
 | S17-13 | Low | Confirmed | yes (retention) | Reporting ReportExportRequestService.cs:500 | Export bytes were cleared one day early (<= and the UTC date). | Fixed, 10fba22a. Uses the organization's business date and strictly before. F1938 aged four Run 7 test stamps by one more day. | Run17RoundR4DataExportSweepTests (2 cases) |
 | S17-14 | Low | Confirmed | no | ExportService.cs:43-55 | The tenant export included token hashes and the webhook secret ciphertext. | Fixed, 10fba22a. *_token_hash and *_protected columns are left out. Follow-on F1937: the import makes such rows consistent (a webhook subscription arrives revoked). | Run17RoundR4DataExportSecretTests (3 cases); import side Run17RoundR4ImportTests (structural, source-level): **live-auth-owed** |
 
@@ -204,7 +204,7 @@ All are Tier 2 unless the Orchestrator rules otherwise at Gate 4.
 
 | Item | Reason |
 |---|---|
-| S17-5 legal hold covers only the held row (RS, ruling for Scott) | PLT-23-AC7 names the row. A correct fix needs a per-record-type mapping in the service and the database guard. Purges already need an approved two-person policy; the default after expiry is keep. |
+| S17-5 legal hold covers only the held row (RS, ruling for Owner) | PLT-23-AC7 names the row. A correct fix needs a per-record-type mapping in the service and the database guard. Purges already need an approved two-person policy; the default after expiry is keep. |
 | S17-6 audit occurred_at from the host clock (RS) | The integration suites pin fake 2027 clocks into audit times. A DB clock plus a floor trigger needs a test-clock redesign first. The hash chain still proves the order. |
 | S17-9 locked account distinguishable from unknown email | The user-facing lockout message is kept. |
 | S17-15 tenant import checks the chain after commit | Operator-only. |
@@ -215,7 +215,7 @@ All are Tier 2 unless the Orchestrator rules otherwise at Gate 4.
 | Job logs keep the exception type only (orchestrator R3-R5 gate item 10) | Low. This is the S17-19 intent: no personal data in logs. The job is named by its logger category. |
 | S17-8 wrong current password counts toward lockout (orchestrator item 7) | By design, RS identity: a session holder can lock the owner out; conservative, because the lockout protects the credential. |
 
-Note: run17-rounds.md R4 says Confirmed High and Medium product defects are fixed in this run. S17-5 (Medium, Confirmed) and S17-6 (Medium/Low, Confirmed) are carried instead, with the reasons above. Both are domain-amplified by the reviewer. Orchestrator ruling: Tier 2, carried to Scott as RS rulings (legal hold coverage per record; audit occurred_at from the database clock with a floor trigger). Not fixed in 1.0 because both need a test-clock redesign or a per-record-type mapping with the database guard; recommended for 1.0.1.
+Note: run17-rounds.md R4 says Confirmed High and Medium product defects are fixed in this run. S17-5 (Medium, Confirmed) and S17-6 (Medium/Low, Confirmed) are carried instead, with the reasons above. Both are domain-amplified by the reviewer. Orchestrator ruling: Tier 2, carried to Owner as RS rulings (legal hold coverage per record; audit occurred_at from the database clock with a floor trigger). Not fixed in 1.0 because both need a test-clock redesign or a per-record-type mapping with the database guard; recommended for 1.0.1.
 
 ## 4a. Gate 4 Compliance/Security Engineer pass (F1945)
 

@@ -35,7 +35,7 @@ Tag: PARTIAL.
 - With the `regulated_records` pack switched on for the organization: `UserService.AssignAsync`, `TeamService.AssignRoleAsync` and a role edit that adds `pack_records.sign` refuse 422 `identity_attestation_required` when the person (every current holder, for a role edit) has no unrevoked attestation; audited `identity.roleassignment.refused` in a required own unit; pack off = no new refusal (PD1).
 - Signing: at Part 11, with the pack on at the record's site, `SignLockedAsync` also refuses `signature_identity_unverified` for a signer with no unrevoked attestation whether or not the slot sets the flag; this catches people granted before the pack was switched on. The pack settings screen lists "signers without an attestation".
 - `UserDetail` gains `identityAttestation { methodCode, methodLabel, verifiedOn, verifiedByName, status }` (the latest row); the user export carries the same four values (a user export route is not verified, O6 of the spec; the tenant export already includes the table).
-- A person cannot attest themselves, so an organization with ONE administrator needs a second user with `users.administer` before anyone can give a Part 11 signature (ruling for Scott). Content: every `regulated_records` Part 11 slot sets `require_identity_attestation: true`.
+- A person cannot attest themselves, so an organization with ONE administrator needs a second user with `users.administer` before anyone can give a Part 11 signature (ruling for Owner). Content: every `regulated_records` Part 11 slot sets `require_identity_attestation: true`.
 
 ## SME lens notes
 

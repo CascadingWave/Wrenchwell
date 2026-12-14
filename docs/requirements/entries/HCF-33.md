@@ -26,7 +26,7 @@ A CSV import creates door assets. The two flags are protected attributes, so an 
 Tag: PARTIAL. Basis main 09ddf9dd, paths relative to `backend/src/<Project>`.
 
 - The asset import template ignores `safety_critical` and any pack flag column with a header warning (`Assets/AssetImportTemplates.cs:36-42`, `:80`); a protected value from import is refused 403 `protected_attribute_person_only` with one audit row (`Assets/ClassPackRules.cs:119-133`, called `AssetService.cs:153-156`).
-- Single flag set: `Assets/AssetService.cs:438`. Nearest approval pattern (M255 second-person staging) is not used (alternative for Scott).
+- Single flag set: `Assets/AssetService.cs:438`. Nearest approval pattern (M255 second-person staging) is not used (alternative for Owner).
 
 ## Design
 

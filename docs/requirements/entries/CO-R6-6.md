@@ -131,7 +131,7 @@ Moving the calibration list ordering into SQL (CO-R6-5, D4 edge cases), XLSX or 
 ## Open questions
 
 - Option (a) hold the request transaction versus (b) commit-then-read for the audit row (Developer picks; log a fork if both are unsafe).
-- Whether the planning print CSV (truncate with a notice) should move to refuse-above-cap like the others (lean: yes, one behaviour; Scott to confirm because it changes a Run 4 behaviour).
+- Whether the planning print CSV (truncate with a notice) should move to refuse-above-cap like the others (lean: yes, one behaviour; Owner to confirm because it changes a Run 4 behaviour).
 
 ## Test notes
 

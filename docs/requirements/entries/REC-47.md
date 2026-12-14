@@ -32,7 +32,7 @@ Tag: PARTIAL. Re-read on main 6bc2978c.
 
 ## Design
 
-- Pack data: type "Electronic records and signature training" (no validity number, no frequency shipped: SME, ruling for Scott); one requirement item per Part 11 style record type, `check_at ["signing"]`, `mode warn`, citation 21 CFR 11.10(i). The customer may edit the row to block at signing (F505 allows block at signing alone).
+- Pack data: type "Electronic records and signature training" (no validity number, no frequency shipped: SME, ruling for Owner); one requirement item per Part 11 style record type, `check_at ["signing"]`, `mode warn`, citation 21 CFR 11.10(i). The customer may edit the row to block at signing (F505 allows block at signing alone).
 - Code: after `AssignAsync` saves the assignment, `SigningGrantTrainingCheck` runs when the pack is on at an assigned site and the role holds a verb `sign` now. If the person holds no valid training (`QualificationStatus.Holds`), the answer is `{ id, warnings:[{code ers_training_missing|expired|suspended|revoked, typeName, expiresOn?}] }` and `identity.qualification.warning_at_grant` is audited. The assignment is never blocked.
 - The training's content version is stored in the qualification `basis` object key `content_version`; no new column, no migration.
 - Not covered and listed: team role grants, invitation acceptance (not verified to call `AssignAsync`); the signers report covers every path.

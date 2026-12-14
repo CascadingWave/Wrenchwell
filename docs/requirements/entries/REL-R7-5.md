@@ -57,7 +57,7 @@ AI persona lenses, not experts. Tags: [V] [SME] [INF] [U].
 ### REL-R7-5-AC5: Docs wiring
 - **Given** `docs/runbooks/release.md` and the repository README
 - **When** they are read
-- **Then** both link to the release notes and the notes name the Run 7 walkthrough as an owed check until Scott has seen it
+- **Then** both link to the release notes and the notes name the Run 7 walkthrough as an owed check until Owner has seen it
 
 ## Permissions
 

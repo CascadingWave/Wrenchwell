@@ -7,7 +7,7 @@ phase: run6
 slice: S5
 status: Closed
 resolved: 2026-11-10
-resolution: "Run 6 R1 (1bb6b03, 113cd34), R2 and R3: targets, history, trend with the target line, RAG from rule data, K296/K297 window rules green. PARTIAL (written reason): AC8 \"clear a target\" is not built because the effective-dated model replaces it (a new target ends the previous one; an empty window never applies); asset-class targets answer 422 scope_not_supported (F-20). Both listed for Scott. Disposition: resolved with the partial items above."
+resolution: "Run 6 R1 (1bb6b03, 113cd34), R2 and R3: targets, history, trend with the target line, RAG from rule data, K296/K297 window rules green. PARTIAL (written reason): AC8 \"clear a target\" is not built because the effective-dated model replaces it (a new target ends the previous one; an empty window never applies); asset-class targets answer 422 scope_not_supported (F-20). Both listed for Owner. Disposition: resolved with the partial items above."
 progress: "Run 6 R1 built (commits 1bb6b03 and the R1b commit): R1 scope green; the acceptance items that depend on later rounds (dashboards, R2 calculators, exports) stay open and are listed in dev_status.md R1 section."
 source: "Business_Requirements/cmms-business-requirements-G-reporting-and-kpis.md RPT-14 (G:29), cmms-phase-assignment.md:250; Runs/Run6/work/grounding_B.md RPT-14, section 2 (DG2, Raymond edge cases); Addendum Run 6 D5, D8, D9, D21, D22, D23"
 parent: "RPT-14 (Module G, DG2). Round R1. Consumed by RPT-04 (threshold alerts), RPT-19/20/21 (dashboards, summaries)."
@@ -117,7 +117,7 @@ Threshold alerts and recipients (RPT-04, R3); budgets (RPT-27); asset class targ
 ## Open questions
 
 - Spec-accuracy note: asset class dimension omitted (above). Also `kpi_target.direction` duplicates the definition's direction on purpose so a later definition change never flips an old target's meaning.
-- Whether a Supervisor may edit targets for their own sites (grant has `reports.edit` only for Administrator and none of the baseline roles in D2: only the Administrator edits today; confirm with Scott).
+- Whether a Supervisor may edit targets for their own sites (grant has `reports.edit` only for Administrator and none of the baseline roles in D2: only the Administrator edits today; confirm with Owner).
 
 ## Test notes
 

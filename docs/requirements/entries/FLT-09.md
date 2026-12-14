@@ -92,4 +92,4 @@ AI persona lenses, not experts; no legal or compliance sign-off.
 
 ## Deferred
 
-The three release gates are process: owed human checks recorded in the rulings register (FL26, FL30), owned by Scott and counsel; they do not block the build. The hold stamp is built here; R2 (FLT-28 to FLT-30) uses it for DVIR holds.
+The three release gates are process: owed human checks recorded in the rulings register (FL26, FL30), owned by Owner and counsel; they do not block the build. The hold stamp is built here; R2 (FLT-28 to FLT-30) uses it for DVIR holds.

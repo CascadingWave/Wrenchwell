@@ -13,7 +13,7 @@
 - Downtime today is derived from `asset_status_event` (never typed); WOM-19 wants per-work-order downtime: decision D14.
 - "Intake" in the Notifications spec is meter-reading intake, not request intake. The demo self-test bans the words "work orders", "offline", "PDF", "push" in card copy; the form-keys spec has a hard count (109) to re-base; `MenuGroup.id` is a closed union.
 
-## 2. Decisions (autonomous under the standing ruling; reversible unless stated; conservative where tenant isolation, roles, audit, retention or export is touched, those are marked RS = Ruling for Scott)
+## 2. Decisions (autonomous under the standing ruling; reversible unless stated; conservative where tenant isolation, roles, audit, retention or export is touched, those are marked RS = Ruling for Owner)
 | # | Topic | Decision and reason | Size |
 |---|---|---|---|
 | D1 | Work order | Workflow-convention entity (state table per UI Standard section 11, audit `workorders.workorder.<transition>`, three segments). Statuses per WOM-04/A9 matrix with the UI words Cancelled and Declined (Rejected is legacy wording). Header carries nullable `pm_schedule_id` and `generated` flag (WOM-45 seam, behaviour later), `request_id` link (both ways), `imported` flag (WOM-44). One `work_order_asset` line table from R1 (WOM-02 "one or more assets"; WOM-12 per-asset outcomes in R4 without migrating). | L |

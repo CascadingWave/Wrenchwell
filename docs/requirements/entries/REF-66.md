@@ -89,7 +89,7 @@ AI persona lenses, not experts; no legal or compliance sign-off.
 
 ## Deferred
 
-A PDF format (RR21: no PDF engine; ruling for Scott); the one-minute time limit confirmed with a practitioner (owed human check, K15); the `data_package` kind for EPA data packages (REF-56, R5); an organization-level packet over many appliances (REF-67 reports).
+A PDF format (RR21: no PDF engine; ruling for Owner); the one-minute time limit confirmed with a practitioner (owed human check, K15); the `data_package` kind for EPA data packages (REF-56, R5); an organization-level packet over many appliances (REF-67 reports).
 
 ## Resolution note (2026-11-26, Run 14 R6 close)
 

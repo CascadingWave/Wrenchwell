@@ -1,7 +1,7 @@
 // Run 8 WIRING ROUND W4a (QA Engineer, tests first, RED): conflicts walked LIVE on the REAL screens (K8-85 audit item 7:
 // "the device never POSTs /mobile/sync/conflicts; the Keep mine reason has no server field; Keep theirs is local only; the
 // decision and reason never come back; the planner's conflict list is always empty").
-// Scott's ruling (K8-87): wiring is proved only by a live check or an e2e through the REAL screens - every phone hop after
+// Owner's ruling (K8-87): wiring is proved only by a live check or an e2e through the REAL screens - every phone hop after
 // sign-in is a TAP (support-w2), never page.goto/softNavigate.
 //
 // The conflict is a real one: the technician changes the work order's STATUS offline ("Start work" on scr-mob-wo-status,

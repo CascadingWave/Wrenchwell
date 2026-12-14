@@ -76,8 +76,8 @@ AI persona lenses, not experts; no legal or compliance sign-off.
 
 ## Open questions
 
-- Scott: `activeFrom` of an already-active regulated PM is also unprotected (it is in `Flat`, not in `ProtectedNames`). It was not named in A11 and is not changed here. Default: leave; confirm.
-- Scott: is friction on regulated target changes acceptable for the demo organization's seeded regulated PMs (their targets can no longer be edited directly once active)?
+- Owner: `activeFrom` of an already-active regulated PM is also unprotected (it is in `Flat`, not in `ProtectedNames`). It was not named in A11 and is not changed here. Default: leave; confirm.
+- Owner: is friction on regulated target changes acceptable for the demo organization's seeded regulated PMs (their targets can no longer be edited directly once active)?
 - Spec-accuracy notes: the candidate list cites `PmScheduleService.cs:155` ("CSE A11 stays listed"): the comment is at `:154-155` on main; the protected list is `PmScheduleSupport.cs:32-38`, not in the service file. The candidate names the attributes "activeTo, targets, season"; the `Flat` key for season is `seasonMonths`. The candidate says the PM import path was changed in Run 4 (CR-9 item) and not verified here; `PmScheduleImport.cs:453` uses `ProtectedNames`, so it is covered by the same fix.
 
 ## Test notes

@@ -33,7 +33,7 @@ Tag: PARTIAL. Source: G2 REC-32, re-verified on main 6bc2978c.
 
 - Table `app.credential_reset_request` (M280, this round owns it; REC-20 in R2 consumes it). Kinds: `password_recall`, `second_factor_reset`, `factor_deauthorize`, `recovery_codes_void`, `signing_unlock`.
 - Signer targets need a second administrator where one exists; the database CHECK enforces two people unless `single_administrator` is true (sole administrator proceeds, flagged, listed in REC-35). A person cannot target themself (a sole administrator who lost a factor uses break-glass unlock).
-- No temporary secret exists (PD12: no administrator knows or sets a secret): recall replaces the verifier with an unknown value, sets `must_change`, ends all sessions and emails a reset link; the person sets the permanent secret themself. This departs from the literal F6 text and goes to Scott.
+- No temporary secret exists (PD12: no administrator knows or sets a secret): recall replaces the verifier with an unknown value, sets `must_change`, ends all sessions and emails a reset link; the person sets the permanent secret themself. This departs from the literal F6 text and goes to Owner.
 - With the pack on, the old direct mfa-reset route answers 409 `credential_request_required`. Own-factor removal ends the person's other sessions.
 - Non-person actors (rule, import, sync, API key, service account, AI) are refused with an audit row; no approval queue other than this two-person request.
 

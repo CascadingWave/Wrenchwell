@@ -6,7 +6,7 @@ priority: Must
 phase: run7
 slice: S6
 status: Resolved
-source: "Runs/Run3 Gate 5 report s1.1 E5 (F114); Run 4 Gate 5 report s2.3 ('carry'); Runs/Run2/Overseer_Rulings_For_Scott.md Run 3 ruling 11 ('require a second administrator approval in a later run'); Runs/Run7/work/carryover_candidates.md A1 (F114); code Work/CloseoutSettingsService.cs:45-97, :94-96; Rules/RulesService.cs:58-117; Config/ConfigChangeLog.cs:120-125; Retention/RetentionService.cs:195-205; Api/Endpoints/WorkOrderEndpoints.cs:75-79; Work.Contracts/CloseoutContracts.cs:275, :368-369; frontend features/work-orders/wo-closeout-settings.ts"
+source: "Runs/Run3 Gate 5 report s1.1 E5 (F114); Run 4 Gate 5 report s2.3 ('carry'); Runs/Run2/Overseer_Rulings_For_Owner.md Run 3 ruling 11 ('require a second administrator approval in a later run'); Runs/Run7/work/carryover_candidates.md A1 (F114); code Work/CloseoutSettingsService.cs:45-97, :94-96; Rules/RulesService.cs:58-117; Config/ConfigChangeLog.cs:120-125; Retention/RetentionService.cs:195-205; Api/Endpoints/WorkOrderEndpoints.cs:75-79; Work.Contracts/CloseoutContracts.cs:275, :368-369; frontend features/work-orders/wo-closeout-settings.ts"
 parent: "Run 3 ruling 11 / F114, carried through Run 4, 5 and 6 without being built. Round R1 (Mediums, tenant-scope-adjacent)."
 decisions: ["Run 3 ruling 11", "Addendum D84 and D87 (rule data is regulated content; fixed separation of duties)", "RS (roles, audit)"]
 owner-overlap: "WOM-03/WOM-28/WOM-29/WOM-31 (closeout settings tab), PLT-17 (delegation), rule-set approval (RulesService), retention policy approval"
@@ -89,7 +89,7 @@ Other rule-set writers (`SettingsService.UpdateApprovalsAsync` for `platform.app
 
 ## Open questions
 
-- Scott: confirm that a one-administrator organization is stuck until it has a second administrator (the conservative ruling), or give a break-glass rule.
+- Owner: confirm that a one-administrator organization is stuck until it has a second administrator (the conservative ruling), or give a break-glass rule.
 - Migration number: CO-R7-15 owns M077 and M076, so this entry takes M077 (stage 3 sequencing); the orchestrator confirms the final number (M001-M074 frozen; last on disk `M074_Run6Gate4Hardening.sql`). If withdraw were cut, a draft could only end by approval and a re-draft would be impossible: do not cut it.
 - "Baseline backfill" in the item list: read as "existing approved versions remain the baseline and are not re-approved"; if a stamp of historical single-approver versions is wanted, say so (default: none, they are immutable).
 - Spec-accuracy notes: the candidate list cites "CloseoutSettingsService.cs lines 96-98" for the missing two-person path; the approval stamp is at `:85-89` and the audit at `:104-109` on main (the file has 110 lines). The candidate says "Not fully verified"; verified here by reading the whole file: there is no draft state, no second-approver check and no pending-draft view.

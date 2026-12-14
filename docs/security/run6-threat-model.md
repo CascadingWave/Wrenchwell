@@ -18,7 +18,7 @@ Migrations: M069 reporting core, M070 KPI sets (budgets), M071 reports, dashboar
 
 STRIDE: **S**poofing, **T**ampering, **R**epudiation, **I**nformation disclosure, **D**enial of service, **E**levation
 of privilege. Fork numbers (K272 to K334) point to `docs/requirements/run6-decision-register.md`; D, A and RS numbers to
-`docs/architecture/Wrenchwell_Run6_Architecture_Addendum_v1.md`. "RS" marks a ruling for Scott: the conservative option was
+`docs/architecture/Wrenchwell_Run6_Architecture_Addendum_v1.md`. "RS" marks a ruling for Owner: the conservative option was
 built. These are AI-persona leans, not an expert or compliance sign-off; nothing here is a legal, audit or accounting
 opinion. Compliance reports are record-keeping aids and make no compliance claim.
 
@@ -173,7 +173,7 @@ Cross-org guesses on reports, exports, packets, schedules, onboarding and the fe
 
 - BI views are organization-wide; site scope is not enforced there (RS8). Hosted mode is not offered.
 - Report exports above `reporting.export.queue_rows` (10 000) answer 422 `export_queue_required`; the queued export job of
-  D13 was not built (K316, K320; for Scott).
+  D13 was not built (K316, K320; for Owner).
 - Work order, request and run-log exports read in pages of 500; a concurrent write may shift a page (K319, Low). Lists whose
   states are derived in code (calibration, inspections, break-ins, planning print) are materialised after the cap check.
 - Webhooks: dead-event requeue is not built (pull only; `reporting.webhook.requeued` and `reporting.webhook.event_dead` are

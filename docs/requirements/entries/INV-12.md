@@ -35,7 +35,7 @@ AI persona lenses, not experts; no legal or compliance sign-off. Storeroom defau
 
 - Gwendolyn Hebert [SME]: wants a hard block at zero [V grounding_B1, PD5]; override abuse is the failure mode, so the override is a separate permission with a reason and a report [V grounding_B1].
 - Rosalie Thibodeaux [SME]: take now, record later; the online block must therefore say plainly what to do (ask the storeroom, or get a supervisor to override) rather than just fail [V PD5; INF for the wording].
-- Ruling RS1 (conservative, Ruling for Scott): refuse by default; override needs its own permission, a reason and a report row [V Addendum section 7].
+- Ruling RS1 (conservative, Ruling for Owner): refuse by default; override needs its own permission, a reason and a report row [V Addendum section 7].
 - Bulk issue of consumables [V grounding_B A17, persona]: not built; no loophole through this override. The persona accepts it only as an explicit rule, listed as a future part flag.
 - The setting may be changed only by an administrator and a change is audited (existing `SettingsService` or rule-data version pattern); who may change it [U]: lean inventory.administer.
 - Supervisor baseline holds inventory.override; Storeroom does not (registry) [V registry].

@@ -34,7 +34,7 @@ Tag: PARTIAL. The two F2 sentences conflict with the core; the ruling keeps the 
 - Ruling PD22 (RS, conservative): the class mismatch stays a hard 422 on a regulated-adjacent record; the F2 approval applies only to the INV-02 alternate substitute. Food adds NO code to the two checks.
 - The F2 "approved-for flag by asset class" is the existing part suitability; the Food settings screen says so and tells the licensee to set it.
 - Row source `pack_food_part_approvals` (part lines with `SubstitutionApprovedBy` and the `StockSubstituted` under-override audit rows, on assets carrying a Food flag; columns in spec 4.8) and report definition `food.part_approvals` with formula text. R8 reuses the source for FDA-54 (8).
-- Option for Scott, not recommended: a PEN-46 style hook that turns the refusal into a warn-with-reason on flagged assets (weakens a hard stop).
+- Option for Owner, not recommended: a PEN-46 style hook that turns the refusal into a warn-with-reason on flagged assets (weakens a hard stop).
 
 ## SME lens notes
 

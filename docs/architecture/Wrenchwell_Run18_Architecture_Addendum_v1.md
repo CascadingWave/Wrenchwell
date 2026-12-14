@@ -48,7 +48,7 @@ Migration history: M294 is `20261208000294_M294_IntakeLinkQrOnce`, M295 is `2026
 | K3 | **AWS kit** (`deploy/aws`): Terraform files acm, alb, db_ec2, ecr, ecs, efs, iam, logs, network, rds, s3, secrets, security (plus outputs, variables, versions) and install.ps1, install.sh; RDS with `manage_master_user_password` and `rds.force_ssl`, engine version must start with `18.` (default 18.6); task role: files bucket Get, Put, Delete; backups bucket Get, Put, AbortMultipartUpload (no Delete); ListBucket on both; secrets written to `/run/ww` files with umask 0277 by an entrypoint wrapper (F1969, F2008). | `deploy/aws/rds.tf:14,35`; `deploy/aws/variables.tf:46-50`; `deploy/aws/iam.tf:41-44`; `deploy/aws/ecs.tf:4,12` | [TA v3 18.3](Wrenchwell_Technical_Architecture_v3.html#s18); [aws.md](../install/aws.md) |
 | K4 | Proof: template builds, lints and the install scripts' dry runs with FAKE inputs; Blob and S3 providers tested only against an in-process fake endpoint (F1964). Every item not provable without an account is listed as live-proof owed. | [kit-verification.md](../install/kit-verification.md) | [TA v3 ch. 24](Wrenchwell_Technical_Architecture_v3.html#s24) |
 
-## 2. Decisions (Run 18 Gate 5 rulings for Scott, all built as the conservative option)
+## 2. Decisions (Run 18 Gate 5 rulings for Owner, all built as the conservative option)
 | Id | Decision | Register | Where v3 carries it |
 |---|---|---|---|
 | RS-1 | Key ring on a shared file share, certificate-protected where the platform allows (the Azure kit does not wire the certificate) | F1953, F2002 | [TA v3 ch. 20](Wrenchwell_Technical_Architecture_v3.html#s20) |

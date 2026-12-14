@@ -18,7 +18,7 @@ components: []
 
 ## Requirement
 
-(a) One helper decides whether a delegated grant counts: EffectiveAccess.SitesFor(key) = the own grants of that key united with the delegated grants of exactly that key (the delegated use is reported, audited on behalf of); LocationExport and AssetAccess.SitesAsync (site scoped) use it; AllSitesFilter and FirstStepsService (all-sites requirements) use EffectiveAccess.OwnSitesFor, own grants only (Orchestrator ruling RS on CSE-FR3-5). (b) The C-16 deprecation instant 2026-11-02T00:00Z is confirmed (Scott's go); the to-confirm marker is removed.
+(a) One helper decides whether a delegated grant counts: EffectiveAccess.SitesFor(key) = the own grants of that key united with the delegated grants of exactly that key (the delegated use is reported, audited on behalf of); LocationExport and AssetAccess.SitesAsync (site scoped) use it; AllSitesFilter and FirstStepsService (all-sites requirements) use EffectiveAccess.OwnSitesFor, own grants only (Orchestrator ruling RS on CSE-FR3-5). (b) The C-16 deprecation instant 2026-11-02T00:00Z is confirmed (Owner's go); the to-confirm marker is removed.
 
 ## Acceptance
 

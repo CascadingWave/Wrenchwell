@@ -67,7 +67,7 @@ AI persona lenses, not experts; no legal or compliance sign-off. Tags: [V] read 
 
 ## Out of scope here
 
-Retro-fix of ContactMailSender's resend with a new token (deferred), push and SMS, quiet hours (none in 1a, ruling listed for Scott in D13).
+Retro-fix of ContactMailSender's resend with a new token (deferred), push and SMS, quiet hours (none in 1a, ruling listed for Owner in D13).
 
 ## Open questions
 
