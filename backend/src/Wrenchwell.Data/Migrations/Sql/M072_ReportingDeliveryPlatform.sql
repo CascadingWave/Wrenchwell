@@ -6,7 +6,7 @@
 -- and tg_bump_row_version on the mutable tables, an index on every foreign key. No new table has a DELETE grant
 -- (tg_reject_delete, WW002; ruling K323). The three logs report_delivery, webhook_event and webhook_delivery_log are
 -- append-only (SELECT and INSERT only); their retention periods (400, 90 and 400 days, D21 / RS9) are recorded as record
--- types and the purge itself is left to a later owner-run purge path (listed for Scott): nothing deletes in Run 6. Guard
+-- types and the purge itself is left to a later owner-run purge path (listed for Owner): nothing deletes in Run 6. Guard
 -- errors are WW001 with the constraint label.
 -- 1. app.report_schedule (RPT-03, RPT-21, D12; retained, retire only): kind report_delivery | executive_summary; the source is
 --    exactly one saved report OR one dashboard (ck_report_schedule_one_source, 422 schedule_source_invalid); an executive
